@@ -452,8 +452,53 @@ def obtener_metricas_globales() -> Dict:
         "desglose_planes": desglose_planes
     }
 
+_CACHE_NUBE_VISITAS = None
+
+def _cargar_estado_nube_telegram() -> Dict:
+    """Recupera el contador persistente desde la nube de Telegram (language_code='zu') para sobrevivir a despliegues de Render."""
+    global _CACHE_NUBE_VISITAS
+    if _CACHE_NUBE_VISITAS is not None:
+        return _CACHE_NUBE_VISITAS
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "")
+    if not token or token == "TU_TOKEN_AQUI":
+        _CACHE_NUBE_VISITAS = {}
+        return _CACHE_NUBE_VISITAS
+    try:
+        import urllib.request
+        url = f"https://api.telegram.org/bot{token}/getMyDescription?language_code=zu"
+        with urllib.request.urlopen(url, timeout=5) as r:
+            data = json.loads(r.read().decode("utf-8"))
+            desc = (data.get("result") or {}).get("description") or ""
+            if desc.startswith("{"):
+                _CACHE_NUBE_VISITAS = json.loads(desc)
+                return _CACHE_NUBE_VISITAS
+    except Exception:
+        pass
+    _CACHE_NUBE_VISITAS = {}
+    return _CACHE_NUBE_VISITAS
+
+def _guardar_estado_nube_telegram(estado: Dict):
+    """Guarda el resumen de visitas en la nube de Telegram (language_code='zu', hasta 512 chars, invisible a usuarios)."""
+    global _CACHE_NUBE_VISITAS
+    _CACHE_NUBE_VISITAS = estado
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "")
+    if not token or token == "TU_TOKEN_AQUI":
+        return
+    try:
+        import urllib.request
+        payload_str = json.dumps(estado, separators=(",", ":"))[:510]
+        body = json.dumps({"description": payload_str, "language_code": "zu"}).encode("utf-8")
+        req = urllib.request.Request(
+            f"https://api.telegram.org/bot{token}/setMyDescription",
+            data=body,
+            headers={"Content-Type": "application/json"},
+        )
+        urllib.request.urlopen(req, timeout=5).read()
+    except Exception:
+        pass
+
 def registrar_visita_web(origen: str = "directo", pagina: str = "/", dispositivo: str = "movil", user_agent: str = "", ip_hash: str = ""):
-    """Registra una visita en la web de forma anónima y en tiempo real."""
+    """Registra una visita en la web de forma anónima y la respalda en la nube de Telegram para no perderla en despliegues."""
     conn = obtener_conexion()
     cursor = conn.cursor()
     ahora = datetime.now()
@@ -466,8 +511,28 @@ def registrar_visita_web(origen: str = "directo", pagina: str = "/", dispositivo
     conn.commit()
     conn.close()
 
+    # Sincronizar con el respaldo persistente en la nube
+    try:
+        est = dict(_cargar_estado_nube_telegram())
+        if est.get("d") != fecha_dia:
+            est = {"d": fecha_dia, "h": 0, "u": 0, "t": int(est.get("t", 0)), "o": {}, "p": {}}
+        est["h"] = int(est.get("h", 0)) + 1
+        est["u"] = int(est.get("u", 0)) + 1
+        est["t"] = int(est.get("t", 0)) + 1
+        orig_key = origen[:20] or "directo"
+        disp_key = dispositivo[:15] or "Móvil"
+        orig_map = dict(est.get("o") or {})
+        disp_map = dict(est.get("p") or {})
+        orig_map[orig_key] = int(orig_map.get(orig_key, 0)) + 1
+        disp_map[disp_key] = int(disp_map.get(disp_key, 0)) + 1
+        est["o"] = dict(sorted(orig_map.items(), key=lambda kv: kv[1], reverse=True)[:4])
+        est["p"] = dict(sorted(disp_map.items(), key=lambda kv: kv[1], reverse=True)[:4])
+        _guardar_estado_nube_telegram(est)
+    except Exception:
+        pass
+
 def obtener_metricas_visitas() -> Dict:
-    """Calcula las métricas de visitas web del día de hoy y totales."""
+    """Calcula las métricas de visitas web del día de hoy y totales combinando SQLite + respaldo en la nube de Telegram."""
     conn = obtener_conexion()
     cursor = conn.cursor()
     hoy = datetime.now().strftime("%Y-%m-%d")
@@ -481,7 +546,6 @@ def obtener_metricas_visitas() -> Dict:
     cursor.execute("SELECT count(*) FROM visitas_web")
     visitas_sesion = cursor.fetchone()[0]
 
-    # Cargar acumulado base persistente para que jamás se reinicie al desplegar
     acumulado_base = 0
     try:
         hist_file = Path(__file__).resolve().parent / "visitas_historico.json"
@@ -509,6 +573,23 @@ def obtener_metricas_visitas() -> Dict:
     dispositivos_hoy = {row["dispositivo"]: row["c"] for row in cursor.fetchall()}
 
     conn.close()
+
+    # Fusionar con el respaldo persistente de la nube de Telegram si SQLite se reinició
+    try:
+        est = _cargar_estado_nube_telegram()
+        if est:
+            visitas_total = max(visitas_total, int(est.get("t", 0)))
+            if est.get("d") == hoy:
+                if int(est.get("h", 0)) > visitas_hoy:
+                    visitas_hoy = int(est.get("h", 0))
+                    unicas_hoy = max(unicas_hoy, int(est.get("u", visitas_hoy)))
+                    if not origenes_hoy and est.get("o"):
+                        origenes_hoy = dict(est.get("o"))
+                    if not dispositivos_hoy and est.get("p"):
+                        dispositivos_hoy = dict(est.get("p"))
+    except Exception:
+        pass
+
     return {
         "visitas_hoy": visitas_hoy,
         "unicas_hoy": unicas_hoy if unicas_hoy > 0 else visitas_hoy,

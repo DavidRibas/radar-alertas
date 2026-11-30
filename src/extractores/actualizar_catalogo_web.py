@@ -278,11 +278,44 @@ def compilar_catalogo_web():
 
     # 5. Extraer Ayudas y Subvenciones Reales de la BDNS / BOE
     try:
-        from src.extractores.ayudas_subvenciones import obtener_convocatorias_recientes
+        from src.extractores.ayudas_subvenciones import obtener_convocatorias_recientes, filtrar_mejores_ayudas
         print("💰 Rastreando ayudas y subvenciones oficiales en BDNS...")
-        ayudas = obtener_convocatorias_recientes()
-        if ayudas:
-            for a in ayudas[:3]:
+        ayudas_raw = obtener_convocatorias_recientes(max_paginas=2)
+        ayudas_filtradas = filtrar_mejores_ayudas(ayudas_raw, max_resultados=3) if ayudas_raw else []
+        if ayudas_filtradas:
+            for a in ayudas_filtradas:
+                num_conv = str(a.get("id_convocatoria") or "BDNS")
+                desc_a = a.get("titulo", "Convocatoria oficial de subvención pública")
+                if len(desc_a) > 90:
+                    desc_a = desc_a[:87] + "..."
+                org_a = a.get("organismo") or "Estado"
+                pres_fmt = a.get("presupuesto_formato", "Subvención")
+                lat, lng = obtener_coordenadas(str(org_a))
+                lat += random.uniform(-0.04, 0.04)
+                lng += random.uniform(-0.04, 0.04)
+                oportunidades_finales.append({
+                    "id": f"AYU-BDNS-{num_conv}",
+                    "tipo": "ayuda",
+                    "provincia": "nacional",
+                    "titulo": desc_a,
+                    "ubicacion": f"Oficial • {str(org_a).title()[:32]}",
+                    "specs": [f"Partida: {pres_fmt}", "Fondo Perdido / BDNS", "Plazo Abierto", "Tramitación Sede Oficial"],
+                    "precioMercado": "Crédito Bancario",
+                    "precioBoe": pres_fmt,
+                    "ahorro": "FONDO PERDIDO",
+                    "legal": f"Convocatoria Oficial BDNS Nº {num_conv} • Base de Datos Nacional de Subvenciones",
+                    "img": "assets/templates/ayuda_fondos_europeos.jpg",
+                    "badgeVisual": "🇪🇺 SUBVENCIÓN BDNS",
+                    "tag": "SUBVENCIÓN PÚBLICA",
+                    "tagClass": "tag-ayuda",
+                    "expedienteReal": f"BDNS-{num_conv}",
+                    "enlaceBoeReal": f"https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/{num_conv}",
+                    "desbloqueado": False,
+                    "lat": round(lat, 4),
+                    "lng": round(lng, 4)
+                })
+        elif ayudas_raw:
+            for a in ayudas_raw[:3]:
                 num_conv = str(a.get("numeroConvocatoria") or a.get("id") or "BDNS")
                 desc_a = a.get("descripcion", "Convocatoria oficial de subvención pública")
                 if len(desc_a) > 90:
@@ -346,7 +379,24 @@ def compilar_catalogo_web():
         if c["expedienteReal"] not in ids_existentes:
             oportunidades_finales.append(c)
 
-    print(f"✅ Total de oportunidades listas para la web: {len(oportunidades_finales)}")
+    # Ordenar colocando las 5 muestras GRATIS (1 de cada vertical) arriba del todo
+    tipos_vistos = set()
+    gratis_top = []
+    resto_cat = []
+    for it in oportunidades_finales:
+        t = it.get("tipo", "")
+        if t in ("inmueble", "vehiculo", "empleo", "licitacion", "ayuda") and t not in tipos_vistos:
+            tipos_vistos.add(t)
+            it["esGratis"] = True
+            it["desbloqueado"] = True
+            gratis_top.append(it)
+        else:
+            it["esGratis"] = False
+            it["desbloqueado"] = False
+            resto_cat.append(it)
+    oportunidades_finales = gratis_top + resto_cat
+
+    print(f"✅ Total de oportunidades listas para la web: {len(oportunidades_finales)} (5 muestras gratis arriba)")
 
     # Guardar en docs/data/oportunidades.json y data/oportunidades.json
     for out_dir in [BASE_DIR / "docs" / "data", BASE_DIR / "data"]:
@@ -355,6 +405,22 @@ def compilar_catalogo_web():
         with open(out_file, "w", encoding="utf-8") as f:
             json.dump(oportunidades_finales, f, ensure_ascii=False, indent=2)
         print(f"📁 Catálogo generado con éxito en: {out_file}")
+
+    # Sincronizar también el array inline let OPORTUNIDADES en docs/index.html e index.html
+    inline_json_str = json.dumps(oportunidades_finales, ensure_ascii=False, indent=8)
+    for html_path in [BASE_DIR / "docs" / "index.html", BASE_DIR / "index.html"]:
+        if html_path.exists():
+            txt = html_path.read_text(encoding="utf-8")
+            txt, n_rep = re.subn(
+                r"let OPORTUNIDADES\s*=\s*\[.*?\];",
+                lambda _: f"let OPORTUNIDADES = {inline_json_str};",
+                txt,
+                count=1,
+                flags=re.S
+            )
+            if n_rep == 1:
+                html_path.write_text(txt, encoding="utf-8")
+                print(f"🔄 Sincronizado array inline OPORTUNIDADES en: {html_path.name}")
 
     return oportunidades_finales
 
