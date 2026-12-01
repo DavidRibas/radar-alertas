@@ -156,17 +156,25 @@ def compilar_catalogo_web():
     print("🚀 Iniciando compilación de oportunidades oficiales + dossiers completos para la Web App...")
     oportunidades_finales = []
 
-    # 1. Extraer Chollos de Inmuebles del BOE (Madrid, Barcelona, Valencia, Sevilla)
+    # 1. Extraer Chollos de Inmuebles del BOE (Madrid, Barcelona, Valencia, Sevilla, Málaga, Alicante, Zaragoza)
     try:
         from src.extractores.boe_inmuebles import buscar_subastas_inmuebles, filtrar_mejores_chollos
-        provincias_a_rastrear = [("28", "madrid"), ("08", "barcelona"), ("46", "valencia"), ("41", "sevilla")]
+        provincias_a_rastrear = [
+            ("28", "madrid", 2),
+            ("08", "barcelona", 2),
+            ("46", "valencia", 2),
+            ("41", "sevilla", 2),
+            ("29", "malaga", 1),
+            ("03", "alicante", 1),
+            ("50", "zaragoza", 1),
+        ]
 
-        for cod_prov, nombre_prov in provincias_a_rastrear:
+        for cod_prov, nombre_prov, max_res in provincias_a_rastrear:
             try:
                 print(f"📡 Rastreando inmuebles en {nombre_prov.capitalize()} (código {cod_prov})...")
                 ids = buscar_subastas_inmuebles(provincia_cod=cod_prov, limite=10)
                 if ids:
-                    mejores = filtrar_mejores_chollos(ids, max_resultados=2)
+                    mejores = filtrar_mejores_chollos(ids, max_resultados=max_res)
                     for item in mejores:
                         ahorro_pct = float(item.get("ahorro_porcentaje") or 0)
                         id_sub = item.get("id_subasta", "BOE-INM")
