@@ -34,6 +34,7 @@
 
     <!-- jsPDF Library Oficial para Dictamen Pericial Vectorial -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="assets/dossier-engine.js"></script>
 
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -3339,6 +3340,122 @@
     font-size: 12px;
     margin-bottom: 8px;
 }
+
+/* === DOSSIER PERICIAL COMPLETO + PAYWALL PREVIEW === */
+.modal-box-dossier {
+    max-width: 600px !important;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px 22px !important;
+}
+.modal-item-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(6, 9, 19, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 14px;
+    text-align: left;
+}
+.modal-item-img {
+    width: 58px;
+    height: 58px;
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+.modal-item-preview .modal-item-info {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+}
+.modal-item-preview h4 {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+.modal-item-preview p {
+    font-size: 12px;
+    color: #38bdf8;
+    font-weight: 600;
+}
+.dossier-root { text-align: left; display: flex; flex-direction: column; gap: 11px; }
+.dossier-badges-bar { display: flex; flex-wrap: wrap; gap: 7px; }
+.dossier-score-pill { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.dossier-deadline-pill { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #38bdf8; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.dossier-code-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(6, 9, 19, 0.72); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 11px 13px; }
+.dossier-code-lbl { font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: #94a3b8; margin-bottom: 2px; }
+.dossier-code-main { font-size: 15px; font-weight: 800; color: #38bdf8; word-break: break-all; }
+.dossier-copy-btn, .dossier-mini-copy { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.dossier-mini-copy { padding: 3px 8px; font-size: 11px; }
+.dossier-section { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 12px 13px; }
+.dossier-sec-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #38bdf8; margin-bottom: 7px; }
+.dossier-address { font-size: 14px; font-weight: 800; color: #ffffff; line-height: 1.35; margin-bottom: 6px; }
+.dossier-kv-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #94a3b8; margin-top: 4px; flex-wrap: wrap; }
+.dossier-kv-row strong { color: #f8fafc; }
+.dossier-code-sm { font-size: 12px; color: #38bdf8; font-weight: 700; background: rgba(56, 189, 248, 0.1); padding: 2px 7px; border-radius: 6px; }
+.dossier-sit-badge { font-size: 12px; font-weight: 800; padding: 8px 10px; border-radius: 9px; margin-bottom: 8px; }
+.sit-ok { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; }
+.sit-warn { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); color: #fbbf24; }
+.sit-danger { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; }
+.sit-neutral { background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #e2e8f0; }
+.dossier-kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+.dossier-kv-chip { background: rgba(6, 9, 19, 0.55); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 7px 9px; font-size: 11.5px; color: #94a3b8; display: flex; flex-direction: column; gap: 2px; }
+.dossier-kv-chip strong { color: #f8fafc; font-size: 12px; }
+.dossier-metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.dossier-metric { background: rgba(6, 9, 19, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; }
+.dossier-metric.dm-highlight { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45); }
+.dm-lbl { font-size: 10px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+.dm-val { font-size: 14.5px; font-weight: 900; color: #ffffff; }
+.dm-green { color: #34d399; }
+.dm-blue { color: #38bdf8; }
+.dm-gold { color: #fbbf24; }
+.dm-sub { font-size: 10px; color: #94a3b8; }
+.dossier-desc-text { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+.dossier-checklist { display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+.dossier-tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.dossier-tool-btn { display: flex; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 9px 10px; border-radius: 10px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; transition: all 0.2s; }
+.dossier-tool-btn:hover { background: rgba(56, 189, 248, 0.22); color: #ffffff; }
+.dossier-tool-calc { grid-column: 1 / -1; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
+.dossier-cta-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+.dossier-btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #ffffff; font-size: 14px; font-weight: 800; text-decoration: none; border-radius: 12px; box-shadow: 0 6px 20px rgba(16, 185, 129, 0.38); }
+.dossier-btn-pdf { width: 100%; padding: 12px 14px; border-radius: 11px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); border: none; color: #ffffff; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 5px 16px rgba(37, 99, 235, 0.35); }
+.dossier-btn-guide { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); color: #e2e8f0; text-decoration: none; font-size: 12px; font-weight: 700; }
+
+/* Paywall Preview (Bloqueado 1,00 €) */
+.pw-dossier-box { background: rgba(6, 9, 19, 0.55); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 12px; padding: 13px; margin: 12px 0 14px; text-align: left; display: flex; flex-direction: column; gap: 9px; }
+.pw-dossier-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; font-weight: 800; color: #38bdf8; }
+.pw-score-pill { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+.pw-row { display: flex; align-items: flex-start; gap: 9px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 9px; padding: 8px 10px; }
+.pw-icon { font-size: 17px; line-height: 1.1; flex-shrink: 0; }
+.pw-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pw-text strong { font-size: 12.5px; color: #f8fafc; }
+.pw-masked { font-family: monospace; font-size: 11px; color: #94a3b8; }
+
+/* Adaptación Modo Claro del Dossier */
+body.theme-light .modal-item-preview { background: #f8fafc; border-color: #e2e8f0; }
+body.theme-light .modal-item-preview h4 { color: #0f172a; }
+body.theme-light .dossier-code-bar { background: #f1f5f9; border-color: #cbd5e1; }
+body.theme-light .dossier-section { background: #f8fafc; border-color: #e2e8f0; }
+body.theme-light .dossier-address, body.theme-light .dossier-kv-row strong, body.theme-light .dossier-kv-chip strong, body.theme-light .dm-val { color: #0f172a; }
+body.theme-light .dossier-kv-chip, body.theme-light .dossier-metric { background: #ffffff; border-color: #e2e8f0; }
+body.theme-light .dossier-desc-text, body.theme-light .dossier-checklist { color: #334155; }
+body.theme-light .dossier-tool-btn { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+body.theme-light .dossier-btn-guide { background: #f1f5f9; border-color: #cbd5e1; color: #1e293b; }
+body.theme-light .pw-dossier-box { background: #f8fafc; border-color: #cbd5e1; }
+body.theme-light .pw-row { background: #ffffff; border-color: #e2e8f0; }
+body.theme-light .pw-text strong { color: #0f172a; }
+body.theme-light .sit-neutral { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+
+@media (max-width: 520px) {
+    .dossier-kv-grid, .dossier-metrics-grid, .dossier-tools-grid { grid-template-columns: 1fr; }
+}
 </style>
 
 </head>
@@ -3399,8 +3516,8 @@
         <h1 style="font-size: 38px; font-weight: 900; letter-spacing: -0.5px; margin: 0 0 10px 0; color: #ffffff;">
             El Radar Oficial de Chollos del Estado
         </h1>
-        <p style="font-size: 16px; color: #94a3b8; max-width: 650px; margin: 0 auto 24px; line-height: 1.5;">
-            Encuentra subastas judiciales con hasta un 80% de ahorro, viviendas de alquiler VPO y bolsas de empleo público sin oposición.
+        <p style="font-size: 16px; color: #94a3b8; max-width: 680px; margin: 0 auto 24px; line-height: 1.5;">
+            Auditamos cada mañana el BOE, Catastro y BDNS: dirección exacta, Street View, ocupación, fianza 5%, rentabilidad y puja máxima recomendada — listos en 1 clic.
         </p>
 
         <!-- Canales y Guía en pastillas sutiles -->
@@ -3439,22 +3556,22 @@
 
         <!-- Categorías -->
         <div class="category-tabs">
-            <button class="tab-btn active" onclick="setCategory('all', this)">⚡ Todo el Radar (30)</button>
-            <button class="tab-btn" id="tabEmpleo" onclick="setCategory('empleo', this)">💼 Empleo Sin Examen <span class="hot-pill">🔥 POPULAR</span></button>
-            <button class="tab-btn" onclick="setCategory('vivienda', this)">🏠 Alquiler & VPO (400€)</button>
-            <button class="tab-btn" onclick="setCategory('vehiculo', this)">🚗 Coches & Decomisos</button>
+            <button class="tab-btn active" onclick="setCategory('all', this)">⚡ Todo el Radar (<span id="totalRadarCount">22</span>)</button>
             <button class="tab-btn" onclick="setCategory('inmueble', this)">🏛️ Subastas Pisos BOE</button>
-            <button class="tab-btn" onclick="setCategory('ayuda', this)">💰 Ayudas & Bonos</button>
+            <button class="tab-btn" onclick="setCategory('vehiculo', this)">🚗 Coches Embargados</button>
+            <button class="tab-btn" id="tabEmpleo" onclick="setCategory('empleo', this)">💼 Empleo Público <span class="hot-pill">🔥 POPULAR</span></button>
+            <button class="tab-btn" onclick="setCategory('licitacion', this)">📋 Licitaciones BOE</button>
+            <button class="tab-btn" onclick="setCategory('ayuda', this)">💰 Ayudas & Subvenciones</button>
         </div>
 
         <!-- Chips de Filtros Rápidos -->
         <div class="quick-filter-chips">
             <span class="chip-label">Filtros exprés:</span>
-            <button class="chip-btn chip-free-highlight" id="chipGratis" onclick="aplicarFiltroRapido('solo_gratis')" style="background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #34d399; font-weight: 800; box-shadow: 0 0 10px rgba(16,185,129,0.2);">🟢 100% Gratis / Muestras</button>
-            <button class="chip-btn" id="chipVpo" onclick="aplicarFiltroRapido('alquiler_vpo')">🏠 Alquiler Protegido</button>
-            <button class="chip-btn" id="chipDecomisos" onclick="aplicarFiltroRapido('decomisos_lujo')">🏎️ Decomisos del Estado</button>
-            <button class="chip-btn" id="chipBolsas" onclick="aplicarFiltroRapido('bolsas')">💼 Bolsas Sin Oposición</button>
-            <button class="chip-btn" id="chipDescuentos" onclick="aplicarFiltroRapido('descuento_top')">🔥 Chollos &gt; 70% Ahorro</button>
+            <button class="chip-btn chip-free-highlight" id="chipGratis" onclick="aplicarFiltroRapido('solo_gratis')" style="background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #34d399; font-weight: 800; box-shadow: 0 0 10px rgba(16,185,129,0.2);">🟢 5 Muestras Gratis (Dossier Completo)</button>
+            <button class="chip-btn" id="chipOro" onclick="aplicarFiltroRapido('score_oro')">⭐ Puntuación Oro (≥ 8.5)</button>
+            <button class="chip-btn" id="chipDecomisos" onclick="aplicarFiltroRapido('coches_boe')">🚗 Coches Embargados BOE</button>
+            <button class="chip-btn" id="chipBolsas" onclick="aplicarFiltroRapido('bolsas')">💼 Empleo Público Hoy</button>
+            <button class="chip-btn" id="chipDescuentos" onclick="aplicarFiltroRapido('descuento_top')">🔥 Chollos ≥ 70% Ahorro</button>
             <button class="chip-btn chip-clear" id="btnLimpiarChips" onclick="limpiarFiltrosRapidos()" style="display: none;">✖ Ver Todo</button>
         </div>
 
@@ -3998,61 +4115,39 @@
     </div>
 
     <!-- Modal de Desbloqueo de Expediente Individual -->
-    <div class="modal-overlay" id="modalUnlock">
-        <div class="modal-box" style="max-width: 490px;">
+    <div class="modal-overlay" id="modalUnlock" onclick="if(event.target===this)cerrarModales()">
+        <div class="modal-box modal-box-dossier" style="max-width: 520px !important;">
             <button class="modal-close" onclick="cerrarModales()">✕</button>
-            <div class="modal-header">
-                <div class="modal-icon">🛡️</div>
-                <h3 class="modal-title">Kit Completo de Seguridad Oficial</h3>
-                <p class="modal-sub">Todo lo que necesitas para participar desde tu móvil sin intermediarios ni riesgos</p>
+            <div class="modal-header" style="margin-bottom: 14px;">
+                <div class="modal-icon" style="margin-bottom: 6px;">🛡️</div>
+                <h3 class="modal-title">Dossier Pericial Completo del Expediente</h3>
+                <p class="modal-sub">Ahorra 2 horas de búsqueda en el BOE y puja con todos los números verificados</p>
             </div>
 
-            <div class="modal-item-info">
+            <div class="modal-item-info" style="margin-bottom: 12px;">
                 <div class="modal-item-thumb" id="modalItemImg"></div>
                 <div class="modal-item-details">
-                    <div class="modal-item-name" id="modalItemTitle">Piso en Las Rozas (Madrid)</div>
-                    <div class="modal-item-meta" id="modalItemMeta">Salida: 116.956 € • Ahorro: +272.000 €</div>
+                    <div class="modal-item-name" id="modalItemTitle">Cargando expediente...</div>
+                    <div class="modal-item-meta" id="modalItemMeta">—</div>
                 </div>
             </div>
 
-            <!-- Entregables Claros de Alto Valor: Los 3 Pasos Anti-Riesgo -->
-            <div class="modal-deliverables-box" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); border-radius: 12px; padding: 14px; margin: 16px 0; text-align: left; display: flex; flex-direction: column; gap: 12px;">
-                <div style="display: flex; gap: 10px; align-items: flex-start;">
-                    <span style="font-size: 20px; line-height: 1;">📄</span>
-                    <div>
-                        <strong style="font-size: 13px; color: var(--text-main); display: block;">1. ANTES: Informe Pericial de Cargas</strong>
-                        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">Verificación de cargas 0,00 €, IBI y situación jurídica auditada (Art. 674 LEC) para comprar sin trampas.</p>
-                    </div>
-                </div>
-                <div style="display: flex; gap: 10px; align-items: flex-start;">
-                    <span style="font-size: 20px; line-height: 1;">📱</span>
-                    <div>
-                        <strong style="font-size: 13px; color: var(--text-main); display: block;">2. DURANTE: Guía Visual "Pujar con Cl@ve"</strong>
-                        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">Tutorial paso a paso con capturas para participar en 3 minutos desde el móvil sin gestorías.</p>
-                    </div>
-                </div>
-                <div style="display: flex; gap: 10px; align-items: flex-start;">
-                    <span style="font-size: 20px; line-height: 1;">🛡️</span>
-                    <div>
-                        <strong style="font-size: 13px; color: var(--text-main); display: block;">3. DESPUÉS: Garantía de Devolución del 5%</strong>
-                        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">Plantilla legal oficial (Art. 652 LEC) para que el juzgado te devuelva el 100% de la fianza si no ganas.</p>
-                    </div>
-                </div>
-            </div>
+            <!-- Vista previa personalizada de los datos reales bloqueados de ESTE expediente -->
+            <div id="modalUnlockPreview"></div>
 
             <!-- Sello de Garantía 100% -->
-            <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 11.5px; color: #34d399; text-align: left; display: flex; align-items: center; gap: 8px;">
+            <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 11.5px; color: #34d399; text-align: left; display: flex; align-items: center; gap: 8px;">
                 <span style="font-size: 16px;">🛡️</span>
-                <span><strong>Garantía de Devolución 100%:</strong> Si el expediente no está activo en la sede oficial, te reembolsamos tu 1,00 € al instante.</span>
+                <span><strong>Garantía 100%:</strong> Recibes al instante el Dossier web + PDF personalizado + Guía Cl@ve + enlace exacto BOE. Si no está activo, te reembolsamos 1,00 €.</span>
             </div>
 
             <a href="https://buy.stripe.com/14A28sfb0cbNb8P6QJcQU07" onclick="try{localStorage.setItem('radar_tipo_compra','SINGLE')}catch(e){}" target="_blank" class="btn-pay-single" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px;">
-                <span>🔓 Desbloquear Kit Completo • 1,00 € (Promo)</span>
+                <span>🔓 Desbloquear Este Dossier + PDF • 1,00 €</span>
                 <span>➔</span>
             </a>
 
             <!-- Métodos de Pago Apple Pay / Google Pay / Tarjeta -->
-            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 12px; font-size: 11px; color: #94a3b8;">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 8px; margin-bottom: 12px; font-size: 11px; color: #94a3b8;">
                 <span>💳 Tarjeta</span>
                 <span>🍎 Apple Pay</span>
                 <span>⚡ Google Pay</span>
@@ -4060,20 +4155,19 @@
             </div>
 
             <div class="modal-upsell-pro">
-                <span>¿Buscas varias convocatorias o subastas al mes?</span>
-                <a onclick="cerrarModales(); abrirModalPro();">⭐ Activa el Plan PRO Inversor por solo 9,90 €/mes (Desbloqueo ilimitado)</a>
+                <span>¿Analizas varias subastas o convocatorias al mes?</span>
+                <a onclick="cerrarModales(); abrirModalPro();">⭐ Activa el Plan PRO Inversor por 9,90 €/mes (Dossiers ilimitados)</a>
             </div>
         </div>
     </div>
 
-    <!-- Modal de Expediente Oficial Desbloqueado (Muestra GRATIS 0 €) -->
-    <div class="modal-overlay" id="modalFreeExpediente">
-        <div class="modal-box" style="border-color: rgba(16, 185, 129, 0.5);">
+    <!-- Modal de Expediente Oficial Desbloqueado (Dossier Pericial Completo — Muestra GRATIS 0 € o PRO) -->
+    <div class="modal-overlay" id="modalFreeExpediente" onclick="if(event.target===this)cerrarModales()">
+        <div class="modal-box modal-box-dossier" style="border-color: rgba(16, 185, 129, 0.55);">
             <button class="modal-close" onclick="cerrarModales()">✕</button>
-            <div class="modal-header">
-                <div class="modal-icon" style="background: rgba(16,185,129,0.15); border-color: #10b981;">🔓</div>
-                <h3 class="modal-title" style="color:#34d399;">Expediente Oficial Desbloqueado (0 €)</h3>
-                <p class="modal-sub">Muestra gratuita real verificada en sede oficial</p>
+            <div class="modal-header" style="margin-bottom: 14px;">
+                <h3 class="modal-title" id="freeModalHeadline" style="color:#34d399; font-size: 20px;">🔓 Dossier Pericial Desbloqueado (0 €)</h3>
+                <p class="modal-sub" id="freeModalSub" style="font-size: 12.5px;">Datos reales cruzados con BOE, Catastro, Google Maps y cálculo de puja rentable</p>
             </div>
             <div class="modal-item-preview">
                 <div class="modal-item-img" id="freeItemImg"></div>
@@ -4082,21 +4176,7 @@
                     <p id="freeItemMeta">—</p>
                 </div>
             </div>
-            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 14px; margin-bottom: 14px; text-align: left;">
-                <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700; margin-bottom: 4px;">Código Oficial de Expediente</div>
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-                    <code id="freeItemCode" style="font-size: 15px; font-weight: 800; color: #38bdf8; word-break: break-all;">—</code>
-                    <button type="button" onclick="copiarCodigoExpediente()" id="btnCopyExp" style="background:#1e293b; color:#f8fafc; border:1px solid #334155; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">📋 Copiar</button>
-                </div>
-                <div id="freeItemLegal" style="font-size: 12px; color: #cbd5e1; margin-top: 8px; line-height: 1.4;">—</div>
-            </div>
-            <a id="freeItemDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pay-single" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
-                <span>🏛️ Abrir Expediente Exacto en Sede Oficial</span>
-                <span>↗</span>
-            </a>
-            <a href="assets/Dictamen_Verificado_Final.pdf" download="Guia_Dictamen_RadarAlertas.pdf" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:10px; padding:11px; border-radius:10px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); color:#e2e8f0; text-decoration:none; font-size:13px; font-weight:700;">
-                📄 Descargar Guía y Dictamen Ejemplo (PDF Gratis)
-            </a>
+            <div id="freeDossierContainer"></div>
         </div>
     </div>
 
@@ -4149,516 +4229,1099 @@
     <script>
         let OPORTUNIDADES = [
         {
-                "id": "INM-SUB-JA-2026-259416",
+                "id": "INM-SUB-JA-2026-263766",
                 "tipo": "inmueble",
                 "provincia": "madrid",
-                "titulo": "Inmueble en MADRID (28041)",
-                "ubicacion": "Madrid • MADRID",
+                "titulo": "Inmueble en VALDEMORILLO (28210)",
+                "ubicacion": "Madrid • VALDEMORILLO",
                 "specs": [
-                        "Fianza: 11.199 €",
-                        "Tasación: 223.978 €",
-                        "Subasta Judicial BOE",
+                        "Fianza 5%: 11.800 €",
+                        "Tasación: 236.000 €",
+                        "⭐ 9.0/10 (Oportunidad Oro 🏆)",
                         "Cargas Art. 674 LEC: 0 €"
                 ],
-                "precioMercado": "223.978 €",
-                "precioBoe": "67.193 €",
+                "precioMercado": "236.000 €",
+                "precioBoe": "70.800 €",
                 "ahorro": "-70% DESCUENTO",
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Libre de deudas",
+                "ahorroNum": 70,
+                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
                 "img": "assets/templates/inmueble_madrid_residencial.jpg",
                 "badgeVisual": "🏢 RESIDENCIAL MADRID",
                 "tag": "SUBASTA JUDICIAL BOE",
                 "tagClass": "tag-boe",
-                "expedienteReal": "SUB-JA-2026-259416",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-259416&ver=1",
+                "expedienteReal": "SUB-JA-2026-263766",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-263766&ver=1",
                 "desbloqueado": true,
-                "lat": 40.383,
-                "lng": -3.6769,
+                "lat": 40.4088,
+                "lng": -3.6932,
+                "dossier": {
+                        "score": 9.0,
+                        "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "direccion": "CALLE DE SAN LORENZO, 28210 VALDEMORILLO",
+                        "localidad": "VALDEMORILLO",
+                        "codigoPostal": "28210",
+                        "referenciaCatastral": "9542402VK0894S0005DA",
+                        "descripcion": "Vivienda superficie útil setenta y un metros sesenta y ocho decímetros cuadrados.",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No consta",
+                        "tasacionNum": 236000,
+                        "tasacionFmt": "236.000 €",
+                        "salidaNum": 70800,
+                        "salidaFmt": "70.800 €",
+                        "depositoNum": 11800,
+                        "depositoFmt": "11.800 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.06,
+                        "ccaaLabel": "Comunidad de Madrid (6%)",
+                        "itpEstimadoFmt": "4.248 €",
+                        "costeTotalSalidaFmt": "75.498 €",
+                        "margenNetoSalidaFmt": "160.502 €",
+                        "pujaMaximaNum": 153400,
+                        "pujaMaximaFmt": "153.400 €",
+                        "alquilerEstimadoMes": 1280,
+                        "roiAlquiler": 21.7,
+                        "cantidadReclamada": "269.624,41 €",
+                        "tramosPujas": "4.720,00 €",
+                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
+                        "fechaFin": "03-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=CALLE+DE+SAN+LORENZO%2C+28210+VALDEMORILLO%2C+Espa%C3%B1a",
+                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=9542402VK0894S0005DA",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+VALDEMORILLO+28210",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+VALDEMORILLO+%2828210%29&dates=20261203T160000Z/20261203T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-263766%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-263766%26ver%3D1&location=CALLE+DE+SAN+LORENZO%2C+28210+VALDEMORILLO",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-263766&ver=1"
+                },
                 "esGratis": true
         },
         {
-                "id": "VEH-SUB-AT-2026-26R3086002032",
+                "id": "VEH-SUB-AT-2026-26R2886002056",
                 "tipo": "vehiculo",
-                "provincia": "madrid",
-                "titulo": "VOLKSWAGEN ND",
-                "ubicacion": "Depósito Judicial • Disponible para puja",
+                "provincia": "nacional",
+                "titulo": "MERCEDES-BENZ A 200",
+                "ubicacion": "España • Depósito judicial",
                 "specs": [
-                        "Ficha Técnica Verificada",
-                        "Fianza: 228 €",
-                        "Subasta Judicial Oficial",
-                        "Mandamiento Levantamiento Precintos"
+                        "Fianza 5%: 989 €",
+                        "⭐ 8.5/10 (Oportunidad Oro 🏆)",
+                        "Visitable: No consta",
+                        "Cancelación Precintos DGT"
                 ],
-                "precioMercado": "2.280 €",
-                "precioBoe": "228 €",
+                "precioMercado": "9.894 €",
+                "precioBoe": "989 €",
                 "ahorro": "-90% DESCUENTO",
-                "legal": "DGT: 0,00 € • Precintos y multas canceladas por Mandamiento Judicial",
-                "img": "assets/templates/vehiculo_coche_oficial.jpg",
-                "badgeVisual": "🚗 VEHÍCULO JUDICIAL",
-                "tag": "DGT / EMBARGO",
-                "tagClass": "tag-dgt",
-                "expedienteReal": "SUB-AT-2026-26R3086002032",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R3086002032&ver=1",
-                "desbloqueado": true,
-                "lat": 40.4633,
-                "lng": -3.6777,
-                "esGratis": true
-        },
-        {
-                "id": "EMP-BOE-A-2026-25037",
-                "tipo": "empleo",
-                "provincia": "nacional",
-                "titulo": "Plazas y Bolsas: Ministerio De Trabajo Y Economía Social",
-                "ubicacion": "Nacional • Ministerio De Trabajo Y Econom",
-                "specs": [
-                        "14 Pagas Oficiales",
-                        "Retribución +2.150 € / mes",
-                        "Bolsas de Empleo y Plazas Fijas",
-                        "Plazo Abierto (20 Días Hábiles)"
-                ],
-                "precioMercado": "SMI 1.134 €",
-                "precioBoe": "+2.150 €/mes",
-                "ahorro": "+14 PAGAS",
-                "legal": "Resolución Oficial BOE • Convocatoria de Empleo Público Abierta",
-                "img": "assets/templates/empleo_oficial_estado.jpg",
-                "badgeVisual": "💼 EMPLEO ESTATAL",
-                "tag": "CONVOCATORIA BOE",
-                "tagClass": "tag-empleo",
-                "expedienteReal": "BOE-A-2026-25037",
-                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/11/28/pdfs/BOE-A-2026-25037.pdf",
-                "desbloqueado": true,
-                "lat": 40.4063,
-                "lng": -3.7183,
-                "esGratis": true
-        },
-        {
-                "id": "LIC-BOE-B-2026-39099",
-                "tipo": "licitacion",
-                "provincia": "nacional",
-                "titulo": "Anuncio de formalización de contratos de: Consejo de Administración del Patrimonio Naci...",
-                "ubicacion": "Nacional • Ministerio De La Presidencia, Ju",
-                "specs": [
-                        "Contrato Público Oficial",
-                        "Publicado en BOE",
-                        "Cobro Regulado por Ley",
-                        "Pliego Oficial PDF"
-                ],
-                "precioMercado": "Concurso Público",
-                "precioBoe": "Pliego BOE",
-                "ahorro": "OFICIAL BOE",
-                "legal": "Expediente Oficial BOE-B-2026-39099 • Contratación del Sector Público",
-                "img": "assets/templates/licitacion_obras_publicas.jpg",
-                "badgeVisual": "📋 CONTRATO PÚBLICO",
-                "tag": "LICITACIÓN BOE",
-                "tagClass": "tag-licit",
-                "expedienteReal": "BOE-B-2026-39099",
-                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/11/27/pdfs/BOE-B-2026-39099.pdf",
-                "desbloqueado": true,
-                "lat": 40.4272,
-                "lng": -3.6956,
-                "esGratis": true
-        },
-        {
-                "id": "AYU-BDNS-945669",
-                "tipo": "ayuda",
-                "provincia": "nacional",
-                "titulo": "Resolución de 28 de noviembre de 2026 por la que la Consejería de Salud concede una sub...",
-                "ubicacion": "Oficial • Principado De Asturias",
-                "specs": [
-                        "Partida: 10.000 €",
-                        "Fondo Perdido / BDNS",
-                        "Plazo Abierto",
-                        "Tramitación Sede Oficial"
-                ],
-                "precioMercado": "Crédito Bancario",
-                "precioBoe": "10.000 €",
-                "ahorro": "FONDO PERDIDO",
-                "legal": "Convocatoria Oficial BDNS Nº 945669 • Base de Datos Nacional de Subvenciones",
-                "img": "assets/templates/ayuda_fondos_europeos.jpg",
-                "badgeVisual": "🇪🇺 SUBVENCIÓN BDNS",
-                "tag": "SUBVENCIÓN PÚBLICA",
-                "tagClass": "tag-ayuda",
-                "expedienteReal": "BDNS-945669",
-                "enlaceBoeReal": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/945669",
-                "desbloqueado": true,
-                "lat": 40.42,
-                "lng": -3.7,
-                "esGratis": true
-        },
-        {
-                "id": "INM-SUB-JA-2026-266962",
-                "tipo": "inmueble",
-                "provincia": "madrid",
-                "titulo": "Inmueble en TORREJON DE ARDOZ (28850)",
-                "ubicacion": "Madrid • TORREJON DE ARDOZ",
-                "specs": [
-                        "Fianza: 14.500 €",
-                        "Tasación: 290.000 €",
-                        "Subasta Judicial BOE",
-                        "Cargas Art. 674 LEC: 0 €"
-                ],
-                "precioMercado": "290.000 €",
-                "precioBoe": "87.000 €",
-                "ahorro": "-70% DESCUENTO",
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Libre de deudas",
-                "img": "assets/templates/inmueble_madrid_residencial.jpg",
-                "badgeVisual": "🏢 RESIDENCIAL MADRID",
-                "tag": "SUBASTA JUDICIAL BOE",
-                "tagClass": "tag-boe",
-                "expedienteReal": "SUB-JA-2026-266962",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-266962&ver=1",
-                "desbloqueado": false,
-                "lat": 40.4075,
-                "lng": -3.7161,
-                "esGratis": false
-        },
-        {
-                "id": "INM-SUB-AT-2026-26R0886001343",
-                "tipo": "inmueble",
-                "provincia": "barcelona",
-                "titulo": "Inmueble en MEDIONA (08773)",
-                "ubicacion": "Barcelona • MEDIONA",
-                "specs": [
-                        "Fianza: 2.370 €",
-                        "Tasación: 79.000 €",
-                        "Subasta Judicial BOE",
-                        "Cargas Art. 674 LEC: 0 €"
-                ],
-                "precioMercado": "79.000 €",
-                "precioBoe": "4.740 €",
-                "ahorro": "-94% DESCUENTO",
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Libre de deudas",
-                "img": "assets/templates/inmueble_eixample_bcn.jpg",
-                "badgeVisual": "🏛️ DISTRITO EIXAMPLE",
-                "tag": "SUBASTA JUDICIAL BOE",
-                "tagClass": "tag-boe",
-                "expedienteReal": "SUB-AT-2026-26R0886001343",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0886001343&ver=1",
-                "desbloqueado": false,
-                "lat": 41.4135,
-                "lng": 2.2079,
-                "esGratis": false
-        },
-        {
-                "id": "INM-SUB-AT-2026-25R0886001571",
-                "tipo": "inmueble",
-                "provincia": "barcelona",
-                "titulo": "Inmueble en MEDIONA (08773)",
-                "ubicacion": "Barcelona • MEDIONA",
-                "specs": [
-                        "Fianza: 7.126 €",
-                        "Tasación: 178.154 €",
-                        "Subasta Judicial BOE",
-                        "Cargas Art. 674 LEC: 0 €"
-                ],
-                "precioMercado": "178.154 €",
-                "precioBoe": "14.252 €",
-                "ahorro": "-92% DESCUENTO",
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Libre de deudas",
-                "img": "assets/templates/inmueble_eixample_bcn.jpg",
-                "badgeVisual": "🏛️ DISTRITO EIXAMPLE",
-                "tag": "SUBASTA JUDICIAL BOE",
-                "tagClass": "tag-boe",
-                "expedienteReal": "SUB-AT-2026-25R0886001571",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-25R0886001571&ver=1",
-                "desbloqueado": false,
-                "lat": 41.4248,
-                "lng": 2.1415,
-                "esGratis": false
-        },
-        {
-                "id": "INM-SUB-AT-2026-26R4686001379",
-                "tipo": "inmueble",
-                "provincia": "valencia",
-                "titulo": "Inmueble en GANDIA (46701)",
-                "ubicacion": "Valencia • GANDIA",
-                "specs": [
-                        "Fianza: 2.681 €",
-                        "Tasación: 53.629 €",
-                        "Subasta Judicial BOE",
-                        "Cargas Art. 674 LEC: 0 €"
-                ],
-                "precioMercado": "53.629 €",
-                "precioBoe": "5.363 €",
-                "ahorro": "-90% DESCUENTO",
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Libre de deudas",
-                "img": "assets/templates/inmueble_valencia_edificio.jpg",
-                "badgeVisual": "🏢 RESIDENCIAL MEDITERRÁNEO",
-                "tag": "SUBASTA JUDICIAL BOE",
-                "tagClass": "tag-boe",
-                "expedienteReal": "SUB-AT-2026-26R4686001379",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R4686001379&ver=1",
-                "desbloqueado": false,
-                "lat": 39.4864,
-                "lng": -0.3415,
-                "esGratis": false
-        },
-        {
-                "id": "INM-SUB-JA-2023-219233",
-                "tipo": "inmueble",
-                "provincia": "valencia",
-                "titulo": "Inmueble en ALCÀSSER (46290)",
-                "ubicacion": "Valencia • ALCÀSSER",
-                "specs": [
-                        "Fianza: 4.561 €",
-                        "Tasación: 91.213 €",
-                        "Subasta Judicial BOE",
-                        "Cargas Art. 674 LEC: 0 €"
-                ],
-                "precioMercado": "91.213 €",
-                "precioBoe": "27.364 €",
-                "ahorro": "-70% DESCUENTO",
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Libre de deudas",
-                "img": "assets/templates/inmueble_valencia_edificio.jpg",
-                "badgeVisual": "🏢 RESIDENCIAL MEDITERRÁNEO",
-                "tag": "SUBASTA JUDICIAL BOE",
-                "tagClass": "tag-boe",
-                "expedienteReal": "SUB-JA-2023-219233",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2023-219233&ver=1",
-                "desbloqueado": false,
-                "lat": 39.4896,
-                "lng": -0.3645,
-                "esGratis": false
-        },
-        {
-                "id": "INM-SUB-JA-2026-257246",
-                "tipo": "inmueble",
-                "provincia": "sevilla",
-                "titulo": "Inmueble en ALCALÁ DEL RIO (41200)",
-                "ubicacion": "Sevilla • ALCALÁ DEL RIO",
-                "specs": [
-                        "Fianza: 11.148 €",
-                        "Tasación: 222.958 €",
-                        "Subasta Judicial BOE",
-                        "Cargas Art. 674 LEC: 0 €"
-                ],
-                "precioMercado": "222.958 €",
-                "precioBoe": "66.887 €",
-                "ahorro": "-70% DESCUENTO",
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Libre de deudas",
-                "img": "assets/templates/inmueble_chalet_piscina.jpg",
-                "badgeVisual": "🏡 CHALET CON PISCINA",
-                "tag": "SUBASTA JUDICIAL BOE",
-                "tagClass": "tag-boe",
-                "expedienteReal": "SUB-JA-2026-257246",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-257246&ver=1",
-                "desbloqueado": false,
-                "lat": 37.3908,
-                "lng": -6.0073,
-                "esGratis": false
-        },
-        {
-                "id": "INM-SUB-JA-2026-260384",
-                "tipo": "inmueble",
-                "provincia": "sevilla",
-                "titulo": "Inmueble en UTRERA (41710)",
-                "ubicacion": "Sevilla • UTRERA",
-                "specs": [
-                        "Fianza: 4.809 €",
-                        "Tasación: 96.176 €",
-                        "Subasta Judicial BOE",
-                        "Cargas Art. 674 LEC: 0 €"
-                ],
-                "precioMercado": "96.176 €",
-                "precioBoe": "28.853 €",
-                "ahorro": "-70% DESCUENTO",
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Libre de deudas",
-                "img": "assets/templates/inmueble_chalet_piscina.jpg",
-                "badgeVisual": "🏡 CHALET CON PISCINA",
-                "tag": "SUBASTA JUDICIAL BOE",
-                "tagClass": "tag-boe",
-                "expedienteReal": "SUB-JA-2026-260384",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-260384&ver=1",
-                "desbloqueado": false,
-                "lat": 37.4135,
-                "lng": -5.9546,
-                "esGratis": false
-        },
-        {
-                "id": "VEH-SUB-JV-2026-268462",
-                "tipo": "vehiculo",
-                "provincia": "madrid",
-                "titulo": "MANITOU MRT",
-                "ubicacion": "Depósito Judicial • Disponible para puja",
-                "specs": [
-                        "Ficha Técnica Verificada",
-                        "Fianza: 150 €",
-                        "Subasta Judicial Oficial",
-                        "Mandamiento Levantamiento Precintos"
-                ],
-                "precioMercado": "3.000 €",
-                "precioBoe": "500 €",
-                "ahorro": "-83% DESCUENTO",
-                "legal": "DGT: 0,00 € • Precintos y multas canceladas por Mandamiento Judicial",
-                "img": "assets/templates/vehiculo_coche_oficial.jpg",
-                "badgeVisual": "🚗 VEHÍCULO JUDICIAL",
-                "tag": "DGT / EMBARGO",
-                "tagClass": "tag-dgt",
-                "expedienteReal": "SUB-JV-2026-268462",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JV-2026-268462&ver=1",
-                "desbloqueado": false,
-                "lat": 40.4036,
-                "lng": -3.6771,
-                "esGratis": false
-        },
-        {
-                "id": "VEH-SUB-JA-2026-265587",
-                "tipo": "vehiculo",
-                "provincia": "madrid",
-                "titulo": "NISSAN QASHQAI",
-                "ubicacion": "Depósito Judicial • Disponible para puja",
-                "specs": [
-                        "Ficha Técnica Verificada",
-                        "Fianza: 308 €",
-                        "Subasta Judicial Oficial",
-                        "Mandamiento Levantamiento Precintos"
-                ],
-                "precioMercado": "6.170 €",
-                "precioBoe": "3.085 €",
-                "ahorro": "-50% DESCUENTO",
-                "legal": "DGT: 0,00 € • Precintos y multas canceladas por Mandamiento Judicial",
-                "img": "assets/templates/vehiculo_coche_oficial.jpg",
-                "badgeVisual": "🚗 VEHÍCULO JUDICIAL",
-                "tag": "DGT / EMBARGO",
-                "tagClass": "tag-dgt",
-                "expedienteReal": "SUB-JA-2026-265587",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-265587&ver=1",
-                "desbloqueado": false,
-                "lat": 40.4522,
-                "lng": -3.6878,
-                "esGratis": false
-        },
-        {
-                "id": "VEH-SUB-JA-2026-268628",
-                "tipo": "vehiculo",
-                "provincia": "madrid",
-                "titulo": "MERCEDES",
-                "ubicacion": "Depósito Judicial • Disponible para puja",
-                "specs": [
-                        "Ficha Técnica Verificada",
-                        "Fianza: 135 €",
-                        "Subasta Judicial Oficial",
-                        "Mandamiento Levantamiento Precintos"
-                ],
-                "precioMercado": "2.700 €",
-                "precioBoe": "1.350 €",
-                "ahorro": "-50% DESCUENTO",
-                "legal": "DGT: 0,00 € • Precintos y multas canceladas por Mandamiento Judicial",
+                "ahorroNum": 90,
+                "legal": "DGT: 0,00 € • Precintos y embargos cancelados por Mandamiento Judicial",
                 "img": "assets/templates/coche_mercedes_b200.jpg",
                 "badgeVisual": "⭐ MERCEDES-BENZ",
                 "tag": "DGT / EMBARGO",
                 "tagClass": "tag-dgt",
-                "expedienteReal": "SUB-JA-2026-268628",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268628&ver=1",
-                "desbloqueado": false,
-                "lat": 40.3581,
-                "lng": -3.7338,
-                "esGratis": false
+                "expedienteReal": "SUB-AT-2026-26R2886002056",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R2886002056&ver=1",
+                "desbloqueado": true,
+                "lat": 40.4768,
+                "lng": -3.6919,
+                "dossier": {
+                        "score": 8.5,
+                        "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
+                        "marca": "MERCEDES-BENZ",
+                        "modelo": "A 200",
+                        "matricula": "3018LPN",
+                        "bastidor": "WDD1770871N091087",
+                        "fechaMatriculacion": "21-11-2019",
+                        "provincia": "España",
+                        "depositoLugar": "Depósito judicial",
+                        "visitable": "No consta",
+                        "cargas": "0,00 €",
+                        "descripcion": "100% del pleno dominio. TURISMO. Marca: MERCEDES-BENZ Modelo: A 200. Matr. 3018L",
+                        "tasacionNum": 9894,
+                        "tasacionFmt": "9.894 €",
+                        "salidaNum": 989,
+                        "salidaFmt": "989 €",
+                        "depositoNum": 989,
+                        "depositoFmt": "989 €",
+                        "ahorroPct": 90,
+                        "pujaMaximaNum": 6134,
+                        "pujaMaximaFmt": "6.134 €",
+                        "margenReventaFmt": "8.615 €",
+                        "cantidadReclamada": "Consultar en BOE",
+                        "tramosPujas": "500,00 €",
+                        "fechaFin": "07-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=Dep%C3%B3sito+veh%C3%ADculos+Espa%C3%B1a%2C+Espa%C3%B1a",
+                        "urlCochesNet": "https://www.google.com/search?q=site%3Acoches.net+MERCEDES-BENZ+A+200",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE+Coche%3A+MERCEDES-BENZ+A+200&dates=20261207T160000Z/20261207T180000Z&details=Veh%C3%ADculo+en+Subasta+Oficial+del+BOE.%0AExpediente%3A+SUB-AT-2026-26R2886002056%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-AT-2026-26R2886002056%26ver%3D1&location=Dep%C3%B3sito+judicial%2C+Espa%C3%B1a",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R2886002056&ver=1"
+                },
+                "esGratis": true
         },
         {
-                "id": "EMP-BOE-A-2026-25038",
+                "id": "EMP-BOE-A-2026-25202",
                 "tipo": "empleo",
                 "provincia": "nacional",
-                "titulo": "Plazas y Bolsas: Ministerio De Ciencia, Innovación Y Univ",
-                "ubicacion": "Nacional • Ministerio De Ciencia, Innovac",
+                "titulo": "Plazas y Bolsas: Ministerio De Asuntos Exteriores, Unión Euro",
+                "ubicacion": "Nacional • Ministerio De Asuntos Exteriores, ",
                 "specs": [
+                        "Publicado: 01/12/2026",
                         "14 Pagas Oficiales",
-                        "Retribución +2.150 € / mes",
-                        "Bolsas de Empleo y Plazas Fijas",
-                        "Plazo Abierto (20 Días Hábiles)"
+                        "Plazo Habitual: 20 Días Hábiles",
+                        "Tramitación Online (Cl@ve / IPS)"
                 ],
                 "precioMercado": "SMI 1.134 €",
                 "precioBoe": "+2.150 €/mes",
                 "ahorro": "+14 PAGAS",
-                "legal": "Resolución Oficial BOE • Convocatoria de Empleo Público Abierta",
+                "ahorroNum": 0,
+                "legal": "Resolución Oficial BOE-A-2026-25202 • Sección II.B Empleo Público del BOE",
                 "img": "assets/templates/empleo_oficial_estado.jpg",
                 "badgeVisual": "💼 EMPLEO ESTATAL",
                 "tag": "CONVOCATORIA BOE",
                 "tagClass": "tag-empleo",
-                "expedienteReal": "BOE-A-2026-25038",
-                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/11/28/pdfs/BOE-A-2026-25038.pdf",
-                "desbloqueado": false,
-                "lat": 40.4345,
-                "lng": -3.6928,
-                "esGratis": false
+                "expedienteReal": "BOE-A-2026-25202",
+                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25202.pdf",
+                "desbloqueado": true,
+                "lat": 40.4447,
+                "lng": -3.7102,
+                "dossier": {
+                        "organismo": "MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN",
+                        "descripcionCompleta": "Resolución de 23 de noviembre de 2026, de la Subsecretaría, por la que se convoca la provisión de puesto de trabajo por el sistema de libre designación.",
+                        "fechaPublicacion": "01/12/2026",
+                        "plazoInfo": "Plazo estándar de solicitud: 20 días hábiles desde el día siguiente a la publicación en el BOE (confirmar en base específica).",
+                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25202",
+                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25202.pdf",
+                        "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Solicitud+Empleo+BOE+BOE-A-2026-25202&dates=20261211T090000Z/20261211T100000Z&details=Convocatoria+oficial%3A+MINISTERIO+DE+ASUNTOS+EXTERIORES%2C+UNI%C3%93N+EUROPEA+Y+COOPERACI%C3%93N%0AExpediente%3A+BOE-A-2026-25202%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-25202"
+                },
+                "esGratis": true
         },
         {
-                "id": "EMP-BOE-A-2026-25039",
-                "tipo": "empleo",
-                "provincia": "nacional",
-                "titulo": "Plazas y Bolsas: Comisión Nacional De Los Mercados Y La C",
-                "ubicacion": "Nacional • Comisión Nacional De Los Merca",
-                "specs": [
-                        "14 Pagas Oficiales",
-                        "Retribución +2.150 € / mes",
-                        "Bolsas de Empleo y Plazas Fijas",
-                        "Plazo Abierto (20 Días Hábiles)"
-                ],
-                "precioMercado": "SMI 1.134 €",
-                "precioBoe": "+2.150 €/mes",
-                "ahorro": "+14 PAGAS",
-                "legal": "Resolución Oficial BOE • Convocatoria de Empleo Público Abierta",
-                "img": "assets/templates/empleo_oficial_estado.jpg",
-                "badgeVisual": "💼 EMPLEO ESTATAL",
-                "tag": "CONVOCATORIA BOE",
-                "tagClass": "tag-empleo",
-                "expedienteReal": "BOE-A-2026-25039",
-                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/11/28/pdfs/BOE-A-2026-25039.pdf",
-                "desbloqueado": false,
-                "lat": 40.4307,
-                "lng": -3.6842,
-                "esGratis": false
-        },
-        {
-                "id": "LIC-BOE-B-2026-39100",
+                "id": "LIC-BOE-B-2026-39686",
                 "tipo": "licitacion",
                 "provincia": "nacional",
-                "titulo": "Anuncio de licitación de: Jefatura de Asuntos Económicos del Estado Mayor de la Defensa...",
-                "ubicacion": "Nacional • Ministerio De Defensa",
+                "titulo": "Anuncio de licitación de: Consejo de Administración del Patrimonio Nacional. Objeto: Su...",
+                "ubicacion": "Nacional • Ministerio De La Presidencia, Just",
                 "specs": [
-                        "Contrato Público Oficial",
-                        "Publicado en BOE",
+                        "Publicado: 01/12/2026",
+                        "Licitación Abierta BOE",
                         "Cobro Regulado por Ley",
                         "Pliego Oficial PDF"
                 ],
                 "precioMercado": "Concurso Público",
                 "precioBoe": "Pliego BOE",
-                "ahorro": "OFICIAL BOE",
-                "legal": "Expediente Oficial BOE-B-2026-39100 • Contratación del Sector Público",
+                "ahorro": "ABIERTA BOE",
+                "ahorroNum": 0,
+                "legal": "Expediente Oficial BOE-B-2026-39686 • Contratación del Sector Público",
                 "img": "assets/templates/licitacion_obras_publicas.jpg",
                 "badgeVisual": "📋 CONTRATO PÚBLICO",
                 "tag": "LICITACIÓN BOE",
                 "tagClass": "tag-licit",
-                "expedienteReal": "BOE-B-2026-39100",
-                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/11/27/pdfs/BOE-B-2026-39100.pdf",
+                "expedienteReal": "BOE-B-2026-39686",
+                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39686.pdf",
+                "desbloqueado": true,
+                "lat": 40.3894,
+                "lng": -3.7048,
+                "dossier": {
+                        "organismo": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
+                        "descripcionCompleta": "Anuncio de licitación de: Consejo de Administración del Patrimonio Nacional. Objeto: Suministro de alimentación para especies animales presentes en los espacios naturales de Patrimonio Nacional. Expediente: 202620PA0447.",
+                        "fechaPublicacion": "01/12/2026",
+                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39686",
+                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39686.pdf",
+                        "urlPlataformaContratacion": "https://contrataciondelestado.es/wps/portal/licitaciones",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Licitaci%C3%B3n+BOE+BOE-B-2026-39686&dates=20261208T090000Z/20261208T100000Z&details=%C3%93rgano+de+contrataci%C3%B3n%3A+MINISTERIO+DE+LA+PRESIDENCIA%2C+JUSTICIA+Y+RELACIONES+CON+LAS+CORTES%0AExpediente%3A+BOE-B-2026-39686%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-39686"
+                },
+                "esGratis": true
+        },
+        {
+                "id": "AYU-BOE-B-2026-39753",
+                "tipo": "ayuda",
+                "provincia": "nacional",
+                "titulo": "Extracto de la Orden de 4 de septiembre de 2026 por la que se convocan subvenciones des...",
+                "ubicacion": "Oficial • Ministerio Del Interior",
+                "specs": [
+                        "Partida: Fondo Perdido BOE",
+                        "Fondo Perdido / Oficial",
+                        "Plazo: Publicado 01/12/2026 (Plaz",
+                        "Tramitación Sede Oficial"
+                ],
+                "precioMercado": "Crédito Bancario",
+                "precioBoe": "Fondo Perdido BOE",
+                "ahorro": "FONDO PERDIDO",
+                "ahorroNum": 0,
+                "legal": "Convocatoria Oficial BOE-B-2026-39753 • Extracto Oficial BOE / BDNS",
+                "img": "assets/templates/ayuda_fondos_europeos.jpg",
+                "badgeVisual": "🇪🇺 SUBVENCIÓN OFICIAL",
+                "tag": "SUBVENCIÓN PÚBLICA",
+                "tagClass": "tag-ayuda",
+                "expedienteReal": "BOE-B-2026-39753",
+                "enlaceBoeReal": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39753",
+                "desbloqueado": true,
+                "lat": 40.3769,
+                "lng": -3.7383,
+                "dossier": {
+                        "organismo": "MINISTERIO DEL INTERIOR",
+                        "descripcionCompleta": "Extracto de la Orden de 4 de septiembre de 2026 por la que se convocan subvenciones destinadas a entidades locales adscritas a los Planes de Emergencia Nuclear.",
+                        "finalidad": "Extracto de la Orden de 4 de septiembre de 2026 por la que se convocan subvenciones destinadas a entidades locales adscritas a los Planes de Emergencia Nuclear.",
+                        "presupuestoFormato": "Fondo Perdido BOE",
+                        "beneficiarios": "Consultar bases oficiales en el extracto BOE",
+                        "fechaFin": "Publicado 01/12/2026 (Plazo abierto)",
+                        "esFondoPerdido": true,
+                        "sedeElectronica": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39753",
+                        "urlBases": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39753.pdf",
+                        "urlBdns": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39753",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Subvenci%C3%B3n+BOE-B-2026-39753&dates=20261211T090000Z/20261211T100000Z&details=Organismo%3A+MINISTERIO+DEL+INTERIOR%0AExpediente%3A+BOE-B-2026-39753%0AEnlace+oficial%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-39753"
+                },
+                "esGratis": true
+        },
+        {
+                "id": "INM-SUB-JA-2026-268642",
+                "tipo": "inmueble",
+                "provincia": "madrid",
+                "titulo": "Inmueble en ALCALA DE HENARES (28806)",
+                "ubicacion": "Madrid • ALCALA DE HENARES",
+                "specs": [
+                        "Fianza 5%: 26.010 €",
+                        "Tasación: 520.199 €",
+                        "⭐ 8.5/10 (Oportunidad Oro 🏆)",
+                        "Cargas Art. 674 LEC: 0 €"
+                ],
+                "precioMercado": "520.199 €",
+                "precioBoe": "156.060 €",
+                "ahorro": "-70% DESCUENTO",
+                "ahorroNum": 70,
+                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "img": "assets/templates/inmueble_nave_industrial.jpg",
+                "badgeVisual": "🏭 NAVE INDUSTRIAL",
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": "SUB-JA-2026-268642",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268642&ver=1",
                 "desbloqueado": false,
-                "lat": 40.4267,
-                "lng": -3.6944,
+                "lat": 40.3906,
+                "lng": -3.6817,
+                "dossier": {
+                        "score": 8.5,
+                        "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
+                        "direccion": "CALLE ARGENTIA BAJO Nº2 SECTOR 30D CASARRUBIOS NAVE 2, 28806 ALCALA DE HENARES",
+                        "localidad": "ALCALA DE HENARES",
+                        "codigoPostal": "28806",
+                        "referenciaCatastral": "6432901VK6863S0002QT",
+                        "descripcion": "“URBANA: NÚMERO DOS. Nave industrial identificada como “DOS” (N-2), en  Alcalá  de  Henares,  en  las  plantas  sótano,  baja  y  primera  o  entreplanta  del edificio de la parcela CUATRO del Sector 30-D “Casarrubios” del Plan General de  Ordenación  Urbana  de  Alcalá  de  Henares,  que  tiene  fachadas  a  la  calle Argentina y a la Carretera de Alcalá de Henares a Daganzo. ...",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No consta",
+                        "tasacionNum": 520199,
+                        "tasacionFmt": "520.199 €",
+                        "salidaNum": 156060,
+                        "salidaFmt": "156.060 €",
+                        "depositoNum": 26010,
+                        "depositoFmt": "26.010 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.06,
+                        "ccaaLabel": "Comunidad de Madrid (6%)",
+                        "itpEstimadoFmt": "9.364 €",
+                        "costeTotalSalidaFmt": "165.874 €",
+                        "margenNetoSalidaFmt": "354.325 €",
+                        "pujaMaximaNum": 338129,
+                        "pujaMaximaFmt": "338.129 €",
+                        "alquilerEstimadoMes": 2820,
+                        "roiAlquiler": 21.7,
+                        "cantidadReclamada": "251.693,77 €",
+                        "tramosPujas": "10.403,97 €",
+                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
+                        "fechaFin": "03-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=CALLE+ARGENTIA+BAJO+N%C2%BA2+SECTOR+30D+CASARRUBIOS+NAVE+2%2C+28806+ALCALA+DE+HENARES%2C+Espa%C3%B1a",
+                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=6432901VK6863S0002QT",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+ALCALA+DE+HENARES+28806",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+ALCALA+DE+HENARES+%2828806%29&dates=20261203T160000Z/20261203T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-268642%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-268642%26ver%3D1&location=CALLE+ARGENTIA+BAJO+N%C2%BA2+SECTOR+30D+CASARRUBIOS+NAVE+2%2C+28806+ALCALA+DE+HENARES",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268642&ver=1"
+                },
                 "esGratis": false
         },
         {
-                "id": "LIC-BOE-B-2026-39102",
+                "id": "INM-SUB-JA-2026-248142",
+                "tipo": "inmueble",
+                "provincia": "barcelona",
+                "titulo": "Inmueble en Badalona (08915)",
+                "ubicacion": "Barcelona • Badalona",
+                "specs": [
+                        "Fianza 5%: 4.217 €",
+                        "Tasación: 84.349 €",
+                        "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "Cargas Art. 674 LEC: 0 €"
+                ],
+                "precioMercado": "84.349 €",
+                "precioBoe": "25.305 €",
+                "ahorro": "-70% DESCUENTO",
+                "ahorroNum": 70,
+                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "img": "assets/templates/inmueble_eixample_bcn.jpg",
+                "badgeVisual": "🏢 RESIDENCIAL BARCELONA",
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": "SUB-JA-2026-248142",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-248142&ver=1",
+                "desbloqueado": false,
+                "lat": 41.3641,
+                "lng": 2.131,
+                "dossier": {
+                        "score": 9.0,
+                        "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "direccion": "Doctor Robert 125-127, bajos, 08915 Badalona",
+                        "localidad": "Badalona",
+                        "codigoPostal": "08915",
+                        "referenciaCatastral": "No consta",
+                        "descripcion": "Local comercial en planta baja, del edificio sito en el término municipal de Badalona, delimitado por la Avenida Doctor robert, número ciento veinticinco y ciento veintisiete y por la calle Bailén, número treinta y seis-cuarenta.\n          Inscrita en el Registro de la Propiedad nº 3 de Badalona, al tomo 3308, libro 444, folio 36. Finca 16.264.",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No consta",
+                        "tasacionNum": 84349,
+                        "tasacionFmt": "84.349 €",
+                        "salidaNum": 25305,
+                        "salidaFmt": "25.305 €",
+                        "depositoNum": 4217,
+                        "depositoFmt": "4.217 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.1,
+                        "ccaaLabel": "Cataluña (10%)",
+                        "itpEstimadoFmt": "2.530 €",
+                        "costeTotalSalidaFmt": "28.285 €",
+                        "margenNetoSalidaFmt": "56.064 €",
+                        "pujaMaximaNum": 54827,
+                        "pujaMaximaFmt": "54.827 €",
+                        "alquilerEstimadoMes": 460,
+                        "roiAlquiler": 21.8,
+                        "cantidadReclamada": "91.039,23 €",
+                        "tramosPujas": "Ver tramos de cada lote (adjudicación independiente)",
+                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
+                        "fechaFin": "03-12-2026 17:12:55 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=Doctor+Robert+125-127%2C+bajos%2C+08915+Badalona%2C+Espa%C3%B1a",
+                        "urlCatastro": "",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+Badalona+08915",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+Badalona+%2808915%29&dates=20261203T151255Z/20261203T171255Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-248142%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-248142%26ver%3D1&location=Doctor+Robert+125-127%2C+bajos%2C+08915+Badalona",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-248142&ver=1"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "INM-SUB-JA-2026-268230",
+                "tipo": "inmueble",
+                "provincia": "barcelona",
+                "titulo": "Inmueble en MONTCADA I REXAC (08110)",
+                "ubicacion": "Barcelona • MONTCADA I REXAC",
+                "specs": [
+                        "Fianza 5%: 7.425 €",
+                        "Tasación: 148.503 €",
+                        "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "Cargas Art. 674 LEC: 0 €"
+                ],
+                "precioMercado": "148.503 €",
+                "precioBoe": "44.551 €",
+                "ahorro": "-70% DESCUENTO",
+                "ahorroNum": 70,
+                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "img": "assets/templates/inmueble_eixample_bcn.jpg",
+                "badgeVisual": "🏢 RESIDENCIAL BARCELONA",
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": "SUB-JA-2026-268230",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268230&ver=1",
+                "desbloqueado": false,
+                "lat": 41.3995,
+                "lng": 2.176,
+                "dossier": {
+                        "score": 9.0,
+                        "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "direccion": "CL VALENCIA 19 N2-21 Es:B Pl:02 Pt:02, 08110 MONTCADA I REXAC",
+                        "localidad": "MONTCADA I REXAC",
+                        "codigoPostal": "08110",
+                        "referenciaCatastral": "2241701DF3924A0018MQ",
+                        "descripcion": "Vivienda a la que en la Comunidad se le asigna el número DIECIOCHO; situada en el piso segundo, puerta segunda del edificio sito en la calle Valencia, números diecinueve-veintiuno, escalera B, de Montcada i Reixac, con una superfície construida de NOVENTA METROS SESENTA Y DOS DECIMETROS CUADRADOS, de los cuales OCHENTA Y OCHO METROS TREINTA Y OCHO DECIMETROS CUADRADOS correspon...",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No",
+                        "tasacionNum": 148503,
+                        "tasacionFmt": "148.503 €",
+                        "salidaNum": 44551,
+                        "salidaFmt": "44.551 €",
+                        "depositoNum": 7425,
+                        "depositoFmt": "7.425 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.1,
+                        "ccaaLabel": "Cataluña (10%)",
+                        "itpEstimadoFmt": "4.455 €",
+                        "costeTotalSalidaFmt": "49.456 €",
+                        "margenNetoSalidaFmt": "99.047 €",
+                        "pujaMaximaNum": 96527,
+                        "pujaMaximaFmt": "96.527 €",
+                        "alquilerEstimadoMes": 800,
+                        "roiAlquiler": 21.5,
+                        "cantidadReclamada": "74.389,33 €",
+                        "tramosPujas": "2.970,06 €",
+                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
+                        "fechaFin": "03-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=CL+VALENCIA+19+N2-21+Es%3AB+Pl%3A02+Pt%3A02%2C+08110+MONTCADA+I+REXAC%2C+Espa%C3%B1a",
+                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=2241701DF3924A0018MQ",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+MONTCADA+I+REXAC+08110",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+MONTCADA+I+REXAC+%2808110%29&dates=20261203T160000Z/20261203T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-268230%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-268230%26ver%3D1&location=CL+VALENCIA+19+N2-21+Es%3AB+Pl%3A02+Pt%3A02%2C+08110+MONTCADA+I+REXAC",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268230&ver=1"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "INM-SUB-JA-2026-268227",
+                "tipo": "inmueble",
+                "provincia": "valencia",
+                "titulo": "Inmueble en VALENCIA (46014)",
+                "ubicacion": "Valencia • VALENCIA",
+                "specs": [
+                        "Fianza 5%: 6.375 €",
+                        "Tasación: 127.500 €",
+                        "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "Cargas Art. 674 LEC: 0 €"
+                ],
+                "precioMercado": "127.500 €",
+                "precioBoe": "38.250 €",
+                "ahorro": "-70% DESCUENTO",
+                "ahorroNum": 70,
+                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "img": "assets/templates/inmueble_valencia_edificio.jpg",
+                "badgeVisual": "🏢 RESIDENCIAL MEDITERRÁNEO",
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": "SUB-JA-2026-268227",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268227&ver=1",
+                "desbloqueado": false,
+                "lat": 39.4844,
+                "lng": -0.4072,
+                "dossier": {
+                        "score": 9.0,
+                        "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "direccion": "PLAZA COLONIA ESPAÑOLA DE MEJICO Número: 29 Bloque: 18 Planta: 2 Puerta: 5, 46014 VALENCIA",
+                        "localidad": "VALENCIA",
+                        "codigoPostal": "46014",
+                        "referenciaCatastral": "3016901YJ2731E0025UL",
+                        "descripcion": "URBANA. Vivienda tipo B planta segunda de la casa, nº 29 la Pza Colonia Española  de Méjico, en la Barriada de Nuestra Sra. de la Fuensanta (Valencia) Situada en el bloque 18.\n          Linda norte vivienda n° 29 de la Pza Colonia Española de Méjico; sur vivienda tipo B n° 28 de la misma plaza y este y oeste con zona verde. De extensión 5858 m y un decímetro\n          decimetro...",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No consta",
+                        "tasacionNum": 127500,
+                        "tasacionFmt": "127.500 €",
+                        "salidaNum": 38250,
+                        "salidaFmt": "38.250 €",
+                        "depositoNum": 6375,
+                        "depositoFmt": "6.375 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.1,
+                        "ccaaLabel": "Comunidad Valenciana (10%)",
+                        "itpEstimadoFmt": "3.825 €",
+                        "costeTotalSalidaFmt": "42.525 €",
+                        "margenNetoSalidaFmt": "84.975 €",
+                        "pujaMaximaNum": 82875,
+                        "pujaMaximaFmt": "82.875 €",
+                        "alquilerEstimadoMes": 690,
+                        "roiAlquiler": 21.6,
+                        "cantidadReclamada": "98.986,66 €",
+                        "tramosPujas": "Sin tramos",
+                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
+                        "fechaFin": "03-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=PLAZA+COLONIA+ESPA%C3%91OLA+DE+MEJICO+N%C3%BAmero%3A+29+Bloque%3A+18+Planta%3A+2+Puerta%3A+5%2C+46014+VALENCIA%2C+Espa%C3%B1a",
+                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=3016901YJ2731E0025UL",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+VALENCIA+46014",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+VALENCIA+%2846014%29&dates=20261203T160000Z/20261203T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-268227%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-268227%26ver%3D1&location=PLAZA+COLONIA+ESPA%C3%91OLA+DE+MEJICO+N%C3%BAmero%3A+29+Bloque%3A+18+Planta%3A+2+Puerta%3A+5%2C+46014+VALENCIA",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268227&ver=1"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "INM-SUB-JA-2026-268569",
+                "tipo": "inmueble",
+                "provincia": "valencia",
+                "titulo": "Inmueble en ALZIRA (46600)",
+                "ubicacion": "Valencia • ALZIRA",
+                "specs": [
+                        "Fianza 5%: 7.924 €",
+                        "Tasación: 158.490 €",
+                        "⭐ 8.5/10 (Oportunidad Oro 🏆)",
+                        "Cargas Art. 674 LEC: 0 €"
+                ],
+                "precioMercado": "158.490 €",
+                "precioBoe": "47.547 €",
+                "ahorro": "-70% DESCUENTO",
+                "ahorroNum": 70,
+                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "img": "assets/templates/inmueble_chalet_piscina.jpg",
+                "badgeVisual": "🏡 VIVIENDA UNIFAMILIAR",
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": "SUB-JA-2026-268569",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268569&ver=1",
+                "desbloqueado": false,
+                "lat": 39.5016,
+                "lng": -0.4148,
+                "dossier": {
+                        "score": 8.5,
+                        "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
+                        "direccion": "PARTIDA CORRAL DE TARÍN, Parcela 23 del Polígono 66, 46600 ALZIRA",
+                        "localidad": "ALZIRA",
+                        "codigoPostal": "46600",
+                        "referenciaCatastral": "NO CONSTA",
+                        "descripcion": "\"RUSTICA. Parcela de tierra\n          en término de ALZIRA, PARTIDA CORRAL DE TARÍN, Parcela 23 del Polígono 66 de\n          superficie 13.749 m2 en cuyo interior hay un Conjunto compuesto por siete naves\n          industriales totalmente diáfanas, dos construcciones sin tipología específica,\n          un transformador eléctrico y una vivienda unifamiliar aislada de una planta,...",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No consta",
+                        "tasacionNum": 158490,
+                        "tasacionFmt": "158.490 €",
+                        "salidaNum": 47547,
+                        "salidaFmt": "47.547 €",
+                        "depositoNum": 7924,
+                        "depositoFmt": "7.924 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.1,
+                        "ccaaLabel": "Comunidad Valenciana (10%)",
+                        "itpEstimadoFmt": "4.755 €",
+                        "costeTotalSalidaFmt": "52.752 €",
+                        "margenNetoSalidaFmt": "105.738 €",
+                        "pujaMaximaNum": 103018,
+                        "pujaMaximaFmt": "103.018 €",
+                        "alquilerEstimadoMes": 860,
+                        "roiAlquiler": 21.7,
+                        "cantidadReclamada": "536.943,39 €",
+                        "tramosPujas": "Ver tramos de cada lote (adjudicación independiente)",
+                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
+                        "fechaFin": "03-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=PARTIDA+CORRAL+DE+TAR%C3%8DN%2C+Parcela+23+del+Pol%C3%ADgono+66%2C+46600+ALZIRA%2C+Espa%C3%B1a",
+                        "urlCatastro": "",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+ALZIRA+46600",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+ALZIRA+%2846600%29&dates=20261203T160000Z/20261203T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-268569%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-268569%26ver%3D1&location=PARTIDA+CORRAL+DE+TAR%C3%8DN%2C+Parcela+23+del+Pol%C3%ADgono+66%2C+46600+ALZIRA",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268569&ver=1"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "INM-SUB-JA-2026-267385",
+                "tipo": "inmueble",
+                "provincia": "sevilla",
+                "titulo": "Inmueble en SAN JUAN DE AZNALFARACHE (41920)",
+                "ubicacion": "Sevilla • SAN JUAN DE AZNALFARACHE",
+                "specs": [
+                        "Fianza 5%: 4.118 €",
+                        "Tasación: 82.350 €",
+                        "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "Cargas Art. 674 LEC: 0 €"
+                ],
+                "precioMercado": "82.350 €",
+                "precioBoe": "24.705 €",
+                "ahorro": "-70% DESCUENTO",
+                "ahorroNum": 70,
+                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "img": "assets/templates/inmueble_sevilla_casco.jpg",
+                "badgeVisual": "🏘️ VIVIENDA ANDALUCÍA",
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": "SUB-JA-2026-267385",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267385&ver=1",
+                "desbloqueado": false,
+                "lat": 37.3515,
+                "lng": -5.9538,
+                "dossier": {
+                        "score": 9.5,
+                        "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "direccion": "CALLE CACERES Nº 4 PISO 3ºA, 41920 SAN JUAN DE AZNALFARACHE",
+                        "localidad": "SAN JUAN DE AZNALFARACHE",
+                        "codigoPostal": "41920",
+                        "referenciaCatastral": "2888019QB6328N0007LU",
+                        "descripcion": "URBANA.  SIETE.  Piso  derecha  mirando  a  fachada  de  la  planta  tercera,  de  la  casa  de San  Juan  de  Aznalfarache,  calle   Cáceres,  número   cuatro   de  gobierno,   parcela  A,  con una  superficie de cincuenta metros setenta decímetros cuadrados",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No consta",
+                        "tasacionNum": 82350,
+                        "tasacionFmt": "82.350 €",
+                        "salidaNum": 24705,
+                        "salidaFmt": "24.705 €",
+                        "depositoNum": 4118,
+                        "depositoFmt": "4.118 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.07,
+                        "ccaaLabel": "Andalucía (7%)",
+                        "itpEstimadoFmt": "1.729 €",
+                        "costeTotalSalidaFmt": "26.884 €",
+                        "margenNetoSalidaFmt": "55.466 €",
+                        "pujaMaximaNum": 53528,
+                        "pujaMaximaFmt": "53.528 €",
+                        "alquilerEstimadoMes": 450,
+                        "roiAlquiler": 21.9,
+                        "cantidadReclamada": "30.246,40 €",
+                        "tramosPujas": "1.647,00 €",
+                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
+                        "fechaFin": "03-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=CALLE+CACERES+N%C2%BA+4+PISO+3%C2%BAA%2C+41920+SAN+JUAN+DE+AZNALFARACHE%2C+Espa%C3%B1a",
+                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=2888019QB6328N0007LU",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+SAN+JUAN+DE+AZNALFARACHE+41920",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+SAN+JUAN+DE+AZNALFARACHE+%284&dates=20261203T160000Z/20261203T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-267385%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-267385%26ver%3D1&location=CALLE+CACERES+N%C2%BA+4+PISO+3%C2%BAA%2C+41920+SAN+JUAN+DE+AZNALFARACHE",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267385&ver=1"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "INM-SUB-AT-2026-26R0886001288",
+                "tipo": "inmueble",
+                "provincia": "sevilla",
+                "titulo": "Inmueble en MORON DE LA FRONTERA (41530)",
+                "ubicacion": "Sevilla • MORON DE LA FRONTERA",
+                "specs": [
+                        "Fianza 5%: 62.685 €",
+                        "Tasación: 3.107.999 €",
+                        "⭐ 8.0/10 (Oportunidad Plata 🥈)",
+                        "Cargas Art. 674 LEC: 0 €"
+                ],
+                "precioMercado": "3.107.999 €",
+                "precioBoe": "932.400 €",
+                "ahorro": "-70% DESCUENTO",
+                "ahorroNum": 70,
+                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "img": "assets/templates/inmueble_sevilla_casco.jpg",
+                "badgeVisual": "🏘️ VIVIENDA ANDALUCÍA",
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": "SUB-AT-2026-26R0886001288",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0886001288&ver=1",
+                "desbloqueado": false,
+                "lat": 37.3822,
+                "lng": -5.9501,
+                "dossier": {
+                        "score": 8.0,
+                        "scoreBadge": "⭐ 8.0/10 (Oportunidad Plata 🥈)",
+                        "direccion": "PA LA MORENA O MORONA        0, 41530 MORON DE LA FRONTERA",
+                        "localidad": "MORON DE LA FRONTERA",
+                        "codigoPostal": "41530",
+                        "referenciaCatastral": "No consta",
+                        "descripcion": "100% PLENO DOMINIO DE RUSTICA.- PARCELA DE TIERRA DE DEHESA, MONTE BAJO Y    ALTO Y PARTE DE CALMA, EN SECANO, SITA EN EL PAGO DE LA MORENA O MORONA Y    MORISQUILLO, DEL TÉRMINO DE MORÓN DE LA FRONTERA. TIENE UNA CABIDA DE        SETENTA Y OCHO HECTÁREAS, SETENTA Y UN ÁREAS Y TREINTA Y DOS CENTIÁREAS.     LINDEROS: NORTE, DOÑA MARGARITA ESCALANTE VÁZQUEZ Y, EN PARTE, FINCA    ...",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No",
+                        "tasacionNum": 3107999,
+                        "tasacionFmt": "3.107.999 €",
+                        "salidaNum": 932400,
+                        "salidaFmt": "932.400 €",
+                        "depositoNum": 62685,
+                        "depositoFmt": "62.685 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.07,
+                        "ccaaLabel": "Andalucía (7%)",
+                        "itpEstimadoFmt": "65.268 €",
+                        "costeTotalSalidaFmt": "998.118 €",
+                        "margenNetoSalidaFmt": "2.109.881 €",
+                        "pujaMaximaNum": 2020199,
+                        "pujaMaximaFmt": "2.020.199 €",
+                        "alquilerEstimadoMes": 16830,
+                        "roiAlquiler": 21.7,
+                        "cantidadReclamada": "Consultar en BOE",
+                        "tramosPujas": "5.000,00 €",
+                        "tipoSubasta": "AGENCIA TRIBUTARIA",
+                        "fechaFin": "07-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=PA+LA+MORENA+O+MORONA++++++++0%2C+41530+MORON+DE+LA+FRONTERA%2C+Espa%C3%B1a",
+                        "urlCatastro": "",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+MORON+DE+LA+FRONTERA+41530",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+MORON+DE+LA+FRONTERA+%2841530&dates=20261207T160000Z/20261207T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-AT-2026-26R0886001288%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-AT-2026-26R0886001288%26ver%3D1&location=PA+LA+MORENA+O+MORONA++++++++0%2C+41530+MORON+DE+LA+FRONTERA",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0886001288&ver=1"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "VEH-SUB-AT-2026-26R0686002008",
+                "tipo": "vehiculo",
+                "provincia": "nacional",
+                "titulo": "AUDI A3 SPORTBACK",
+                "ubicacion": "España • Depósito judicial",
+                "specs": [
+                        "Fianza 5%: 727 €",
+                        "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "Visitable: No consta",
+                        "Cancelación Precintos DGT"
+                ],
+                "precioMercado": "7.272 €",
+                "precioBoe": "727 €",
+                "ahorro": "-90% DESCUENTO",
+                "ahorroNum": 90,
+                "legal": "DGT: 0,00 € • Precintos y embargos cancelados por Mandamiento Judicial",
+                "img": "assets/templates/coche_audi_sport.jpg",
+                "badgeVisual": "🏎️ AUDI SPORT",
+                "tag": "DGT / EMBARGO",
+                "tagClass": "tag-dgt",
+                "expedienteReal": "SUB-AT-2026-26R0686002008",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0686002008&ver=1",
+                "desbloqueado": false,
+                "lat": 40.4728,
+                "lng": -3.7154,
+                "dossier": {
+                        "score": 9.5,
+                        "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "marca": "AUDI",
+                        "modelo": "A3 SPORTBACK",
+                        "matricula": "8140LML",
+                        "bastidor": "WAUZZZ8V8HA118642",
+                        "fechaMatriculacion": "22-03-2017",
+                        "provincia": "España",
+                        "depositoLugar": "Depósito judicial",
+                        "visitable": "No consta",
+                        "cargas": "0,00 €",
+                        "descripcion": "TURISMO NACIONAL/IMPORTAC 8140LML  AUDI  A3 SPORTBACK",
+                        "tasacionNum": 7272,
+                        "tasacionFmt": "7.272 €",
+                        "salidaNum": 727,
+                        "salidaFmt": "727 €",
+                        "depositoNum": 727,
+                        "depositoFmt": "727 €",
+                        "ahorroPct": 90,
+                        "pujaMaximaNum": 4509,
+                        "pujaMaximaFmt": "4.509 €",
+                        "margenReventaFmt": "6.266 €",
+                        "cantidadReclamada": "Consultar en BOE",
+                        "tramosPujas": "500,00 €",
+                        "fechaFin": "07-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=Dep%C3%B3sito+veh%C3%ADculos+Espa%C3%B1a%2C+Espa%C3%B1a",
+                        "urlCochesNet": "https://www.google.com/search?q=site%3Acoches.net+AUDI+A3+SPORTBACK",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE+Coche%3A+AUDI+A3+SPORTBACK&dates=20261207T160000Z/20261207T180000Z&details=Veh%C3%ADculo+en+Subasta+Oficial+del+BOE.%0AExpediente%3A+SUB-AT-2026-26R0686002008%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-AT-2026-26R0686002008%26ver%3D1&location=Dep%C3%B3sito+judicial%2C+Espa%C3%B1a",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0686002008&ver=1"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "VEH-SUB-AT-2026-26R2886002055",
+                "tipo": "vehiculo",
+                "provincia": "nacional",
+                "titulo": "FERRARI 812 SUPERFAST",
+                "ubicacion": "España • Depósito judicial",
+                "specs": [
+                        "Fianza 5%: 11.638 €",
+                        "⭐ 8.5/10 (Oportunidad Oro 🏆)",
+                        "Visitable: No consta",
+                        "Cancelación Precintos DGT"
+                ],
+                "precioMercado": "116.376 €",
+                "precioBoe": "11.638 €",
+                "ahorro": "-89% DESCUENTO",
+                "ahorroNum": 89,
+                "legal": "DGT: 0,00 € • Precintos y embargos cancelados por Mandamiento Judicial",
+                "img": "assets/templates/vehiculo_coche_oficial.jpg",
+                "badgeVisual": "🚗 VEHÍCULO JUDICIAL",
+                "tag": "DGT / EMBARGO",
+                "tagClass": "tag-dgt",
+                "expedienteReal": "SUB-AT-2026-26R2886002055",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R2886002055&ver=1",
+                "desbloqueado": false,
+                "lat": 40.4186,
+                "lng": -3.7314,
+                "dossier": {
+                        "score": 8.5,
+                        "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
+                        "marca": "FERRARI",
+                        "modelo": "812 SUPERFAST",
+                        "matricula": "7932LGR",
+                        "bastidor": "ZFF83CMB000229199",
+                        "fechaMatriculacion": "19-10-2017",
+                        "provincia": "España",
+                        "depositoLugar": "Depósito judicial",
+                        "visitable": "No consta",
+                        "cargas": "0,00 €",
+                        "descripcion": "VEHICULO 7932LGR   FERRARI 812 SUPERFAST",
+                        "tasacionNum": 116376,
+                        "tasacionFmt": "116.376 €",
+                        "salidaNum": 11638,
+                        "salidaFmt": "11.638 €",
+                        "depositoNum": 11638,
+                        "depositoFmt": "11.638 €",
+                        "ahorroPct": 89,
+                        "pujaMaximaNum": 72153,
+                        "pujaMaximaFmt": "72.153 €",
+                        "margenReventaFmt": "104.023 €",
+                        "cantidadReclamada": "Consultar en BOE",
+                        "tramosPujas": "2.000,00 €",
+                        "fechaFin": "07-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=Dep%C3%B3sito+veh%C3%ADculos+Espa%C3%B1a%2C+Espa%C3%B1a",
+                        "urlCochesNet": "https://www.google.com/search?q=site%3Acoches.net+FERRARI+812+SUPERFAST",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE+Coche%3A+FERRARI+812+SUPERFAST&dates=20261207T160000Z/20261207T180000Z&details=Veh%C3%ADculo+en+Subasta+Oficial+del+BOE.%0AExpediente%3A+SUB-AT-2026-26R2886002055%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-AT-2026-26R2886002055%26ver%3D1&location=Dep%C3%B3sito+judicial%2C+Espa%C3%B1a",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R2886002055&ver=1"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "VEH-SUB-AT-2026-26R0686002009",
+                "tipo": "vehiculo",
+                "provincia": "nacional",
+                "titulo": "MERLO P27 6PLUS",
+                "ubicacion": "España • Depósito judicial",
+                "specs": [
+                        "Fianza 5%: 3.800 €",
+                        "⭐ 8.5/10 (Oportunidad Oro 🏆)",
+                        "Visitable: No consta",
+                        "Cancelación Precintos DGT"
+                ],
+                "precioMercado": "38.000 €",
+                "precioBoe": "3.800 €",
+                "ahorro": "-90% DESCUENTO",
+                "ahorroNum": 90,
+                "legal": "DGT: 0,00 € • Precintos y embargos cancelados por Mandamiento Judicial",
+                "img": "assets/templates/vehiculo_coche_oficial.jpg",
+                "badgeVisual": "🚗 VEHÍCULO JUDICIAL",
+                "tag": "DGT / EMBARGO",
+                "tagClass": "tag-dgt",
+                "expedienteReal": "SUB-AT-2026-26R0686002009",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0686002009&ver=1",
+                "desbloqueado": false,
+                "lat": 40.4283,
+                "lng": -3.6835,
+                "dossier": {
+                        "score": 8.5,
+                        "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
+                        "marca": "MERLO",
+                        "modelo": "P27 6PLUS",
+                        "matricula": "E5182BHK",
+                        "bastidor": "ZF1P250E8C9005358",
+                        "fechaMatriculacion": "15-03-2021",
+                        "provincia": "España",
+                        "depositoLugar": "Depósito judicial",
+                        "visitable": "No consta",
+                        "cargas": "0,00 €",
+                        "descripcion": "VEHICULO ESPECIAL E5182BHK  MERLO  MERLO P27 6PLUS",
+                        "tasacionNum": 38000,
+                        "tasacionFmt": "38.000 €",
+                        "salidaNum": 3800,
+                        "salidaFmt": "3.800 €",
+                        "depositoNum": 3800,
+                        "depositoFmt": "3.800 €",
+                        "ahorroPct": 90,
+                        "pujaMaximaNum": 23560,
+                        "pujaMaximaFmt": "23.560 €",
+                        "margenReventaFmt": "33.798 €",
+                        "cantidadReclamada": "Consultar en BOE",
+                        "tramosPujas": "1.000,00 €",
+                        "fechaFin": "07-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=Dep%C3%B3sito+veh%C3%ADculos+Espa%C3%B1a%2C+Espa%C3%B1a",
+                        "urlCochesNet": "https://www.google.com/search?q=site%3Acoches.net+MERLO+P27+6PLUS",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE+Coche%3A+MERLO+P27+6PLUS&dates=20261207T160000Z/20261207T180000Z&details=Veh%C3%ADculo+en+Subasta+Oficial+del+BOE.%0AExpediente%3A+SUB-AT-2026-26R0686002009%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-AT-2026-26R0686002009%26ver%3D1&location=Dep%C3%B3sito+judicial%2C+Espa%C3%B1a",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0686002009&ver=1"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "EMP-BOE-A-2026-25203",
+                "tipo": "empleo",
+                "provincia": "nacional",
+                "titulo": "Plazas y Bolsas: Ministerio De La Presidencia, Justicia Y Rel",
+                "ubicacion": "Nacional • Ministerio De La Presidencia, Just",
+                "specs": [
+                        "Publicado: 01/12/2026",
+                        "14 Pagas Oficiales",
+                        "Plazo Habitual: 20 Días Hábiles",
+                        "Tramitación Online (Cl@ve / IPS)"
+                ],
+                "precioMercado": "SMI 1.134 €",
+                "precioBoe": "+2.150 €/mes",
+                "ahorro": "+14 PAGAS",
+                "ahorroNum": 0,
+                "legal": "Resolución Oficial BOE-A-2026-25203 • Sección II.B Empleo Público del BOE",
+                "img": "assets/templates/empleo_oficial_estado.jpg",
+                "badgeVisual": "💼 EMPLEO ESTATAL",
+                "tag": "CONVOCATORIA BOE",
+                "tagClass": "tag-empleo",
+                "expedienteReal": "BOE-A-2026-25203",
+                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25203.pdf",
+                "desbloqueado": false,
+                "lat": 40.3972,
+                "lng": -3.6743,
+                "dossier": {
+                        "organismo": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
+                        "descripcionCompleta": "Orden PJC/1288/2026, de 20 de noviembre, por la que se publica la relación de plazas correspondientes al ámbito del Ministerio de la Presidencia, Justicia y Relaciones con las Cortes, que se ofrecen a las personas aprobadas en el proceso selectivo extraordinario para acceso, por el sistema general de acceso libre, por concurso reservado a personas con discapacidad, en el Cuerpo de Auxilio Judicial de la Administración de Justicia, convocado por Orden PJC/1357/2024, de 19 de noviembre.",
+                        "fechaPublicacion": "01/12/2026",
+                        "plazoInfo": "Plazo estándar de solicitud: 20 días hábiles desde el día siguiente a la publicación en el BOE (confirmar en base específica).",
+                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25203",
+                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25203.pdf",
+                        "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Solicitud+Empleo+BOE+BOE-A-2026-25203&dates=20261211T090000Z/20261211T100000Z&details=Convocatoria+oficial%3A+MINISTERIO+DE+LA+PRESIDENCIA%2C+JUSTICIA+Y+RELACIONES+CON+LAS+CORTES%0AExpediente%3A+BOE-A-2026-25203%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-25203"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "EMP-BOE-A-2026-25204",
+                "tipo": "empleo",
+                "provincia": "nacional",
+                "titulo": "Plazas y Bolsas: Ministerio De La Presidencia, Justicia Y Rel",
+                "ubicacion": "Nacional • Ministerio De La Presidencia, Just",
+                "specs": [
+                        "Publicado: 01/12/2026",
+                        "14 Pagas Oficiales",
+                        "Plazo Habitual: 20 Días Hábiles",
+                        "Tramitación Online (Cl@ve / IPS)"
+                ],
+                "precioMercado": "SMI 1.134 €",
+                "precioBoe": "+2.150 €/mes",
+                "ahorro": "+14 PAGAS",
+                "ahorroNum": 0,
+                "legal": "Resolución Oficial BOE-A-2026-25204 • Sección II.B Empleo Público del BOE",
+                "img": "assets/templates/empleo_oficial_estado.jpg",
+                "badgeVisual": "💼 EMPLEO ESTATAL",
+                "tag": "CONVOCATORIA BOE",
+                "tagClass": "tag-empleo",
+                "expedienteReal": "BOE-A-2026-25204",
+                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25204.pdf",
+                "desbloqueado": false,
+                "lat": 40.3948,
+                "lng": -3.7129,
+                "dossier": {
+                        "organismo": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
+                        "descripcionCompleta": "Orden PJC/1289/2026, de 20 de noviembre, por la que se publica la relación de plazas correspondientes al ámbito del Ministerio de la Presidencia, Justicia y Relaciones con las Cortes, que se ofrecen a las personas aprobadas en el proceso selectivo extraordinario para acceso, por el sistema general de acceso libre, por concurso reservado a personas con discapacidad, en el Cuerpo de Gestión Procesal y Administrativa de la Administración de Justicia, convocado por Orden PJC/1357/2024, de 19 de noviembre.",
+                        "fechaPublicacion": "01/12/2026",
+                        "plazoInfo": "Plazo estándar de solicitud: 20 días hábiles desde el día siguiente a la publicación en el BOE (confirmar en base específica).",
+                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25204",
+                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25204.pdf",
+                        "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Solicitud+Empleo+BOE+BOE-A-2026-25204&dates=20261211T090000Z/20261211T100000Z&details=Convocatoria+oficial%3A+MINISTERIO+DE+LA+PRESIDENCIA%2C+JUSTICIA+Y+RELACIONES+CON+LAS+CORTES%0AExpediente%3A+BOE-A-2026-25204%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-25204"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "LIC-BOE-B-2026-39687",
                 "tipo": "licitacion",
                 "provincia": "nacional",
-                "titulo": "Anuncio de formalización de contratos de: Jefatura de la Sección Económico Administrati...",
-                "ubicacion": "Nacional • Ministerio De Defensa",
+                "titulo": "Anuncio de licitación de: Consejo de Administración del Patrimonio Nacional. Objeto: Se...",
+                "ubicacion": "Nacional • Ministerio De La Presidencia, Just",
                 "specs": [
-                        "Contrato Público Oficial",
-                        "Publicado en BOE",
+                        "Publicado: 01/12/2026",
+                        "Licitación Abierta BOE",
                         "Cobro Regulado por Ley",
                         "Pliego Oficial PDF"
                 ],
                 "precioMercado": "Concurso Público",
                 "precioBoe": "Pliego BOE",
-                "ahorro": "OFICIAL BOE",
-                "legal": "Expediente Oficial BOE-B-2026-39102 • Contratación del Sector Público",
+                "ahorro": "ABIERTA BOE",
+                "ahorroNum": 0,
+                "legal": "Expediente Oficial BOE-B-2026-39687 • Contratación del Sector Público",
                 "img": "assets/templates/licitacion_obras_publicas.jpg",
                 "badgeVisual": "📋 CONTRATO PÚBLICO",
                 "tag": "LICITACIÓN BOE",
                 "tagClass": "tag-licit",
-                "expedienteReal": "BOE-B-2026-39102",
-                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/11/27/pdfs/BOE-B-2026-39102.pdf",
+                "expedienteReal": "BOE-B-2026-39687",
+                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39687.pdf",
                 "desbloqueado": false,
-                "lat": 40.4336,
-                "lng": -3.6749,
+                "lat": 40.4092,
+                "lng": -3.7232,
+                "dossier": {
+                        "organismo": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
+                        "descripcionCompleta": "Anuncio de licitación de: Consejo de Administración del Patrimonio Nacional. Objeto: Servicios para la gestión de la actividad comercial del Patrimonio Nacional. Expediente: 202630PA0531.",
+                        "fechaPublicacion": "01/12/2026",
+                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39687",
+                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39687.pdf",
+                        "urlPlataformaContratacion": "https://contrataciondelestado.es/wps/portal/licitaciones",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Licitaci%C3%B3n+BOE+BOE-B-2026-39687&dates=20261208T090000Z/20261208T100000Z&details=%C3%93rgano+de+contrataci%C3%B3n%3A+MINISTERIO+DE+LA+PRESIDENCIA%2C+JUSTICIA+Y+RELACIONES+CON+LAS+CORTES%0AExpediente%3A+BOE-B-2026-39687%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-39687"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "LIC-BOE-B-2026-39689",
+                "tipo": "licitacion",
+                "provincia": "nacional",
+                "titulo": "Anuncio de licitación de: Junta de Contratación de la Secretaría de Estado de Justicia....",
+                "ubicacion": "Nacional • Ministerio De La Presidencia, Just",
+                "specs": [
+                        "Publicado: 01/12/2026",
+                        "Licitación Abierta BOE",
+                        "Cobro Regulado por Ley",
+                        "Pliego Oficial PDF"
+                ],
+                "precioMercado": "Concurso Público",
+                "precioBoe": "Pliego BOE",
+                "ahorro": "ABIERTA BOE",
+                "ahorroNum": 0,
+                "legal": "Expediente Oficial BOE-B-2026-39689 • Contratación del Sector Público",
+                "img": "assets/templates/licitacion_obras_publicas.jpg",
+                "badgeVisual": "📋 CONTRATO PÚBLICO",
+                "tag": "LICITACIÓN BOE",
+                "tagClass": "tag-licit",
+                "expedienteReal": "BOE-B-2026-39689",
+                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39689.pdf",
+                "desbloqueado": false,
+                "lat": 40.4291,
+                "lng": -3.6973,
+                "dossier": {
+                        "organismo": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
+                        "descripcionCompleta": "Anuncio de licitación de: Junta de Contratación de la Secretaría de Estado de Justicia. Objeto: Servicios de desarrollo y mantenimiento del Sistema de Información de Cuentas de Depósito y Consignaciones Judiciales. Expediente: ASE/2026/120.",
+                        "fechaPublicacion": "01/12/2026",
+                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39689",
+                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39689.pdf",
+                        "urlPlataformaContratacion": "https://contrataciondelestado.es/wps/portal/licitaciones",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Licitaci%C3%B3n+BOE+BOE-B-2026-39689&dates=20261208T090000Z/20261208T100000Z&details=%C3%93rgano+de+contrataci%C3%B3n%3A+MINISTERIO+DE+LA+PRESIDENCIA%2C+JUSTICIA+Y+RELACIONES+CON+LAS+CORTES%0AExpediente%3A+BOE-B-2026-39689%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-39689"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "AYU-BOE-B-2026-39778",
+                "tipo": "ayuda",
+                "provincia": "nacional",
+                "titulo": "Extracto de la Resolución de 27 de noviembre de 2026 de la Secretaría de Estado de Cult...",
+                "ubicacion": "Oficial • Ministerio De Cultura",
+                "specs": [
+                        "Partida: Fondo Perdido BOE",
+                        "Fondo Perdido / Oficial",
+                        "Plazo: Publicado 01/12/2026 (Plaz",
+                        "Tramitación Sede Oficial"
+                ],
+                "precioMercado": "Crédito Bancario",
+                "precioBoe": "Fondo Perdido BOE",
+                "ahorro": "FONDO PERDIDO",
+                "ahorroNum": 0,
+                "legal": "Convocatoria Oficial BOE-B-2026-39778 • Extracto Oficial BOE / BDNS",
+                "img": "assets/templates/ayuda_fondos_europeos.jpg",
+                "badgeVisual": "🇪🇺 SUBVENCIÓN OFICIAL",
+                "tag": "SUBVENCIÓN PÚBLICA",
+                "tagClass": "tag-ayuda",
+                "expedienteReal": "BOE-B-2026-39778",
+                "enlaceBoeReal": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39778",
+                "desbloqueado": false,
+                "lat": 40.4347,
+                "lng": -3.7273,
+                "dossier": {
+                        "organismo": "MINISTERIO DE CULTURA",
+                        "descripcionCompleta": "Extracto de la Resolución de 27 de noviembre de 2026 de la Secretaría de Estado de Cultura por la que se convocan subvenciones, en régimen de concurrencia competitiva, para la promoción de la lectura y las letras españolas, correspondientes al año 2027.",
+                        "finalidad": "Extracto de la Resolución de 27 de noviembre de 2026 de la Secretaría de Estado de Cultura por la que se convocan subvenciones, en régimen de concurrencia competitiva, para la promoción de la lectura y las letras españolas, correspondientes al año 2027.",
+                        "presupuestoFormato": "Fondo Perdido BOE",
+                        "beneficiarios": "Consultar bases oficiales en el extracto BOE",
+                        "fechaFin": "Publicado 01/12/2026 (Plazo abierto)",
+                        "esFondoPerdido": true,
+                        "sedeElectronica": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39778",
+                        "urlBases": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39778.pdf",
+                        "urlBdns": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39778",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Subvenci%C3%B3n+BOE-B-2026-39778&dates=20261211T090000Z/20261211T100000Z&details=Organismo%3A+MINISTERIO+DE+CULTURA%0AExpediente%3A+BOE-B-2026-39778%0AEnlace+oficial%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-39778"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "AYU-BOE-B-2026-39779",
+                "tipo": "ayuda",
+                "provincia": "nacional",
+                "titulo": "Extracto de la Resolución de 26 de noviembre de 2026 de ICEX España Exportación e Inver...",
+                "ubicacion": "Oficial • Ministerio De Economía, Comercio Y",
+                "specs": [
+                        "Partida: Fondo Perdido BOE",
+                        "Fondo Perdido / Oficial",
+                        "Plazo: Publicado 01/12/2026 (Plaz",
+                        "Tramitación Sede Oficial"
+                ],
+                "precioMercado": "Crédito Bancario",
+                "precioBoe": "Fondo Perdido BOE",
+                "ahorro": "FONDO PERDIDO",
+                "ahorroNum": 0,
+                "legal": "Convocatoria Oficial BOE-B-2026-39779 • Extracto Oficial BOE / BDNS",
+                "img": "assets/templates/ayuda_fondos_europeos.jpg",
+                "badgeVisual": "🇪🇺 SUBVENCIÓN OFICIAL",
+                "tag": "SUBVENCIÓN PÚBLICA",
+                "tagClass": "tag-ayuda",
+                "expedienteReal": "BOE-B-2026-39779",
+                "enlaceBoeReal": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39779",
+                "desbloqueado": false,
+                "lat": 40.3995,
+                "lng": -3.6892,
+                "dossier": {
+                        "organismo": "MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA",
+                        "descripcionCompleta": "Extracto de la Resolución de 26 de noviembre de 2026 de ICEX España Exportación e Inversiones, E.P.E. por la que se convocan las Becas de Internacionalización Empresarial 52.ª Promoción",
+                        "finalidad": "Extracto de la Resolución de 26 de noviembre de 2026 de ICEX España Exportación e Inversiones, E.P.E. por la que se convocan las Becas de Internacionalización Empresarial 52.ª Promoción",
+                        "presupuestoFormato": "Fondo Perdido BOE",
+                        "beneficiarios": "Consultar bases oficiales en el extracto BOE",
+                        "fechaFin": "Publicado 01/12/2026 (Plazo abierto)",
+                        "esFondoPerdido": true,
+                        "sedeElectronica": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39779",
+                        "urlBases": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39779.pdf",
+                        "urlBdns": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39779",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Subvenci%C3%B3n+BOE-B-2026-39779&dates=20261211T090000Z/20261211T100000Z&details=Organismo%3A+MINISTERIO+DE+ECONOM%C3%8DA%2C+COMERCIO+Y+EMPRESA%0AExpediente%3A+BOE-B-2026-39779%0AEnlace+oficial%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-39779"
+                },
                 "esGratis": false
         },
         {
@@ -4676,6 +5339,7 @@
                 "precioMercado": "SMI 1.134 €",
                 "precioBoe": "+2.150 €/mes",
                 "ahorro": "+14 PAGAS",
+                "ahorroNum": 0,
                 "legal": "Resolución Oficial BOE-A-2026-24529 • Boletín Oficial del Estado",
                 "img": "assets/templates/empleo_oficial_estado.jpg",
                 "badgeVisual": "💼 CONVOCATORIA BOE",
@@ -4686,60 +5350,16 @@
                 "desbloqueado": false,
                 "lat": 40.4168,
                 "lng": -3.7038,
-                "esGratis": false
-        },
-        {
-                "id": "AYU-BDNS-945668",
-                "tipo": "ayuda",
-                "provincia": "nacional",
-                "titulo": "Subvención nominativa a la entidad Blancs de Granollers para su proyecto de la Fiesta M...",
-                "ubicacion": "Oficial • Granollers",
-                "specs": [
-                        "Partida: 18.000 €",
-                        "Fondo Perdido / BDNS",
-                        "Plazo Abierto",
-                        "Tramitación Sede Oficial"
-                ],
-                "precioMercado": "Crédito Bancario",
-                "precioBoe": "18.000 €",
-                "ahorro": "FONDO PERDIDO",
-                "legal": "Convocatoria Oficial BDNS Nº 945668 • Base de Datos Nacional de Subvenciones",
-                "img": "assets/templates/ayuda_fondos_europeos.jpg",
-                "badgeVisual": "🇪🇺 SUBVENCIÓN BDNS",
-                "tag": "SUBVENCIÓN PÚBLICA",
-                "tagClass": "tag-ayuda",
-                "expedienteReal": "BDNS-945668",
-                "enlaceBoeReal": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/945668",
-                "desbloqueado": false,
-                "lat": 40.42,
-                "lng": -3.7,
-                "esGratis": false
-        },
-        {
-                "id": "AYU-BDNS-945667",
-                "tipo": "ayuda",
-                "provincia": "nacional",
-                "titulo": "Subvención nominativa al Ayuntamiento de Vallclara parta la pacificación del tráfico y ...",
-                "ubicacion": "Oficial • Cataluña",
-                "specs": [
-                        "Partida: 138.635 €",
-                        "Fondo Perdido / BDNS",
-                        "Plazo Abierto",
-                        "Tramitación Sede Oficial"
-                ],
-                "precioMercado": "Crédito Bancario",
-                "precioBoe": "138.635 €",
-                "ahorro": "FONDO PERDIDO",
-                "legal": "Convocatoria Oficial BDNS Nº 945667 • Base de Datos Nacional de Subvenciones",
-                "img": "assets/templates/ayuda_fondos_europeos.jpg",
-                "badgeVisual": "🇪🇺 SUBVENCIÓN BDNS",
-                "tag": "SUBVENCIÓN PÚBLICA",
-                "tagClass": "tag-ayuda",
-                "expedienteReal": "BDNS-945667",
-                "enlaceBoeReal": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/945667",
-                "desbloqueado": false,
-                "lat": 40.42,
-                "lng": -3.7,
+                "dossier": {
+                        "organismo": "Administración General del Estado",
+                        "descripcionCompleta": "Resolución oficial publicada en el Boletín Oficial del Estado (BOE-A-2026-24529) sobre proceso selectivo y plazas de personal público.",
+                        "fechaPublicacion": "Convocatoria verificada BOE",
+                        "plazoInfo": "Revisa el plazo exacto y la titulación requerida en el texto oficial del BOE antes de registrar tu solicitud en IPS.",
+                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24529",
+                        "urlPdfOficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24529",
+                        "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Convocatoria+Empleo+BOE-A-2026-24529&dates=20261211T090000Z/20261211T100000Z&details=Texto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-24529"
+                },
                 "esGratis": false
         }
 ];
@@ -4920,12 +5540,12 @@
                 if (btn) btn.classList.add('active');
                 categoriaActual = 'all';
                 actualizarTabsUI('all');
-            } else if (tipo === 'alquiler_vpo') {
-                const btn = document.getElementById('chipVpo');
+            } else if (tipo === 'score_oro') {
+                const btn = document.getElementById('chipOro');
                 if (btn) btn.classList.add('active');
-                categoriaActual = 'vivienda';
-                actualizarTabsUI('vivienda');
-            } else if (tipo === 'decomisos_lujo') {
+                categoriaActual = 'all';
+                actualizarTabsUI('all');
+            } else if (tipo === 'coches_boe') {
                 const btn = document.getElementById('chipDecomisos');
                 if (btn) btn.classList.add('active');
                 categoriaActual = 'vehiculo';
@@ -5014,22 +5634,25 @@
             const prov = document.getElementById('provSelect').value.toLowerCase();
             const grid = document.getElementById('cardsGrid');
 
+            const totalRadarEl = document.getElementById('totalRadarCount');
+            if (totalRadarEl) totalRadarEl.textContent = OPORTUNIDADES.length;
+
+            const esUsuarioPro = (function() { try { return localStorage.getItem('radar_pro_activo') === 'true'; } catch(e) { return false; } })();
+            const idsComprados = (function() { try { const a = JSON.parse(localStorage.getItem('radar_desbloqueados') || '[]'); return Array.isArray(a) ? a : []; } catch(e) { return []; } })();
+
             const filtradas = OPORTUNIDADES.filter(item => {
                 let matchRapido = true;
                 if (filtroRapidoActual === 'solo_gratis') {
                     matchRapido = item.esGratis === true || item.desbloqueado === true;
-                } else 
-                if (filtroRapidoActual === 'alquiler_vpo') {
-                    matchRapido = item.tipo === 'vivienda';
-                } else if (filtroRapidoActual === 'decomisos_lujo') {
-                    const tagStr = (item.tag || '').toUpperCase();
-                    const titStr = (item.titulo || '').toUpperCase();
-                    matchRapido = item.tipo === 'vehiculo' && (tagStr.includes('DECOMISO') || titStr.includes('DECOMISO'));
+                } else if (filtroRapidoActual === 'score_oro') {
+                    matchRapido = Number(item.dossier?.score || 0) >= 8.5;
+                } else if (filtroRapidoActual === 'coches_boe') {
+                    matchRapido = item.tipo === 'vehiculo';
                 } else if (filtroRapidoActual === 'bolsas') {
                     matchRapido = item.tipo === 'empleo';
                 } else if (filtroRapidoActual === 'descuento_top') {
-                    const ahorroStr = item.ahorro || '';
-                    matchRapido = ahorroStr.includes('-70%') || ahorroStr.includes('-80%') || ahorroStr.includes('-85%') || ahorroStr.includes('-90%') || ahorroStr.includes('CHOLLO');
+                    const pctNum = Number(item.ahorroNum || 0) || (parseInt(String(item.ahorro || '').replace(/[^0-9]/g, ''), 10) || 0);
+                    matchRapido = pctNum >= 70;
                 }
 
                 const matchCat = categoriaActual === 'all' || item.tipo === categoriaActual;
@@ -5037,6 +5660,8 @@
                 const matchText = !query || 
                     item.titulo.toLowerCase().includes(query) || 
                     item.ubicacion.toLowerCase().includes(query) ||
+                    (item.dossier?.direccion || '').toLowerCase().includes(query) ||
+                    (item.dossier?.organismo || '').toLowerCase().includes(query) ||
                     item.specs.some(s => s.toLowerCase().includes(query));
                 return matchRapido && matchCat && matchProv && matchText;
             });
@@ -5059,24 +5684,32 @@
                 return;
             }
 
-            const esUsuarioPro = (function() { try { return localStorage.getItem('radar_pro_activo') === 'true'; } catch(e) { return false; } })();
             grid.innerHTML = filtradas.map(item => {
-                const esGratis = esUsuarioPro || item.esGratis === true || item.desbloqueado === true;
+                const compradoEste = idsComprados.includes(item.id);
+                const esGratis = esUsuarioPro || compradoEste || item.esGratis === true || item.desbloqueado === true;
                 const esDirecta = item.modalidad === 'directa';
                 
-                const tagSuperior = esGratis 
-                    ? `<span class="card-clean-tag-top" style="background:#059669; color:#ffffff;">GRATIS</span>`
-                    : `<span class="card-clean-tag-top" style="background:#2563eb; color:#ffffff;">BOE OFICIAL</span>`;
+                const tagSuperior = esUsuarioPro
+                    ? `<span class="card-clean-tag-top" style="background:#f59e0b; color:#0f172a;">⭐ PRO ACTIVO</span>`
+                    : compradoEste
+                        ? `<span class="card-clean-tag-top" style="background:#059669; color:#ffffff;">✓ TUYO</span>`
+                        : item.esGratis === true
+                            ? `<span class="card-clean-tag-top" style="background:#059669; color:#ffffff;">GRATIS · DOSSIER</span>`
+                            : `<span class="card-clean-tag-top" style="background:#2563eb; color:#ffffff;">DOSSIER BOE</span>`;
 
-                const labelMercado = esDirecta ? (item.tipo === 'vivienda' ? 'Alquiler Libre' : 'Sin Alerta') : 'Mercado';
-                const labelOficial = esDirecta ? (item.tipo === 'vivienda' ? 'Protegido' : 'Oficial') : 'Salida BOE';
+                const labelMercado = item.tipo === 'empleo' ? 'SMI Ref.' : (item.tipo === 'ayuda' ? 'Alternativa' : (item.tipo === 'licitacion' ? 'Modalidad' : 'Tasación'));
+                const labelOficial = item.tipo === 'empleo' ? 'Salario Ref.' : (item.tipo === 'ayuda' ? 'Partida' : (item.tipo === 'licitacion' ? 'Pliego' : 'Salida BOE'));
+
+                const btnLibreTexto = (esUsuarioPro || compradoEste)
+                    ? '🔓 Abrir Mi Dossier Completo + PDF →'
+                    : '📋 Abrir Dossier Completo (0 €) →';
 
                 return `
                 <article class="card-clean-minimal">
                     <div class="card-clean-img-wrap" style="background-image: url('${item.img}');">
                         <div class="card-clean-overlay"></div>
                         ${tagSuperior}
-                        ${!esDirecta && (item.tipo === 'vivienda' || item.tipo === 'inmueble') ? '<span class="card-clean-badge-pleno">✓ 100% Pleno Dominio</span>' : ''}
+                        ${item.dossier?.score >= 8.5 ? `<span class="card-clean-badge-pleno">⭐ ${item.dossier.score}/10 Oro</span>` : (!esDirecta && item.tipo === 'inmueble' ? '<span class="card-clean-badge-pleno">✓ 100% Pleno Dominio</span>' : '')}
                     </div>
                     <div class="card-clean-content">
                         <div>
@@ -5101,11 +5734,11 @@
 
                             ${esGratis ? `
                             <button class="btn-clean-action btn-clean-action-free" onclick="abrirModalGratis('${item.id}')">
-                                📄 Ver Expediente Oficial (0 €) →
+                                ${btnLibreTexto}
                             </button>
                             ` : `
                             <button class="btn-clean-action btn-clean-action-paid" onclick="abrirModalDesbloqueo('${item.id}')">
-                                🔓 Desbloquear Expediente • 1,00 € →
+                                🔓 Desbloquear Dossier + PDF • 1,00 € →
                             </button>
                             `}
                         </div>
@@ -5115,26 +5748,52 @@
             }).join('');
         }
 
+        function cargarExpedienteEnCalculadora(item) {
+            if (!item) return;
+            const d = item.dossier || {};
+            const pujaEl = document.getElementById('calcPuja');
+            const mercEl = document.getElementById('calcMercado');
+            const ccaaEl = document.getElementById('calcCCAA');
+            const alqEl = document.getElementById('calcAlquilerMes');
+
+            if (pujaEl && d.salidaNum > 0) pujaEl.value = d.salidaNum;
+            if (mercEl && d.tasacionNum > 0) mercEl.value = d.tasacionNum;
+            if (alqEl && d.alquilerEstimadoMes > 0) alqEl.value = d.alquilerEstimadoMes;
+            if (ccaaEl && d.itpPct) {
+                const targetVal = String(d.itpPct);
+                for (let i = 0; i < ccaaEl.options.length; i++) {
+                    if (parseFloat(ccaaEl.options[i].value) === parseFloat(targetVal)) {
+                        ccaaEl.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            actualizarCalculadora();
+            cerrarModales();
+            const calcSec = document.getElementById('calculadora');
+            if (calcSec) calcSec.scrollIntoView({ behavior: 'smooth' });
+        }
+
         // Modales y Checkout
         function abrirModalDesbloqueo(id) {
             const item = OPORTUNIDADES.find(o => o.id === id);
             if (!item) return;
             itemSeleccionado = item;
             try {
-                localStorage.setItem('radar_ultimo_expediente', JSON.stringify({
-                    id: item.id,
-                    titulo: item.titulo,
-                    ubicacion: item.ubicacion,
-                    precioBoe: item.precioBoe,
-                    expedienteReal: item.expedienteReal || item.id,
-                    enlaceBoeReal: item.enlaceBoeReal || 'https://subastas.boe.es',
-                    legal: item.legal || ''
-                }));
+                // Guardar el expediente COMPLETO (con su dossier enriquecido) para entrega inmediata en /descarga-kit
+                localStorage.setItem('radar_ultimo_expediente', JSON.stringify(item));
             } catch(e) {}
 
             document.getElementById('modalItemTitle').textContent = item.titulo;
-            document.getElementById('modalItemMeta').textContent = `Salida: ${item.precioBoe} • Ahorro: ${item.ahorro}`;
+            document.getElementById('modalItemMeta').textContent = `${item.ubicacion} • Salida: ${item.precioBoe} (${item.ahorro})`;
             document.getElementById('modalItemImg').style.backgroundImage = `url('${item.img}')`;
+
+            const previewBox = document.getElementById('modalUnlockPreview');
+            if (previewBox && window.RadarDossier) {
+                previewBox.innerHTML = window.RadarDossier.renderPaywallPreviewHTML(item);
+            }
+            const mBox = document.querySelector('#modalUnlock .modal-box');
+            if (mBox) mBox.scrollTop = 0;
             document.getElementById('modalUnlock').classList.add('active');
         }
         window.abrirModal = abrirModalDesbloqueo;
@@ -5142,15 +5801,29 @@
         function abrirModalGratis(id) {
             const item = OPORTUNIDADES.find(o => o.id === id);
             if (!item) return;
+            itemSeleccionado = item;
+
+            const esPro = (function() { try { return localStorage.getItem('radar_pro_activo') === 'true'; } catch(e) { return false; } })();
+            const headline = document.getElementById('freeModalHeadline');
+            if (headline) {
+                headline.textContent = esPro
+                    ? '⭐ Dossier Pericial Completo (Plan PRO)'
+                    : '🔓 Dossier Pericial Desbloqueado (0 €)';
+            }
+
             document.getElementById('freeItemTitle').textContent = item.titulo;
-            document.getElementById('freeItemMeta').textContent = `${item.ubicacion} • ${item.precioBoe}`;
+            document.getElementById('freeItemMeta').textContent = `${item.ubicacion} • ${item.precioBoe} (${item.ahorro})`;
             document.getElementById('freeItemImg').style.backgroundImage = `url('${item.img}')`;
-            document.getElementById('freeItemCode').textContent = item.expedienteReal || item.id;
-            document.getElementById('freeItemLegal').textContent = item.legal || 'Verificado en sede oficial pública.';
-            const linkEl = document.getElementById('freeItemDirectLink');
-            if (linkEl) linkEl.href = item.enlaceBoeReal || 'https://subastas.boe.es';
-            const btnCopy = document.getElementById('btnCopyExp');
-            if (btnCopy) btnCopy.textContent = '📋 Copiar';
+
+            const container = document.getElementById('freeDossierContainer');
+            if (container && window.RadarDossier) {
+                container.innerHTML = window.RadarDossier.renderDossierHTML(item, { showCalcButton: item.tipo === 'inmueble' });
+                window.RadarDossier.bindDossierEvents(container, item, {
+                    onLoadCalculator: cargarExpedienteEnCalculadora
+                });
+            }
+            const fBox = document.querySelector('#modalFreeExpediente .modal-box');
+            if (fBox) fBox.scrollTop = 0;
             document.getElementById('modalFreeExpediente').classList.add('active');
         }
         window.abrirModalGratis = abrirModalGratis;
@@ -5336,7 +6009,7 @@
                 resRentEl.textContent = rentabilidadAlquiler.toFixed(1) + '% anual';
             }
             if (resAmortEl) {
-                resAmortEl.textContent = ingresoAnual.toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' â‚¬/aÃ±o (' + (anosAmortizacion > 0 ? anosAmortizacion.toFixed(1) + ' aÃ±os' : '-') + ')';
+                resAmortEl.textContent = ingresoAnual.toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' €/año (' + (anosAmortizacion > 0 ? anosAmortizacion.toFixed(1) + ' años' : '-') + ')';
             }
         }
 
@@ -5840,7 +6513,7 @@
                 } else if (qLower.includes('precio') || qLower.includes('pago') || qLower.includes('coste') || qLower.includes('cuanto')) {
                     agregarMensajeChat('Tienes <strong>1 oportunidad gratis por categoría</strong> en el radar para probar el sistema sin pagar. Cada Kit de expediente individual cuesta solo 1,00 € (pago único) o tarifa plana con el Plan PRO (9,90 €/mes).');
                 } else if (qLower.includes('coche') || qLower.includes('vehiculo') || qLower.includes('macan') || qLower.includes('mercedes')) {
-                    agregarMensajeChat('Los vehículos procedentes de decomisos (PNSD / Estado) se adjudican con mandamiento judicial que cancela precintos anteriores en la DGT. Puedes ver el Citroën C5 híbrido como muestra gratuita en el catálogo.');
+                    agregarMensajeChat('Los vehículos procedentes de embargos y subastas del BOE se adjudican con mandamiento judicial que cancela precintos anteriores en la DGT. Puedes abrir la muestra gratuita de vehículo arriba en el catálogo para ver su dossier completo, matrícula, depósito y PDF personalizado.');
                 } else {
                     agregarMensajeChat('Entendido. En el portal dispones de la <strong>Auditoría Pericial Oficial</strong> de cada lote. Puedes explorar las muestras gratuitas en el catálogo o desbloquear el kit completo de cualquier expediente por solo 1,00 €.');
                 }

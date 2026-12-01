@@ -1,5 +1,5 @@
 // Service Worker para RadarAlertas PWA
-const CACHE_NAME = 'radaralertas-v1.0';
+const CACHE_NAME = 'radaralertas-v2.0';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -34,8 +34,11 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const requestUrl = new URL(event.request.url);
 
-  // Ignorar endpoints de API, analítica o pasarelas externas
-  if (requestUrl.pathname.startsWith('/api/') || 
+  // Ignorar endpoints de API, analítica, datos en vivo, JS o pasarelas externas
+  if (requestUrl.pathname.startsWith('/api/') ||
+      requestUrl.pathname.startsWith('/_vercel/') ||
+      requestUrl.pathname.startsWith('/data/') ||
+      requestUrl.pathname.endsWith('.js') ||
       requestUrl.hostname.includes('onrender.com') ||
       requestUrl.hostname.includes('stripe.com') ||
       requestUrl.hostname.includes('telegram.org')) {

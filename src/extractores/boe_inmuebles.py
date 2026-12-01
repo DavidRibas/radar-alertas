@@ -182,13 +182,14 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
         if precio_salida > 0:
             roi_alquiler = round(((alquiler_estimado_mes * 12) / precio_salida) * 100, 1)
 
-    # URL Oficial Sede del Catastro
+    # URL Oficial Sede del Catastro (OVCConCiud oficial sin certificado)
     url_catastro = None
-    if ref_catastral and len(ref_catastral) >= 14 and "no consta" not in ref_catastral.lower():
-        url_catastro = f"https://www1.sedecatastro.gob.es/CYCAssist/ConsultaBien.aspx?refcat={ref_catastral}"
+    ref_clean = re.sub(r"\s+", "", ref_catastral or "")
+    if ref_clean and len(ref_clean) >= 14 and "no consta" not in ref_catastral.lower():
+        url_catastro = f"https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC={urllib.parse.quote_plus(ref_clean)}"
 
     # URL Comparador de Mercado en Idealista
-    query_idealista = urllib.parse.quote_plus(f"idealista venta viviendas {direccion} {localidad}".strip())
+    query_idealista = urllib.parse.quote_plus(f"site:idealista.com venta viviendas {localidad} {cp}".strip())
     url_idealista = f"https://www.google.com/search?q={query_idealista}"
 
     # URL 1-Clic Guardar en Google Calendar con Alarma
@@ -238,8 +239,9 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
         "localidad": localidad,
         "codigo_postal": cp,
         "referencia_catastral": ref_catastral,
-        "descripcion": descripcion[:200] + "..." if len(descripcion) > 200 else descripcion,
+        "descripcion": descripcion[:380] + "..." if len(descripcion) > 380 else descripcion,
         "situacion_posesoria": situacion_formato,
+        "situacion_posesoria_raw": sit_raw,
         "visitable": visitable,
         "url_maps": url_maps,
         "url_catastro": url_catastro,
@@ -255,6 +257,10 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
         "precio_salida_formato": f"{precio_salida:,.0f} €".replace(",", "."),
         "ahorro_porcentaje": ahorro_pct,
         "deposito": f"{deposito:,.0f} €".replace(",", "."),
+        "deposito_num": deposito,
+        "cantidad_reclamada": datos_gen.get("cantidad reclamada", "Consultar en BOE"),
+        "tramos_pujas": datos_gen.get("tramos entre pujas", "Consultar en BOE"),
+        "tipo_subasta": datos_gen.get("tipo de subasta", "Judicial en vía de apremio"),
         "fecha_fin": datos_gen.get("fecha de conclusión", "En los próximos días"),
         "url_oficial": url_gen
     }

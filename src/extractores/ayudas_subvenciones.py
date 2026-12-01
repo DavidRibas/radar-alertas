@@ -78,13 +78,18 @@ def filtrar_mejores_ayudas(convocatorias: List[Dict], max_resultados: int = 5) -
         beneficiarios_raw = detalle.get("tiposBeneficiarios", [])
         lista_ben = [b.get("descripcion", "").upper() for b in beneficiarios_raw if isinstance(b, dict)]
         
-        # Palabras clave de alto impacto comercial
+        # Palabras clave de alto impacto comercial (excluir subvenciones nominativas ya asignadas a dedo)
         desc_completa = (detalle.get("descripcion", "") + " " + detalle.get("descripcionFinalidad", "")).lower()
-        
+        es_nominativa = any(b in desc_completa for b in [
+            "nominativa", "concesión directa", "concesion directa", "ayuntamiento de ", "diputación de "
+        ])
+        if es_nominativa:
+            continue
+
         interesante = any(k in desc_completa for k in [
             "autonomo", "autónomo", "pyme", "empresa", "comercio", "digitalizacion", 
             "digitalización", "vivienda", "joven", "empleo", "contratacion", "solar", 
-            "eficiencia", "innovacion", "formacion"
+            "eficiencia", "innovacion", "formacion", "beca", "familia", "alquiler", "bono", "ayuda"
         ])
 
         presupuesto = detalle.get("presupuestoTotal") or 0
@@ -114,6 +119,76 @@ def filtrar_mejores_ayudas(convocatorias: List[Dict], max_resultados: int = 5) -
                 break
 
     return ayudas_seleccionadas
+
+def obtener_ayudas_desde_boe(max_resultados: int = 3) -> List[Dict]:
+    """Respaldo oficial ultra-fiable: extrae extractos de ayudas, subvenciones y becas del BOE (Sección V.B / III)."""
+    import datetime as dt_mod
+    resultados = []
+    hoy = dt_mod.date.today()
+    for delta in range(0, 4):
+        f = (hoy - dt_mod.timedelta(days=delta)).strftime("%Y%m%d")
+        url = f"https://www.boe.es/datosabiertos/api/boe/sumario/{f}"
+        try:
+            r = requests.get(url, headers={"Accept": "application/json"}, timeout=10)
+            if r.status_code != 200:
+                continue
+            diarios = r.json().get("data", {}).get("sumario", {}).get("diario", [])
+            if not diarios:
+                continue
+            secciones = diarios[0].get("seccion", [])
+            for sec_cod in ("5B", "3"):
+                sec = next((s for s in secciones if s.get("codigo") == sec_cod), None)
+                if not sec:
+                    continue
+                depts = sec.get("departamento", [])
+                if isinstance(depts, dict):
+                    depts = [depts]
+                for dep in depts:
+                    organismo = dep.get("nombre", "Administración Pública")
+                    items = dep.get("item", [])
+                    if isinstance(items, dict):
+                        items = [items]
+                    for ep_key in ("epigrafe",):
+                        if not items and ep_key in dep:
+                            epis = dep.get(ep_key, [])
+                            if isinstance(epis, dict):
+                                epis = [epis]
+                            for ep in epis:
+                                ep_items = ep.get("item", [])
+                                if isinstance(ep_items, dict):
+                                    ep_items = [ep_items]
+                                items.extend(ep_items)
+                    for it in items:
+                        tit = it.get("titulo", "")
+                        t_low = tit.lower()
+                        if any(b in t_low for b in ["nominativa", "corrección de errores", "concesión directa"]):
+                            continue
+                        if any(k in t_low for k in ["subvencion", "subvención", "ayuda", "beca", "convocatoria de ayudas", "bono"]):
+                            id_boe = it.get("identificador", "")
+                            url_pdf = it.get("url_pdf", {}).get("texto", f"https://www.boe.es/diario_boe/txt.php?id={id_boe}")
+                            url_html = f"https://www.boe.es/diario_boe/txt.php?id={id_boe}"
+                            resultados.append({
+                                "id_convocatoria": id_boe,
+                                "titulo": tit,
+                                "organismo": organismo,
+                                "presupuesto_total": 0,
+                                "presupuesto_formato": "Fondo Perdido BOE",
+                                "es_fondo_perdido": True,
+                                "beneficiarios": "Consultar bases oficiales en el extracto BOE",
+                                "fecha_fin": f"Publicado {f[6:8]}/{f[4:6]}/{f[0:4]} (Plazo abierto)",
+                                "sede_electronica": url_html,
+                                "url_bases": url_pdf,
+                                "url_oficial_directa": url_html,
+                                "descripcion_finalidad": tit
+                            })
+                            if len(resultados) >= max_resultados:
+                                return resultados
+            if resultados:
+                return resultados
+        except Exception as e:
+            print(f"⚠️ Error al consultar ayudas en BOE ({f}): {e}")
+    return resultados
+
 
 if __name__ == "__main__":
     print("🔍 Buscando ayudas y subvenciones oficiales activas en España...")

@@ -3,9 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Pago Confirmado! · Descarga tu Kit de Seguridad Oficial | RadarAlertas</title>
+    <title>¡Pago Confirmado! · Tu Dossier Pericial Oficial | RadarAlertas</title>
     <!-- Vercel Web Analytics -->
     <script defer src="/_vercel/insights/script.js"></script>
+    <!-- jsPDF para generar el Dossier PDF personalizado del expediente comprado -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="/assets/dossier-engine.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@700;900&display=swap" rel="stylesheet">
@@ -13,7 +16,7 @@
         :root {
             --bg-dark: #090d16;
             --bg-card: #0f172a;
-            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-glass: rgba(255, 255, 255, 0.1);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --primary: #38bdf8;
@@ -22,23 +25,26 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
         body {
             background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 50%),
+                radial-gradient(circle at 85% 40%, rgba(56, 189, 248, 0.1) 0%, transparent 45%);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
+            justify-content: flex-start;
+            padding: 28px 16px 48px;
         }
         .success-card {
             background: var(--bg-card);
             border: 1px solid var(--border-glass);
-            border-radius: 20px;
-            max-width: 520px;
+            border-radius: 22px;
+            max-width: 640px;
             width: 100%;
-            padding: 36px 28px;
+            padding: 32px 26px;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
             position: relative;
             overflow: hidden;
         }
@@ -49,20 +55,21 @@
             background: linear-gradient(90deg, #10b981, #38bdf8);
         }
         .icon-circle {
-            width: 72px;
-            height: 72px;
+            width: 68px;
+            height: 68px;
             border-radius: 50%;
             background: rgba(16, 185, 129, 0.15);
             border: 2px solid #10b981;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 32px;
-            margin: 0 auto 20px;
+            font-size: 30px;
+            margin: 0 auto 16px;
             box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
         }
         h1 {
-            font-size: 24px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
             font-weight: 900;
             margin-bottom: 8px;
             letter-spacing: -0.5px;
@@ -71,22 +78,100 @@
             font-size: 14px;
             color: var(--text-muted);
             line-height: 1.5;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
+        .pro-banner {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: left;
+            margin-bottom: 18px;
+        }
+        .exp-header-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.38);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: left;
+            margin-bottom: 14px;
+        }
+        .exp-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            background-color: #1e293b;
+            flex-shrink: 0;
+        }
+        .exp-header-card h2 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .exp-header-card p {
+            font-size: 12.5px;
+            color: #cbd5e1;
+        }
+
+        /* Estilos del Dossier Pericial Compartido */
+        .dossier-root { text-align: left; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+        .dossier-badges-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+        .dossier-score-pill { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+        .dossier-deadline-pill { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #38bdf8; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+        .dossier-code-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 12px 14px; }
+        .dossier-code-lbl { font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: #94a3b8; margin-bottom: 2px; }
+        .dossier-code-main { font-size: 15px; font-weight: 800; color: #38bdf8; word-break: break-all; }
+        .dossier-copy-btn, .dossier-mini-copy { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .dossier-mini-copy { padding: 3px 8px; font-size: 11px; }
+        .dossier-section { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 13px 14px; }
+        .dossier-sec-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #38bdf8; margin-bottom: 8px; }
+        .dossier-address { font-size: 14px; font-weight: 800; color: #ffffff; line-height: 1.35; margin-bottom: 6px; }
+        .dossier-kv-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #94a3b8; margin-top: 4px; flex-wrap: wrap; }
+        .dossier-kv-row strong { color: #f8fafc; }
+        .dossier-code-sm { font-size: 12px; color: #38bdf8; font-weight: 700; background: rgba(56, 189, 248, 0.1); padding: 2px 7px; border-radius: 6px; }
+        .dossier-sit-badge { font-size: 12.5px; font-weight: 800; padding: 8px 11px; border-radius: 9px; margin-bottom: 9px; }
+        .sit-ok { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; }
+        .sit-warn { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); color: #fbbf24; }
+        .sit-danger { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; }
+        .sit-neutral { background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #e2e8f0; }
+        .dossier-kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+        .dossier-kv-chip { background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 7px 9px; font-size: 11.5px; color: #94a3b8; display: flex; flex-direction: column; gap: 2px; }
+        .dossier-kv-chip strong { color: #f8fafc; font-size: 12px; }
+        .dossier-metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .dossier-metric { background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px 11px; display: flex; flex-direction: column; gap: 2px; }
+        .dossier-metric.dm-highlight { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.45); }
+        .dm-lbl { font-size: 10.5px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+        .dm-val { font-size: 15px; font-weight: 900; color: #ffffff; }
+        .dm-green { color: #34d399; }
+        .dm-blue { color: #38bdf8; }
+        .dm-gold { color: #fbbf24; }
+        .dm-sub { font-size: 10.5px; color: #94a3b8; }
+        .dossier-desc-text { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+        .dossier-checklist { display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+        .dossier-tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .dossier-tool-btn { display: flex; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 10px 10px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; transition: all 0.2s; }
+        .dossier-tool-btn:hover { background: rgba(56, 189, 248, 0.2); color: #ffffff; }
+        .dossier-cta-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
+        .dossier-btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px 18px; background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #ffffff; font-size: 14.5px; font-weight: 800; text-decoration: none; border-radius: 12px; box-shadow: 0 6px 20px rgba(16, 185, 129, 0.38); }
+        .dossier-btn-pdf { width: 100%; padding: 13px 16px; border-radius: 11px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); border: none; color: #ffffff; font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 5px 16px rgba(37, 99, 235, 0.35); }
+        .dossier-btn-guide { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); color: #e2e8f0; text-decoration: none; font-size: 12.5px; font-weight: 700; }
+
         .kit-box {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--border-glass);
             border-radius: 14px;
             padding: 18px;
             text-align: left;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
         }
-        .kit-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
+        .kit-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
         .kit-item:last-child { margin-bottom: 0; }
         .kit-icon { font-size: 20px; flex-shrink: 0; }
         .kit-text strong { font-size: 13.5px; color: #ffffff; display: block; }
@@ -98,20 +183,15 @@
             justify-content: center;
             gap: 10px;
             width: 100%;
-            padding: 16px 20px;
+            padding: 15px 20px;
             background: linear-gradient(135deg, #059669 0%, #10b981 100%);
             color: #ffffff;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 800;
             text-decoration: none;
             border-radius: 12px;
             box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
-            transition: all 0.2s ease;
-            margin-bottom: 16px;
-        }
-        .btn-download-main:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6);
+            margin-bottom: 12px;
         }
         .btn-secondary {
             display: flex;
@@ -122,29 +202,26 @@
             padding: 12px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--border-glass);
-            color: var(--text-muted);
+            color: #cbd5e1;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
             border-radius: 10px;
-            transition: all 0.2s;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
-        .btn-secondary:hover {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.08);
-        }
+        .btn-secondary:hover { color: #ffffff; background: rgba(255, 255, 255, 0.09); }
         .support-line {
             font-size: 12px;
             color: var(--text-muted);
-            margin-top: 20px;
+            margin-top: 16px;
             border-top: 1px solid var(--border-glass);
-            padding-top: 16px;
+            padding-top: 14px;
         }
-        .support-line a {
-            color: #25d366;
-            text-decoration: none;
-            font-weight: 700;
+        .support-line a { color: #25d366; text-decoration: none; font-weight: 700; }
+
+        @media (max-width: 520px) {
+            .success-card { padding: 24px 16px; }
+            .dossier-kv-grid, .dossier-metrics-grid, .dossier-tools-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -152,95 +229,132 @@
 
     <div class="success-card">
         <div class="icon-circle">✅</div>
-        <h1>¡Pago de 1,00 € Confirmado!</h1>
-        <p class="subtitle">Tu compra se ha procesado con éxito. Ya tienes acceso inmediato a tu expediente oficial desbloqueado y al material técnico auditado.</p>
+        <h1 id="pageTitle">¡Pago de 1,00 € Confirmado!</h1>
+        <p class="subtitle" id="pageSubtitle">Tu compra se ha procesado con éxito. Aquí tienes el Dossier Pericial completo de tu expediente desbloqueado con todos los enlaces oficiales y tu PDF personalizado.</p>
 
-        <!-- Bloque dinámico con el expediente exacto que compró el usuario -->
-        <div id="expedienteDesbloqueadoBox" style="display:none; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 14px; padding: 16px; text-align: left; margin-bottom: 18px;">
-            <div style="font-size: 11px; color: #34d399; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">🔓 TU EXPEDIENTE OFICIAL DESBLOQUEADO</div>
-            <div id="expTitulo" style="font-size: 15px; font-weight: 800; color: #ffffff; margin-bottom: 4px;"></div>
-            <div id="expMeta" style="font-size: 12px; color: #cbd5e1; margin-bottom: 8px;"></div>
-            <div style="font-size: 12px; color: #94a3b8;">Código oficial: <code id="expCodigo" style="color: #38bdf8; font-weight: 800; font-size: 13px;"></code></div>
+        <!-- Bloque Plan PRO (solo si el usuario activó PRO) -->
+        <div id="proStatusBox" class="pro-banner" style="display:none;">
+            <div style="font-size: 11px; color: #fbbf24; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">⭐ ACCESO PRO ILIMITADO ACTIVO</div>
+            <div style="font-size: 14px; font-weight: 800; color: #ffffff; margin-bottom: 6px;">✓ 100% de los dossiers del catálogo web desbloqueados en este navegador</div>
+            <div style="font-size: 12px; color: #cbd5e1; margin-bottom: 10px;">Al volver a RadarAlertas verás todos los expedientes abiertos con Street View, Catastro, Puja Máxima y PDF personalizado.</div>
+            <a href="https://t.me/RadarAletasSubastas_bot?start=pro_web" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; padding:11px; border-radius:9px; background:#2563eb; color:#fff; text-decoration:none; font-weight:800; font-size:13px;">🤖 Activar Mis 5 Canales VIP en Telegram ↗</a>
         </div>
 
-        <div class="kit-box">
-            <div class="kit-item">
-                <span class="kit-icon">📄</span>
-                <div class="kit-text">
-                    <strong>1. Dictamen Pericial de Cargas Oficial</strong>
-                    <span>Auditoría de deudas 0,00 €, IBI y situación jurídica completa (Art. 674 LEC).</span>
-                </div>
-            </div>
-            <div class="kit-item">
-                <span class="kit-icon">📱</span>
-                <div class="kit-text">
-                    <strong>2. Guía Visual "Pujar con Cl@ve sin Gestorías"</strong>
-                    <span>Tutorial ilustrado paso a paso para consignar el depósito telemático en el BOE.</span>
-                </div>
-            </div>
-            <div class="kit-item">
-                <span class="kit-icon">🛡️</span>
-                <div class="kit-text">
-                    <strong>3. Plantilla Legal de Devolución de Fianza (5%)</strong>
-                    <span>Modelo oficial redactado para reclamar la devolución automática de fianza si no ganas.</span>
-                </div>
+        <!-- Cabecera + Dossier Completo del Expediente Comprado -->
+        <div id="expedienteHeaderCard" class="exp-header-card" style="display:none;">
+            <div class="exp-thumb" id="expThumb"></div>
+            <div>
+                <div style="font-size: 10.5px; color: #34d399; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px;">🔓 DOSSIER PERICIAL DESBLOQUEADO</div>
+                <h2 id="expTitulo">—</h2>
+                <p id="expMeta">—</p>
             </div>
         </div>
+        <div id="dossierDynamicContainer"></div>
 
-        <!-- Botón de Descarga Inmediata -->
-        <a href="/assets/Dictamen_Verificado_Final.pdf" download="Kit_Seguridad_RadarAlertas.pdf" class="btn-download-main" id="btnDescargarKit">
-            <span>⬇️ Descargar Kit Completo Oficial (PDF)</span>
-        </a>
-
-        <!-- Botón Sede Oficial -->
-        <a id="btnSedeOficial" href="https://subastas.boe.es" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.4); color: #38bdf8;">
-            <span id="btnSedeLabel">🚀 Acceder a la Sede Oficial del BOE →</span>
-        </a>
+        <!-- Bloque de respaldo si se accede sin expediente guardado en localStorage -->
+        <div id="fallbackKitBox">
+            <div class="kit-box">
+                <div class="kit-item">
+                    <span class="kit-icon">📄</span>
+                    <div class="kit-text">
+                        <strong>1. Dictamen Pericial de Cargas Oficial</strong>
+                        <span>Auditoría de deudas 0,00 €, IBI y situación jurídica completa (Art. 674 LEC).</span>
+                    </div>
+                </div>
+                <div class="kit-item">
+                    <span class="kit-icon">📱</span>
+                    <div class="kit-text">
+                        <strong>2. Guía Visual "Pujar con Cl@ve sin Gestorías"</strong>
+                        <span>Tutorial ilustrado paso a paso para consignar el depósito del 5% en el BOE.</span>
+                    </div>
+                </div>
+                <div class="kit-item">
+                    <span class="kit-icon">🛡️</span>
+                    <div class="kit-text">
+                        <strong>3. Plantilla Legal de Devolución de Fianza (5%)</strong>
+                        <span>Modelo oficial para agilizar la devolución íntegra de la fianza si no ganas.</span>
+                    </div>
+                </div>
+            </div>
+            <a href="/assets/Guia_Subastas_Judiciales_RadarAlertas.pdf" download="Guia_Subastas_Judiciales_RadarAlertas.pdf" class="btn-download-main">
+                <span>⬇️ Descargar Guía Oficial de Subastas (PDF)</span>
+            </a>
+            <a href="/assets/Dictamen_Verificado_Final.pdf" download="Dictamen_Art674_RadarAlertas.pdf" class="btn-secondary">
+                <span>📄 Descargar Dictamen Jurídico Modelo Art. 674 LEC (PDF)</span>
+            </a>
+        </div>
 
         <!-- Volver al Radar -->
         <a href="/" class="btn-secondary">
-            <span>⬅️ Volver a RadarAlertas</span>
+            <span>⬅️ Volver al Catálogo de RadarAlertas</span>
         </a>
 
         <div class="support-line">
             ¿Tienes alguna consulta o necesitas ayuda con tu puja?<br>
-            <a href="https://wa.me/34611082328?text=Hola,%20acabo%20de%20comprar%20el%20Kit%20de%201,00€%20en%20RadarAlertas%20y%20tengo%20una%20duda" target="_blank">
+            <a href="https://wa.me/34611082328?text=Hola,%20acabo%20de%20desbloquear%20mi%20expediente%20en%20RadarAlertas%20y%20tengo%20una%20duda" target="_blank" rel="noopener noreferrer">
                 💬 Soporte Inmediato por WhatsApp Oficial →
             </a>
         </div>
     </div>
 
     <script>
-        (function() {
+        (async function () {
             try {
                 const tipoCompra = localStorage.getItem('radar_tipo_compra') || 'SINGLE';
                 if (tipoCompra === 'PRO') {
                     localStorage.setItem('radar_pro_activo', 'true');
-                    document.querySelector('h1').textContent = '⭐ ¡Suscripción Plan PRO Activada!';
-                    document.querySelector('p.subtitle').textContent = 'Todos los expedientes del catálogo web han quedado desbloqueados en tu navegador y ya tienes acceso a tus canales de alertas.';
-                    const box = document.getElementById('expedienteDesbloqueadoBox');
-                    box.style.display = 'block';
-                    box.innerHTML = `
-                        <div style="font-size: 11px; color: #fbbf24; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">⭐ ACCESO PRO ILIMITADO ACTIVO</div>
-                        <div style="font-size: 14px; font-weight: 800; color: #ffffff; margin-bottom: 6px;">✓ 100% de los expedientes del catálogo web desbloqueados (0 €)</div>
-                        <div style="font-size: 12px; color: #cbd5e1; margin-bottom: 10px;">Al volver a RadarAlertas verás todos los botones en verde con acceso directo al BOE.</div>
-                        <a href="https://t.me/RadarAletasSubastas_bot?start=pro_web" target="_blank" style="display:block; text-align:center; padding:10px; border-radius:8px; background:#2563eb; color:#fff; text-decoration:none; font-weight:800; font-size:13px;">🤖 Activar Mis 5 Canales VIP en el Bot de Telegram ↗</a>
-                    `;
+                    document.getElementById('pageTitle').textContent = '⭐ ¡Suscripción Plan PRO Activada!';
+                    document.getElementById('pageSubtitle').textContent = 'Todos los dossiers periciales del catálogo web han quedado desbloqueados en tu navegador y puedes activar tus canales VIP.';
+                    document.getElementById('proStatusBox').style.display = 'block';
                 }
+
                 const raw = localStorage.getItem('radar_ultimo_expediente');
                 if (!raw) return;
-                const exp = JSON.parse(raw);
+
+                let exp = JSON.parse(raw);
                 if (!exp || !exp.titulo) return;
-                document.getElementById('expedienteDesbloqueadoBox').style.display = 'block';
+
+                // Guardar este expediente como desbloqueado permanentemente en este navegador
+                try {
+                    const list = JSON.parse(localStorage.getItem('radar_desbloqueados') || '[]');
+                    if (Array.isArray(list) && exp.id && !list.includes(exp.id)) {
+                        list.push(exp.id);
+                        localStorage.setItem('radar_desbloqueados', JSON.stringify(list));
+                    }
+                } catch (e) {}
+
+                // Si el objeto guardado no tenía el sub-objeto dossier completo, hidratarlo desde /data/oportunidades.json
+                if (!exp.dossier || Object.keys(exp.dossier).length === 0) {
+                    try {
+                        const r = await fetch('/data/oportunidades.json?t=' + Date.now());
+                        if (r.ok) {
+                            const all = await r.json();
+                            const found = all.find(function (o) {
+                                return o.id === exp.id || (o.expedienteReal && o.expedienteReal === exp.expedienteReal);
+                            });
+                            if (found) exp = found;
+                        }
+                    } catch (e) {}
+                }
+
+                // Renderizar cabecera + dossier pericial completo del expediente comprado
+                document.getElementById('expedienteHeaderCard').style.display = 'flex';
                 document.getElementById('expTitulo').textContent = exp.titulo;
                 document.getElementById('expMeta').textContent = `${exp.ubicacion || ''} • Salida: ${exp.precioBoe || ''}`;
-                document.getElementById('expCodigo').textContent = exp.expedienteReal || exp.id;
-                if (exp.enlaceBoeReal) {
-                    const btn = document.getElementById('btnSedeOficial');
-                    btn.href = exp.enlaceBoeReal;
-                    document.getElementById('btnSedeLabel').textContent = `🏛️ Abrir Expediente Exacto (${exp.expedienteReal || 'BOE'}) ↗`;
+                if (exp.img) {
+                    const imgPath = exp.img.startsWith('/') || exp.img.startsWith('http') ? exp.img : '/' + exp.img;
+                    document.getElementById('expThumb').style.backgroundImage = `url('${imgPath}')`;
                 }
-            } catch(e) {}
+
+                if (window.RadarDossier) {
+                    const container = document.getElementById('dossierDynamicContainer');
+                    container.innerHTML = window.RadarDossier.renderDossierHTML(exp, { showCalcButton: false });
+                    window.RadarDossier.bindDossierEvents(container, exp, {});
+                    document.getElementById('fallbackKitBox').style.display = 'none';
+                }
+            } catch (e) {
+                console.error('Error hidratando expediente en descarga-kit:', e);
+            }
         })();
     </script>
 </body>

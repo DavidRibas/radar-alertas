@@ -57,17 +57,28 @@ def obtener_empleo_publico_reciente(fecha: str = None) -> List[Dict]:
                     for it in items:
                         titulo = it.get("titulo", "")
                         id_boe = it.get("identificador", "")
-                        url_pdf = it.get("url_pdf", {}).get("texto", f"https://www.boe.es/diario_boe/xml.php?id={id_boe}")
-                        
+                        url_pdf = it.get("url_pdf", {}).get("texto", f"https://www.boe.es/diario_boe/txt.php?id={id_boe}")
+                        url_html = f"https://www.boe.es/diario_boe/txt.php?id={id_boe}"
+                        t_low = titulo.lower()
+                        # Priorizar convocatorias abiertas reales (no correcciones ni nombramientos)
+                        es_abierta = any(k in t_low for k in [
+                            "convoca", "proceso selectivo", "bolsa", "plaza", "oposici", "concurso"
+                        ]) and not any(b in t_low for b in [
+                            "corrección de errores", "nombramiento", "relación de aprobados", "adjudicación de puesto"
+                        ])
                         convocatorias.append({
                             "id_convocatoria": id_boe,
                             "organismo": organismo,
                             "titulo": titulo,
                             "fecha_publicacion": f,
-                            "url_pdf": url_pdf
+                            "url_pdf": url_pdf,
+                            "url_html": url_html,
+                            "es_convocatoria_abierta": es_abierta
                         })
 
                 if convocatorias:
+                    # Ordenar colocando las convocatorias abiertas reales primero
+                    convocatorias.sort(key=lambda x: (1 if x.get("es_convocatoria_abierta") else 0), reverse=True)
                     print(f"📦 Encontradas {len(convocatorias)} convocatorias de empleo para fecha {f}")
                     break
         except Exception as e:

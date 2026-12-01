@@ -1,0 +1,666 @@
+/**
+ * RadarAlertas — Motor Compartido de Dossier Pericial y Generación PDF Personalizada
+ * Usado por index.html (muestras gratis + Plan PRO) y descarga-kit.html (post-compra 1,00 € / PRO).
+ */
+(function (global) {
+    'use strict';
+
+    function escapeHtml(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function cleanPdfText(val) {
+        if (val === null || val === undefined) return '';
+        // Mantener únicamente ASCII + Latin-1 español soportado nativamente por jsPDF Helvetica
+        return String(val)
+            .replace(/[•·]/g, '-')
+            .replace(/[€]/g, 'EUR')
+            .replace(/[“”«»]/g, '"')
+            .replace(/[‘’]/g, "'")
+            .replace(/[^\x20-\x7E\xA0-\xFF]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function fmtNumES(n) {
+        const num = Math.round(Number(n) || 0);
+        return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function copiarTextoConFeedback(texto, btnEl) {
+        if (!texto) return;
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto).catch(function () {});
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = texto;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+        } catch (e) {}
+        if (btnEl) {
+            const orig = btnEl.textContent;
+            btnEl.textContent = '✅ Copiado';
+            setTimeout(function () {
+                btnEl.textContent = orig;
+            }, 1800);
+        }
+    }
+
+    function renderDossierHTML(item, opts) {
+        opts = opts || {};
+        const d = item.dossier || {};
+        const tipo = item.tipo || 'inmueble';
+        const code = item.expedienteReal || item.id || 'BOE';
+        const enlaceOficial = item.enlaceBoeReal || d.urlBoe || d.urlPdfOficial || d.urlBdns || 'https://subastas.boe.es';
+        const scoreBadge = d.scoreBadge || '';
+        const fechaFin = d.fechaFin || d.fechaPublicacion || '';
+
+        let headerBadges = '';
+        if (scoreBadge) {
+            headerBadges += `<span class="dossier-score-pill">${escapeHtml(scoreBadge)}</span>`;
+        }
+        if (fechaFin) {
+            const lblFecha = (tipo === 'empleo' || tipo === 'licitacion') ? 'Publicado' : 'Cierre / Plazo';
+            headerBadges += `<span class="dossier-deadline-pill">⏰ ${lblFecha}: ${escapeHtml(fechaFin)}</span>`;
+        }
+
+        let bodyHtml = '';
+
+        if (tipo === 'inmueble') {
+            const refCat = d.referenciaCatastral || 'No consta en edicto';
+            const tieneCatastro = !!(d.urlCatastro && refCat && !refCat.toLowerCase().includes('no consta'));
+            const situacion = d.situacionPosesoria || '⚪ No especificada en edicto (consultar juzgado)';
+            let sitClass = 'sit-neutral';
+            if (situacion.includes('🟢')) sitClass = 'sit-ok';
+            else if (situacion.includes('🟡')) sitClass = 'sit-warn';
+            else if (situacion.includes('🔴')) sitClass = 'sit-danger';
+
+            const alquilerStr = d.alquilerEstimadoMes > 0
+                ? `${fmtNumES(d.alquilerEstimadoMes)} €/mes (${d.roiAlquiler || 0}% bruto)`
+                : 'Según testigos zona';
+
+            bodyHtml = `
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">📍 Ubicación Exacta y Referencia Catastral</div>
+                    <div class="dossier-address">${escapeHtml(d.direccion || item.ubicacion)}</div>
+                    <div class="dossier-kv-row">
+                        <span>Ref. Catastral:</span>
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                            <code class="dossier-code-sm">${escapeHtml(refCat)}</code>
+                            ${tieneCatastro ? `<button type="button" class="dossier-mini-copy" data-copy="${escapeHtml(refCat)}">📋 Copiar</button>` : ''}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">🕵️ Auditoría de Ocupación y Condiciones</div>
+                    <div class="dossier-sit-badge ${sitClass}">${escapeHtml(situacion)}</div>
+                    <div class="dossier-kv-grid">
+                        <div class="dossier-kv-chip"><span>Visitable:</span> <strong>${escapeHtml(d.visitable || 'No consta')}</strong></div>
+                        <div class="dossier-kv-chip"><span>Tramos puja:</span> <strong>${escapeHtml(d.tramosPujas || 'Consultar BOE')}</strong></div>
+                        <div class="dossier-kv-chip"><span>Reclamado:</span> <strong>${escapeHtml(d.cantidadReclamada || 'Consultar BOE')}</strong></div>
+                        <div class="dossier-kv-chip"><span>Cargas post.:</span> <strong style="color:#34d399;">0 € (Art. 674 LEC)</strong></div>
+                    </div>
+                </div>
+
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">💶 Radiografía Financiera y Puja Máxima Rentable</div>
+                    <div class="dossier-metrics-grid">
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">Tasación Oficial</span>
+                            <strong class="dm-val">${escapeHtml(d.tasacionFmt || item.precioMercado)}</strong>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">Salida BOE (${escapeHtml(item.ahorro || '')})</span>
+                            <strong class="dm-val dm-green">${escapeHtml(d.salidaFmt || item.precioBoe)}</strong>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">Fianza 5% (Reembolsable)</span>
+                            <strong class="dm-val dm-blue">${escapeHtml(d.depositoFmt || '5% Legal')}</strong>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">ITP Est. + Registro</span>
+                            <strong class="dm-val">${escapeHtml(d.itpEstimadoFmt || 'Según CCAA')} + 450 €</strong>
+                            <span class="dm-sub">Notaría: 0 € • ${escapeHtml(d.ccaaLabel || '')}</span>
+                        </div>
+                        <div class="dossier-metric dm-highlight">
+                            <span class="dm-lbl">🎯 Puja Máxima Rentable</span>
+                            <strong class="dm-val dm-gold">${escapeHtml(d.pujaMaximaFmt || item.precioBoe)}</strong>
+                            <span class="dm-sub">Tope con impuestos y margen</span>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">🏠 Alquiler Est. / ROI</span>
+                            <strong class="dm-val dm-green">${escapeHtml(alquilerStr)}</strong>
+                            <span class="dm-sub">Margen salida: +${escapeHtml(d.margenNetoSalidaFmt || '—')}</span>
+                        </div>
+                    </div>
+                </div>
+
+                ${d.descripcion ? `
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">📝 Descripción Oficial del Bien (Edicto BOE)</div>
+                    <p class="dossier-desc-text">${escapeHtml(d.descripcion)}</p>
+                </div>` : ''}
+
+                <div class="dossier-tools-grid">
+                    ${d.urlMaps ? `<a href="${escapeHtml(d.urlMaps)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">🗺️ Ver Calle en Street View / Maps ↗</a>` : ''}
+                    ${tieneCatastro ? `<a href="${escapeHtml(d.urlCatastro)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📐 Ficha Oficial en Catastro ↗</a>` : ''}
+                    ${d.urlIdealista ? `<a href="${escapeHtml(d.urlIdealista)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📊 Comparar Pisos en Idealista ↗</a>` : ''}
+                    ${d.urlCalendar ? `<a href="${escapeHtml(d.urlCalendar)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">⏰ Guardar Alarma en Calendar ↗</a>` : ''}
+                    ${opts.showCalcButton ? `<button type="button" class="dossier-tool-btn dossier-tool-calc" data-action="load-calc">🧮 Cargar en Calculadora LEC</button>` : ''}
+                </div>
+            `;
+        } else if (tipo === 'vehiculo') {
+            bodyHtml = `
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">🚗 Identificación Oficial y Depósito Judicial</div>
+                    <div class="dossier-kv-grid">
+                        <div class="dossier-kv-chip"><span>Marca / Modelo:</span> <strong>${escapeHtml((d.marca || '') + ' ' + (d.modelo || '')).trim() || escapeHtml(item.titulo)}</strong></div>
+                        <div class="dossier-kv-chip"><span>Matrícula:</span> <strong>${escapeHtml(d.matricula || 'No consta')}</strong></div>
+                        <div class="dossier-kv-chip"><span>Bastidor (VIN):</span> <strong>${escapeHtml(d.bastidor || 'No consta')}</strong></div>
+                        <div class="dossier-kv-chip"><span>Matriculación:</span> <strong>${escapeHtml(d.fechaMatriculacion || 'No consta')}</strong></div>
+                        <div class="dossier-kv-chip"><span>Provincia:</span> <strong>${escapeHtml(d.provincia || item.provincia)}</strong></div>
+                        <div class="dossier-kv-chip"><span>Visitable:</span> <strong>${escapeHtml(d.visitable || 'Consultar')}</strong></div>
+                    </div>
+                    <div class="dossier-kv-row" style="margin-top:8px;">
+                        <span>Ubicación / Depósito:</span>
+                        <strong>${escapeHtml(d.depositoLugar || 'Depósito Judicial')}</strong>
+                    </div>
+                    <div class="dossier-kv-row">
+                        <span>Cargas / Precintos:</span>
+                        <strong style="color:#34d399;">${escapeHtml(d.cargas || 'Cancelación por Mandamiento Judicial')}</strong>
+                    </div>
+                </div>
+
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">💶 Radiografía Financiera y Techo de Puja</div>
+                    <div class="dossier-metrics-grid">
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">Tasación Oficial</span>
+                            <strong class="dm-val">${escapeHtml(d.tasacionFmt || item.precioMercado)}</strong>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">Salida BOE (${escapeHtml(item.ahorro || '')})</span>
+                            <strong class="dm-val dm-green">${escapeHtml(d.salidaFmt || item.precioBoe)}</strong>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">Fianza 5% (Reembolsable)</span>
+                            <strong class="dm-val dm-blue">${escapeHtml(d.depositoFmt || '5% Legal')}</strong>
+                        </div>
+                        <div class="dossier-metric dm-highlight">
+                            <span class="dm-lbl">🎯 Puja Máxima Recomendada</span>
+                            <strong class="dm-val dm-gold">${escapeHtml(d.pujaMaximaFmt || item.precioBoe)}</strong>
+                            <span class="dm-sub">Descuenta ITP 4%, DGT e ITV</span>
+                        </div>
+                    </div>
+                </div>
+
+                ${d.descripcion ? `
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">📝 Descripción Oficial del Lote (BOE)</div>
+                    <p class="dossier-desc-text">${escapeHtml(d.descripcion)}</p>
+                </div>` : ''}
+
+                <div class="dossier-tools-grid">
+                    ${d.urlCochesNet ? `<a href="${escapeHtml(d.urlCochesNet)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📊 Comparar Precios en Coches.net ↗</a>` : ''}
+                    ${d.urlMaps ? `<a href="${escapeHtml(d.urlMaps)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">🗺️ Ver Depósito en Google Maps ↗</a>` : ''}
+                    ${d.urlCalendar ? `<a href="${escapeHtml(d.urlCalendar)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">⏰ Alarma de Cierre en Calendar ↗</a>` : ''}
+                </div>
+            `;
+        } else if (tipo === 'empleo') {
+            bodyHtml = `
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">🏛️ Organismo Convocante y Resolución Oficial</div>
+                    <div class="dossier-address">${escapeHtml(d.organismo || item.ubicacion)}</div>
+                    <p class="dossier-desc-text" style="margin-top:8px;">${escapeHtml(d.descripcionCompleta || item.titulo)}</p>
+                </div>
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">✅ Checklist Rápido de Inscripción (Sin Intermediarios)</div>
+                    <div class="dossier-checklist">
+                        <div>1️⃣ <strong>Verifica requisitos:</strong> Comprueba titulación y sistema (concurso / oposición) en el texto oficial del BOE.</div>
+                        <div>2️⃣ <strong>Plazo activo:</strong> ${escapeHtml(d.plazoInfo || '20 días hábiles desde publicación en BOE.')}</div>
+                        <div>3️⃣ <strong>Tramitación online:</strong> Ten lista tu Cl@ve PIN / Certificado Digital para presentar instancia (Modelo 790 / IPS).</div>
+                    </div>
+                </div>
+                <div class="dossier-tools-grid">
+                    ${d.urlHtmlBoe ? `<a href="${escapeHtml(d.urlHtmlBoe)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📖 Leer Texto Web en Móvil ↗</a>` : ''}
+                    ${d.urlSedeInscripcion ? `<a href="${escapeHtml(d.urlSedeInscripcion)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📝 Portal Inscripción Oficial (IPS) ↗</a>` : ''}
+                    ${d.urlCalendar ? `<a href="${escapeHtml(d.urlCalendar)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">⏰ Recordatorio de Plazo Calendar ↗</a>` : ''}
+                </div>
+            `;
+        } else if (tipo === 'licitacion') {
+            bodyHtml = `
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">🏛️ Órgano de Contratación y Objeto del Pliego</div>
+                    <div class="dossier-address">${escapeHtml(d.organismo || item.ubicacion)}</div>
+                    <p class="dossier-desc-text" style="margin-top:8px;">${escapeHtml(d.descripcionCompleta || item.titulo)}</p>
+                </div>
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">✅ Pasos para Licitar (Empresas y Autónomos)</div>
+                    <div class="dossier-checklist">
+                        <div>1️⃣ <strong>Descarga el Pliego (PCAP / PPT):</strong> Localiza el expediente <code>${escapeHtml(code)}</code> en la Plataforma de Contratación.</div>
+                        <div>2️⃣ <strong>Revisa solvencia y plazo:</strong> Verifica criterios de valoración (precio / memoria técnica) y fecha límite de oferta.</div>
+                        <div>3️⃣ <strong>Presentación electrónica:</strong> Envía oferta firmada con Certificado Digital de empresa o representante.</div>
+                    </div>
+                </div>
+                <div class="dossier-tools-grid">
+                    ${d.urlHtmlBoe ? `<a href="${escapeHtml(d.urlHtmlBoe)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📖 Leer Anuncio Web BOE ↗</a>` : ''}
+                    ${d.urlPlataformaContratacion ? `<a href="${escapeHtml(d.urlPlataformaContratacion)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">🏛️ Plataforma Contratación Estado ↗</a>` : ''}
+                    ${d.urlCalendar ? `<a href="${escapeHtml(d.urlCalendar)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">⏰ Alarma Plazo en Calendar ↗</a>` : ''}
+                </div>
+            `;
+        } else {
+            // ayuda / subvencion BDNS
+            const tieneSede = d.sedeElectronica && d.sedeElectronica.startsWith('http') && d.sedeElectronica !== enlaceOficial;
+            const tieneBases = d.urlBases && d.urlBases.startsWith('http');
+            bodyHtml = `
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">💶 Ficha Oficial de Subvención (BDNS)</div>
+                    <div class="dossier-address">${escapeHtml(d.organismo || item.ubicacion)}</div>
+                    <div class="dossier-kv-grid" style="margin-top:8px;">
+                        <div class="dossier-kv-chip"><span>Partida Total:</span> <strong style="color:#34d399;">${escapeHtml(d.presupuestoFormato || item.precioBoe)}</strong></div>
+                        <div class="dossier-kv-chip"><span>Modalidad:</span> <strong>${d.esFondoPerdido !== false ? 'Fondo Perdido (Sin devolución)' : 'Subvención Pública'}</strong></div>
+                        <div class="dossier-kv-chip"><span>Beneficiarios:</span> <strong>${escapeHtml(d.beneficiarios || 'Consultar bases')}</strong></div>
+                        <div class="dossier-kv-chip"><span>Plazo Solicitud:</span> <strong>${escapeHtml(d.fechaFin || 'Según convocatoria')}</strong></div>
+                    </div>
+                    <p class="dossier-desc-text" style="margin-top:10px;">${escapeHtml(d.descripcionCompleta || item.titulo)}</p>
+                </div>
+                <div class="dossier-tools-grid">
+                    ${tieneSede ? `<a href="${escapeHtml(d.sedeElectronica)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">🖥️ Sede Electrónica de Solicitud ↗</a>` : ''}
+                    ${tieneBases ? `<a href="${escapeHtml(d.urlBases)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📜 Ver Bases Reguladoras ↗</a>` : ''}
+                    ${d.urlCalendar ? `<a href="${escapeHtml(d.urlCalendar)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">⏰ Recordatorio de Plazo Calendar ↗</a>` : ''}
+                </div>
+            `;
+        }
+
+        const primaryLabel = tipo === 'ayuda'
+            ? `🏛️ Abrir Convocatoria Exacta en BDNS (${code})`
+            : (tipo === 'empleo' || tipo === 'licitacion')
+                ? `🏛️ Abrir PDF Oficial del BOE (${code})`
+                : `🏛️ Abrir Expediente Exacto en el BOE (${code})`;
+
+        return `
+            <div class="dossier-root">
+                ${headerBadges ? `<div class="dossier-badges-bar">${headerBadges}</div>` : ''}
+
+                <div class="dossier-code-bar">
+                    <div>
+                        <div class="dossier-code-lbl">Código Oficial de Expediente</div>
+                        <code class="dossier-code-main" id="freeItemCode">${escapeHtml(code)}</code>
+                    </div>
+                    <button type="button" class="dossier-copy-btn" id="btnCopyExp" data-copy="${escapeHtml(code)}">📋 Copiar</button>
+                </div>
+
+                ${bodyHtml}
+
+                <div class="dossier-cta-stack">
+                    <a id="freeItemDirectLink" href="${escapeHtml(enlaceOficial)}" target="_blank" rel="noopener noreferrer" class="dossier-btn-primary">
+                        <span>${escapeHtml(primaryLabel)}</span>
+                        <span>↗</span>
+                    </a>
+                    <button type="button" class="dossier-btn-pdf" data-action="download-pdf">
+                        📄 Descargar Dossier PDF Personalizado de ESTE Expediente
+                    </button>
+                    <a href="/assets/Guia_Subastas_Judiciales_RadarAlertas.pdf" download="Guia_Pujar_Clave_RadarAlertas.pdf" class="dossier-btn-guide">
+                        📘 Descargar Guía Paso a Paso Cl@ve + Devolución Fianza 5% (PDF)
+                    </a>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderPaywallPreviewHTML(item) {
+        const d = item.dossier || {};
+        const tipo = item.tipo || 'inmueble';
+        const scoreLine = d.scoreBadge ? `<div class="pw-score-pill">${escapeHtml(d.scoreBadge)}</div>` : '';
+
+        let rows = [];
+        if (tipo === 'inmueble') {
+            rows = [
+                { icon: '📍', label: 'Dirección exacta + Google Street View', masked: 'C/ ████████████, ' + (d.localidad || 'España') },
+                { icon: '📐', label: 'Referencia Catastral + Ficha Oficial', masked: '███████VK46████0001██' },
+                { icon: '🕵️', label: 'Auditoría de Ocupación y Visitas', masked: 'Libre / Ocupada · Art. 675 LEC' },
+                { icon: '🎯', label: 'Puja Máxima Rentable + Alquiler / ROI %', masked: 'Calculado con ITP ' + (d.ccaaLabel ? d.ccaaLabel.split('(')[1]?.replace(')', '') || 'CCAA' : 'CCAA') },
+                { icon: '📄', label: 'Dossier PDF de ESTE Expediente + Enlace BOE', masked: 'SUB-JA-████-██████ + Alarma Calendar' }
+            ];
+        } else if (tipo === 'vehiculo') {
+            rows = [
+                { icon: '🚗', label: 'Matrícula, Bastidor y Depósito Judicial', masked: '████-███ · ' + (d.provincia || 'España') },
+                { icon: '📊', label: 'Comparador Real Coches.net + Margen Reventa', masked: 'Testigos reales de mercado' },
+                { icon: '🎯', label: 'Puja Máxima Recomendada (con ITP + DGT)', masked: 'Tope rentable calculado' },
+                { icon: '📄', label: 'Dossier PDF de ESTE Vehículo + Enlace BOE', masked: 'SUB-██-████-██████ + Alarma Calendar' }
+            ];
+        } else if (tipo === 'empleo') {
+            rows = [
+                { icon: '🏛️', label: 'Código BOE + Texto Completo de la Resolución', masked: 'BOE-A-2026-█████' },
+                { icon: '📝', label: 'Enlace Directo al Portal de Inscripción (IPS)', masked: 'Acceso directo 1 clic + Guía Modelo 790' },
+                { icon: '⏰', label: 'Alarma de Plazo + Ficha PDF Personalizada', masked: 'Checklist requisitos y documentación' }
+            ];
+        } else if (tipo === 'licitacion') {
+            rows = [
+                { icon: '📑', label: 'Expediente BOE + Pliego Oficial Completo', masked: 'BOE-B-2026-█████' },
+                { icon: '🏛️', label: 'Acceso Plataforma de Contratación del Estado', masked: 'Enlace directo + Checklist licitación' },
+                { icon: '📄', label: 'Ficha PDF Personalizada + Alarma Calendar', masked: 'Descarga inmediata al confirmar' }
+            ];
+        } else {
+            rows = [
+                { icon: '💶', label: 'Código BDNS + Sede Electrónica de Solicitud', masked: 'BDNS-██████ · ' + (d.presupuestoFormato || 'Fondo Perdido') },
+                { icon: '📜', label: 'Bases Reguladoras + Beneficiarios + Plazo', masked: 'Auditado y listo para tramitar' },
+                { icon: '📄', label: 'Ficha PDF Personalizada + Alarma Calendar', masked: 'Descarga inmediata al confirmar' }
+            ];
+        }
+
+        return `
+            <div class="pw-dossier-box">
+                <div class="pw-dossier-hdr">
+                    <span>🔍 Qué desbloqueas en el Dossier de ESTE expediente:</span>
+                    ${scoreLine}
+                </div>
+                ${rows.map(function (r) {
+                    return `
+                        <div class="pw-row">
+                            <span class="pw-icon">${r.icon}</span>
+                            <div class="pw-text">
+                                <strong>${escapeHtml(r.label)}</strong>
+                                <span class="pw-masked">🔒 ${escapeHtml(r.masked)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        `;
+    }
+
+    function descargarDossierPDF(item) {
+        if (!item) return;
+        if (!global.jspdf || !global.jspdf.jsPDF) {
+            alert('Cargando el generador de PDF... inténtalo de nuevo en un segundo.');
+            return;
+        }
+        try {
+            const { jsPDF } = global.jspdf;
+            const doc = new jsPDF({ format: 'a4', unit: 'mm' });
+            const d = item.dossier || {};
+            const tipo = item.tipo || 'inmueble';
+            const code = item.expedienteReal || item.id || 'EXPEDIENTE';
+            const fechaHoy = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const enlaceOficial = item.enlaceBoeReal || d.urlBoe || d.urlPdfOficial || d.urlBdns || 'https://subastas.boe.es';
+
+            // 1. Cabecera Oficial Navy
+            doc.setFillColor(15, 23, 42);
+            doc.rect(0, 0, 210, 30, 'F');
+            doc.setFillColor(16, 185, 129);
+            doc.rect(0, 30, 210, 1.8, 'F');
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(15);
+            doc.text('RADARALERTAS - DOSSIER PERICIAL OFICIAL', 14, 13);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.setTextColor(148, 163, 184);
+            doc.text('AUDITORIA AUTOMATIZADA DE DATOS PUBLICOS (BOE / CATASTRO / DGT / BDNS)', 14, 21);
+
+            doc.setTextColor(56, 189, 248);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.text(cleanPdfText(code), 196, 13, { align: 'right' });
+            doc.setTextColor(203, 213, 225);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.text('Emitido: ' + fechaHoy, 196, 21, { align: 'right' });
+
+            let y = 41;
+
+            // 2. Título del Expediente
+            doc.setTextColor(15, 23, 42);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(13);
+            const titleLines = doc.splitTextToSize(cleanPdfText(item.titulo || 'Expediente Oficial'), 182);
+            doc.text(titleLines, 14, y);
+            y += titleLines.length * 6 + 2;
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            doc.setTextColor(71, 85, 105);
+            const subLine = cleanPdfText((item.tag || 'EXPEDIENTE OFICIAL') + ' | ' + (item.ubicacion || '') + (d.scoreBadge ? ' | ' + d.scoreBadge : ''));
+            doc.text(doc.splitTextToSize(subLine, 182), 14, y);
+            y += 9;
+
+            function drawSectionHeader(title) {
+                if (y > 250) { doc.addPage(); y = 20; }
+                doc.setFillColor(241, 245, 249);
+                doc.rect(14, y - 4.5, 182, 7.5, 'F');
+                doc.setTextColor(15, 23, 42);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.text(cleanPdfText(title), 17, y + 0.5);
+                y += 8;
+            }
+
+            function drawKVRows(pairs) {
+                pairs.forEach(function (pair) {
+                    if (y > 268) { doc.addPage(); y = 20; }
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(8.8);
+                    doc.setTextColor(71, 85, 105);
+                    doc.text(cleanPdfText(pair[0]) + ':', 16, y);
+
+                    doc.setFont('helvetica', pair[2] ? 'bold' : 'normal');
+                    if (pair[3]) {
+                        doc.setTextColor(pair[3][0], pair[3][1], pair[3][2]);
+                    } else {
+                        doc.setTextColor(15, 23, 42);
+                    }
+                    const valLines = doc.splitTextToSize(cleanPdfText(pair[1] || 'No consta'), 120);
+                    doc.text(valLines, 74, y);
+                    y += Math.max(6, valLines.length * 4.8 + 1.5);
+                });
+                y += 3;
+            }
+
+            if (tipo === 'inmueble') {
+                drawSectionHeader('1. IDENTIFICACION, CATASTRO Y AUDITORIA DE OCUPACION');
+                drawKVRows([
+                    ['Expediente Oficial BOE', code, true, [37, 99, 235]],
+                    ['Direccion Completa', d.direccion || item.ubicacion, true],
+                    ['Referencia Catastral', d.referenciaCatastral || 'No consta en edicto', true],
+                    ['Situacion Posesoria', d.situacionPosesoria || 'Consultar juzgado', true],
+                    ['Visitable', d.visitable || 'No consta'],
+                    ['Fecha de Conclusion', d.fechaFin || 'Consultar en sede BOE', true],
+                    ['Cantidad Reclamada', d.cantidadReclamada || 'Consultar en BOE'],
+                    ['Tramos entre Pujas', d.tramosPujas || 'Consultar en BOE']
+                ]);
+
+                drawSectionHeader('2. RADIOGRAFIA FINANCIERA Y PUJA MAXIMA RENTABLE');
+                drawKVRows([
+                    ['Valor Oficial / Tasacion', d.tasacionFmt || item.precioMercado, true],
+                    ['Precio de Salida BOE', (d.salidaFmt || item.precioBoe) + ' (' + (item.ahorro || '') + ')', true, [5, 150, 105]],
+                    ['Fianza 5% (Reembolsable)', d.depositoFmt || '5% del valor de subasta', true, [37, 99, 235]],
+                    ['Impuesto ITP Estimado', (d.itpEstimadoFmt || 'Segun CCAA') + ' - ' + (d.ccaaLabel || '')],
+                    ['Registro y Notaria', 'Registro est. 450 EUR | Notaria: 0 EUR (Decreto Judicial)'],
+                    ['PUJA MAXIMA RENTABLE', (d.pujaMaximaFmt || item.precioBoe) + ' (Tope recomendado con impuestos y margen)', true, [180, 83, 9]],
+                    ['Alquiler Est. / ROI Bruto', d.alquilerEstimadoMes > 0 ? (fmtNumES(d.alquilerEstimadoMes) + ' EUR/mes (' + (d.roiAlquiler || 0) + '% anual bruto)') : 'Segun mercado local', true, [5, 150, 105]]
+                ]);
+
+                if (d.descripcion) {
+                    drawSectionHeader('3. DESCRIPCION OFICIAL DEL EDICTO');
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(8.5);
+                    doc.setTextColor(51, 65, 85);
+                    const dLines = doc.splitTextToSize(cleanPdfText(d.descripcion), 178);
+                    doc.text(dLines, 16, y);
+                    y += dLines.length * 4.5 + 5;
+                }
+            } else if (tipo === 'vehiculo') {
+                drawSectionHeader('1. IDENTIFICACION OFICIAL DEL VEHICULO Y DEPOSITO');
+                drawKVRows([
+                    ['Expediente Oficial BOE', code, true, [37, 99, 235]],
+                    ['Marca y Modelo', ((d.marca || '') + ' ' + (d.modelo || '')).trim() || item.titulo, true],
+                    ['Matricula', d.matricula || 'No consta', true],
+                    ['Numero de Bastidor (VIN)', d.bastidor || 'No consta'],
+                    ['Fecha Matriculacion', d.fechaMatriculacion || 'No consta'],
+                    ['Provincia / Deposito', (d.provincia || '') + ' - ' + (d.depositoLugar || 'Deposito Judicial')],
+                    ['Visitable', d.visitable || 'Consultar'],
+                    ['Cargas y Precintos', d.cargas || 'Cancelacion por Mandamiento Judicial (DGT)'],
+                    ['Fecha de Conclusion', d.fechaFin || 'Consultar en BOE', true]
+                ]);
+
+                drawSectionHeader('2. ANALISIS ECONOMICO Y TECHO DE PUJA');
+                drawKVRows([
+                    ['Valor de Tasacion', d.tasacionFmt || item.precioMercado, true],
+                    ['Precio de Salida BOE', (d.salidaFmt || item.precioBoe) + ' (' + (item.ahorro || '') + ')', true, [5, 150, 105]],
+                    ['Fianza 5% (Reembolsable)', d.depositoFmt || '5% Legal', true, [37, 99, 235]],
+                    ['PUJA MAXIMA RECOMENDADA', (d.pujaMaximaFmt || item.precioBoe) + ' (Descuenta ITP 4%, DGT 56 EUR e ITV)', true, [180, 83, 9]],
+                    ['Margen Reventa Estimado', d.margenReventaFmt ? '+' + d.margenReventaFmt : 'Segun estado mecanico', true, [5, 150, 105]]
+                ]);
+
+                if (d.descripcion) {
+                    drawSectionHeader('3. DESCRIPCION OFICIAL DEL LOTE');
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(8.5);
+                    doc.setTextColor(51, 65, 85);
+                    const vLines = doc.splitTextToSize(cleanPdfText(d.descripcion), 178);
+                    doc.text(vLines, 16, y);
+                    y += vLines.length * 4.5 + 5;
+                }
+            } else {
+                drawSectionHeader('1. DATOS OFICIALES DE LA CONVOCATORIA / EXPEDIENTE');
+                const rowsGen = [
+                    ['Codigo Oficial', code, true, [37, 99, 235]],
+                    ['Organismo Publico', d.organismo || item.ubicacion, true],
+                    ['Fecha / Plazo', d.fechaFin || d.fechaPublicacion || 'Plazo abierto']
+                ];
+                if (tipo === 'ayuda') {
+                    rowsGen.push(['Presupuesto Total', d.presupuestoFormato || item.precioBoe, true, [5, 150, 105]]);
+                    rowsGen.push(['Beneficiarios', d.beneficiarios || 'Consultar bases oficiales']);
+                }
+                if (d.plazoInfo) {
+                    rowsGen.push(['Regla de Plazo', d.plazoInfo]);
+                }
+                drawKVRows(rowsGen);
+
+                drawSectionHeader('2. OBJETO Y DETALLE OFICIAL COMPLETO');
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.8);
+                doc.setTextColor(51, 65, 85);
+                const gLines = doc.splitTextToSize(cleanPdfText(d.descripcionCompleta || item.titulo), 178);
+                doc.text(gLines, 16, y);
+                y += gLines.length * 4.8 + 6;
+            }
+
+            // Bloque Jurídico / Hoja de Ruta
+            if (tipo === 'inmueble' || tipo === 'vehiculo') {
+                drawSectionHeader('ESCUDO JURIDICO Y PASOS PARA PUJAR CON CL@VE');
+                const pasos = [
+                    '1. Art. 674 LEC: El Decreto de Adjudicacion cancela cargas y embargos posteriores al gravamen ejecutado.',
+                    '2. Art. 652 LEC: La fianza del 5% se ingresa en la cuenta oficial AEAT/Juzgado y se devuelve integra si no ganas.',
+                    '3. Accede con Cl@ve PIN o Certificado Digital a subastas.boe.es buscando el codigo ' + code + '.',
+                    '4. Comprueba antes de pujar la certificacion de cargas y situacion posesoria en el edicto oficial.',
+                    '5. Fija tu puja maxima dentro del techo rentable indicado arriba y nunca superes tu margen de seguridad.'
+                ];
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.4);
+                doc.setTextColor(30, 41, 59);
+                pasos.forEach(function (p) {
+                    if (y > 268) { doc.addPage(); y = 20; }
+                    const pl = doc.splitTextToSize(cleanPdfText(p), 178);
+                    doc.text(pl, 16, y);
+                    y += pl.length * 4.3 + 1.5;
+                });
+                y += 3;
+            }
+
+            // Bloque Enlaces Oficiales Directos
+            drawSectionHeader('ENLACES DIRECTOS VERIFICADOS');
+            const enlaces = [['Sede Oficial del Expediente', enlaceOficial]];
+            if (d.urlMaps) enlaces.push(['Google Maps / Street View', d.urlMaps]);
+            if (d.urlCatastro) enlaces.push(['Sede Electronica del Catastro', d.urlCatastro]);
+            if (d.urlIdealista) enlaces.push(['Comparador Mercado Idealista', d.urlIdealista]);
+            if (d.urlCochesNet) enlaces.push(['Comparador Mercado Coches.net', d.urlCochesNet]);
+            if (d.urlHtmlBoe && d.urlHtmlBoe !== enlaceOficial) enlaces.push(['Texto Web Oficial BOE', d.urlHtmlBoe]);
+            if (d.urlSedeInscripcion) enlaces.push(['Portal Inscripcion IPS', d.urlSedeInscripcion]);
+            if (d.urlPlataformaContratacion) enlaces.push(['Plataforma Contratacion Estado', d.urlPlataformaContratacion]);
+            if (d.sedeElectronica && d.sedeElectronica !== enlaceOficial) enlaces.push(['Sede Electronica Solicitud', d.sedeElectronica]);
+
+            enlaces.forEach(function (lk) {
+                if (y > 272) { doc.addPage(); y = 20; }
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(8.2);
+                doc.setTextColor(15, 23, 42);
+                doc.text(cleanPdfText(lk[0]) + ':', 16, y);
+                doc.setFont('helvetica', 'normal');
+                doc.setTextColor(37, 99, 235);
+                const shortUrl = lk[1].length > 82 ? lk[1].slice(0, 79) + '...' : lk[1];
+                doc.textWithLink(shortUrl, 64, y, { url: lk[1] });
+                y += 5.5;
+            });
+
+            // Pie de página en todas las páginas
+            const totalPages = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= totalPages; i++) {
+                doc.setPage(i);
+                doc.setDrawColor(226, 232, 240);
+                doc.line(14, 282, 196, 282);
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(7.5);
+                doc.setTextColor(100, 116, 139);
+                doc.text('RadarAlertas.com | Dossier informativo generado sobre datos abiertos oficiales (BOE/Catastro/DGT/BDNS)', 14, 287);
+                doc.text('Pag. ' + i + '/' + totalPages, 196, 287, { align: 'right' });
+            }
+
+            const safeCode = String(code).replace(/[^A-Za-z0-9\-_]/g, '_');
+            doc.save('Dossier_RadarAlertas_' + safeCode + '.pdf');
+
+            try {
+                const trackUrl = 'https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=dossier_pdf_' + encodeURIComponent(tipo) + '&p=' + encodeURIComponent(global.location.pathname);
+                fetch(trackUrl, { method: 'GET', mode: 'cors', cache: 'no-cache', keepalive: true }).catch(function () {});
+            } catch (e) {}
+        } catch (err) {
+            console.error('Error generando Dossier PDF:', err);
+            alert('No se pudo generar el PDF en este momento. Inténtalo de nuevo.');
+        }
+    }
+
+    function bindDossierEvents(containerEl, item, callbacks) {
+        if (!containerEl || !item) return;
+        callbacks = callbacks || {};
+        containerEl.querySelectorAll('[data-copy]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                copiarTextoConFeedback(btn.getAttribute('data-copy'), btn);
+            });
+        });
+        const pdfBtn = containerEl.querySelector('[data-action="download-pdf"]');
+        if (pdfBtn) {
+            pdfBtn.addEventListener('click', function () {
+                descargarDossierPDF(item);
+            });
+        }
+        const calcBtn = containerEl.querySelector('[data-action="load-calc"]');
+        if (calcBtn && typeof callbacks.onLoadCalculator === 'function') {
+            calcBtn.addEventListener('click', function () {
+                callbacks.onLoadCalculator(item);
+            });
+        }
+    }
+
+    global.RadarDossier = {
+        escapeHtml: escapeHtml,
+        renderDossierHTML: renderDossierHTML,
+        renderPaywallPreviewHTML: renderPaywallPreviewHTML,
+        descargarDossierPDF: descargarDossierPDF,
+        bindDossierEvents: bindDossierEvents,
+        copiarTextoConFeedback: copiarTextoConFeedback
+    };
+})(window);

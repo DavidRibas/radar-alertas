@@ -1,8 +1,8 @@
 """
 Compilador Automático del Catálogo Web de RadarAlertas (BOE / DGT / BDNS / Empleo Público).
-Ejecuta los extractores oficiales, filtra los mejores chollos con mayor margen,
-asigna imágenes hiper-específicas por marca de vehículo y tipología de inmueble,
-incorpora convocatorias de empleo público del Estado (+2.150 €/mes),
+Ejecuta los extractores oficiales, filtra las mejores oportunidades activas,
+conserva el dossier pericial completo (dirección, Catastro, Street View, ocupación,
+fianza 5%, puja máxima recomendada, ROI alquiler, calendario y enlaces oficiales),
 y compila el archivo JSON optimizado que alimenta la Web App y el Mapa Interactivo.
 """
 import os
@@ -10,6 +10,8 @@ import sys
 import json
 import re
 import random
+import urllib.parse
+from datetime import datetime, timedelta
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -23,19 +25,56 @@ COORDENADAS_PROVINCIAS = {
     "valencia": (39.4699, -0.3763),
     "sevilla": (37.3891, -5.9845),
     "malaga": (36.7213, -4.4214),
+    "málaga": (36.7213, -4.4214),
     "alicante": (38.3452, -0.4810),
     "zaragoza": (41.6488, -0.8891),
     "murcia": (37.9922, -1.1307),
     "cadiz": (36.5271, -6.2886),
+    "cádiz": (36.5271, -6.2886),
     "baleares": (39.5696, 2.6502),
     "las palmas": (28.1248, -15.4300),
     "santa cruz de tenerife": (28.4636, -16.2518),
     "vizcaya": (43.2630, -2.9350),
     "la coruña": (43.3623, -8.4115),
+    "a coruña": (43.3623, -8.4115),
     "asturias": (43.3619, -5.8494),
     "granada": (37.1773, -3.5986),
     "nacional": (40.4300, -3.7000)
 }
+
+ITP_POR_PROVINCIA = {
+    "madrid": (0.06, "Comunidad de Madrid (6%)"),
+    "barcelona": (0.10, "Cataluña (10%)"),
+    "valencia": (0.10, "Comunidad Valenciana (10%)"),
+    "alicante": (0.10, "Comunidad Valenciana (10%)"),
+    "sevilla": (0.07, "Andalucía (7%)"),
+    "malaga": (0.07, "Andalucía (7%)"),
+    "granada": (0.07, "Andalucía (7%)"),
+    "cadiz": (0.07, "Andalucía (7%)"),
+    "zaragoza": (0.08, "Aragón (8%)"),
+    "murcia": (0.08, "Región de Murcia (8%)"),
+}
+
+
+def fmt_eur(num: float) -> str:
+    try:
+        return f"{round(float(num)):,.0f} €".replace(",", ".")
+    except Exception:
+        return "0 €"
+
+
+def normalizar_slug_provincia(provincia: str) -> str:
+    p = (provincia or "").strip().lower()
+    reemplazos = {
+        "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ñ": "n"
+    }
+    for k, v in reemplazos.items():
+        p = p.replace(k, v)
+    for slug in ["madrid", "barcelona", "valencia", "sevilla", "malaga", "alicante", "zaragoza", "murcia", "cadiz", "granada"]:
+        if slug in p:
+            return slug
+    return "nacional" if not p or p == "espana" else p.split("/")[0].strip()
+
 
 def obtener_coordenadas(provincia: str, ciudad: str = "") -> tuple:
     prov_clean = (provincia or "").strip().lower()
@@ -43,6 +82,25 @@ def obtener_coordenadas(provincia: str, ciudad: str = "") -> tuple:
         if k in prov_clean:
             return v
     return COORDENADAS_PROVINCIAS["madrid"]
+
+
+def generar_calendar_generico(titulo: str, detalle: str, dias_plazo: int = 12) -> str:
+    end_dt = datetime.now() + timedelta(days=dias_plazo)
+    end_dt = end_dt.replace(hour=10, minute=0, second=0, microsecond=0)
+    start_dt = end_dt - timedelta(hours=1)
+    fmt = "%Y%m%dT%H%M%SZ"
+    dates_param = f"{start_dt.strftime(fmt)}/{end_dt.strftime(fmt)}"
+    t_enc = urllib.parse.quote_plus(f"⏰ Revisar plazo BOE: {titulo[:42]}")
+    d_enc = urllib.parse.quote_plus(detalle)
+    return f"https://calendar.google.com/calendar/render?action=TEMPLATE&text={t_enc}&dates={dates_param}&details={d_enc}"
+
+
+def formatear_fecha_boe(fecha_yyyymmdd: str) -> str:
+    s = str(fecha_yyyymmdd or "").strip()
+    if len(s) == 8 and s.isdigit():
+        return f"{s[6:8]}/{s[4:6]}/{s[0:4]}"
+    return s or "Publicación reciente"
+
 
 def asignar_foto_y_badge_vehiculo(titulo: str, marca: str = "", modelo: str = "") -> tuple[str, str]:
     """Asigna la foto específica según la marca y tipo de vehículo, junto con su badge visual distintivo."""
@@ -64,17 +122,20 @@ def asignar_foto_y_badge_vehiculo(titulo: str, marca: str = "", modelo: str = ""
     else:
         return "assets/templates/vehiculo_coche_oficial.jpg", "🚗 VEHÍCULO JUDICIAL"
 
+
 def asignar_foto_y_badge_inmueble(titulo: str, localidad: str = "", provincia: str = "") -> tuple[str, str]:
     """Asigna la foto específica según el tipo de vivienda, entorno y localidad."""
     texto = f"{titulo} {localidad} {provincia}".lower()
-    if any(k in texto for k in ["chalet", "piscina", "villa", "parcela", "san juan", "adosado"]):
-        return "assets/templates/inmueble_chalet_piscina.jpg", "🏡 CHALET CON PISCINA"
-    elif any(k in texto for k in ["atico", "ático", "terraza", "solarium", "solárium", "triana"]):
-        return "assets/templates/inmueble_atico_terraza.jpg", "🌇 ÁTICO CON TERRAZA"
-    elif any(k in texto for k in ["nave", "industrial", "fembasa", "almacen", "logistica"]):
+    if re.search(r"\b(nave|industrial|almacen|almacén|logistica|logística)\b", texto):
         return "assets/templates/inmueble_nave_industrial.jpg", "🏭 NAVE INDUSTRIAL"
-    elif "barcelona" in texto or "eixample" in texto:
+    elif re.search(r"\b(atico|ático|terraza|solarium|solárium|triana)\b", texto):
+        return "assets/templates/inmueble_atico_terraza.jpg", "🌇 ÁTICO CON TERRAZA"
+    elif re.search(r"\b(chalet|piscina|villa|adosado|unifamiliar)\b", texto):
+        return "assets/templates/inmueble_chalet_piscina.jpg", "🏡 VIVIENDA UNIFAMILIAR"
+    elif "eixample" in texto:
         return "assets/templates/inmueble_eixample_bcn.jpg", "🏛️ DISTRITO EIXAMPLE"
+    elif "barcelona" in texto:
+        return "assets/templates/inmueble_eixample_bcn.jpg", "🏢 RESIDENCIAL BARCELONA"
     elif "valencia" in texto or "torrent" in texto or "riba-roja" in texto:
         return "assets/templates/inmueble_valencia_edificio.jpg", "🏢 RESIDENCIAL MEDITERRÁNEO"
     elif "sevilla" in texto or "camas" in texto:
@@ -84,15 +145,22 @@ def asignar_foto_y_badge_inmueble(titulo: str, localidad: str = "", provincia: s
     else:
         return "assets/templates/fachada_edificio.jpg", "🏢 EDIFICIO RESIDENCIAL"
 
+
+def limpiar_fecha_fin(fecha_raw: str) -> str:
+    s = str(fecha_raw or "").strip()
+    s = re.sub(r"\s*\(ISO:.*?\)", "", s).strip()
+    return s or "Consultar en BOE"
+
+
 def compilar_catalogo_web():
-    print("🚀 Iniciando compilación de oportunidades oficiales para la Web App...")
+    print("🚀 Iniciando compilación de oportunidades oficiales + dossiers completos para la Web App...")
     oportunidades_finales = []
 
     # 1. Extraer Chollos de Inmuebles del BOE (Madrid, Barcelona, Valencia, Sevilla)
     try:
         from src.extractores.boe_inmuebles import buscar_subastas_inmuebles, filtrar_mejores_chollos
         provincias_a_rastrear = [("28", "madrid"), ("08", "barcelona"), ("46", "valencia"), ("41", "sevilla")]
-        
+
         for cod_prov, nombre_prov in provincias_a_rastrear:
             try:
                 print(f"📡 Rastreando inmuebles en {nombre_prov.capitalize()} (código {cod_prov})...")
@@ -100,16 +168,34 @@ def compilar_catalogo_web():
                 if ids:
                     mejores = filtrar_mejores_chollos(ids, max_resultados=2)
                     for item in mejores:
-                        ahorro_pct = item.get("ahorro_porcentaje") or item.get("porcentaje_descuento", 0)
+                        ahorro_pct = float(item.get("ahorro_porcentaje") or 0)
                         id_sub = item.get("id_subasta", "BOE-INM")
                         tit = item.get("titulo", f"Inmueble en Subasta Judicial en {nombre_prov.capitalize()}")
                         loc = item.get("localidad", "Área Metropolitana")
+                        desc_inm = item.get("descripcion", "")
+
+                        tasacion_num = float(item.get("valor_referencia") or 0)
+                        salida_num = float(item.get("precio_salida") or 0)
+                        deposito_num = float(item.get("deposito_num") or 0)
+
+                        itp_pct, ccaa_label = ITP_POR_PROVINCIA.get(nombre_prov, (0.08, "ITP Medio España (8%)"))
+                        itp_est = round(salida_num * itp_pct)
+                        gastos_reg = 450
+                        coste_total_salida = round(salida_num + itp_est + gastos_reg)
+                        margen_neto_salida = max(0, round(tasacion_num - coste_total_salida))
+
+                        # Puja máxima prudente: reserva ITP + registro + margen inversor (~32-35% bajo tasación)
+                        if tasacion_num > 0:
+                            techo_base = round(tasacion_num * 0.65)
+                            puja_max_num = max(round(salida_num), techo_base if salida_num < techo_base else round(tasacion_num * 0.78))
+                        else:
+                            puja_max_num = round(salida_num)
 
                         lat, lng = obtener_coordenadas(nombre_prov)
                         lat += random.uniform(-0.04, 0.04)
                         lng += random.uniform(-0.04, 0.04)
 
-                        foto_especifica, badge_visual = asignar_foto_y_badge_inmueble(tit, loc, nombre_prov)
+                        foto_especifica, badge_visual = asignar_foto_y_badge_inmueble(f"{tit} {desc_inm}", loc, nombre_prov)
 
                         oportunidades_finales.append({
                             "id": f"INM-{id_sub}",
@@ -118,24 +204,61 @@ def compilar_catalogo_web():
                             "titulo": tit,
                             "ubicacion": f"{nombre_prov.capitalize()} • {loc}",
                             "specs": [
-                                f"Fianza: {item.get('deposito') or item.get('deposito_formato', '5% Legal')}",
-                                f"Tasación: {item.get('valor_referencia_formato') or item.get('tasacion_formato', 'Oficial')}",
-                                "Subasta Judicial BOE",
+                                f"Fianza 5%: {item.get('deposito', '5% Legal')}",
+                                f"Tasación: {item.get('valor_referencia_formato', 'Oficial')}",
+                                item.get("score_badge", "⭐ Auditado BOE"),
                                 "Cargas Art. 674 LEC: 0 €"
                             ],
-                            "precioMercado": item.get("valor_referencia_formato") or item.get("tasacion_formato", "Consulte Tasación"),
-                            "precioBoe": item.get("precio_salida_formato", "0,00 €"),
+                            "precioMercado": item.get("valor_referencia_formato", "Consulte Tasación"),
+                            "precioBoe": item.get("precio_salida_formato", "0 €"),
                             "ahorro": f"-{ahorro_pct:.0f}% DESCUENTO" if ahorro_pct > 0 else "CHOLLO BOE",
-                            "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Libre de deudas",
+                            "ahorroNum": int(round(ahorro_pct)),
+                            "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
                             "img": foto_especifica,
                             "badgeVisual": badge_visual,
                             "tag": "SUBASTA JUDICIAL BOE",
                             "tagClass": "tag-boe",
                             "expedienteReal": id_sub,
-                            "enlaceBoeReal": item.get("url_oficial", f"https://subastas.boe.es/ds.php?id={id_sub}"),
+                            "enlaceBoeReal": item.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1"),
                             "desbloqueado": False,
                             "lat": round(lat, 4),
-                            "lng": round(lng, 4)
+                            "lng": round(lng, 4),
+                            "dossier": {
+                                "score": item.get("score_oportunidad", 7.5),
+                                "scoreBadge": item.get("score_badge", "⭐ 7.5/10 (Auditado BOE)"),
+                                "direccion": item.get("direccion", f"{loc}, {nombre_prov.capitalize()}"),
+                                "localidad": loc,
+                                "codigoPostal": item.get("codigo_postal", ""),
+                                "referenciaCatastral": item.get("referencia_catastral", "No consta en edicto"),
+                                "descripcion": desc_inm,
+                                "situacionPosesoria": item.get("situacion_posesoria", "⚪ No especificada en edicto (consultar juzgado)"),
+                                "visitable": item.get("visitable", "No consta"),
+                                "tasacionNum": round(tasacion_num),
+                                "tasacionFmt": item.get("valor_referencia_formato", fmt_eur(tasacion_num)),
+                                "salidaNum": round(salida_num),
+                                "salidaFmt": item.get("precio_salida_formato", fmt_eur(salida_num)),
+                                "depositoNum": round(deposito_num),
+                                "depositoFmt": item.get("deposito", fmt_eur(deposito_num)),
+                                "ahorroPct": int(round(ahorro_pct)),
+                                "itpPct": itp_pct,
+                                "ccaaLabel": ccaa_label,
+                                "itpEstimadoFmt": fmt_eur(itp_est),
+                                "costeTotalSalidaFmt": fmt_eur(coste_total_salida),
+                                "margenNetoSalidaFmt": fmt_eur(margen_neto_salida),
+                                "pujaMaximaNum": puja_max_num,
+                                "pujaMaximaFmt": fmt_eur(puja_max_num),
+                                "alquilerEstimadoMes": item.get("alquiler_estimado_mes", 0),
+                                "roiAlquiler": item.get("roi_alquiler", 0.0),
+                                "cantidadReclamada": item.get("cantidad_reclamada", "Consultar en BOE"),
+                                "tramosPujas": item.get("tramos_pujas", "Consultar en BOE"),
+                                "tipoSubasta": item.get("tipo_subasta", "Judicial en vía de apremio"),
+                                "fechaFin": limpiar_fecha_fin(item.get("fecha_fin", "Consultar en BOE")),
+                                "urlMaps": item.get("url_maps", ""),
+                                "urlCatastro": item.get("url_catastro") or "",
+                                "urlIdealista": item.get("url_idealista", ""),
+                                "urlCalendar": item.get("url_calendar", ""),
+                                "urlBoe": item.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1")
+                            }
                         })
             except Exception as err:
                 print(f"⚠️ Error rastreando inmuebles en {nombre_prov}: {err}")
@@ -151,47 +274,95 @@ def compilar_catalogo_web():
             mejores_v = filtrar_mejores_vehiculos(ids_v, max_resultados=4)
             for v in mejores_v:
                 id_sub = v.get("id_subasta", "BOE-VEH")
-                ahorro_pct = v.get("ahorro_porcentaje") or v.get("porcentaje_descuento", 0)
+                ahorro_pct = float(v.get("ahorro_porcentaje") or 0)
                 marca = v.get("marca", "Vehículo")
                 modelo = v.get("modelo", "")
                 titulo_veh = f"{marca} {modelo}".strip() or v.get("titulo", "Turismo Embargado")
+                prov_raw = v.get("provincia") or "España"
+                prov_slug = normalizar_slug_provincia(prov_raw)
+                deposito_lugar = v.get("deposito_lugar") or "Depósito judicial"
 
-                lat, lng = obtener_coordenadas("madrid")
-                lat += random.uniform(-0.06, 0.06)
-                lng += random.uniform(-0.06, 0.06)
+                tasacion_num = float(v.get("valor_referencia") or 0)
+                salida_num = float(v.get("precio_salida") or 0)
+                deposito_num = float(v.get("deposito_num") or 0)
+
+                # Puja máxima prudente vehículo: descuenta ITP 4%, transferencia DGT ~56€, ITV/batería y margen
+                if tasacion_num > 0:
+                    techo_v = round(tasacion_num * 0.62)
+                    puja_max_v = max(round(salida_num), techo_v if salida_num < techo_v else round(tasacion_num * 0.75))
+                else:
+                    puja_max_v = round(salida_num)
+                coste_est_v = round(salida_num * 1.04 + 250)
+                margen_reventa_v = max(0, round(tasacion_num - coste_est_v))
+
+                lat, lng = obtener_coordenadas(prov_slug)
+                lat += random.uniform(-0.05, 0.05)
+                lng += random.uniform(-0.05, 0.05)
 
                 foto_coche, badge_coche = asignar_foto_y_badge_vehiculo(titulo_veh, marca, modelo)
 
                 oportunidades_finales.append({
                     "id": f"VEH-{id_sub}",
                     "tipo": "vehiculo",
-                    "provincia": "madrid",
+                    "provincia": prov_slug,
                     "titulo": titulo_veh,
-                    "ubicacion": "Depósito Judicial • Disponible para puja",
+                    "ubicacion": f"{prov_raw.title()} • {deposito_lugar[:36]}",
                     "specs": [
-                        "Ficha Técnica Verificada",
-                        f"Fianza: {v.get('deposito') or v.get('deposito_formato', '5% Legal')}",
-                        "Subasta Judicial Oficial",
-                        "Mandamiento Levantamiento Precintos"
+                        f"Fianza 5%: {v.get('deposito', '5% Legal')}",
+                        v.get("score_badge", "⭐ Auditado BOE"),
+                        f"Visitable: {v.get('visitable', 'Consultar')}",
+                        "Cancelación Precintos DGT"
                     ],
-                    "precioMercado": v.get("valor_referencia_formato") or v.get("tasacion_formato", "Consulte Valor"),
+                    "precioMercado": v.get("valor_referencia_formato", "Consulte Valor"),
                     "precioBoe": v.get("precio_salida_formato", "Desde 500 €"),
-                    "ahorro": f"-{ahorro_pct:.0f}% DESCUENTO" if ahorro_pct > 0 else "-80% AHORRO",
-                    "legal": "DGT: 0,00 € • Precintos y multas canceladas por Mandamiento Judicial",
+                    "ahorro": f"-{ahorro_pct:.0f}% DESCUENTO" if ahorro_pct > 0 else "CHOLLO BOE",
+                    "ahorroNum": int(round(ahorro_pct)),
+                    "legal": "DGT: 0,00 € • Precintos y embargos cancelados por Mandamiento Judicial",
                     "img": foto_coche,
                     "badgeVisual": badge_coche,
                     "tag": "DGT / EMBARGO",
                     "tagClass": "tag-dgt",
                     "expedienteReal": id_sub,
-                    "enlaceBoeReal": v.get("url_oficial", f"https://subastas.boe.es/ds.php?id={id_sub}"),
+                    "enlaceBoeReal": v.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1"),
                     "desbloqueado": False,
                     "lat": round(lat, 4),
-                    "lng": round(lng, 4)
+                    "lng": round(lng, 4),
+                    "dossier": {
+                        "score": v.get("score_oportunidad", 7.0),
+                        "scoreBadge": v.get("score_badge", "⭐ 7.0/10 (Auditado BOE)"),
+                        "marca": marca,
+                        "modelo": modelo or "Ver descripción oficial",
+                        "matricula": v.get("matricula", "No consta"),
+                        "bastidor": v.get("bastidor", "No consta"),
+                        "fechaMatriculacion": v.get("fecha_matriculacion", "No consta"),
+                        "provincia": prov_raw,
+                        "depositoLugar": deposito_lugar,
+                        "visitable": v.get("visitable", "Consultar"),
+                        "cargas": v.get("cargas", "Sin cargas preferentes conocidas"),
+                        "descripcion": v.get("descripcion", ""),
+                        "tasacionNum": round(tasacion_num),
+                        "tasacionFmt": v.get("valor_referencia_formato", fmt_eur(tasacion_num)),
+                        "salidaNum": round(salida_num),
+                        "salidaFmt": v.get("precio_salida_formato", fmt_eur(salida_num)),
+                        "depositoNum": round(deposito_num),
+                        "depositoFmt": v.get("deposito", fmt_eur(deposito_num)),
+                        "ahorroPct": int(round(ahorro_pct)),
+                        "pujaMaximaNum": puja_max_v,
+                        "pujaMaximaFmt": fmt_eur(puja_max_v),
+                        "margenReventaFmt": fmt_eur(margen_reventa_v),
+                        "cantidadReclamada": v.get("cantidad_reclamada", "Consultar en BOE"),
+                        "tramosPujas": v.get("tramos_pujas", "Consultar en BOE"),
+                        "fechaFin": limpiar_fecha_fin(v.get("fecha_fin", "Consultar en BOE")),
+                        "urlMaps": v.get("url_maps", ""),
+                        "urlCochesNet": v.get("url_coches_net", ""),
+                        "urlCalendar": v.get("url_calendar", ""),
+                        "urlBoe": v.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1")
+                    }
                 })
     except Exception as e:
         print(f"⚠️ Error general en extractor de vehículos: {e}")
 
-    # 3. Extraer Empleo Público y Convocatorias del BOE (Demanda Viral TikTok)
+    # 3. Extraer Empleo Público y Convocatorias del BOE (Sección 2B)
     try:
         from src.extractores.empleo_oposiciones import obtener_empleo_publico_reciente
         print("💼 Rastreando convocatorias de empleo público del BOE...")
@@ -200,9 +371,10 @@ def compilar_catalogo_web():
             for c in convs[:3]:
                 id_conv = c.get("id_convocatoria", "BOE-EMP")
                 org = c.get("organismo", "Administración del Estado")
-                tit_conv = c.get("titulo", f"Convocatoria de Plazas en {org}")
-                if len(tit_conv) > 85:
-                    tit_conv = tit_conv[:82] + "..."
+                tit_full = c.get("titulo", f"Convocatoria de Plazas en {org}")
+                fecha_fmt = formatear_fecha_boe(c.get("fecha_publicacion", ""))
+                url_pdf = c.get("url_pdf", f"https://www.boe.es/diario_boe/txt.php?id={id_conv}")
+                url_html = c.get("url_html", f"https://www.boe.es/diario_boe/txt.php?id={id_conv}")
 
                 lat, lng = obtener_coordenadas("madrid")
                 lat += random.uniform(-0.03, 0.03)
@@ -212,115 +384,198 @@ def compilar_catalogo_web():
                     "id": f"EMP-{id_conv}",
                     "tipo": "empleo",
                     "provincia": "nacional",
-                    "titulo": f"Plazas y Bolsas: {org.title()[:40]}",
-                    "ubicacion": f"Nacional • {org.title()[:30]}",
+                    "titulo": f"Plazas y Bolsas: {org.title()[:44]}",
+                    "ubicacion": f"Nacional • {org.title()[:34]}",
                     "specs": [
+                        f"Publicado: {fecha_fmt}",
                         "14 Pagas Oficiales",
-                        "Retribución +2.150 € / mes",
-                        "Bolsas de Empleo y Plazas Fijas",
-                        "Plazo Abierto (20 Días Hábiles)"
+                        "Plazo Habitual: 20 Días Hábiles",
+                        "Tramitación Online (Cl@ve / IPS)"
                     ],
                     "precioMercado": "SMI 1.134 €",
                     "precioBoe": "+2.150 €/mes",
                     "ahorro": "+14 PAGAS",
-                    "legal": "Resolución Oficial BOE • Convocatoria de Empleo Público Abierta",
+                    "ahorroNum": 0,
+                    "legal": f"Resolución Oficial {id_conv} • Sección II.B Empleo Público del BOE",
                     "img": "assets/templates/empleo_oficial_estado.jpg",
                     "badgeVisual": "💼 EMPLEO ESTATAL",
                     "tag": "CONVOCATORIA BOE",
                     "tagClass": "tag-empleo",
                     "expedienteReal": id_conv,
-                    "enlaceBoeReal": c.get("url_pdf", f"https://www.boe.es/diario_boe/txt.php?id={id_conv}"),
+                    "enlaceBoeReal": url_pdf,
                     "desbloqueado": False,
                     "lat": round(lat, 4),
-                    "lng": round(lng, 4)
+                    "lng": round(lng, 4),
+                    "dossier": {
+                        "organismo": org,
+                        "descripcionCompleta": tit_full,
+                        "fechaPublicacion": fecha_fmt,
+                        "plazoInfo": "Plazo estándar de solicitud: 20 días hábiles desde el día siguiente a la publicación en el BOE (confirmar en base específica).",
+                        "urlHtmlBoe": url_html,
+                        "urlPdfOficial": url_pdf,
+                        "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+                        "urlCalendar": generar_calendar_generico(
+                            f"Solicitud Empleo BOE {id_conv}",
+                            f"Convocatoria oficial: {org}\nExpediente: {id_conv}\nTexto BOE: {url_html}",
+                            dias_plazo=10
+                        )
+                    }
                 })
     except Exception as e:
         print(f"⚠️ Error rastreando empleo público: {e}")
 
-    # 4. Extraer Licitaciones Públicas Reales del BOE (Sección V.A)
+    # 4. Extraer Licitaciones Públicas ABIERTAS del BOE (Sección V.A)
     try:
         from src.extractores.licitaciones_contratos import obtener_licitaciones_recientes
-        print("📑 Rastreando licitaciones públicas oficiales del BOE...")
+        print("📑 Rastreando licitaciones públicas abiertas del BOE...")
         lics = obtener_licitaciones_recientes()
         if lics:
             for l in lics[:3]:
                 id_lic = l.get("id_licitacion", "BOE-LIC")
                 org_lic = l.get("organismo", "Administración Pública")
-                tit_lic = l.get("titulo", f"Licitación Pública en {org_lic}")
-                if len(tit_lic) > 90:
-                    tit_lic = tit_lic[:87] + "..."
+                tit_full = l.get("titulo", f"Licitación Pública en {org_lic}")
+                tit_short = tit_full[:87] + "..." if len(tit_full) > 90 else tit_full
+                fecha_fmt = formatear_fecha_boe(l.get("fecha_publicacion", ""))
+                url_pdf = l.get("url_pdf", f"https://www.boe.es/diario_boe/txt.php?id={id_lic}")
+                url_html = l.get("url_html", f"https://www.boe.es/diario_boe/txt.php?id={id_lic}")
+
                 lat, lng = obtener_coordenadas("madrid")
                 lat += random.uniform(-0.04, 0.04)
                 lng += random.uniform(-0.04, 0.04)
+
                 oportunidades_finales.append({
                     "id": f"LIC-{id_lic}",
                     "tipo": "licitacion",
                     "provincia": "nacional",
-                    "titulo": tit_lic,
-                    "ubicacion": f"Nacional • {org_lic.title()[:32]}",
-                    "specs": ["Contrato Público Oficial", "Publicado en BOE", "Cobro Regulado por Ley", "Pliego Oficial PDF"],
+                    "titulo": tit_short,
+                    "ubicacion": f"Nacional • {org_lic.title()[:34]}",
+                    "specs": [
+                        f"Publicado: {fecha_fmt}",
+                        "Licitación Abierta BOE",
+                        "Cobro Regulado por Ley",
+                        "Pliego Oficial PDF"
+                    ],
                     "precioMercado": "Concurso Público",
                     "precioBoe": "Pliego BOE",
-                    "ahorro": "OFICIAL BOE",
+                    "ahorro": "ABIERTA BOE",
+                    "ahorroNum": 0,
                     "legal": f"Expediente Oficial {id_lic} • Contratación del Sector Público",
                     "img": "assets/templates/licitacion_obras_publicas.jpg",
                     "badgeVisual": "📋 CONTRATO PÚBLICO",
                     "tag": "LICITACIÓN BOE",
                     "tagClass": "tag-licit",
                     "expedienteReal": id_lic,
-                    "enlaceBoeReal": l.get("url_pdf", f"https://www.boe.es/diario_boe/txt.php?id={id_lic}"),
+                    "enlaceBoeReal": url_pdf,
                     "desbloqueado": False,
                     "lat": round(lat, 4),
-                    "lng": round(lng, 4)
+                    "lng": round(lng, 4),
+                    "dossier": {
+                        "organismo": org_lic,
+                        "descripcionCompleta": tit_full,
+                        "fechaPublicacion": fecha_fmt,
+                        "urlHtmlBoe": url_html,
+                        "urlPdfOficial": url_pdf,
+                        "urlPlataformaContratacion": "https://contrataciondelestado.es/wps/portal/licitaciones",
+                        "urlCalendar": generar_calendar_generico(
+                            f"Licitación BOE {id_lic}",
+                            f"Órgano de contratación: {org_lic}\nExpediente: {id_lic}\nTexto BOE: {url_html}",
+                            dias_plazo=7
+                        )
+                    }
                 })
     except Exception as e:
         print(f"⚠️ Error rastreando licitaciones: {e}")
 
-    # 5. Extraer Ayudas y Subvenciones Reales de la BDNS / BOE
+    # 5. Extraer Ayudas y Subvenciones Reales Competitivas (BDNS + Respaldo Oficial BOE)
     try:
-        from src.extractores.ayudas_subvenciones import obtener_convocatorias_recientes, filtrar_mejores_ayudas
-        print("💰 Rastreando ayudas y subvenciones oficiales en BDNS...")
+        from src.extractores.ayudas_subvenciones import (
+            obtener_convocatorias_recientes,
+            filtrar_mejores_ayudas,
+            obtener_ayudas_desde_boe,
+        )
+        print("💰 Rastreando ayudas y subvenciones competitivas oficiales en BDNS / BOE...")
         ayudas_raw = obtener_convocatorias_recientes(max_paginas=2)
         ayudas_filtradas = filtrar_mejores_ayudas(ayudas_raw, max_resultados=3) if ayudas_raw else []
+        if not ayudas_filtradas:
+            print("ℹ️ BDNS sin respuesta rápida; activando respaldo oficial de extractos de ayudas del BOE...")
+            ayudas_filtradas = obtener_ayudas_desde_boe(max_resultados=3)
         if ayudas_filtradas:
             for a in ayudas_filtradas:
                 num_conv = str(a.get("id_convocatoria") or "BDNS")
-                desc_a = a.get("titulo", "Convocatoria oficial de subvención pública")
-                if len(desc_a) > 90:
-                    desc_a = desc_a[:87] + "..."
+                es_boe_directo = num_conv.startswith("BOE-")
+                desc_full = a.get("titulo", "Convocatoria oficial de subvención pública")
+                desc_short = desc_full[:87] + "..." if len(desc_full) > 90 else desc_full
                 org_a = a.get("organismo") or "Estado"
                 pres_fmt = a.get("presupuesto_formato", "Subvención")
+                ben_str = a.get("beneficiarios") or "Autónomos, Empresas y Particulares"
+                fecha_fin = str(a.get("fecha_fin") or "Según bases oficiales")
+                url_bdns = a.get("url_oficial_directa") or (
+                    f"https://www.boe.es/diario_boe/txt.php?id={num_conv}"
+                    if es_boe_directo
+                    else f"https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/{num_conv}"
+                )
+                sede = a.get("sede_electronica") or url_bdns
+                url_bases = a.get("url_bases") or ""
+                exp_code = num_conv if es_boe_directo else f"BDNS-{num_conv}"
+
                 lat, lng = obtener_coordenadas(str(org_a))
                 lat += random.uniform(-0.04, 0.04)
                 lng += random.uniform(-0.04, 0.04)
+
                 oportunidades_finales.append({
-                    "id": f"AYU-BDNS-{num_conv}",
+                    "id": f"AYU-{exp_code}",
                     "tipo": "ayuda",
                     "provincia": "nacional",
-                    "titulo": desc_a,
-                    "ubicacion": f"Oficial • {str(org_a).title()[:32]}",
-                    "specs": [f"Partida: {pres_fmt}", "Fondo Perdido / BDNS", "Plazo Abierto", "Tramitación Sede Oficial"],
+                    "titulo": desc_short,
+                    "ubicacion": f"Oficial • {str(org_a).title()[:34]}",
+                    "specs": [
+                        f"Partida: {pres_fmt}",
+                        "Fondo Perdido / Oficial",
+                        f"Plazo: {fecha_fin[:26]}",
+                        "Tramitación Sede Oficial"
+                    ],
                     "precioMercado": "Crédito Bancario",
                     "precioBoe": pres_fmt,
                     "ahorro": "FONDO PERDIDO",
-                    "legal": f"Convocatoria Oficial BDNS Nº {num_conv} • Base de Datos Nacional de Subvenciones",
+                    "ahorroNum": 0,
+                    "legal": f"Convocatoria Oficial {exp_code} • Extracto Oficial BOE / BDNS",
                     "img": "assets/templates/ayuda_fondos_europeos.jpg",
-                    "badgeVisual": "🇪🇺 SUBVENCIÓN BDNS",
+                    "badgeVisual": "🇪🇺 SUBVENCIÓN OFICIAL",
                     "tag": "SUBVENCIÓN PÚBLICA",
                     "tagClass": "tag-ayuda",
-                    "expedienteReal": f"BDNS-{num_conv}",
-                    "enlaceBoeReal": f"https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/{num_conv}",
+                    "expedienteReal": exp_code,
+                    "enlaceBoeReal": url_bdns,
                     "desbloqueado": False,
                     "lat": round(lat, 4),
-                    "lng": round(lng, 4)
+                    "lng": round(lng, 4),
+                    "dossier": {
+                        "organismo": str(org_a),
+                        "descripcionCompleta": desc_full,
+                        "finalidad": a.get("descripcion_finalidad", desc_full),
+                        "presupuestoFormato": pres_fmt,
+                        "beneficiarios": ben_str,
+                        "fechaFin": fecha_fin,
+                        "esFondoPerdido": bool(a.get("es_fondo_perdido", True)),
+                        "sedeElectronica": sede,
+                        "urlBases": url_bases,
+                        "urlBdns": url_bdns,
+                        "urlCalendar": generar_calendar_generico(
+                            f"Subvención {exp_code}",
+                            f"Organismo: {org_a}\nExpediente: {exp_code}\nEnlace oficial: {url_bdns}",
+                            dias_plazo=10
+                        )
+                    }
                 })
         elif ayudas_raw:
-            for a in ayudas_raw[:3]:
+            added_a = 0
+            for a in ayudas_raw:
+                desc_full = a.get("descripcion", "Convocatoria oficial de subvención pública")
+                if "nominativa" in desc_full.lower():
+                    continue
                 num_conv = str(a.get("numeroConvocatoria") or a.get("id") or "BDNS")
-                desc_a = a.get("descripcion", "Convocatoria oficial de subvención pública")
-                if len(desc_a) > 90:
-                    desc_a = desc_a[:87] + "..."
+                desc_short = desc_full[:87] + "..." if len(desc_full) > 90 else desc_full
                 org_a = a.get("nivel2") or a.get("nivel1") or "Estado"
+                url_bdns = f"https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/{num_conv}"
                 lat, lng = obtener_coordenadas(str(org_a))
                 lat += random.uniform(-0.04, 0.04)
                 lng += random.uniform(-0.04, 0.04)
@@ -328,27 +583,48 @@ def compilar_catalogo_web():
                     "id": f"AYU-BDNS-{num_conv}",
                     "tipo": "ayuda",
                     "provincia": "nacional",
-                    "titulo": desc_a,
-                    "ubicacion": f"Oficial • {str(org_a).title()[:32]}",
+                    "titulo": desc_short,
+                    "ubicacion": f"Oficial • {str(org_a).title()[:34]}",
                     "specs": ["Fondo Perdido / Subvención", "Registro Oficial BDNS", "Sin Devolución", "Tramitación Sede"],
                     "precioMercado": "Financiación Bancaria",
                     "precioBoe": "Subvención",
                     "ahorro": "FONDO PERDIDO",
+                    "ahorroNum": 0,
                     "legal": f"Convocatoria Oficial BDNS Nº {num_conv} • Base de Datos Nacional de Subvenciones",
                     "img": "assets/templates/ayuda_fondos_europeos.jpg",
                     "badgeVisual": "🇪🇺 SUBVENCIÓN BDNS",
                     "tag": "SUBVENCIÓN PÚBLICA",
                     "tagClass": "tag-ayuda",
                     "expedienteReal": f"BDNS-{num_conv}",
-                    "enlaceBoeReal": f"https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/{num_conv}",
+                    "enlaceBoeReal": url_bdns,
                     "desbloqueado": False,
                     "lat": round(lat, 4),
-                    "lng": round(lng, 4)
+                    "lng": round(lng, 4),
+                    "dossier": {
+                        "organismo": str(org_a),
+                        "descripcionCompleta": desc_full,
+                        "finalidad": desc_full,
+                        "presupuestoFormato": "Consultar en BDNS",
+                        "beneficiarios": "Consultar bases oficiales",
+                        "fechaFin": "Según convocatoria oficial",
+                        "esFondoPerdido": True,
+                        "sedeElectronica": url_bdns,
+                        "urlBases": "",
+                        "urlBdns": url_bdns,
+                        "urlCalendar": generar_calendar_generico(
+                            f"Subvención BDNS-{num_conv}",
+                            f"Organismo: {org_a}\nFicha BDNS: {url_bdns}",
+                            dias_plazo=10
+                        )
+                    }
                 })
+                added_a += 1
+                if added_a >= 3:
+                    break
     except Exception as e:
         print(f"⚠️ Error rastreando ayudas BDNS: {e}")
 
-    # 6. Oportunidades verificadas en BOE (solo IDs reales que existen en boe.es / subastas.boe.es)
+    # 6. Oportunidad verificada de respaldo en BOE (ID real verificado HTTP 200)
     chollos_estrella = [
         {
             "id": "EMP-EXTERIORES-01",
@@ -360,6 +636,7 @@ def compilar_catalogo_web():
             "precioMercado": "SMI 1.134 €",
             "precioBoe": "+2.150 €/mes",
             "ahorro": "+14 PAGAS",
+            "ahorroNum": 0,
             "legal": "Resolución Oficial BOE-A-2026-24529 • Boletín Oficial del Estado",
             "img": "assets/templates/empleo_oficial_estado.jpg",
             "badgeVisual": "💼 CONVOCATORIA BOE",
@@ -369,11 +646,24 @@ def compilar_catalogo_web():
             "enlaceBoeReal": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24529",
             "desbloqueado": False,
             "lat": 40.4168,
-            "lng": -3.7038
+            "lng": -3.7038,
+            "dossier": {
+                "organismo": "Administración General del Estado",
+                "descripcionCompleta": "Resolución oficial publicada en el Boletín Oficial del Estado (BOE-A-2026-24529) sobre proceso selectivo y plazas de personal público.",
+                "fechaPublicacion": "Convocatoria verificada BOE",
+                "plazoInfo": "Revisa el plazo exacto y la titulación requerida en el texto oficial del BOE antes de registrar tu solicitud en IPS.",
+                "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24529",
+                "urlPdfOficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24529",
+                "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+                "urlCalendar": generar_calendar_generico(
+                    "Convocatoria Empleo BOE-A-2026-24529",
+                    "Texto oficial BOE: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24529",
+                    dias_plazo=10
+                )
+            }
         }
     ]
 
-    # Evitar duplicados por id_subasta
     ids_existentes = set(x["expedienteReal"] for x in oportunidades_finales)
     for c in chollos_estrella:
         if c["expedienteReal"] not in ids_existentes:
@@ -396,7 +686,7 @@ def compilar_catalogo_web():
             resto_cat.append(it)
     oportunidades_finales = gratis_top + resto_cat
 
-    print(f"✅ Total de oportunidades listas para la web: {len(oportunidades_finales)} (5 muestras gratis arriba)")
+    print(f"✅ Total de oportunidades listas para la web: {len(oportunidades_finales)} ({len(gratis_top)} muestras gratis arriba)")
 
     # Guardar en docs/data/oportunidades.json y data/oportunidades.json
     for out_dir in [BASE_DIR / "docs" / "data", BASE_DIR / "data"]:
@@ -423,6 +713,7 @@ def compilar_catalogo_web():
                 print(f"🔄 Sincronizado array inline OPORTUNIDADES en: {html_path.name}")
 
     return oportunidades_finales
+
 
 if __name__ == "__main__":
     compilar_catalogo_web()

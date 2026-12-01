@@ -48,23 +48,28 @@ def obtener_licitaciones_recientes(fecha: str = None) -> List[Dict]:
                     for it in items:
                         titulo = it.get("titulo", "")
                         id_boe = it.get("identificador", "")
-                        url_pdf = it.get("url_pdf", {}).get("texto", f"https://www.boe.es/diario_boe/xml.php?id={id_boe}")
+                        url_pdf = it.get("url_pdf", {}).get("texto", f"https://www.boe.es/diario_boe/txt.php?id={id_boe}")
+                        url_html = f"https://www.boe.es/diario_boe/txt.php?id={id_boe}"
                         
-                        # Extraer tipo de contrato y palabras clave
+                        # Solo licitaciones ABIERTAS (excluir formalizaciones ya adjudicadas)
                         t_lower = titulo.lower()
+                        es_abierta = ("licitación" in t_lower or "licitacion" in t_lower) and not any(
+                            b in t_lower for b in ["formalización", "formalizacion", "adjudicación", "adjudicacion", "desierto"]
+                        )
                         es_interesante = any(k in t_lower for k in [
                             "servicio", "obra", "suministro", "limpieza", "reforma", 
                             "mantenimiento", "pintura", "tecnolog", "informática", 
-                            "seguridad", "transporte", "vehículo", "consultoría"
+                            "seguridad", "transporte", "vehículo", "consultoría", "licitaci"
                         ])
 
-                        if es_interesante:
+                        if es_abierta and es_interesante:
                             licitaciones.append({
                                 "id_licitacion": id_boe,
                                 "organismo": organismo,
                                 "titulo": titulo,
                                 "fecha_publicacion": f,
-                                "url_pdf": url_pdf
+                                "url_pdf": url_pdf,
+                                "url_html": url_html
                             })
 
                 if licitaciones:

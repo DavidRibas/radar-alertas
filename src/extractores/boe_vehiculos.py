@@ -66,6 +66,10 @@ def extraer_marca_modelo(descripcion: str, marca_dada: str = "", modelo_dado: st
     """Extrae o limpia la marca y el modelo a partir de los datos o de la descripción."""
     marca = marca_dada.strip().upper() if marca_dada else ""
     modelo = modelo_dado.strip().upper() if modelo_dado else ""
+    if modelo in ("ND", "N/D", "NO CONSTA", "DESCONOCIDO", "-", "S/N"):
+        modelo = ""
+    if marca in ("ND", "N/D", "NO CONSTA", "DESCONOCIDO", "-", "S/N"):
+        marca = ""
 
     if not marca:
         for m in MARCAS_POPULARES:
@@ -198,6 +202,10 @@ def obtener_detalle_vehiculo(id_subasta: str) -> Optional[Dict]:
     if valor_referencia > 0 and precio_salida > 0 and valor_referencia > precio_salida:
         ahorro_pct = int(((valor_referencia - precio_salida) / valor_referencia) * 100)
 
+    # Evitar duplicar marca al inicio del modelo (ej. MERLO MERLO P27)
+    if marca and modelo.startswith(marca + " "):
+        modelo = modelo[len(marca):].strip()
+
     # Título comercial de impacto
     titulo_comercial = f"{marca} {modelo}".strip()
     if not titulo_comercial or titulo_comercial == "VEHÍCULO":
@@ -209,7 +217,7 @@ def obtener_detalle_vehiculo(id_subasta: str) -> Optional[Dict]:
     url_maps = f"https://www.google.com/maps/search/?api=1&query={query_maps}"
 
     # URL Comparador de Precios en Coches.net
-    query_coche = urllib.parse.quote_plus(f"coches net segunda mano {marca} {modelo}".strip())
+    query_coche = urllib.parse.quote_plus(f"site:coches.net {marca} {modelo}".strip())
     url_coches_net = f"https://www.google.com/search?q={query_coche}"
 
     # URL 1-Clic Google Calendar con Alarma
@@ -272,6 +280,9 @@ def obtener_detalle_vehiculo(id_subasta: str) -> Optional[Dict]:
         "precio_salida_formato": f"{precio_salida:,.0f} €".replace(",", "."),
         "ahorro_porcentaje": ahorro_pct,
         "deposito": f"{deposito:,.0f} €".replace(",", "."),
+        "deposito_num": deposito,
+        "cantidad_reclamada": datos_gen.get("cantidad reclamada", "Consultar en BOE"),
+        "tramos_pujas": datos_gen.get("tramos entre pujas", "Consultar en BOE"),
         "fecha_fin": datos_gen.get("fecha de conclusión", "Consultar en portal"),
         "url_oficial": url_gen
     }
@@ -295,8 +306,15 @@ def filtrar_mejores_vehiculos(ids_subastas: List[str], max_resultados: int = 5) 
         if len(vehiculos) >= max_resultados:
             break
 
-    # Ordenar por ahorro y valor
-    vehiculos.sort(key=lambda x: (x["ahorro_porcentaje"], x["valor_referencia"]), reverse=True)
+    # Ordenar priorizando turismos de marcas populares, luego ahorro y valor
+    def _veh_priority(x):
+        m = (x.get("marca") or "").upper()
+        desc = (x.get("descripcion") or "").upper()
+        es_especial = "VEHICULO ESPECIAL" in desc or "CARRETILLA" in desc or "TRACTOR" in desc or "REMOLQUE" in desc
+        es_marca_top = any(b in m for b in ["AUDI", "MERCEDES", "BMW", "VOLKSWAGEN", "SEAT", "TOYOTA", "FORD", "PEUGEOT", "RENAULT", "FERRARI", "PORSCHE", "TESLA", "VOLVO"])
+        return (0 if es_especial else 1, 1 if es_marca_top else 0, x["ahorro_porcentaje"], x["valor_referencia"])
+
+    vehiculos.sort(key=_veh_priority, reverse=True)
     return vehiculos
 
 if __name__ == "__main__":
