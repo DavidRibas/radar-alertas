@@ -8,7 +8,7 @@
     <script defer src="/_vercel/insights/script.js"></script>
     <!-- jsPDF para generar el Dossier PDF personalizado del expediente comprado -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="/assets/dossier-engine.js"></script>
+    <script src="/assets/dossier-engine.js?v=2.2"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@700;900&display=swap" rel="stylesheet">
@@ -162,6 +162,15 @@
         .dossier-btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px 18px; background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #ffffff; font-size: 14.5px; font-weight: 800; text-decoration: none; border-radius: 12px; box-shadow: 0 6px 20px rgba(16, 185, 129, 0.38); }
         .dossier-btn-pdf { width: 100%; padding: 13px 16px; border-radius: 11px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); border: none; color: #ffffff; font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 5px 16px rgba(37, 99, 235, 0.35); }
         .dossier-btn-guide { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); color: #e2e8f0; text-decoration: none; font-size: 12.5px; font-weight: 700; }
+        .fee-checker-intro { font-size: 11.5px; color: #94a3b8; margin-bottom: 8px; line-height: 1.4; }
+        .fee-options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 9px; }
+        .fee-opt-btn { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 9px; color: #e2e8f0; font-size: 11.5px; font-weight: 700; padding: 8px 9px; cursor: pointer; text-align: left; transition: all 0.2s; line-height: 1.3; }
+        .fee-opt-btn:hover { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.12); }
+        .fee-opt-btn.active { border-color: #10b981; background: rgba(16, 185, 129, 0.18); color: #ffffff; }
+        .fee-result-box { border-radius: 9px; padding: 10px 11px; font-size: 12px; line-height: 1.48; }
+        .fee-res-std { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.32); color: #cbd5e1; }
+        .fee-res-free { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.48); color: #d1fae5; }
+        .fee-res-half { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fef3c7; }
 
         .kit-box {
             background: rgba(255, 255, 255, 0.03);
@@ -221,7 +230,7 @@
 
         @media (max-width: 520px) {
             .success-card { padding: 24px 16px; }
-            .dossier-kv-grid, .dossier-metrics-grid, .dossier-tools-grid { grid-template-columns: 1fr; }
+            .dossier-kv-grid, .dossier-metrics-grid, .dossier-tools-grid, .fee-options-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -340,7 +349,8 @@
                 // Renderizar cabecera + dossier pericial completo del expediente comprado
                 document.getElementById('expedienteHeaderCard').style.display = 'flex';
                 document.getElementById('expTitulo').textContent = exp.titulo;
-                document.getElementById('expMeta').textContent = `${exp.ubicacion || ''} • Salida: ${exp.precioBoe || ''}`;
+                const lblMeta = exp.tipo === 'empleo' ? 'Salario' : (exp.tipo === 'ayuda' ? 'Partida' : 'Salida');
+                document.getElementById('expMeta').textContent = `${exp.ubicacion || ''} • ${lblMeta}: ${exp.precioBoe || ''}`;
                 if (exp.img) {
                     const imgPath = exp.img.startsWith('/') || exp.img.startsWith('http') ? exp.img : '/' + exp.img;
                     document.getElementById('expThumb').style.backgroundImage = `url('${imgPath}')`;

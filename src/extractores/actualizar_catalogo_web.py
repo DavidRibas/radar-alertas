@@ -370,19 +370,69 @@ def compilar_catalogo_web():
     except Exception as e:
         print(f"⚠️ Error general en extractor de vehículos: {e}")
 
-    # 3. Extraer Empleo Público y Convocatorias del BOE (Sección 2B)
+    # 3. Extraer Empleo Público y Convocatorias de ACCESO LIBRE del BOE (Sección 2B)
+    empleo_real_count = 0
     try:
         from src.extractores.empleo_oposiciones import obtener_empleo_publico_reciente
-        print("💼 Rastreando convocatorias de empleo público del BOE...")
-        convs = obtener_empleo_publico_reciente()
+        print("💼 Rastreando convocatorias ABIERTAS de Acceso Libre del BOE (con análisis XML)...")
+        convs = obtener_empleo_publico_reciente(max_enriquecer=4)
+
+        def _fmt_org_es(texto: str) -> str:
+            preps = {"de", "del", "la", "las", "los", "y", "e", "en", "para", "por", "a", "el"}
+            palabras = texto.strip().lower().split()
+            out = []
+            for idx, w in enumerate(palabras):
+                out.append(w if (idx > 0 and w in preps) else w.capitalize())
+            return " ".join(out) or "Administración del Estado"
+
         if convs:
-            for c in convs[:3]:
+            for c in convs[:4]:
                 id_conv = c.get("id_convocatoria", "BOE-EMP")
-                org = c.get("organismo", "Administración del Estado")
-                tit_full = c.get("titulo", f"Convocatoria de Plazas en {org}")
+                org_raw = c.get("organismo", "Administración del Estado")
+                org_fmt = _fmt_org_es(org_raw)
+                tit_full = c.get("titulo", f"Convocatoria de Plazas en {org_fmt}")
                 fecha_fmt = formatear_fecha_boe(c.get("fecha_publicacion", ""))
                 url_pdf = c.get("url_pdf", f"https://www.boe.es/diario_boe/txt.php?id={id_conv}")
                 url_html = c.get("url_html", f"https://www.boe.es/diario_boe/txt.php?id={id_conv}")
+
+                num_plazas = int(c.get("num_plazas") or 0)
+                plazas_res = c.get("plazas_resumen") or "Plazas Fijas Acceso Libre"
+                perfiles_res = c.get("perfiles_resumen") or ""
+                grupo_of = c.get("grupo_oficial") or "Grupo C1 / C2"
+                grupo_corto = grupo_of.split("(")[0].strip()
+                tit_req = c.get("titulacion_requerida") or "Consultar bases oficiales"
+                sal_card = c.get("salario_card") or "+1.850 €/mes"
+                sal_det = c.get("salario_detalle") or "1.850 – 2.200 €/mes (14 pagas)"
+                sistema = c.get("sistema_selectivo") or "Oposición / Concurso-Oposición"
+                tasa_num = float(c.get("tasa_general_num") or 0.0)
+                tasa_gen = c.get("tasa_general_fmt") or "Consultar bases"
+                tasa_red = c.get("tasa_reducida_fmt") or "50% reducción"
+                plazo_dias = int(c.get("plazo_dias_habiles") or 20)
+                fecha_lim = c.get("fecha_limite_exacta") or "20 días hábiles"
+                fecha_lim_iso = c.get("fecha_limite_iso") or ""
+                exencion = c.get("exencion_tasa") or "0,00 € (EXENTO) para demandantes de empleo > 1 mes, discapacidad ≥ 33% o familia numerosa especial."
+                url_cal = c.get("url_calendar") or generar_calendar_generico(
+                    f"Solicitud Empleo BOE {id_conv}",
+                    f"Convocatoria oficial: {org_fmt}\nExpediente: {id_conv}\nTexto BOE: {url_html}",
+                    dias_plazo=10
+                )
+
+                if num_plazas > 0:
+                    titulo_card = f"{num_plazas} Plazas Fijas Acceso Libre · {grupo_corto}"
+                    ahorro_tag = f"{num_plazas} PLAZAS"
+                else:
+                    titulo_card = f"Acceso Libre · {grupo_corto} ({org_fmt[:32]})"
+                    ahorro_tag = "+14 PAGAS"
+
+                tit_chip = tit_req.split(",")[0].split("(")[0].strip().rstrip("/ ").strip()[:24].rstrip("/ ").strip()
+                if "certificado escolaridad" in tit_req.lower():
+                    tit_chip = "Sin carrera / ESO"
+                elif "eso" in tit_req.lower() and "fp" in tit_req.lower():
+                    tit_chip = "ESO / FP Medio"
+                elif "grado universitario" in tit_req.lower():
+                    tit_chip = "Grado Univ."
+                sis_chip = sistema.split("(")[0].strip()
+                tasa_chip = f"Tasa {tasa_gen} (0 € paro)" if tasa_num > 0 else "Exento en paro > 1 mes"
 
                 lat, lng = obtener_coordenadas("madrid")
                 lat += random.uniform(-0.03, 0.03)
@@ -392,22 +442,22 @@ def compilar_catalogo_web():
                     "id": f"EMP-{id_conv}",
                     "tipo": "empleo",
                     "provincia": "nacional",
-                    "titulo": f"Plazas y Bolsas: {org.title()[:44]}",
-                    "ubicacion": f"Nacional • {org.title()[:34]}",
+                    "titulo": titulo_card,
+                    "ubicacion": f"Nacional • {org_fmt[:36]}",
                     "specs": [
-                        f"Publicado: {fecha_fmt}",
-                        "14 Pagas Oficiales",
-                        "Plazo Habitual: 20 Días Hábiles",
-                        "Tramitación Online (Cl@ve / IPS)"
+                        f"{grupo_corto} · {tit_chip}",
+                        f"Límite exacto: {fecha_lim}",
+                        tasa_chip,
+                        sis_chip
                     ],
-                    "precioMercado": "SMI 1.134 €",
-                    "precioBoe": "+2.150 €/mes",
-                    "ahorro": "+14 PAGAS",
+                    "precioMercado": "SMI 1.184 €",
+                    "precioBoe": sal_card,
+                    "ahorro": ahorro_tag,
                     "ahorroNum": 0,
-                    "legal": f"Resolución Oficial {id_conv} • Sección II.B Empleo Público del BOE",
+                    "legal": f"Resolución Oficial {id_conv} • Acceso Libre BOE • Cierre {fecha_lim}",
                     "img": "assets/templates/empleo_oficial_estado.jpg",
-                    "badgeVisual": "💼 EMPLEO ESTATAL",
-                    "tag": "CONVOCATORIA BOE",
+                    "badgeVisual": "💼 ACCESO LIBRE BOE",
+                    "tag": "ACCESO LIBRE BOE",
                     "tagClass": "tag-empleo",
                     "expedienteReal": id_conv,
                     "enlaceBoeReal": url_pdf,
@@ -415,20 +465,31 @@ def compilar_catalogo_web():
                     "lat": round(lat, 4),
                     "lng": round(lng, 4),
                     "dossier": {
-                        "organismo": org,
+                        "organismo": org_fmt,
                         "descripcionCompleta": tit_full,
                         "fechaPublicacion": fecha_fmt,
-                        "plazoInfo": "Plazo estándar de solicitud: 20 días hábiles desde el día siguiente a la publicación en el BOE (confirmar en base específica).",
+                        "numPlazas": num_plazas,
+                        "plazasResumen": plazas_res,
+                        "perfilesResumen": perfiles_res,
+                        "grupoOficial": grupo_of,
+                        "titulacionRequerida": tit_req,
+                        "salarioDetalle": sal_det,
+                        "sistemaSelectivo": sistema,
+                        "tasaGeneralNum": tasa_num,
+                        "tasaGeneralFmt": tasa_gen,
+                        "tasaReducidaFmt": tasa_red,
+                        "plazoDiasHabiles": plazo_dias,
+                        "fechaLimiteExacta": fecha_lim,
+                        "fechaLimiteIso": fecha_lim_iso,
+                        "exencionTasa": exencion,
+                        "plazoInfo": f"Fecha límite exacta calculada: {fecha_lim} ({plazo_dias} días hábiles desde {fecha_fmt}, excluyendo fines de semana y festivos nacionales).",
                         "urlHtmlBoe": url_html,
                         "urlPdfOficial": url_pdf,
                         "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
-                        "urlCalendar": generar_calendar_generico(
-                            f"Solicitud Empleo BOE {id_conv}",
-                            f"Convocatoria oficial: {org}\nExpediente: {id_conv}\nTexto BOE: {url_html}",
-                            dias_plazo=10
-                        )
+                        "urlCalendar": url_cal
                     }
                 })
+                empleo_real_count += 1
     except Exception as e:
         print(f"⚠️ Error rastreando empleo público: {e}")
 
@@ -672,10 +733,11 @@ def compilar_catalogo_web():
         }
     ]
 
-    ids_existentes = set(x["expedienteReal"] for x in oportunidades_finales)
-    for c in chollos_estrella:
-        if c["expedienteReal"] not in ids_existentes:
-            oportunidades_finales.append(c)
+    if empleo_real_count < 2:
+        ids_existentes = set(x["expedienteReal"] for x in oportunidades_finales)
+        for c in chollos_estrella:
+            if c["expedienteReal"] not in ids_existentes:
+                oportunidades_finales.append(c)
 
     # Ordenar colocando las 5 muestras GRATIS (1 de cada vertical) arriba del todo
     tipos_vistos = set()

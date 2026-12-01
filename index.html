@@ -34,7 +34,7 @@
 
     <!-- jsPDF Library Oficial para Dictamen Pericial Vectorial -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="assets/dossier-engine.js"></script>
+    <script src="assets/dossier-engine.js?v=2.2"></script>
 
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -3430,6 +3430,17 @@
 .dossier-btn-pdf { width: 100%; padding: 12px 14px; border-radius: 11px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); border: none; color: #ffffff; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 5px 16px rgba(37, 99, 235, 0.35); }
 .dossier-btn-guide { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); color: #e2e8f0; text-decoration: none; font-size: 12px; font-weight: 700; }
 
+/* Comprobador Interactivo Tasa Modelo 790 (Empleo Público) */
+.fee-checker-intro { font-size: 11.5px; color: #94a3b8; margin-bottom: 8px; line-height: 1.4; }
+.fee-options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 9px; }
+.fee-opt-btn { background: rgba(6, 9, 19, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 9px; color: #e2e8f0; font-size: 11.5px; font-weight: 700; padding: 8px 9px; cursor: pointer; text-align: left; transition: all 0.2s; line-height: 1.3; }
+.fee-opt-btn:hover { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.12); }
+.fee-opt-btn.active { border-color: #10b981; background: rgba(16, 185, 129, 0.18); color: #ffffff; box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35); }
+.fee-result-box { border-radius: 9px; padding: 10px 11px; font-size: 12px; line-height: 1.48; }
+.fee-res-std { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.32); color: #cbd5e1; }
+.fee-res-free { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.48); color: #d1fae5; }
+.fee-res-half { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fef3c7; }
+
 /* Paywall Preview (Bloqueado 1,00 €) */
 .pw-dossier-box { background: rgba(6, 9, 19, 0.55); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 12px; padding: 13px; margin: 12px 0 14px; text-align: left; display: flex; flex-direction: column; gap: 9px; }
 .pw-dossier-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; font-weight: 800; color: #38bdf8; }
@@ -3454,9 +3465,15 @@ body.theme-light .pw-dossier-box { background: #f8fafc; border-color: #cbd5e1; }
 body.theme-light .pw-row { background: #ffffff; border-color: #e2e8f0; }
 body.theme-light .pw-text strong { color: #0f172a; }
 body.theme-light .sit-neutral { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+body.theme-light .fee-checker-intro { color: #475569; }
+body.theme-light .fee-opt-btn { background: #ffffff; border-color: #cbd5e1; color: #1e293b; }
+body.theme-light .fee-opt-btn.active { background: #ecfdf5; border-color: #059669; color: #065f46; }
+body.theme-light .fee-res-std { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+body.theme-light .fee-res-free { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+body.theme-light .fee-res-half { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
 
 @media (max-width: 520px) {
-    .dossier-kv-grid, .dossier-metrics-grid, .dossier-tools-grid { grid-template-columns: 1fr; }
+    .dossier-kv-grid, .dossier-metrics-grid, .dossier-tools-grid, .fee-options-grid { grid-template-columns: 1fr; }
 }
 
 /* === BLINDAJE RESPONSIVE MÓVIL (0 OVERFLOW EN 360px-430px iPHONE/ANDROID) === */
@@ -4298,8 +4315,8 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-263766",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-263766&ver=1",
                 "desbloqueado": true,
-                "lat": 40.4493,
-                "lng": -3.6718,
+                "lat": 40.382,
+                "lng": -3.7262,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
@@ -4362,8 +4379,8 @@ html, body {
                 "expedienteReal": "SUB-AT-2026-26R2886002056",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R2886002056&ver=1",
                 "desbloqueado": true,
-                "lat": 40.4048,
-                "lng": -3.7273,
+                "lat": 40.4495,
+                "lng": -3.6773,
                 "dossier": {
                         "score": 8.5,
                         "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
@@ -4398,40 +4415,54 @@ html, body {
                 "esGratis": true
         },
         {
-                "id": "EMP-BOE-A-2026-25202",
+                "id": "EMP-BOE-A-2026-25209",
                 "tipo": "empleo",
                 "provincia": "nacional",
-                "titulo": "Plazas y Bolsas: Ministerio De Asuntos Exteriores, Unión Euro",
-                "ubicacion": "Nacional • Ministerio De Asuntos Exteriores, ",
+                "titulo": "204 Plazas Fijas Acceso Libre · Grupo C2",
+                "ubicacion": "Nacional • Ministerio de Defensa",
                 "specs": [
-                        "Publicado: 01/12/2026",
-                        "14 Pagas Oficiales",
-                        "Plazo Habitual: 20 Días Hábiles",
-                        "Tramitación Online (Cl@ve / IPS)"
+                        "Grupo C2 · ESO / FP Medio",
+                        "Límite exacto: 31/12/2026",
+                        "Tasa 11,66 € (0 € paro)",
+                        "Concurso-Oposición"
                 ],
-                "precioMercado": "SMI 1.134 €",
-                "precioBoe": "+2.150 €/mes",
-                "ahorro": "+14 PAGAS",
+                "precioMercado": "SMI 1.184 €",
+                "precioBoe": "+1.550 €/mes",
+                "ahorro": "204 PLAZAS",
                 "ahorroNum": 0,
-                "legal": "Resolución Oficial BOE-A-2026-25202 • Sección II.B Empleo Público del BOE",
+                "legal": "Resolución Oficial BOE-A-2026-25209 • Acceso Libre BOE • Cierre 31/12/2026",
                 "img": "assets/templates/empleo_oficial_estado.jpg",
-                "badgeVisual": "💼 EMPLEO ESTATAL",
-                "tag": "CONVOCATORIA BOE",
+                "badgeVisual": "💼 ACCESO LIBRE BOE",
+                "tag": "ACCESO LIBRE BOE",
                 "tagClass": "tag-empleo",
-                "expedienteReal": "BOE-A-2026-25202",
-                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25202.pdf",
+                "expedienteReal": "BOE-A-2026-25209",
+                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25209.pdf",
                 "desbloqueado": true,
-                "lat": 40.4329,
-                "lng": -3.707,
+                "lat": 40.3902,
+                "lng": -3.6783,
                 "dossier": {
-                        "organismo": "MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN",
-                        "descripcionCompleta": "Resolución de 23 de noviembre de 2026, de la Subsecretaría, por la que se convoca la provisión de puesto de trabajo por el sistema de libre designación.",
+                        "organismo": "Ministerio de Defensa",
+                        "descripcionCompleta": "Resolución 430/38471/2026, de 19 de noviembre, de la Subsecretaría, por la que se convoca el proceso selectivo para ingreso, por el sistema general de acceso libre, a la condición de personal estatutario fijo en plazas de las categorías de Calefactor/a, de Carpintero/a, de Electricista, de Fontanero/a, de Grupo Auxiliar de la Función Administrativa, de Pintor/a, de Técnico/a Auxiliar de Sistemas y Tecnologías de la Información, de Técnico/a en Alojamiento, de Telefonista, de Celador/a, de Lavandero/a, de Limpiador/a, de Peón/a, de Pinche y de Planchador/a en la Red Sanitaria Militar.",
                         "fechaPublicacion": "01/12/2026",
-                        "plazoInfo": "Plazo estándar de solicitud: 20 días hábiles desde el día siguiente a la publicación en el BOE (confirmar en base específica).",
-                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25202",
-                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25202.pdf",
+                        "numPlazas": 204,
+                        "plazasResumen": "204 plazas fijas de Acceso Libre",
+                        "perfilesResumen": "2 de Calefactor/a, 1 de Carpintero/a, 2 de Electricista, 2 de Fontanero/a, 19 de Grupo Auxiliar de la Función Administrativa (+ otros perfiles en resolución)",
+                        "grupoOficial": "Grupo C2",
+                        "titulacionRequerida": "ESO, Graduado Escolar o FP Grado Medio",
+                        "salarioDetalle": "1.550 – 1.850 €/mes brutos orientativos (14 pagas)",
+                        "sistemaSelectivo": "Concurso-Oposición (Examen + Méritos)",
+                        "tasaGeneralNum": 11.66,
+                        "tasaGeneralFmt": "11,66 €",
+                        "tasaReducidaFmt": "5,83 €",
+                        "plazoDiasHabiles": 20,
+                        "fechaLimiteExacta": "31/12/2026",
+                        "fechaLimiteIso": "2026-12-31",
+                        "exencionTasa": "0,00 € (EXENTO) para demandantes de empleo > 1 mes, discapacidad ≥ 33% o familia numerosa especial.",
+                        "plazoInfo": "Fecha límite exacta calculada: 31/12/2026 (20 días hábiles desde 01/12/2026, excluyendo fines de semana y festivos nacionales).",
+                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25209",
+                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25209.pdf",
                         "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
-                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Solicitud+Empleo+BOE+BOE-A-2026-25202&dates=20261211T090000Z/20261211T100000Z&details=Convocatoria+oficial%3A+MINISTERIO+DE+ASUNTOS+EXTERIORES%2C+UNI%C3%93N+EUROPEA+Y+COOPERACI%C3%93N%0AExpediente%3A+BOE-A-2026-25202%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-25202"
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+204+plazas+fijas+de+Acceso+Libre+%28MI&dates=20261229T090000Z/20261229T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28MINISTERIO+DE+DEFENSA%29.%0AExpediente%3A+BOE-A-2026-25209%0AFecha+l%C3%ADmite+estimada%3A+2026-12-31%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-25209"
                 },
                 "esGratis": true
         },
@@ -4459,8 +4490,8 @@ html, body {
                 "expedienteReal": "BOE-B-2026-39686",
                 "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39686.pdf",
                 "desbloqueado": true,
-                "lat": 40.403,
-                "lng": -3.7248,
+                "lat": 40.3807,
+                "lng": -3.6988,
                 "dossier": {
                         "organismo": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
                         "descripcionCompleta": "Anuncio de licitación de: Consejo de Administración del Patrimonio Nacional. Objeto: Suministro de alimentación para especies animales presentes en los espacios naturales de Patrimonio Nacional. Expediente: 202620PA0447.",
@@ -4496,8 +4527,8 @@ html, body {
                 "expedienteReal": "BOE-B-2026-39753",
                 "enlaceBoeReal": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39753",
                 "desbloqueado": true,
-                "lat": 40.3954,
-                "lng": -3.7316,
+                "lat": 40.3881,
+                "lng": -3.6682,
                 "dossier": {
                         "organismo": "MINISTERIO DEL INTERIOR",
                         "descripcionCompleta": "Extracto de la Orden de 4 de septiembre de 2026 por la que se convocan subvenciones destinadas a entidades locales adscritas a los Planes de Emergencia Nuclear.",
@@ -4537,8 +4568,8 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-268642",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268642&ver=1",
                 "desbloqueado": false,
-                "lat": 40.4073,
-                "lng": -3.6659,
+                "lat": 40.4472,
+                "lng": -3.6798,
                 "dossier": {
                         "score": 8.5,
                         "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
@@ -4601,8 +4632,8 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-248142",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-248142&ver=1",
                 "desbloqueado": false,
-                "lat": 41.4147,
-                "lng": 2.1639,
+                "lat": 41.3685,
+                "lng": 2.1732,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
@@ -4665,8 +4696,8 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-268230",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268230&ver=1",
                 "desbloqueado": false,
-                "lat": 41.4278,
-                "lng": 2.1546,
+                "lat": 41.3514,
+                "lng": 2.1742,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
@@ -4729,8 +4760,8 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-268227",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268227&ver=1",
                 "desbloqueado": false,
-                "lat": 39.5092,
-                "lng": -0.3933,
+                "lat": 39.4583,
+                "lng": -0.3409,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
@@ -4793,8 +4824,8 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-268569",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268569&ver=1",
                 "desbloqueado": false,
-                "lat": 39.446,
-                "lng": -0.3561,
+                "lat": 39.473,
+                "lng": -0.3974,
                 "dossier": {
                         "score": 8.5,
                         "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
@@ -4857,8 +4888,8 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-267385",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267385&ver=1",
                 "desbloqueado": false,
-                "lat": 37.3995,
-                "lng": -5.9614,
+                "lat": 37.3637,
+                "lng": -6.0035,
                 "dossier": {
                         "score": 9.5,
                         "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
@@ -4921,8 +4952,8 @@ html, body {
                 "expedienteReal": "SUB-AT-2026-26R0886001288",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0886001288&ver=1",
                 "desbloqueado": false,
-                "lat": 37.3765,
-                "lng": -5.9745,
+                "lat": 37.351,
+                "lng": -5.9702,
                 "dossier": {
                         "score": 8.0,
                         "scoreBadge": "⭐ 8.0/10 (Oportunidad Plata 🥈)",
@@ -4985,8 +5016,8 @@ html, body {
                 "expedienteReal": "SUB-JA-2025-251851",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2025-251851&ver=1",
                 "desbloqueado": false,
-                "lat": 36.7161,
-                "lng": -4.4259,
+                "lat": 36.6821,
+                "lng": -4.4527,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
@@ -5049,8 +5080,8 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-266014",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-266014&ver=1",
                 "desbloqueado": false,
-                "lat": 38.3221,
-                "lng": -0.4653,
+                "lat": 38.3636,
+                "lng": -0.4499,
                 "dossier": {
                         "score": 8.5,
                         "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
@@ -5113,8 +5144,8 @@ html, body {
                 "expedienteReal": "SUB-AT-2026-26R5086001042",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R5086001042&ver=1",
                 "desbloqueado": false,
-                "lat": 41.6253,
-                "lng": -0.9117,
+                "lat": 41.6801,
+                "lng": -0.8972,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
@@ -5177,8 +5208,8 @@ html, body {
                 "expedienteReal": "SUB-AT-2026-26R0686002008",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0686002008&ver=1",
                 "desbloqueado": false,
-                "lat": 40.3964,
-                "lng": -3.6525,
+                "lat": 40.413,
+                "lng": -3.7372,
                 "dossier": {
                         "score": 9.5,
                         "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
@@ -5236,8 +5267,8 @@ html, body {
                 "expedienteReal": "SUB-AT-2026-26R2886002055",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R2886002055&ver=1",
                 "desbloqueado": false,
-                "lat": 40.3926,
-                "lng": -3.7232,
+                "lat": 40.4234,
+                "lng": -3.7374,
                 "dossier": {
                         "score": 8.5,
                         "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
@@ -5295,8 +5326,8 @@ html, body {
                 "expedienteReal": "SUB-AT-2026-26R0686002009",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0686002009&ver=1",
                 "desbloqueado": false,
-                "lat": 40.4079,
-                "lng": -3.7409,
+                "lat": 40.4434,
+                "lng": -3.6684,
                 "dossier": {
                         "score": 8.5,
                         "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
@@ -5331,78 +5362,158 @@ html, body {
                 "esGratis": false
         },
         {
-                "id": "EMP-BOE-A-2026-25203",
+                "id": "EMP-BOE-A-2026-25207",
                 "tipo": "empleo",
                 "provincia": "nacional",
-                "titulo": "Plazas y Bolsas: Ministerio De La Presidencia, Justicia Y Rel",
-                "ubicacion": "Nacional • Ministerio De La Presidencia, Just",
+                "titulo": "191 Plazas Fijas Acceso Libre · Grupo A1",
+                "ubicacion": "Nacional • Ministerio de Defensa",
                 "specs": [
-                        "Publicado: 01/12/2026",
-                        "14 Pagas Oficiales",
-                        "Plazo Habitual: 20 Días Hábiles",
-                        "Tramitación Online (Cl@ve / IPS)"
+                        "Grupo A1 · Grado Univ.",
+                        "Límite exacto: 31/12/2026",
+                        "Tasa 31,10 € (0 € paro)",
+                        "Concurso-Oposición"
                 ],
-                "precioMercado": "SMI 1.134 €",
-                "precioBoe": "+2.150 €/mes",
-                "ahorro": "+14 PAGAS",
+                "precioMercado": "SMI 1.184 €",
+                "precioBoe": "+2.800 €/mes",
+                "ahorro": "191 PLAZAS",
                 "ahorroNum": 0,
-                "legal": "Resolución Oficial BOE-A-2026-25203 • Sección II.B Empleo Público del BOE",
+                "legal": "Resolución Oficial BOE-A-2026-25207 • Acceso Libre BOE • Cierre 31/12/2026",
                 "img": "assets/templates/empleo_oficial_estado.jpg",
-                "badgeVisual": "💼 EMPLEO ESTATAL",
-                "tag": "CONVOCATORIA BOE",
+                "badgeVisual": "💼 ACCESO LIBRE BOE",
+                "tag": "ACCESO LIBRE BOE",
                 "tagClass": "tag-empleo",
-                "expedienteReal": "BOE-A-2026-25203",
-                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25203.pdf",
+                "expedienteReal": "BOE-A-2026-25207",
+                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25207.pdf",
                 "desbloqueado": false,
-                "lat": 40.3995,
-                "lng": -3.7335,
+                "lat": 40.3897,
+                "lng": -3.7188,
                 "dossier": {
-                        "organismo": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
-                        "descripcionCompleta": "Orden PJC/1288/2026, de 20 de noviembre, por la que se publica la relación de plazas correspondientes al ámbito del Ministerio de la Presidencia, Justicia y Relaciones con las Cortes, que se ofrecen a las personas aprobadas en el proceso selectivo extraordinario para acceso, por el sistema general de acceso libre, por concurso reservado a personas con discapacidad, en el Cuerpo de Auxilio Judicial de la Administración de Justicia, convocado por Orden PJC/1357/2024, de 19 de noviembre.",
+                        "organismo": "Ministerio de Defensa",
+                        "descripcionCompleta": "Resolución 430/38468/2026, de 19 de noviembre, de la Subsecretaría, por la que se convoca el proceso selectivo para el ingreso, por el sistema general de acceso libre, a la condición de personal estatutario fijo en plazas de las categorías de Titulado/a Especialista en Ciencias de la Salud, Técnico/a Salud Pública, Titulado/a Sanitario, Enfermero/a, Enfermero/a especialista en Enfermería Obstétrico-Ginecológica (Matrona), Dietista-Nutricionista, Fisioterapeuta, Logopeda, Podólogo/a y Terapeuta Ocupacional en la Red Sanitaria Militar.",
                         "fechaPublicacion": "01/12/2026",
-                        "plazoInfo": "Plazo estándar de solicitud: 20 días hábiles desde el día siguiente a la publicación en el BOE (confirmar en base específica).",
-                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25203",
-                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25203.pdf",
+                        "numPlazas": 191,
+                        "plazasResumen": "191 plazas fijas de Acceso Libre",
+                        "perfilesResumen": "90 en la categoría de Titulado/a Especialista en Ciencias de la Salud; 7 en la categoría de Técnico/a Salud Pública (+ otros perfiles en resolución)",
+                        "grupoOficial": "Grupo A1",
+                        "titulacionRequerida": "Grado Universitario, Licenciatura o Máster",
+                        "salarioDetalle": "2.800 – 3.400 €/mes brutos orientativos (14 pagas)",
+                        "sistemaSelectivo": "Concurso-Oposición (Examen + Méritos)",
+                        "tasaGeneralNum": 31.1,
+                        "tasaGeneralFmt": "31,10 €",
+                        "tasaReducidaFmt": "15,55 €",
+                        "plazoDiasHabiles": 20,
+                        "fechaLimiteExacta": "31/12/2026",
+                        "fechaLimiteIso": "2026-12-31",
+                        "exencionTasa": "0,00 € (EXENTO) para demandantes de empleo > 1 mes, discapacidad ≥ 33% o familia numerosa especial.",
+                        "plazoInfo": "Fecha límite exacta calculada: 31/12/2026 (20 días hábiles desde 01/12/2026, excluyendo fines de semana y festivos nacionales).",
+                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25207",
+                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25207.pdf",
                         "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
-                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Solicitud+Empleo+BOE+BOE-A-2026-25203&dates=20261211T090000Z/20261211T100000Z&details=Convocatoria+oficial%3A+MINISTERIO+DE+LA+PRESIDENCIA%2C+JUSTICIA+Y+RELACIONES+CON+LAS+CORTES%0AExpediente%3A+BOE-A-2026-25203%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-25203"
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+191+plazas+fijas+de+Acceso+Libre+%28MI&dates=20261229T090000Z/20261229T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28MINISTERIO+DE+DEFENSA%29.%0AExpediente%3A+BOE-A-2026-25207%0AFecha+l%C3%ADmite+estimada%3A+2026-12-31%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-25207"
                 },
                 "esGratis": false
         },
         {
-                "id": "EMP-BOE-A-2026-25204",
+                "id": "EMP-BOE-A-2026-25210",
                 "tipo": "empleo",
                 "provincia": "nacional",
-                "titulo": "Plazas y Bolsas: Ministerio De La Presidencia, Justicia Y Rel",
-                "ubicacion": "Nacional • Ministerio De La Presidencia, Just",
+                "titulo": "104 Plazas Fijas Acceso Libre · Grupo E / Agrup. Prof.",
+                "ubicacion": "Nacional • Ministerio de Defensa",
                 "specs": [
-                        "Publicado: 01/12/2026",
-                        "14 Pagas Oficiales",
-                        "Plazo Habitual: 20 Días Hábiles",
-                        "Tramitación Online (Cl@ve / IPS)"
+                        "Grupo E / Agrup. Prof. · Sin carrera / ESO",
+                        "Límite exacto: 31/12/2026",
+                        "Tasa 5,83 € (0 € paro)",
+                        "Concurso-Oposición"
                 ],
-                "precioMercado": "SMI 1.134 €",
-                "precioBoe": "+2.150 €/mes",
-                "ahorro": "+14 PAGAS",
+                "precioMercado": "SMI 1.184 €",
+                "precioBoe": "+1.450 €/mes",
+                "ahorro": "104 PLAZAS",
                 "ahorroNum": 0,
-                "legal": "Resolución Oficial BOE-A-2026-25204 • Sección II.B Empleo Público del BOE",
+                "legal": "Resolución Oficial BOE-A-2026-25210 • Acceso Libre BOE • Cierre 31/12/2026",
                 "img": "assets/templates/empleo_oficial_estado.jpg",
-                "badgeVisual": "💼 EMPLEO ESTATAL",
-                "tag": "CONVOCATORIA BOE",
+                "badgeVisual": "💼 ACCESO LIBRE BOE",
+                "tag": "ACCESO LIBRE BOE",
                 "tagClass": "tag-empleo",
-                "expedienteReal": "BOE-A-2026-25204",
-                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25204.pdf",
+                "expedienteReal": "BOE-A-2026-25210",
+                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25210.pdf",
                 "desbloqueado": false,
-                "lat": 40.4046,
-                "lng": -3.6834,
+                "lat": 40.4384,
+                "lng": -3.6821,
                 "dossier": {
-                        "organismo": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
-                        "descripcionCompleta": "Orden PJC/1289/2026, de 20 de noviembre, por la que se publica la relación de plazas correspondientes al ámbito del Ministerio de la Presidencia, Justicia y Relaciones con las Cortes, que se ofrecen a las personas aprobadas en el proceso selectivo extraordinario para acceso, por el sistema general de acceso libre, por concurso reservado a personas con discapacidad, en el Cuerpo de Gestión Procesal y Administrativa de la Administración de Justicia, convocado por Orden PJC/1357/2024, de 19 de noviembre.",
+                        "organismo": "Ministerio de Defensa",
+                        "descripcionCompleta": "Resolución 430/38472/2026, de 19 de noviembre, de la Subsecretaría, por la que se convoca el proceso selectivo para ingreso, por promoción interna, a la condición de personal estatutario fijo en plazas de Grupo Auxiliar de la Función Administrativa, de Técnico/a Auxiliar de Sistemas y Tecnologías de la Información, de Lavandero/a, de Limpiador/a, de Planchador/a, de Peón/a y de Pinche en la Red Sanitaria Militar.",
                         "fechaPublicacion": "01/12/2026",
-                        "plazoInfo": "Plazo estándar de solicitud: 20 días hábiles desde el día siguiente a la publicación en el BOE (confirmar en base específica).",
-                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25204",
-                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25204.pdf",
+                        "numPlazas": 104,
+                        "plazasResumen": "104 plazas fijas de Acceso Libre",
+                        "perfilesResumen": "",
+                        "grupoOficial": "Grupo E / Agrup. Prof.",
+                        "titulacionRequerida": "Certificado Escolaridad / ESO (sin carrera)",
+                        "salarioDetalle": "1.450 – 1.700 €/mes brutos orientativos (14 pagas)",
+                        "sistemaSelectivo": "Concurso-Oposición (Examen + Méritos)",
+                        "tasaGeneralNum": 5.83,
+                        "tasaGeneralFmt": "5,83 €",
+                        "tasaReducidaFmt": "2,92 €",
+                        "plazoDiasHabiles": 20,
+                        "fechaLimiteExacta": "31/12/2026",
+                        "fechaLimiteIso": "2026-12-31",
+                        "exencionTasa": "0,00 € (EXENTO) para demandantes de empleo > 1 mes, discapacidad ≥ 33% o familia numerosa especial.",
+                        "plazoInfo": "Fecha límite exacta calculada: 31/12/2026 (20 días hábiles desde 01/12/2026, excluyendo fines de semana y festivos nacionales).",
+                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25210",
+                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25210.pdf",
                         "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
-                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Solicitud+Empleo+BOE+BOE-A-2026-25204&dates=20261211T090000Z/20261211T100000Z&details=Convocatoria+oficial%3A+MINISTERIO+DE+LA+PRESIDENCIA%2C+JUSTICIA+Y+RELACIONES+CON+LAS+CORTES%0AExpediente%3A+BOE-A-2026-25204%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-25204"
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+104+plazas+fijas+de+Acceso+Libre+%28MI&dates=20261229T090000Z/20261229T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28MINISTERIO+DE+DEFENSA%29.%0AExpediente%3A+BOE-A-2026-25210%0AFecha+l%C3%ADmite+estimada%3A+2026-12-31%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-25210"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "EMP-BOE-A-2026-25208",
+                "tipo": "empleo",
+                "provincia": "nacional",
+                "titulo": "54 Plazas Fijas Acceso Libre · Grupo A2",
+                "ubicacion": "Nacional • Ministerio de Defensa",
+                "specs": [
+                        "Grupo A2 · Grado Univ.",
+                        "Límite exacto: 31/12/2026",
+                        "Tasa 23,33 € (0 € paro)",
+                        "Concurso-Oposición"
+                ],
+                "precioMercado": "SMI 1.184 €",
+                "precioBoe": "+2.200 €/mes",
+                "ahorro": "54 PLAZAS",
+                "ahorroNum": 0,
+                "legal": "Resolución Oficial BOE-A-2026-25208 • Acceso Libre BOE • Cierre 31/12/2026",
+                "img": "assets/templates/empleo_oficial_estado.jpg",
+                "badgeVisual": "💼 ACCESO LIBRE BOE",
+                "tag": "ACCESO LIBRE BOE",
+                "tagClass": "tag-empleo",
+                "expedienteReal": "BOE-A-2026-25208",
+                "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25208.pdf",
+                "desbloqueado": false,
+                "lat": 40.398,
+                "lng": -3.6906,
+                "dossier": {
+                        "organismo": "Ministerio de Defensa",
+                        "descripcionCompleta": "Resolución 430/38470/2026, de 19 de noviembre, de la Subsecretaría, por la que se convoca el proceso selectivo para el ingreso, por el sistema general de acceso libre, a la condición de personal estatutario fijo en plazas de las categorías de Técnico/a Titulado Medio en Informática, de Técnico/a Titulado Medio Prevención de Riesgos Laborales Nivel Superior, de Técnico/a Titulado Medio, de Trabajador/a Social, de Cocinero/a, de Controlador/a de Suministros, de Técnico/a Especialista de Sistemas y Tecnologías de la Información, de Técnico/a Superior Oficios, y de Titulado/a Administrativo Administración Sanitaria, en la Red Sanitaria Militar.",
+                        "fechaPublicacion": "01/12/2026",
+                        "numPlazas": 54,
+                        "plazasResumen": "54 plazas fijas de Acceso Libre",
+                        "perfilesResumen": "1 de Técnico/a Titulado Medio, 1 de Técnico/a Titulado Medio en Informática (+ otros perfiles en resolución)",
+                        "grupoOficial": "Grupo A2",
+                        "titulacionRequerida": "Grado Universitario, Diplomatura o Ing. Técnica",
+                        "salarioDetalle": "2.200 – 2.650 €/mes brutos orientativos (14 pagas)",
+                        "sistemaSelectivo": "Concurso-Oposición (Examen + Méritos)",
+                        "tasaGeneralNum": 23.33,
+                        "tasaGeneralFmt": "23,33 €",
+                        "tasaReducidaFmt": "11,66 €",
+                        "plazoDiasHabiles": 20,
+                        "fechaLimiteExacta": "31/12/2026",
+                        "fechaLimiteIso": "2026-12-31",
+                        "exencionTasa": "0,00 € (EXENTO) para demandantes de empleo > 1 mes, discapacidad ≥ 33% o familia numerosa especial.",
+                        "plazoInfo": "Fecha límite exacta calculada: 31/12/2026 (20 días hábiles desde 01/12/2026, excluyendo fines de semana y festivos nacionales).",
+                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25208",
+                        "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25208.pdf",
+                        "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+54+plazas+fijas+de+Acceso+Libre+%28MIN&dates=20261229T090000Z/20261229T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28MINISTERIO+DE+DEFENSA%29.%0AExpediente%3A+BOE-A-2026-25208%0AFecha+l%C3%ADmite+estimada%3A+2026-12-31%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-25208"
                 },
                 "esGratis": false
         },
@@ -5430,8 +5541,8 @@ html, body {
                 "expedienteReal": "BOE-B-2026-39687",
                 "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39687.pdf",
                 "desbloqueado": false,
-                "lat": 40.4492,
-                "lng": -3.7172,
+                "lat": 40.3979,
+                "lng": -3.7198,
                 "dossier": {
                         "organismo": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
                         "descripcionCompleta": "Anuncio de licitación de: Consejo de Administración del Patrimonio Nacional. Objeto: Servicios para la gestión de la actividad comercial del Patrimonio Nacional. Expediente: 202630PA0531.",
@@ -5467,8 +5578,8 @@ html, body {
                 "expedienteReal": "BOE-B-2026-39689",
                 "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39689.pdf",
                 "desbloqueado": false,
-                "lat": 40.4357,
-                "lng": -3.6905,
+                "lat": 40.433,
+                "lng": -3.6653,
                 "dossier": {
                         "organismo": "MINISTERIO DE LA PRESIDENCIA, JUSTICIA Y RELACIONES CON LAS CORTES",
                         "descripcionCompleta": "Anuncio de licitación de: Junta de Contratación de la Secretaría de Estado de Justicia. Objeto: Servicios de desarrollo y mantenimiento del Sistema de Información de Cuentas de Depósito y Consignaciones Judiciales. Expediente: ASE/2026/120.",
@@ -5504,8 +5615,8 @@ html, body {
                 "expedienteReal": "BOE-B-2026-39778",
                 "enlaceBoeReal": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39778",
                 "desbloqueado": false,
-                "lat": 40.3974,
-                "lng": -3.7287,
+                "lat": 40.385,
+                "lng": -3.7074,
                 "dossier": {
                         "organismo": "MINISTERIO DE CULTURA",
                         "descripcionCompleta": "Extracto de la Resolución de 27 de noviembre de 2026 de la Secretaría de Estado de Cultura por la que se convocan subvenciones, en régimen de concurrencia competitiva, para la promoción de la lectura y las letras españolas, correspondientes al año 2027.",
@@ -5545,8 +5656,8 @@ html, body {
                 "expedienteReal": "BOE-B-2026-39779",
                 "enlaceBoeReal": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39779",
                 "desbloqueado": false,
-                "lat": 40.4008,
-                "lng": -3.7263,
+                "lat": 40.4493,
+                "lng": -3.7108,
                 "dossier": {
                         "organismo": "MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA",
                         "descripcionCompleta": "Extracto de la Resolución de 26 de noviembre de 2026 de ICEX España Exportación e Inversiones, E.P.E. por la que se convocan las Becas de Internacionalización Empresarial 52.ª Promoción",
@@ -5559,44 +5670,6 @@ html, body {
                         "urlBases": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-B-2026-39779.pdf",
                         "urlBdns": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39779",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Subvenci%C3%B3n+BOE-B-2026-39779&dates=20261211T090000Z/20261211T100000Z&details=Organismo%3A+MINISTERIO+DE+ECONOM%C3%8DA%2C+COMERCIO+Y+EMPRESA%0AExpediente%3A+BOE-B-2026-39779%0AEnlace+oficial%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-39779"
-                },
-                "esGratis": false
-        },
-        {
-                "id": "EMP-EXTERIORES-01",
-                "tipo": "empleo",
-                "provincia": "nacional",
-                "titulo": "Convocatoria Oficial BOE · Plazas de Personal y Empleo Público",
-                "ubicacion": "Nacional / Madrid • Administración General del Estado",
-                "specs": [
-                        "14 Pagas Oficiales",
-                        "Tabla Salarial BOE",
-                        "Convocatoria Oficial",
-                        "Texto Oficial Verificado"
-                ],
-                "precioMercado": "SMI 1.134 €",
-                "precioBoe": "+2.150 €/mes",
-                "ahorro": "+14 PAGAS",
-                "ahorroNum": 0,
-                "legal": "Resolución Oficial BOE-A-2026-24529 • Boletín Oficial del Estado",
-                "img": "assets/templates/empleo_oficial_estado.jpg",
-                "badgeVisual": "💼 CONVOCATORIA BOE",
-                "tag": "EMPLEO PÚBLICO",
-                "tagClass": "tag-empleo",
-                "expedienteReal": "BOE-A-2026-24529",
-                "enlaceBoeReal": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24529",
-                "desbloqueado": false,
-                "lat": 40.4168,
-                "lng": -3.7038,
-                "dossier": {
-                        "organismo": "Administración General del Estado",
-                        "descripcionCompleta": "Resolución oficial publicada en el Boletín Oficial del Estado (BOE-A-2026-24529) sobre proceso selectivo y plazas de personal público.",
-                        "fechaPublicacion": "Convocatoria verificada BOE",
-                        "plazoInfo": "Revisa el plazo exacto y la titulación requerida en el texto oficial del BOE antes de registrar tu solicitud en IPS.",
-                        "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24529",
-                        "urlPdfOficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24529",
-                        "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
-                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Convocatoria+Empleo+BOE-A-2026-24529&dates=20261211T090000Z/20261211T100000Z&details=Texto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-24529"
                 },
                 "esGratis": false
         }
@@ -5976,7 +6049,7 @@ html, body {
                     <div class="card-clean-img-wrap" style="background-image: url('${item.img}');">
                         <div class="card-clean-overlay"></div>
                         ${tagSuperior}
-                        ${item.dossier?.score >= 8.5 ? `<span class="card-clean-badge-pleno">⭐ ${item.dossier.score}/10 Oro</span>` : (!esDirecta && item.tipo === 'inmueble' ? '<span class="card-clean-badge-pleno">✓ 100% Pleno Dominio</span>' : '')}
+                        ${item.dossier?.score >= 8.5 ? `<span class="card-clean-badge-pleno">⭐ ${item.dossier.score}/10 Oro</span>` : (item.tipo === 'empleo' && item.dossier?.numPlazas > 0 ? `<span class="card-clean-badge-pleno">👥 ${item.dossier.numPlazas} Plazas Fijas</span>` : (!esDirecta && item.tipo === 'inmueble' ? '<span class="card-clean-badge-pleno">✓ 100% Pleno Dominio</span>' : ''))}
                     </div>
                     <div class="card-clean-content">
                         <div>
@@ -6081,6 +6154,18 @@ html, body {
             document.getElementById('freeItemTitle').textContent = item.titulo;
             document.getElementById('freeItemMeta').textContent = `${item.ubicacion} • ${item.precioBoe} (${item.ahorro})`;
             document.getElementById('freeItemImg').style.backgroundImage = `url('${item.img}')`;
+            const subEl = document.getElementById('freeModalSub');
+            if (subEl) {
+                if (item.tipo === 'empleo') {
+                    subEl.textContent = 'Datos reales extraídos del BOE: plazas, fecha límite exacta, tasa Modelo 790 y portal IPS';
+                } else if (item.tipo === 'vehiculo') {
+                    subEl.textContent = 'Datos reales cruzados con BOE, DGT, Coches.net y techo de puja recomendada';
+                } else if (item.tipo === 'licitacion' || item.tipo === 'ayuda') {
+                    subEl.textContent = 'Datos oficiales extraídos del BOE / BDNS con acceso directo y ficha PDF';
+                } else {
+                    subEl.textContent = 'Datos reales cruzados con BOE, Catastro, Google Maps y cálculo de puja rentable';
+                }
+            }
 
             const container = document.getElementById('freeDossierContainer');
             if (container && window.RadarDossier) {

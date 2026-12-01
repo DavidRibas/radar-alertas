@@ -19,7 +19,7 @@
         if (val === null || val === undefined) return '';
         // Mantener únicamente ASCII + Latin-1 español soportado nativamente por jsPDF Helvetica
         return String(val)
-            .replace(/[•·]/g, '-')
+            .replace(/[•·–—]/g, '-')
             .replace(/[€]/g, 'EUR')
             .replace(/[“”«»]/g, '"')
             .replace(/[‘’]/g, "'")
@@ -66,12 +66,25 @@
         const fechaFin = d.fechaFin || d.fechaPublicacion || '';
 
         let headerBadges = '';
-        if (scoreBadge) {
-            headerBadges += `<span class="dossier-score-pill">${escapeHtml(scoreBadge)}</span>`;
-        }
-        if (fechaFin) {
-            const lblFecha = (tipo === 'empleo' || tipo === 'licitacion') ? 'Publicado' : 'Cierre / Plazo';
-            headerBadges += `<span class="dossier-deadline-pill">⏰ ${lblFecha}: ${escapeHtml(fechaFin)}</span>`;
+        if (tipo === 'empleo') {
+            if (d.numPlazas > 0) {
+                headerBadges += `<span class="dossier-score-pill">👥 ${escapeHtml(d.numPlazas)} Plazas Fijas · Acceso Libre</span>`;
+            } else {
+                headerBadges += `<span class="dossier-score-pill">💼 Convocatoria Acceso Libre BOE</span>`;
+            }
+            if (d.fechaLimiteExacta) {
+                headerBadges += `<span class="dossier-deadline-pill">⏰ Cierre Exacto: ${escapeHtml(d.fechaLimiteExacta)} (${escapeHtml(d.plazoDiasHabiles || 20)} d. háb.)</span>`;
+            } else if (fechaFin) {
+                headerBadges += `<span class="dossier-deadline-pill">⏰ Publicado: ${escapeHtml(fechaFin)}</span>`;
+            }
+        } else {
+            if (scoreBadge) {
+                headerBadges += `<span class="dossier-score-pill">${escapeHtml(scoreBadge)}</span>`;
+            }
+            if (fechaFin) {
+                const lblFecha = tipo === 'licitacion' ? 'Publicado' : 'Cierre / Plazo';
+                headerBadges += `<span class="dossier-deadline-pill">⏰ ${lblFecha}: ${escapeHtml(fechaFin)}</span>`;
+            }
         }
 
         let bodyHtml = '';
@@ -218,24 +231,87 @@
                 </div>
             `;
         } else if (tipo === 'empleo') {
+            const tasaGen = d.tasaGeneralFmt || 'Consultar bases';
+            const tasaRed = d.tasaReducidaFmt || '50% bonificación';
+            const plazasTxt = d.plazasResumen || 'Plazas Acceso Libre';
+            const grupoTxt = d.grupoOficial || 'Consultar bases';
+            const titTxt = d.titulacionRequerida || 'Ver titulación en resolución BOE';
+            const salTxt = d.salarioDetalle || ((item.precioBoe || '+1.850 €/mes') + ' · 14 pagas');
+            const sisTxt = d.sistemaSelectivo || 'Oposición / Concurso-Oposición';
+            const limTxt = d.fechaLimiteExacta || '20 días hábiles';
+            const diasHab = d.plazoDiasHabiles || 20;
+
             bodyHtml = `
                 <div class="dossier-section">
-                    <div class="dossier-sec-title">🏛️ Organismo Convocante y Resolución Oficial</div>
-                    <div class="dossier-address">${escapeHtml(d.organismo || item.ubicacion)}</div>
-                    <p class="dossier-desc-text" style="margin-top:8px;">${escapeHtml(d.descripcionCompleta || item.titulo)}</p>
-                </div>
-                <div class="dossier-section">
-                    <div class="dossier-sec-title">✅ Checklist Rápido de Inscripción (Sin Intermediarios)</div>
-                    <div class="dossier-checklist">
-                        <div>1️⃣ <strong>Verifica requisitos:</strong> Comprueba titulación y sistema (concurso / oposición) en el texto oficial del BOE.</div>
-                        <div>2️⃣ <strong>Plazo activo:</strong> ${escapeHtml(d.plazoInfo || '20 días hábiles desde publicación en BOE.')}</div>
-                        <div>3️⃣ <strong>Tramitación online:</strong> Ten lista tu Cl@ve PIN / Certificado Digital para presentar instancia (Modelo 790 / IPS).</div>
+                    <div class="dossier-sec-title">📊 Radiografía de la Convocatoria (Acceso Libre)</div>
+                    <div class="dossier-metrics-grid">
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">👥 Plazas Convocadas</span>
+                            <strong class="dm-val dm-green">${escapeHtml(plazasTxt)}</strong>
+                            <span class="dm-sub">Sin necesidad de ser funcionario</span>
+                        </div>
+                        <div class="dossier-metric dm-highlight">
+                            <span class="dm-lbl">⏰ Fecha Límite Exacta</span>
+                            <strong class="dm-val dm-gold">${escapeHtml(limTxt)}</strong>
+                            <span class="dm-sub">${escapeHtml(diasHab)} días hábiles (sin festivos ni findes)</span>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">🎓 Grupo y Titulación</span>
+                            <strong class="dm-val">${escapeHtml(grupoTxt)}</strong>
+                            <span class="dm-sub">${escapeHtml(titTxt)}</span>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">💼 Salario Orientativo</span>
+                            <strong class="dm-val dm-green">${escapeHtml(salTxt)}</strong>
+                            <span class="dm-sub">14 pagas oficiales anuales</span>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">📝 Sistema Selectivo</span>
+                            <strong class="dm-val">${escapeHtml(sisTxt)}</strong>
+                            <span class="dm-sub">Publicado BOE: ${escapeHtml(d.fechaPublicacion || 'Reciente')}</span>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">💶 Tasa Modelo 790</span>
+                            <strong class="dm-val dm-blue">${escapeHtml(tasaGen)}</strong>
+                            <span class="dm-sub">0,00 € si cumples exención abajo ↓</span>
+                        </div>
                     </div>
                 </div>
+
+                <div class="dossier-section empleo-fee-checker">
+                    <div class="dossier-sec-title">💶 Comprobador Rápido de Tasa 0,00 € (Modelo 790)</div>
+                    <div class="fee-checker-intro">Selecciona tu situación actual para saber al instante cuánto pagas de tasa y qué justificante adjuntar en IPS:</div>
+                    <div class="fee-options-grid">
+                        <button type="button" class="fee-opt-btn active" data-fee-mode="general">⚪ Turno General (${escapeHtml(tasaGen)})</button>
+                        <button type="button" class="fee-opt-btn" data-fee-mode="paro">🟢 En paro &gt; 1 mes (0,00 €)</button>
+                        <button type="button" class="fee-opt-btn" data-fee-mode="exento">🟢 Discap. ≥ 33% / F.N. Esp. (0,00 €)</button>
+                        <button type="button" class="fee-opt-btn" data-fee-mode="reducida">🟡 Fam. Numerosa Gral. (${escapeHtml(tasaRed)})</button>
+                    </div>
+                    <div class="fee-result-box fee-res-std" data-fee-result>
+                        <strong>Tasa estándar: ${escapeHtml(tasaGen)}</strong> — Se abona online con tarjeta o cuenta bancaria directamente al presentar la instancia en el Portal IPS (Modelo 790). Pulsa una opción verde si cumples exención para ahorrártela.
+                    </div>
+                </div>
+
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">🏛️ Organismo Convocante, Perfiles y Resolución</div>
+                    <div class="dossier-address">${escapeHtml(d.organismo || item.ubicacion)}</div>
+                    ${d.perfilesResumen ? `<div class="dossier-sit-badge sit-ok" style="margin-top:8px;">🎯 Perfiles / Especialidades detectadas: ${escapeHtml(d.perfilesResumen)}</div>` : ''}
+                    <p class="dossier-desc-text" style="margin-top:6px;">${escapeHtml(d.descripcionCompleta || item.titulo)}</p>
+                </div>
+
+                <div class="dossier-section">
+                    <div class="dossier-sec-title">✅ Hoja de Ruta de Inscripción (Sin Intermediarios)</div>
+                    <div class="dossier-checklist">
+                        <div>1️⃣ <strong>Verifica tu titulación y guarda alarma:</strong> Requisito base <em>${escapeHtml(titTxt)}</em>. Fecha tope oficial: <strong>${escapeHtml(limTxt)}</strong>.</div>
+                        <div>2️⃣ <strong>Accede al Portal Oficial IPS con Cl@ve:</strong> Entra en <code>ips.redsara.es</code>, busca <strong>${escapeHtml(d.organismo || 'el organismo')}</strong> y selecciona esta convocatoria.</div>
+                        <div>3️⃣ <strong>Aplica tu exención en Modelo 790:</strong> Si te corresponde <strong>0,00 €</strong> (paro &gt; 1 mes, discapacidad ≥ 33% o familia numerosa), marca la casilla de exención y adjunta el justificante PDF.</div>
+                    </div>
+                </div>
+
                 <div class="dossier-tools-grid">
-                    ${d.urlHtmlBoe ? `<a href="${escapeHtml(d.urlHtmlBoe)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📖 Leer Texto Web en Móvil ↗</a>` : ''}
-                    ${d.urlSedeInscripcion ? `<a href="${escapeHtml(d.urlSedeInscripcion)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📝 Portal Inscripción Oficial (IPS) ↗</a>` : ''}
-                    ${d.urlCalendar ? `<a href="${escapeHtml(d.urlCalendar)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">⏰ Recordatorio de Plazo Calendar ↗</a>` : ''}
+                    ${d.urlSedeInscripcion ? `<a href="${escapeHtml(d.urlSedeInscripcion)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn dossier-tool-calc">📝 Inscribirse Online en Portal IPS (Cl@ve) ↗</a>` : ''}
+                    ${d.urlCalendar ? `<a href="${escapeHtml(d.urlCalendar)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">⏰ Alarma 48h Antes del Cierre ↗</a>` : ''}
+                    ${d.urlHtmlBoe ? `<a href="${escapeHtml(d.urlHtmlBoe)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📖 Leer Resolución Web (Móvil) ↗</a>` : ''}
                 </div>
             `;
         } else if (tipo === 'licitacion') {
@@ -289,6 +365,11 @@
                 ? `🏛️ Abrir PDF Oficial del BOE (${code})`
                 : `🏛️ Abrir Expediente Exacto en el BOE (${code})`;
 
+        const pdfLabel = tipo === 'empleo'
+            ? '📄 Descargar Ficha PDF de Inscripción Personalizada'
+            : '📄 Descargar Dossier PDF Personalizado de ESTE Expediente';
+        const mostrarGuiaSubastas = (tipo === 'inmueble' || tipo === 'vehiculo');
+
         return `
             <div class="dossier-root">
                 ${headerBadges ? `<div class="dossier-badges-bar">${headerBadges}</div>` : ''}
@@ -309,11 +390,12 @@
                         <span>↗</span>
                     </a>
                     <button type="button" class="dossier-btn-pdf" data-action="download-pdf">
-                        📄 Descargar Dossier PDF Personalizado de ESTE Expediente
+                        ${pdfLabel}
                     </button>
+                    ${mostrarGuiaSubastas ? `
                     <a href="/assets/Guia_Subastas_Judiciales_RadarAlertas.pdf" download="Guia_Pujar_Clave_RadarAlertas.pdf" class="dossier-btn-guide">
                         📘 Descargar Guía Paso a Paso Cl@ve + Devolución Fianza 5% (PDF)
-                    </a>
+                    </a>` : ''}
                 </div>
             </div>
         `;
@@ -341,10 +423,12 @@
                 { icon: '📄', label: 'Dossier PDF de ESTE Vehículo + Enlace BOE', masked: 'SUB-██-████-██████ + Alarma Calendar' }
             ];
         } else if (tipo === 'empleo') {
+            const plzMask = d.numPlazas > 0 ? (d.numPlazas + ' plazas fijas · ') : '';
             rows = [
-                { icon: '🏛️', label: 'Código BOE + Texto Completo de la Resolución', masked: 'BOE-A-2026-█████' },
-                { icon: '📝', label: 'Enlace Directo al Portal de Inscripción (IPS)', masked: 'Acceso directo 1 clic + Guía Modelo 790' },
-                { icon: '⏰', label: 'Alarma de Plazo + Ficha PDF Personalizada', masked: 'Checklist requisitos y documentación' }
+                { icon: '👥', label: 'Plazas Exactas, Perfiles y Titulación Requerida', masked: plzMask + (d.grupoOficial || 'Acceso Libre') + ' · Especialidades completas' },
+                { icon: '⏰', label: 'Fecha Límite EXACTA Calculada + Alarma 48h', masked: 'Plazo exacto en días hábiles + Google Calendar' },
+                { icon: '💶', label: 'Comprobador Tasa Modelo 790 (¿Te sale a 0,00 €?)', masked: 'Exención paro > 1 mes / discapacidad / familia numerosa' },
+                { icon: '📝', label: 'Código BOE + Enlace Directo IPS + Ficha PDF', masked: 'BOE-A-2026-█████ · Listo para tramitar con Cl@ve' }
             ];
         } else if (tipo === 'licitacion') {
             rows = [
@@ -410,7 +494,10 @@
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(8.5);
             doc.setTextColor(148, 163, 184);
-            doc.text('AUDITORIA AUTOMATIZADA DE DATOS PUBLICOS (BOE / CATASTRO / DGT / BDNS)', 14, 21);
+            const pdfSub = tipo === 'empleo'
+                ? 'FICHA OFICIAL DE INSCRIPCION EN EMPLEO PUBLICO (ACCESO LIBRE - BOE / IPS)'
+                : 'AUDITORIA AUTOMATIZADA DE DATOS PUBLICOS (BOE / CATASTRO / DGT / BDNS)';
+            doc.text(pdfSub, 14, 21);
 
             doc.setTextColor(56, 189, 248);
             doc.setFont('helvetica', 'bold');
@@ -535,6 +622,61 @@
                     doc.text(vLines, 16, y);
                     y += vLines.length * 4.5 + 5;
                 }
+            } else if (tipo === 'empleo') {
+                drawSectionHeader('1. RADIOGRAFIA DE LA CONVOCATORIA (ACCESO LIBRE BOE)');
+                drawKVRows([
+                    ['Codigo Oficial BOE', code, true, [37, 99, 235]],
+                    ['Organismo Convocante', d.organismo || item.ubicacion, true],
+                    ['Plazas Convocadas', d.plazasResumen || 'Plazas de Acceso Libre', true, [5, 150, 105]],
+                    ['Grupo Oficial', d.grupoOficial || 'Consultar bases oficiales', true],
+                    ['Titulacion Requerida', d.titulacionRequerida || 'Consultar resolucion BOE'],
+                    ['Salario Orientativo', d.salarioDetalle || (item.precioBoe + ' (14 pagas)'), true, [5, 150, 105]],
+                    ['Sistema Selectivo', d.sistemaSelectivo || 'Oposicion / Concurso-Oposicion'],
+                    ['Fecha Publicacion BOE', d.fechaPublicacion || 'Reciente'],
+                    ['FECHA LIMITE EXACTA', (d.fechaLimiteExacta || '20 dias habiles') + ' (' + (d.plazoDiasHabiles || 20) + ' dias habiles sin festivos ni fines de semana)', true, [180, 83, 9]]
+                ]);
+
+                drawSectionHeader('2. TASA MODELO 790 Y EXENCIONES LEGALES (0,00 EUR)');
+                drawKVRows([
+                    ['Tasa Turno General', d.tasaGeneralFmt || 'Consultar bases', true, [37, 99, 235]],
+                    ['Familia Numerosa General', (d.tasaReducidaFmt || '50% bonificacion') + ' (reduccion legal del 50%)'],
+                    ['EXENCION TOTAL (0,00 EUR)', 'GRATIS (0,00 EUR) para demandantes de empleo > 1 mes con rentas < SMI, discapacidad >= 33%, familia numerosa especial o victimas de terrorismo/violencia de genero.', true, [5, 150, 105]]
+                ]);
+
+                if (d.perfilesResumen) {
+                    drawSectionHeader('3. PERFILES / ESPECIALIDADES DETECTADAS');
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(8.6);
+                    doc.setTextColor(30, 41, 59);
+                    const pLines = doc.splitTextToSize(cleanPdfText(d.perfilesResumen), 178);
+                    doc.text(pLines, 16, y);
+                    y += pLines.length * 4.5 + 5;
+                }
+
+                drawSectionHeader((d.perfilesResumen ? '4.' : '3.') + ' RESOLUCION OFICIAL Y HOJA DE RUTA IPS (CL@VE)');
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.5);
+                doc.setTextColor(51, 65, 85);
+                const eLines = doc.splitTextToSize(cleanPdfText(d.descripcionCompleta || item.titulo), 178);
+                doc.text(eLines, 16, y);
+                y += eLines.length * 4.4 + 4;
+
+                const pasosEmp = [
+                    '1. Revisa la titulacion (' + (d.titulacionRequerida || 'bases BOE') + ') y guarda tu recordatorio antes del ' + (d.fechaLimiteExacta || 'fin de plazo') + '.',
+                    '2. Accede con Cl@ve PIN o Certificado Digital al Portal Oficial IPS (ips.redsara.es/IPSC/secure/buscarConvocatorias).',
+                    '3. Selecciona el organismo "' + (d.organismo || 'convocante') + '" y cumplimenta el formulario oficial Modelo 790.',
+                    '4. Si cumples exencion (paro > 1 mes, discapacidad >= 33% o familia numerosa), marca la casilla 0,00 EUR y adjunta tu certificado oficial (SEPE / Discapacidad / Titulo Familia Numerosa) antes de firmar y descargar el justificante.'
+                ];
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.3);
+                doc.setTextColor(30, 41, 59);
+                pasosEmp.forEach(function (p) {
+                    if (y > 268) { doc.addPage(); y = 20; }
+                    const pl = doc.splitTextToSize(cleanPdfText(p), 178);
+                    doc.text(pl, 16, y);
+                    y += pl.length * 4.3 + 1.5;
+                });
+                y += 3;
             } else {
                 drawSectionHeader('1. DATOS OFICIALES DE LA CONVOCATORIA / EXPEDIENTE');
                 const rowsGen = [
@@ -651,6 +793,39 @@
         if (calcBtn && typeof callbacks.onLoadCalculator === 'function') {
             calcBtn.addEventListener('click', function () {
                 callbacks.onLoadCalculator(item);
+            });
+        }
+
+        // Comprobador interactivo de Tasa Modelo 790 (Empleo Público)
+        const feeBtns = containerEl.querySelectorAll('[data-fee-mode]');
+        const feeResult = containerEl.querySelector('[data-fee-result]');
+        if (feeBtns.length && feeResult) {
+            const d = item.dossier || {};
+            const tasaGen = d.tasaGeneralFmt || 'Consultar bases';
+            const tasaRed = d.tasaReducidaFmt || '50% bonificación';
+            const ahorroTxt = (d.tasaGeneralNum > 0) ? (' (Ahorras ' + tasaGen + ')') : '';
+
+            feeBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    feeBtns.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    const mode = btn.getAttribute('data-fee-mode');
+                    feeResult.classList.remove('fee-res-std', 'fee-res-free', 'fee-res-half');
+
+                    if (mode === 'paro') {
+                        feeResult.classList.add('fee-res-free');
+                        feeResult.innerHTML = '<strong>✅ TU TASA ES 0,00 € · EXENTO AL 100%' + escapeHtml(ahorroTxt) + '</strong> — Requisito: figurar como demandante de empleo al menos 1 mes antes de la convocatoria sin rechazar ofertas y rentas inferiores al SMI. Adjunta en IPS el <em>Informe de periodo ininterrumpido de demanda (SEPE)</em>.';
+                    } else if (mode === 'exento') {
+                        feeResult.classList.add('fee-res-free');
+                        feeResult.innerHTML = '<strong>✅ TU TASA ES 0,00 € · EXENTO AL 100%' + escapeHtml(ahorroTxt) + '</strong> — Aplicable a personas con discapacidad ≥ 33%, Familia Numerosa Categoría Especial o víctimas de terrorismo/violencia de género. Marca la casilla de exención en Modelo 790 dentro de IPS.';
+                    } else if (mode === 'reducida') {
+                        feeResult.classList.add('fee-res-half');
+                        feeResult.innerHTML = '<strong>🟡 TU TASA REDUCIDA ES ' + escapeHtml(tasaRed) + ' (-50% BONIFICACIÓN)</strong> — Aplicable a Familia Numerosa de Categoría General. Presenta o autoriza la consulta de tu Título de Familia Numerosa vigente al rellenar el Modelo 790 en IPS.';
+                    } else {
+                        feeResult.classList.add('fee-res-std');
+                        feeResult.innerHTML = '<strong>Tasa estándar: ' + escapeHtml(tasaGen) + '</strong> — Se abona online con tarjeta o cuenta bancaria directamente al presentar la instancia en el Portal IPS (Modelo 790). Pulsa una opción verde si cumples exención para ahorrártela.';
+                    }
+                });
             });
         }
     }
