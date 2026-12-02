@@ -6536,6 +6536,8 @@ html, body {
 
         function limpiarFiltroPerfil() {
             filtroPerfilActivo = null;
+            categoriaActual = 'all';
+            document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
             document.getElementById('perfilActiveBanner')?.classList.remove('visible');
             document.getElementById('chipPerfil')?.classList.remove('active');
             filtrarOportunidades();
