@@ -292,18 +292,19 @@ def obtener_empleo_publico_reciente(fecha: str = None, max_enriquecer: int = 4) 
                     elif "convoca" in t_low and ("plaza" in t_low or "oposici" in t_low or "concurso" in t_low):
                         respaldo_otras.append(entry)
 
-            if len(abiertas_reales) >= max_enriquecer:
+            if len(abiertas_reales) >= max(max_enriquecer * 2, 8):
                 break
         except Exception as e:
             print(f"⚠️ Error al consultar empleo BOE para fecha {f}: {e}")
 
-    seleccion = (abiertas_reales + respaldo_otras)[:max_enriquecer]
-    print(f"📦 Seleccionadas {len(seleccion)} convocatorias ABIERTAS de Acceso Libre ({len(abiertas_reales)} acceso libre directas). Analizando XML BOE...")
+    pool = max(max_enriquecer * 2, 8)
+    seleccion = (abiertas_reales + respaldo_otras)[:pool]
+    print(f"📦 Analizando {len(seleccion)} convocatorias ABIERTAS de Acceso Libre ({len(abiertas_reales)} acceso libre directas) vía XML BOE...")
 
     enriquecidas = [enriquecer_detalle_empleo_boe(c) for c in seleccion]
-    # Ordenar priorizando las convocatorias con mayor número de plazas
+    # Ordenar priorizando las convocatorias abiertas con mayor número de plazas reales
     enriquecidas.sort(key=lambda x: x.get("num_plazas", 0), reverse=True)
-    return enriquecidas
+    return enriquecidas[:max_enriquecer]
 
 
 if __name__ == "__main__":

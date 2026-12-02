@@ -68,8 +68,18 @@ def filtrar_mejores_ayudas(convocatorias: List[Dict], max_resultados: int = 5) -
         if not detalle:
             continue
 
-        # 1. Comprobar si está abierta
+        # 1. Comprobar si está abierta y no caducada
         abierto = detalle.get("abierto", False)
+        if not abierto:
+            continue
+        fecha_fin_raw = str(detalle.get("fechaFinSolicitud") or "")
+        if len(fecha_fin_raw) >= 10 and fecha_fin_raw[:10].count("-") == 2:
+            try:
+                import datetime as _dt
+                if _dt.date.fromisoformat(fecha_fin_raw[:10]) < _dt.date.today():
+                    continue
+            except ValueError:
+                pass
         # 2. Comprobar si es entrega dineraria a fondo perdido
         instrumentos = detalle.get("instrumentos", [])
         es_fondo_perdido = any("SIN CONTRAPRESTACIÓN" in str(inst.get("descripcion", "")).upper() for inst in instrumentos)
@@ -78,10 +88,12 @@ def filtrar_mejores_ayudas(convocatorias: List[Dict], max_resultados: int = 5) -
         beneficiarios_raw = detalle.get("tiposBeneficiarios", [])
         lista_ben = [b.get("descripcion", "").upper() for b in beneficiarios_raw if isinstance(b, dict)]
         
-        # Palabras clave de alto impacto comercial (excluir subvenciones nominativas ya asignadas a dedo)
+        # Palabras clave de alto impacto comercial (excluir subvenciones nominativas / ya concedidas / premios cerrados)
         desc_completa = (detalle.get("descripcion", "") + " " + detalle.get("descripcionFinalidad", "")).lower()
         es_nominativa = any(b in desc_completa for b in [
-            "nominativa", "concesión directa", "concesion directa", "ayuntamiento de ", "diputación de "
+            "nominativa", "nominatica", "nominatic", "concesión directa", "concesion directa",
+            "resolución de concesión", "resolucion de concesion", "subvención directa", "subvencion directa",
+            "ayuntamiento de ", "diputación de ", "premios \""
         ])
         if es_nominativa:
             continue
