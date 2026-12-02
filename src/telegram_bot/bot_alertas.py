@@ -183,6 +183,11 @@ async def comando_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
                         parse_mode="Markdown"
                     )
 
+        # Deep link Programa de Referidos (3 amigos = 1 Mes PRO Gratis) desde la web
+        elif any(k in args_text for k in ("invitar", "referido", "pro_gratis")):
+            await comando_invitar(update, context)
+            return
+
     estado = obtener_estado_usuario(user.id)
     es_vip = estado and estado.get("suscripcion_activa") == 1
 

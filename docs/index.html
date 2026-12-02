@@ -3444,6 +3444,33 @@
 .fee-res-free { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.48); color: #d1fae5; }
 .fee-res-half { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fef3c7; }
 
+/* Auditor en Vivo BOE + Filtro por Perfil + Referido Modal (0 saturación en portada) */
+.boe-audit-bar { display: none; margin-top: 10px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 12px; padding: 10px 14px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.boe-audit-bar.visible { display: flex; }
+.boe-audit-info { font-size: 12.5px; color: #d1fae5; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.boe-audit-info code { background: rgba(6, 9, 19, 0.7); color: #38bdf8; padding: 2px 8px; border-radius: 6px; font-weight: 800; }
+.boe-audit-btn { background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #ffffff; border: none; border-radius: 9px; padding: 8px 15px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.32); }
+.boe-audit-btn:disabled { opacity: 0.7; cursor: wait; }
+.boe-audit-err { width: 100%; font-size: 12px; color: #fca5a5; margin-top: 4px; display: none; }
+.chip-perfil-btn { background: rgba(56, 189, 248, 0.16) !important; border-color: rgba(56, 189, 248, 0.55) !important; color: #7dd3fc !important; font-weight: 800 !important; }
+.chip-perfil-btn:hover { background: rgba(56, 189, 248, 0.26) !important; color: #ffffff !important; }
+.perfil-active-banner { display: none; margin-top: 10px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.42); border-radius: 10px; padding: 9px 14px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: #e0f2fe; font-weight: 700; }
+.perfil-active-banner.visible { display: flex; }
+.perfil-clear-btn { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff; border-radius: 8px; padding: 4px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+.perfil-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.perfil-tab-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); color: #94a3b8; border-radius: 10px; padding: 10px 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: all 0.18s; }
+.perfil-tab-btn.active { background: rgba(56, 189, 248, 0.16); border-color: #38bdf8; color: #ffffff; }
+.perfil-field { text-align: left; margin-bottom: 13px; }
+.perfil-field label { display: block; font-size: 11.5px; font-weight: 800; color: #94a3b8; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.4px; }
+.perfil-pills-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.perfil-pill { background: rgba(6, 9, 19, 0.65); border: 1px solid rgba(255, 255, 255, 0.14); color: #e2e8f0; border-radius: 9px; padding: 8px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+.perfil-pill.active { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #ffffff; }
+.perfil-input, .perfil-select { width: 100%; background: rgba(6, 9, 19, 0.72); border: 1px solid rgba(255, 255, 255, 0.16); color: #ffffff; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
+.perfil-summary-box { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.42); border-radius: 12px; padding: 12px 13px; text-align: left; font-size: 12.5px; color: #d1fae5; line-height: 1.48; margin: 12px 0 14px; }
+.modal-ref-free { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(16, 185, 129, 0.09); border: 1px dashed rgba(16, 185, 129, 0.42); text-align: center; font-size: 12px; color: #cbd5e1; }
+.modal-ref-free a { display: inline-block; margin-top: 4px; color: #34d399; font-weight: 800; text-decoration: none; }
+.modal-ref-free a:hover { text-decoration: underline; }
+
 /* Paywall Preview (Bloqueado 1,00 €) */
 .pw-dossier-box { background: rgba(6, 9, 19, 0.55); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 12px; padding: 13px; margin: 12px 0 14px; text-align: left; display: flex; flex-direction: column; gap: 9px; }
 .pw-dossier-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; font-weight: 800; color: #38bdf8; }
@@ -3474,6 +3501,20 @@ body.theme-light .fee-opt-btn.active { background: #ecfdf5; border-color: #05966
 body.theme-light .fee-res-std { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
 body.theme-light .fee-res-free { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
 body.theme-light .fee-res-half { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+body.theme-light .boe-audit-bar { background: #ecfdf5; border-color: #6ee7b7; }
+body.theme-light .boe-audit-info { color: #065f46; }
+body.theme-light .boe-audit-info code { background: #ffffff; color: #1d4ed8; border: 1px solid #cbd5e1; }
+body.theme-light .chip-perfil-btn { background: #eff6ff !important; border-color: #93c5fd !important; color: #1d4ed8 !important; }
+body.theme-light .perfil-active-banner { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+body.theme-light .perfil-clear-btn { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+body.theme-light .perfil-tab-btn { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
+body.theme-light .perfil-tab-btn.active { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+body.theme-light .perfil-pill { background: #ffffff; border-color: #cbd5e1; color: #1e293b; }
+body.theme-light .perfil-pill.active { background: #ecfdf5; border-color: #059669; color: #065f46; }
+body.theme-light .perfil-input, body.theme-light .perfil-select { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+body.theme-light .perfil-summary-box { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+body.theme-light .modal-ref-free { background: #f0fdf4; border-color: #86efac; color: #334155; }
+body.theme-light .modal-ref-free a { color: #059669; }
 
 @media (max-width: 520px) {
     .dossier-kv-grid, .dossier-metrics-grid, .dossier-tools-grid, .fee-options-grid { grid-template-columns: 1fr; }
@@ -3605,7 +3646,7 @@ html, body {
         <div class="search-row">
             <div class="input-wrap">
                 <span class="input-icon">🔍</span>
-                <input type="text" id="searchInput" placeholder="Busca por municipio, modelo de coche, tipo de inmueble o ayuda..." oninput="filtrarOportunidades()">
+                <input type="text" id="searchInput" placeholder="Busca ciudad, coche, empleo o pega código BOE (SUB-JA-...)" oninput="filtrarOportunidades()" onkeydown="if(event.key==='Enter'){const c=detectarCodigoBoe(this.value);if(c){event.preventDefault();auditarCodigoBoeEnVivo(c);}}">
             </div>
             <select class="select-prov" id="provSelect" onchange="filtrarOportunidades()">
                 <option value="">Toda España (Todas las Provincias)</option>
@@ -3618,6 +3659,16 @@ html, body {
                 <option value="zaragoza">Zaragoza</option>
                 <option value="nacional">Nacional (Fondos BDNS / Estado)</option>
             </select>
+        </div>
+
+        <!-- Barra dinámica de Auditoría BOE (solo aparece si el usuario pega un código SUB-...) -->
+        <div id="boeAuditBar" class="boe-audit-bar">
+            <div class="boe-audit-info">
+                <span>🔎 Código BOE detectado:</span>
+                <code id="boeAuditCodePreview">SUB-JA-...</code>
+            </div>
+            <button type="button" id="btnAuditarLive" class="boe-audit-btn" onclick="auditarCodigoBoeEnVivo(document.getElementById('boeAuditCodePreview').textContent)">⚡ Auditar en Vivo en el BOE (Gratis) →</button>
+            <div id="boeAuditError" class="boe-audit-err"></div>
         </div>
 
         <!-- Categorías -->
@@ -3638,7 +3689,13 @@ html, body {
             <button class="chip-btn" id="chipDecomisos" onclick="aplicarFiltroRapido('coches_boe')">🚗 Coches Embargados BOE</button>
             <button class="chip-btn" id="chipBolsas" onclick="aplicarFiltroRapido('bolsas')">💼 Empleo Público Hoy</button>
             <button class="chip-btn" id="chipDescuentos" onclick="aplicarFiltroRapido('descuento_top')">🔥 Chollos ≥ 70% Ahorro</button>
+            <button class="chip-btn chip-perfil-btn" id="chipPerfil" onclick="abrirModalPerfil()">🎯 Filtrar por mi perfil</button>
             <button class="chip-btn chip-clear" id="btnLimpiarChips" onclick="limpiarFiltrosRapidos()" style="display: none;">✖ Ver Todo</button>
+        </div>
+
+        <div id="perfilActiveBanner" class="perfil-active-banner">
+            <span id="perfilActiveText">🎯 Filtro personalizado activo</span>
+            <button type="button" class="perfil-clear-btn" onclick="limpiarFiltroPerfil()">✖ Quitar filtro</button>
         </div>
 
         <!-- Barra de Cambio de Vista: Lista vs Mapa -->
@@ -4224,6 +4281,77 @@ html, body {
                 <span>¿Analizas varias subastas o convocatorias al mes?</span>
                 <a onclick="cerrarModales(); abrirModalPro();">⭐ Activa el Plan PRO Inversor por 9,90 €/mes (Dossiers ilimitados)</a>
             </div>
+
+            <div class="modal-ref-free">
+                <div>🎁 <strong>¿Prefieres no pagar hoy?</strong> Invita a 3 amigos por WhatsApp/Telegram</div>
+                <a href="https://t.me/RadarAletasSubastas_bot?start=invitar" target="_blank" rel="noopener noreferrer">Desbloquear 1 Mes PRO Gratis invitando amigos →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Minimalista: Filtrar por Mi Perfil (Presupuesto Subastas / Estudios Empleo 0 €) -->
+    <div class="modal-overlay" id="modalPerfil" onclick="if(event.target===this)cerrarModales()">
+        <div class="modal-box modal-box-dossier" style="max-width: 500px !important; border-color: rgba(56, 189, 248, 0.5);">
+            <button class="modal-close" onclick="cerrarModales()">✕</button>
+            <div class="modal-header" style="margin-bottom: 14px;">
+                <h3 class="modal-title" style="font-size: 20px;">🎯 ¿Qué encaja contigo hoy?</h3>
+                <p class="modal-sub" style="font-size: 12.5px;">Filtra el catálogo en 2 clics según tu bolsillo o tus estudios (sin registro)</p>
+            </div>
+
+            <div class="perfil-tabs">
+                <button type="button" id="ptabSubastas" class="perfil-tab-btn active" onclick="cambiarTabPerfil('subastas')">🏠 Por mi presupuesto</button>
+                <button type="button" id="ptabEmpleo" class="perfil-tab-btn" onclick="cambiarTabPerfil('empleo')">💼 Por mis estudios (0 €)</button>
+            </div>
+
+            <div id="perfilPanelSubastas">
+                <div class="perfil-field">
+                    <label>¿Cuánto ahorro disponible tienes?</label>
+                    <div class="perfil-pills-row" style="margin-bottom: 8px;">
+                        <button type="button" class="perfil-pill" data-budget="15000" onclick="seleccionarPresupuestoRapido(15000, this)">15.000 €</button>
+                        <button type="button" class="perfil-pill active" data-budget="35000" onclick="seleccionarPresupuestoRapido(35000, this)">35.000 €</button>
+                        <button type="button" class="perfil-pill" data-budget="60000" onclick="seleccionarPresupuestoRapido(60000, this)">60.000 €</button>
+                        <button type="button" class="perfil-pill" data-budget="120000" onclick="seleccionarPresupuestoRapido(120000, this)">120.000 €</button>
+                    </div>
+                    <input type="number" id="perfilPresupuesto" class="perfil-input" value="35000" min="1000" step="1000" oninput="actualizarResumenPerfil()">
+                </div>
+                <div class="perfil-field">
+                    <label>Comunidad Autónoma (ITP aproximado)</label>
+                    <select id="perfilCCAA" class="perfil-select" onchange="actualizarResumenPerfil()">
+                        <option value="0.06">Madrid / Navarra (6% ITP)</option>
+                        <option value="0.07">Andalucía / La Rioja (7% ITP)</option>
+                        <option value="0.08" selected>Aragón / Murcia / Galicia / Asturias / Baleares (8% ITP)</option>
+                        <option value="0.10">Cataluña / C. Valenciana (10% ITP)</option>
+                        <option value="0.04">País Vasco (4% ITP)</option>
+                        <option value="0.065">Canarias (6,5% ITP)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="perfilPanelEmpleo" style="display:none;">
+                <div class="perfil-field">
+                    <label>Tu titulación actual</label>
+                    <div class="perfil-pills-row" id="perfilEstudiosPills">
+                        <button type="button" class="perfil-pill active" data-nivel="eso" onclick="seleccionarEstudioPerfil('eso', this)">🎓 ESO / FP Medio</button>
+                        <button type="button" class="perfil-pill" data-nivel="bachiller" onclick="seleccionarEstudioPerfil('bachiller', this)">📘 Bachiller / FP Sup.</button>
+                        <button type="button" class="perfil-pill" data-nivel="grado" onclick="seleccionarEstudioPerfil('grado', this)">🏛️ Grado Univ.</button>
+                    </div>
+                </div>
+                <div class="perfil-field">
+                    <label>Tu situación (Comprobador Tasa Modelo 790)</label>
+                    <div class="perfil-pills-row" id="perfilSitPills">
+                        <button type="button" class="perfil-pill active" data-sit="paro" onclick="seleccionarSitPerfil('paro', this)">🟢 En paro &gt; 1 mes (0 €)</button>
+                        <button type="button" class="perfil-pill" data-sit="exento" onclick="seleccionarSitPerfil('exento', this)">🟢 Discap. ≥ 33% / F.N. Esp.</button>
+                        <button type="button" class="perfil-pill" data-sit="reducida" onclick="seleccionarSitPerfil('reducida', this)">🟡 Fam. Numerosa Gral.</button>
+                        <button type="button" class="perfil-pill" data-sit="general" onclick="seleccionarSitPerfil('general', this)">⚪ Turno General</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="perfilSummaryBox" class="perfil-summary-box">Calculando oportunidades que encajan contigo...</div>
+
+            <button type="button" id="btnAplicarPerfil" class="dossier-btn-primary" style="border:none; cursor:pointer;" onclick="aplicarPerfilAlCatalogo()">
+                ⚡ Ver mis oportunidades en el catálogo →
+            </button>
         </div>
     </div>
 
@@ -5804,6 +5932,8 @@ html, body {
                 return;
             }
             filtroRapidoActual = tipo;
+            filtroPerfilActivo = null;
+            document.getElementById('perfilActiveBanner')?.classList.remove('visible');
             document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
             const btnLimpiar = document.getElementById('btnLimpiarChips');
             if (btnLimpiar) btnLimpiar.style.display = 'inline-flex';
@@ -5839,6 +5969,8 @@ html, body {
 
         function limpiarFiltrosRapidos() {
             filtroRapidoActual = null;
+            filtroPerfilActivo = null;
+            document.getElementById('perfilActiveBanner')?.classList.remove('visible');
             document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
             const btnLimpiar = document.getElementById('btnLimpiarChips');
             if (btnLimpiar) btnLimpiar.style.display = 'none';
@@ -5920,9 +6052,19 @@ html, body {
             if (prevVal && conteo[prevVal]) sel.value = prevVal;
         }
 
+        let filtroPerfilActivo = null;
+
+        function detectarCodigoBoe(texto) {
+            const m = String(texto || '').trim().toUpperCase().match(/SUB[-_\s][A-Z]{2}[-_\s]\d{4}[-_\s][A-Z0-9]{4,20}/);
+            return m ? m[0].replace(/[-_\s]+/g, '-') : null;
+        }
+
         function setCategory(cat, btn) {
             categoriaActual = cat;
             filtroRapidoActual = null;
+            filtroPerfilActivo = null;
+            const pBanner = document.getElementById('perfilActiveBanner');
+            if (pBanner) pBanner.classList.remove('visible');
             document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
             const btnLimpiar = document.getElementById('btnLimpiarChips');
             if (btnLimpiar) btnLimpiar.style.display = 'none';
@@ -5932,9 +6074,25 @@ html, body {
         }
 
         function filtrarOportunidades() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
+            const rawQuery = document.getElementById('searchInput').value;
+            const query = rawQuery.toLowerCase().trim();
             const prov = document.getElementById('provSelect').value.toLowerCase();
             const grid = document.getElementById('cardsGrid');
+
+            // Mostrar barra de Auditoría en Vivo solo cuando el usuario pega un código SUB-...
+            const boeCode = detectarCodigoBoe(rawQuery);
+            const auditBar = document.getElementById('boeAuditBar');
+            const auditPrev = document.getElementById('boeAuditCodePreview');
+            const auditErr = document.getElementById('boeAuditError');
+            if (auditBar && auditPrev) {
+                if (boeCode) {
+                    auditPrev.textContent = boeCode;
+                    auditBar.classList.add('visible');
+                    if (auditErr) auditErr.style.display = 'none';
+                } else {
+                    auditBar.classList.remove('visible');
+                }
+            }
 
             const totalRadarEl = document.getElementById('totalRadarCount');
             if (totalRadarEl) totalRadarEl.textContent = OPORTUNIDADES.length;
@@ -5957,15 +6115,30 @@ html, body {
                     matchRapido = pctNum >= 70;
                 }
 
+                let matchPerfil = true;
+                if (filtroPerfilActivo) {
+                    if (filtroPerfilActivo.tipo === 'subastas') {
+                        const esSub = (item.tipo === 'inmueble' || item.tipo === 'vehiculo');
+                        const sal = Number(item.dossier?.salidaNum || 0);
+                        const dep = Number(item.dossier?.depositoNum || 0);
+                        matchPerfil = esSub && (filtroPerfilActivo.modo === 'contado'
+                            ? (sal > 0 && sal <= filtroPerfilActivo.maxSalida)
+                            : (dep > 0 && dep <= filtroPerfilActivo.presupuesto));
+                    } else if (filtroPerfilActivo.tipo === 'empleo') {
+                        matchPerfil = item.tipo === 'empleo' && cumpleNivelEmpleo(item, filtroPerfilActivo.nivel);
+                    }
+                }
+
                 const matchCat = categoriaActual === 'all' || item.tipo === categoriaActual;
                 const matchProv = !prov || item.provincia.toLowerCase() === prov;
                 const matchText = !query || 
                     item.titulo.toLowerCase().includes(query) || 
                     item.ubicacion.toLowerCase().includes(query) ||
+                    (item.expedienteReal || '').toLowerCase().includes(query) ||
                     (item.dossier?.direccion || '').toLowerCase().includes(query) ||
                     (item.dossier?.organismo || '').toLowerCase().includes(query) ||
                     item.specs.some(s => s.toLowerCase().includes(query));
-                return matchRapido && matchCat && matchProv && matchText;
+                return matchRapido && matchPerfil && matchCat && matchProv && matchText;
             });
 
             const countEl = document.getElementById('catalogoCount');
@@ -5976,13 +6149,26 @@ html, body {
             }
 
             if (filtradas.length === 0) {
-                grid.innerHTML = `
-                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #94a3b8;">
-                        <div style="font-size: 40px; margin-bottom: 12px;">🔍</div>
-                        <h3 style="color:#ffffff; font-size:20px; margin-bottom: 8px;">No se encontraron resultados</h3>
-                        <p>Prueba a buscar con otros términos o selecciona "Toda España".</p>
-                    </div>
-                `;
+                if (boeCode) {
+                    const safeBoe = window.RadarDossier ? window.RadarDossier.escapeHtml(boeCode) : boeCode;
+                    grid.innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; padding: 48px 20px; background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.35); border-radius: 16px;">
+                            <div style="font-size: 38px; margin-bottom: 10px;">🔎</div>
+                            <h3 style="color:#ffffff; font-size:20px; margin-bottom: 8px;">Expediente ${safeBoe} detectado</h3>
+                            <p style="color:#cbd5e1; margin-bottom: 16px; font-size: 13.5px;">No está en el escaparate de hoy, pero podemos auditarlo en directo en <strong>subastas.boe.es</strong> (Street View, Catastro, ITP, Puja Máxima y PDF).</p>
+                            <button type="button" class="boe-audit-btn" style="padding: 12px 22px; font-size: 14px;" onclick="auditarCodigoBoeEnVivo('${safeBoe}')">⚡ Auditar ${safeBoe} en Vivo (Gratis) →</button>
+                        </div>
+                    `;
+                } else {
+                    grid.innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; padding: 52px 20px; color: #94a3b8;">
+                            <div style="font-size: 40px; margin-bottom: 12px;">🔍</div>
+                            <h3 style="color:#ffffff; font-size:20px; margin-bottom: 8px;">No hay expedientes con ese filtro hoy</h3>
+                            <p style="margin-bottom: 14px;">Prueba otro término, selecciona "Toda España" o pega directamente cualquier código <code>SUB-...</code> del BOE para auditarlo en vivo.</p>
+                            <a href="https://t.me/RadarAletasSubastas_bot?start=alerta_provincia" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding: 10px 18px; border-radius: 10px; background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.45); color: #7dd3fc; font-weight: 800; font-size: 13px; text-decoration: none;">📍 ¿No ves tu provincia? Activa alerta gratis en Telegram →</a>
+                        </div>
+                    `;
+                }
                 return;
             }
 
@@ -6141,6 +6327,220 @@ html, body {
             document.getElementById('modalFreeExpediente').classList.add('active');
         }
         window.abrirModalGratis = abrirModalGratis;
+
+        function abrirDossierItemObjeto(item, headlineOverride) {
+            if (!item) return;
+            itemSeleccionado = item;
+            const headline = document.getElementById('freeModalHeadline');
+            if (headline) headline.textContent = headlineOverride || '🔎 Auditoría BOE en Vivo Completada (0 €)';
+
+            document.getElementById('freeItemTitle').textContent = item.titulo || item.expedienteReal;
+            document.getElementById('freeItemMeta').textContent = `${item.ubicacion || 'España'} • ${item.precioBoe || ''} (${item.ahorro || 'BOE'})`;
+            document.getElementById('freeItemImg').style.backgroundImage = `url('${item.img || 'assets/templates/inmueble_piso_madrid.jpg'}')`;
+            const subEl = document.getElementById('freeModalSub');
+            if (subEl) {
+                subEl.textContent = item.tipo === 'vehiculo'
+                    ? 'Datos en directo desde subastas.boe.es, DGT, Coches.net y techo de puja'
+                    : 'Datos en directo desde subastas.boe.es, Catastro, ITP regional y cálculo de puja';
+            }
+            const container = document.getElementById('freeDossierContainer');
+            if (container && window.RadarDossier) {
+                container.innerHTML = window.RadarDossier.renderDossierHTML(item, { showCalcButton: item.tipo === 'inmueble' });
+                window.RadarDossier.bindDossierEvents(container, item, {
+                    onLoadCalculator: cargarExpedienteEnCalculadora
+                });
+            }
+            const fBox = document.querySelector('#modalFreeExpediente .modal-box');
+            if (fBox) fBox.scrollTop = 0;
+            document.getElementById('modalFreeExpediente').classList.add('active');
+        }
+
+        async function auditarCodigoBoeEnVivo(rawCode) {
+            const code = detectarCodigoBoe(rawCode);
+            if (!code) return;
+            const btn = document.getElementById('btnAuditarLive');
+            const errEl = document.getElementById('boeAuditError');
+            if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+
+            // 1. Si ya está en el catálogo local, abrir al instante (si es gratis o PRO)
+            const localMatch = OPORTUNIDADES.find(o => String(o.expedienteReal || '').toUpperCase() === code);
+            if (localMatch) {
+                abrirDossierItemObjeto(localMatch, '🔎 Expediente BOE Auditado al Instante (0 €)');
+                return;
+            }
+
+            // 2. Consultar en directo al backend Render (/api/auditar)
+            const origLabel = btn ? btn.textContent : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = '⏳ Consultando BOE + Catastro...';
+            }
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 28000);
+                const resp = await fetch('https://radar-alertas-bot-du2p.onrender.com/api/auditar?id=' + encodeURIComponent(code), {
+                    method: 'GET',
+                    mode: 'cors',
+                    signal: ctrl.signal
+                });
+                clearTimeout(timer);
+                const data = await resp.json();
+                if (data && data.ok && data.item) {
+                    abrirDossierItemObjeto(data.item, '🔎 Auditoría BOE en Vivo Completada (0 €)');
+                    try {
+                        fetch('https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=auditor_web_live&p=' + encodeURIComponent(code), { mode: 'cors', keepalive: true }).catch(() => {});
+                    } catch (e) {}
+                } else {
+                    const msg = (data && data.error) || 'No se pudo localizar el expediente activo en el BOE.';
+                    if (errEl) { errEl.textContent = '⚠️ ' + msg; errEl.style.display = 'block'; }
+                    else alert(msg);
+                }
+            } catch (e) {
+                const msg = 'El servidor del BOE tardó demasiado en responder. Inténtalo de nuevo en unos segundos.';
+                if (errEl) { errEl.textContent = '⚠️ ' + msg; errEl.style.display = 'block'; }
+                else alert(msg);
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = origLabel || '⚡ Auditar en Vivo en el BOE (Gratis) →'; }
+            }
+        }
+        window.auditarCodigoBoeEnVivo = auditarCodigoBoeEnVivo;
+
+        // === MODAL MINIMALISTA: FILTRAR POR MI PERFIL (PRESUPUESTO / ESTUDIOS) ===
+        let perfilTabActual = 'subastas';
+        let perfilNivelEstudios = 'eso';
+        let perfilSituacionTasa = 'paro';
+
+        function cumpleNivelEmpleo(item, nivel) {
+            const grp = String(item.dossier?.grupoOficial || '').toUpperCase();
+            if (nivel === 'grado') return true; // Grado permite A1, A2, C1, C2 y E
+            if (nivel === 'bachiller') return grp.includes('C1') || grp.includes('C2') || grp.includes('GRUPO E') || grp.includes('AGRUP');
+            // ESO / FP Medio -> C2 y Grupo E
+            return grp.includes('C2') || grp.includes('GRUPO E') || grp.includes('AGRUP');
+        }
+
+        function abrirModalPerfil(tab) {
+            if (tab) perfilTabActual = tab;
+            cambiarTabPerfil(perfilTabActual);
+            document.getElementById('modalPerfil').classList.add('active');
+        }
+        window.abrirModalPerfil = abrirModalPerfil;
+
+        function cambiarTabPerfil(tab) {
+            perfilTabActual = tab;
+            document.getElementById('ptabSubastas')?.classList.toggle('active', tab === 'subastas');
+            document.getElementById('ptabEmpleo')?.classList.toggle('active', tab === 'empleo');
+            const pSub = document.getElementById('perfilPanelSubastas');
+            const pEmp = document.getElementById('perfilPanelEmpleo');
+            if (pSub) pSub.style.display = tab === 'subastas' ? 'block' : 'none';
+            if (pEmp) pEmp.style.display = tab === 'empleo' ? 'block' : 'none';
+            actualizarResumenPerfil();
+        }
+        window.cambiarTabPerfil = cambiarTabPerfil;
+
+        function seleccionarPresupuestoRapido(val, btn) {
+            const inp = document.getElementById('perfilPresupuesto');
+            if (inp) inp.value = val;
+            btn?.parentElement?.querySelectorAll('.perfil-pill').forEach(b => b.classList.remove('active'));
+            btn?.classList.add('active');
+            actualizarResumenPerfil();
+        }
+        window.seleccionarPresupuestoRapido = seleccionarPresupuestoRapido;
+
+        function seleccionarEstudioPerfil(nivel, btn) {
+            perfilNivelEstudios = nivel;
+            document.querySelectorAll('#perfilEstudiosPills .perfil-pill').forEach(b => b.classList.remove('active'));
+            btn?.classList.add('active');
+            actualizarResumenPerfil();
+        }
+        window.seleccionarEstudioPerfil = seleccionarEstudioPerfil;
+
+        function seleccionarSitPerfil(sit, btn) {
+            perfilSituacionTasa = sit;
+            document.querySelectorAll('#perfilSitPills .perfil-pill').forEach(b => b.classList.remove('active'));
+            btn?.classList.add('active');
+            actualizarResumenPerfil();
+        }
+        window.seleccionarSitPerfil = seleccionarSitPerfil;
+
+        function actualizarResumenPerfil() {
+            const box = document.getElementById('perfilSummaryBox');
+            const btn = document.getElementById('btnAplicarPerfil');
+            if (!box || !btn) return;
+
+            if (perfilTabActual === 'subastas') {
+                const presup = Math.max(1000, Number(document.getElementById('perfilPresupuesto')?.value || 35000));
+                const itp = Number(document.getElementById('perfilCCAA')?.value || 0.08);
+                const maxSalidaContado = Math.max(500, Math.floor((presup - 450) / (1 + itp)));
+                const subsContado = OPORTUNIDADES.filter(o => (o.tipo === 'inmueble' || o.tipo === 'vehiculo') && Number(o.dossier?.salidaNum || 0) > 0 && Number(o.dossier?.salidaNum || 0) <= maxSalidaContado);
+                const subsFianza = OPORTUNIDADES.filter(o => (o.tipo === 'inmueble' || o.tipo === 'vehiculo') && Number(o.dossier?.depositoNum || 0) > 0 && Number(o.dossier?.depositoNum || 0) <= presup);
+                const fmt = n => Math.round(n).toLocaleString('es-ES');
+
+                if (subsContado.length > 0) {
+                    box.innerHTML = `✅ Con <strong>${fmt(presup)} €</strong> (ITP ${(itp * 100).toFixed(1).replace('.0', '')}% + Registro incluidos) puedes comprar al contado subastas con salida hasta <strong>${fmt(maxSalidaContado)} €</strong>.<br>Hemos encontrado <strong>${subsContado.length} oportunidades reales hoy</strong> (coches y/o inmuebles) que encajan en tu presupuesto.`;
+                    btn.textContent = `⚡ Ver mis ${subsContado.length} oportunidades que encajan →`;
+                } else {
+                    box.innerHTML = `✅ Con <strong>${fmt(presup)} €</strong> cubres la fianza reembolsable del 5% en <strong>${subsFianza.length} subastas activas hoy</strong> (hasta ${fmt(presup * 20)} € de valor si financias el remate).`;
+                    btn.textContent = `⚡ Ver ${subsFianza.length} subastas aptas por fianza →`;
+                }
+            } else {
+                const emps = OPORTUNIDADES.filter(o => o.tipo === 'empleo' && cumpleNivelEmpleo(o, perfilNivelEstudios));
+                const totalPlazas = emps.reduce((acc, o) => acc + Number(o.dossier?.numPlazas || 0), 0);
+                let tasaMsg = 'Tasa estándar Modelo 790 según grupo.';
+                if (perfilSituacionTasa === 'paro') tasaMsg = '<strong>✅ Tu tasa Modelo 790 será 0,00 € (EXENTO AL 100% por paro &gt; 1 mes)</strong>.';
+                else if (perfilSituacionTasa === 'exento') tasaMsg = '<strong>✅ Tu tasa Modelo 790 será 0,00 € (EXENTO AL 100% por discapacidad ≥ 33% / F.N. Especial)</strong>.';
+                else if (perfilSituacionTasa === 'reducida') tasaMsg = '<strong>🟡 Tu tasa Modelo 790 tiene -50% de bonificación (Familia Numerosa General)</strong>.';
+
+                box.innerHTML = `💼 Encajas hoy en <strong>${emps.length} convocatorias abiertas de Acceso Libre</strong> (<strong>${totalPlazas} plazas fijas</strong> en total).<br>${tasaMsg}`;
+                btn.textContent = `💼 Ver mis ${emps.length} convocatorias (${totalPlazas} plazas fijas) →`;
+            }
+        }
+
+        function aplicarPerfilAlCatalogo() {
+            const banner = document.getElementById('perfilActiveBanner');
+            const bannerTxt = document.getElementById('perfilActiveText');
+            filtroRapidoActual = null;
+            document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+            const btnLimpiar = document.getElementById('btnLimpiarChips');
+            if (btnLimpiar) btnLimpiar.style.display = 'none';
+
+            if (perfilTabActual === 'subastas') {
+                const presup = Math.max(1000, Number(document.getElementById('perfilPresupuesto')?.value || 35000));
+                const itp = Number(document.getElementById('perfilCCAA')?.value || 0.08);
+                const maxSalidaContado = Math.max(500, Math.floor((presup - 450) / (1 + itp)));
+                const hayContado = OPORTUNIDADES.some(o => (o.tipo === 'inmueble' || o.tipo === 'vehiculo') && Number(o.dossier?.salidaNum || 0) > 0 && Number(o.dossier?.salidaNum || 0) <= maxSalidaContado);
+                filtroPerfilActivo = { tipo: 'subastas', presupuesto: presup, maxSalida: maxSalidaContado, modo: hayContado ? 'contado' : 'fianza' };
+                categoriaActual = 'all';
+                document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+                if (bannerTxt) {
+                    bannerTxt.textContent = hayContado
+                        ? `🎯 Tu perfil: Subastas con salida ≤ ${maxSalidaContado.toLocaleString('es-ES')} € (presupuesto ${presup.toLocaleString('es-ES')} € con ITP)`
+                        : `🎯 Tu perfil: Subastas con fianza ≤ ${presup.toLocaleString('es-ES')} €`;
+                }
+            } else {
+                filtroPerfilActivo = { tipo: 'empleo', nivel: perfilNivelEstudios, sit: perfilSituacionTasa };
+                categoriaActual = 'empleo';
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.getElementById('tabEmpleo')?.classList.add('active');
+                const nivMap = { eso: 'ESO / FP Medio', bachiller: 'Bachiller / FP Sup.', grado: 'Grado Univ.' };
+                const tasaBadge = (perfilSituacionTasa === 'paro' || perfilSituacionTasa === 'exento') ? ' · Tasa 0,00 €' : '';
+                if (bannerTxt) bannerTxt.textContent = `🎯 Tu perfil: Oposiciones ${nivMap[perfilNivelEstudios] || ''}${tasaBadge}`;
+            }
+
+            if (banner) banner.classList.add('visible');
+            document.getElementById('chipPerfil')?.classList.add('active');
+            cerrarModales();
+            filtrarOportunidades();
+            document.getElementById('cardsGrid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        window.aplicarPerfilAlCatalogo = aplicarPerfilAlCatalogo;
+
+        function limpiarFiltroPerfil() {
+            filtroPerfilActivo = null;
+            document.getElementById('perfilActiveBanner')?.classList.remove('visible');
+            document.getElementById('chipPerfil')?.classList.remove('active');
+            filtrarOportunidades();
+        }
+        window.limpiarFiltroPerfil = limpiarFiltroPerfil;
 
         function copiarCodigoExpediente() {
             const code = document.getElementById('freeItemCode')?.textContent || '';

@@ -67,7 +67,7 @@ async def handle_ping(request):
     return web.json_response({
         "status": "online",
         "service": "RadarAlertas Telegram Bot 24/7",
-        "version": "v3.0-shield",
+        "version": "v3.1-auditor",
         "bot": "@RadarAletasSubastas_bot",
         "polling_active": polling_ok
     })
@@ -114,6 +114,303 @@ async def handle_stats_api(request):
         {"ok": True, "visitas": v},
         headers={"Access-Control-Allow-Origin": "*"}
     )
+
+
+_AUDIT_CACHE = {}
+_AUDIT_RATE = {}
+
+
+def _fmt_eur_api(val: float) -> str:
+    return f"{int(round(val or 0)):,} €".replace(",", ".")
+
+
+def _limpiar_fecha_api(raw: str) -> str:
+    import re as _re
+    return _re.sub(r"\s*\(ISO:[^)]+\)", "", str(raw or "Consultar en BOE")).strip()
+
+
+def _itp_ccaa_desde_texto(txt: str, cp: str = ""):
+    cp2 = str(cp or "").strip()[:2]
+    cp_map = {
+        "28": (0.06, "Madrid (6%)"),
+        "08": (0.10, "Cataluña (10%)"), "17": (0.10, "Cataluña (10%)"), "25": (0.10, "Cataluña (10%)"), "43": (0.10, "Cataluña (10%)"),
+        "46": (0.10, "C. Valenciana (10%)"), "03": (0.10, "C. Valenciana (10%)"), "12": (0.10, "C. Valenciana (10%)"),
+        "41": (0.07, "Andalucía (7%)"), "29": (0.07, "Andalucía (7%)"), "11": (0.07, "Andalucía (7%)"), "18": (0.07, "Andalucía (7%)"),
+        "14": (0.07, "Andalucía (7%)"), "21": (0.07, "Andalucía (7%)"), "23": (0.07, "Andalucía (7%)"), "04": (0.07, "Andalucía (7%)"),
+        "50": (0.08, "Aragón (8%)"), "22": (0.08, "Aragón (8%)"), "44": (0.08, "Aragón (8%)"),
+        "48": (0.04, "País Vasco (4%)"), "01": (0.04, "País Vasco (4%)"), "20": (0.04, "País Vasco (4%)"),
+        "31": (0.06, "Navarra (6%)"),
+        "35": (0.065, "Canarias (6,5%)"), "38": (0.065, "Canarias (6,5%)"),
+        "30": (0.08, "Murcia (8%)"),
+        "15": (0.08, "Galicia (8%)"), "36": (0.08, "Galicia (8%)"), "27": (0.08, "Galicia (8%)"), "32": (0.08, "Galicia (8%)"),
+        "33": (0.08, "Asturias (8%)"),
+        "07": (0.08, "Baleares (8%)"),
+        "39": (0.09, "Cantabria (9%)"),
+        "26": (0.07, "La Rioja (7%)"),
+        "06": (0.08, "Extremadura (8%)"), "10": (0.08, "Extremadura (8%)"),
+        "02": (0.09, "Castilla-La Mancha (9%)"), "13": (0.09, "Castilla-La Mancha (9%)"), "16": (0.09, "Castilla-La Mancha (9%)"), "19": (0.09, "Castilla-La Mancha (9%)"), "45": (0.09, "Castilla-La Mancha (9%)"),
+        "05": (0.08, "Castilla y León (8%)"), "09": (0.08, "Castilla y León (8%)"), "24": (0.08, "Castilla y León (8%)"), "34": (0.08, "Castilla y León (8%)"), "37": (0.08, "Castilla y León (8%)"), "40": (0.08, "Castilla y León (8%)"), "42": (0.08, "Castilla y León (8%)"), "47": (0.08, "Castilla y León (8%)"), "49": (0.08, "Castilla y León (8%)"),
+    }
+    if cp2 in cp_map:
+        return cp_map[cp2]
+    t = (txt or "").lower()
+    mapa = [
+        (("madrid",), (0.06, "Madrid (6%)")),
+        (("barcelona", "girona", "tarragona", "lleida", "catalu"), (0.10, "Cataluña (10%)")),
+        (("valencia", "alicante", "castell"), (0.10, "C. Valenciana (10%)")),
+        (("sevilla", "malaga", "málaga", "cadiz", "cádiz", "granada", "cordoba", "córdoba", "huelva", "jaen", "almeria", "almería"), (0.07, "Andalucía (7%)")),
+        (("zaragoza", "huesca", "teruel", "arag"), (0.08, "Aragón (8%)")),
+        (("bilbao", "vizcaya", "bizkaia", "alava", "álava", "guip", "gipuzkoa"), (0.04, "País Vasco (4%)")),
+        (("navarra", "pamplona"), (0.06, "Navarra (6%)")),
+        (("canarias", "tenerife", "las palmas"), (0.065, "Canarias (6,5%)")),
+        (("murcia",), (0.08, "Murcia (8%)")),
+        (("galicia", "coruña", "pontevedra", "vigo", "lugo", "ourense"), (0.08, "Galicia (8%)")),
+        (("asturias", "oviedo", "gijon", "gijón"), (0.08, "Asturias (8%)")),
+        (("baleares", "palma", "mallorca", "ibiza"), (0.08, "Baleares (8%)")),
+    ]
+    for keys, res in mapa:
+        if any(k in t for k in keys):
+            return res
+    return (0.08, "ITP Medio Est. (8%)")
+
+
+def _auditar_expediente_web_sync(id_sub: str) -> dict:
+    """Audita cualquier expediente oficial del BOE en vivo y lo devuelve en formato RadarDossier."""
+    from src.extractores.boe_inmuebles import obtener_detalle_subasta
+    from src.extractores.boe_vehiculos import obtener_detalle_vehiculo
+
+    # 1. Comprobar primero si ya está auditado en nuestro catálogo local (respuesta < 1ms)
+    try:
+        cat_path = Path(__file__).resolve().parent.parent.parent / "docs" / "data" / "oportunidades.json"
+        if cat_path.exists():
+            cat = json.loads(cat_path.read_text(encoding="utf-8"))
+            for it in cat:
+                if str(it.get("expedienteReal", "")).upper() == id_sub:
+                    copia = dict(it)
+                    copia["esGratis"] = True
+                    copia["desbloqueado"] = True
+                    return {"ok": True, "source": "catalogo", "item": copia}
+    except Exception:
+        pass
+
+    # 2. Consultar en directo al portal oficial subastas.boe.es
+    det_inm = obtener_detalle_subasta(id_sub)
+    det_veh = None
+    es_vehiculo = False
+
+    if not det_inm or not det_inm.get("direccion") or det_inm.get("direccion") in ("España", "No consta"):
+        det_veh = obtener_detalle_vehiculo(id_sub)
+        if det_veh and (det_veh.get("matricula") not in (None, "", "No consta") or det_veh.get("marca") not in (None, "", "Vehículo")):
+            es_vehiculo = True
+        elif det_veh and not det_inm:
+            es_vehiculo = True
+
+    if es_vehiculo and det_veh:
+        tas_num = float(det_veh.get("valor_referencia") or 0)
+        sal_num = float(det_veh.get("precio_salida") or 0)
+        dep_num = float(det_veh.get("deposito_num") or (tas_num * 0.05 if tas_num > 0 else 0))
+        ahorro_pct = float(det_veh.get("ahorro_porcentaje") or 0)
+        marca = det_veh.get("marca") or "Vehículo"
+        modelo = det_veh.get("modelo") or ""
+        titulo_v = f"{marca} {modelo}".strip() or f"Vehículo BOE {id_sub}"
+        prov_raw = det_veh.get("provincia") or "España"
+        dep_lugar = det_veh.get("deposito_lugar") or "Depósito judicial"
+        if tas_num > 0:
+            techo_v = round(tas_num * 0.62)
+            puja_max_v = max(round(sal_num), techo_v if sal_num < techo_v else round(tas_num * 0.75))
+        else:
+            puja_max_v = round(sal_num)
+        margen_v = max(0, round(tas_num - (sal_num * 1.04 + 250)))
+        url_boe = det_veh.get("url_oficial") or f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1"
+
+        return {
+            "ok": True,
+            "source": "boe_live",
+            "item": {
+                "id": f"AUD-{id_sub}",
+                "tipo": "vehiculo",
+                "provincia": prov_raw.lower(),
+                "titulo": titulo_v,
+                "ubicacion": f"{prov_raw.title()} • {dep_lugar[:36]}",
+                "precioMercado": det_veh.get("valor_referencia_formato") or _fmt_eur_api(tas_num),
+                "precioBoe": det_veh.get("precio_salida_formato") or _fmt_eur_api(sal_num),
+                "ahorro": f"-{ahorro_pct:.0f}% DESCUENTO" if ahorro_pct > 0 else "SUBASTA BOE",
+                "img": "assets/templates/vehiculo_coche_decomiso.jpg",
+                "tag": "AUDITORÍA EN VIVO BOE",
+                "expedienteReal": id_sub,
+                "enlaceBoeReal": url_boe,
+                "esGratis": True,
+                "desbloqueado": True,
+                "dossier": {
+                    "score": det_veh.get("score_oportunidad", 7.5),
+                    "scoreBadge": det_veh.get("score_badge", "⭐ Auditado en Vivo BOE"),
+                    "marca": marca,
+                    "modelo": modelo or "Ver descripción oficial",
+                    "matricula": det_veh.get("matricula", "No consta"),
+                    "bastidor": det_veh.get("bastidor", "No consta"),
+                    "fechaMatriculacion": det_veh.get("fecha_matriculacion", "No consta"),
+                    "provincia": prov_raw,
+                    "depositoLugar": dep_lugar,
+                    "visitable": det_veh.get("visitable", "Consultar"),
+                    "cargas": det_veh.get("cargas", "Cancelación por Mandamiento Judicial (DGT)"),
+                    "descripcion": det_veh.get("descripcion", ""),
+                    "tasacionNum": round(tas_num),
+                    "tasacionFmt": det_veh.get("valor_referencia_formato") or _fmt_eur_api(tas_num),
+                    "salidaNum": round(sal_num),
+                    "salidaFmt": det_veh.get("precio_salida_formato") or _fmt_eur_api(sal_num),
+                    "depositoNum": round(dep_num),
+                    "depositoFmt": det_veh.get("deposito") or _fmt_eur_api(dep_num),
+                    "ahorroPct": int(round(ahorro_pct)),
+                    "pujaMaximaNum": puja_max_v,
+                    "pujaMaximaFmt": _fmt_eur_api(puja_max_v),
+                    "margenReventaFmt": _fmt_eur_api(margen_v),
+                    "cantidadReclamada": det_veh.get("cantidad_reclamada", "Consultar en BOE"),
+                    "tramosPujas": det_veh.get("tramos_pujas", "Consultar en BOE"),
+                    "fechaFin": _limpiar_fecha_api(det_veh.get("fecha_fin", "Consultar en BOE")),
+                    "urlMaps": det_veh.get("url_maps", ""),
+                    "urlCochesNet": det_veh.get("url_coches_net", ""),
+                    "urlCalendar": det_veh.get("url_calendar", ""),
+                    "urlBoe": url_boe
+                }
+            }
+        }
+
+    if det_inm and (det_inm.get("valor_referencia", 0) > 0 or det_inm.get("precio_salida", 0) > 0 or det_inm.get("direccion")):
+        tas_num = float(det_inm.get("valor_referencia") or 0)
+        sal_num = float(det_inm.get("precio_salida") or 0)
+        dep_num = float(det_inm.get("deposito_num") or (tas_num * 0.05 if tas_num > 0 else 0))
+        ahorro_pct = float(det_inm.get("ahorro_porcentaje") or 0)
+        loc = det_inm.get("localidad") or "España"
+        cp = det_inm.get("codigo_postal") or ""
+        dir_txt = det_inm.get("direccion") or loc
+        itp_pct, ccaa_label = _itp_ccaa_desde_texto(f"{dir_txt} {loc}", cp=cp)
+        itp_est = round(sal_num * itp_pct)
+        coste_tot = round(sal_num + itp_est + 450)
+        margen_sal = max(0, round(tas_num - coste_tot))
+        if tas_num > 0:
+            techo = round(tas_num * 0.65)
+            puja_max = max(round(sal_num), techo if sal_num < techo else round(tas_num * 0.78))
+        else:
+            puja_max = round(sal_num)
+        url_boe = det_inm.get("url_oficial") or f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1"
+
+        return {
+            "ok": True,
+            "source": "boe_live",
+            "item": {
+                "id": f"AUD-{id_sub}",
+                "tipo": "inmueble",
+                "provincia": loc.lower(),
+                "titulo": f"Inmueble en {loc}" + (f" ({cp})" if cp else ""),
+                "ubicacion": f"{loc} • {ccaa_label.split('(')[0].strip()}",
+                "precioMercado": det_inm.get("valor_referencia_formato") or _fmt_eur_api(tas_num),
+                "precioBoe": det_inm.get("precio_salida_formato") or _fmt_eur_api(sal_num),
+                "ahorro": f"-{ahorro_pct:.0f}% DESCUENTO" if ahorro_pct > 0 else "SUBASTA BOE",
+                "img": "assets/templates/inmueble_piso_madrid.jpg",
+                "tag": "AUDITORÍA EN VIVO BOE",
+                "expedienteReal": id_sub,
+                "enlaceBoeReal": url_boe,
+                "esGratis": True,
+                "desbloqueado": True,
+                "dossier": {
+                    "score": det_inm.get("score_oportunidad", 7.8),
+                    "scoreBadge": det_inm.get("score_badge", "⭐ Auditado en Vivo BOE"),
+                    "direccion": dir_txt,
+                    "localidad": loc,
+                    "codigoPostal": cp,
+                    "referenciaCatastral": det_inm.get("referencia_catastral", "No consta en edicto"),
+                    "descripcion": det_inm.get("descripcion", ""),
+                    "situacionPosesoria": det_inm.get("situacion_posesoria", "⚪ No especificada en edicto (consultar juzgado)"),
+                    "visitable": det_inm.get("visitable", "No consta"),
+                    "tasacionNum": round(tas_num),
+                    "tasacionFmt": det_inm.get("valor_referencia_formato") or _fmt_eur_api(tas_num),
+                    "salidaNum": round(sal_num),
+                    "salidaFmt": det_inm.get("precio_salida_formato") or _fmt_eur_api(sal_num),
+                    "depositoNum": round(dep_num),
+                    "depositoFmt": det_inm.get("deposito") or _fmt_eur_api(dep_num),
+                    "ahorroPct": int(round(ahorro_pct)),
+                    "itpPct": itp_pct,
+                    "ccaaLabel": ccaa_label,
+                    "itpEstimadoFmt": _fmt_eur_api(itp_est),
+                    "costeTotalSalidaFmt": _fmt_eur_api(coste_tot),
+                    "margenNetoSalidaFmt": _fmt_eur_api(margen_sal),
+                    "pujaMaximaNum": puja_max,
+                    "pujaMaximaFmt": _fmt_eur_api(puja_max),
+                    "alquilerEstimadoMes": det_inm.get("alquiler_estimado_mes", 0),
+                    "roiAlquiler": det_inm.get("roi_alquiler", 0.0),
+                    "cantidadReclamada": det_inm.get("cantidad_reclamada", "Consultar en BOE"),
+                    "tramosPujas": det_inm.get("tramos_pujas", "Consultar en BOE"),
+                    "tipoSubasta": det_inm.get("tipo_subasta", "Subasta Oficial BOE"),
+                    "fechaFin": _limpiar_fecha_api(det_inm.get("fecha_fin", "Consultar en BOE")),
+                    "urlMaps": det_inm.get("url_maps", ""),
+                    "urlCatastro": det_inm.get("url_catastro") or "",
+                    "urlIdealista": det_inm.get("url_idealista", ""),
+                    "urlCalendar": det_inm.get("url_calendar", ""),
+                    "urlBoe": url_boe
+                }
+            }
+        }
+
+    return {
+        "ok": False,
+        "error": f"No encontramos datos públicos activos para {id_sub} en subastas.boe.es. Revisa el código (ej. SUB-JA-2026-263766) o comprueba si la subasta ya concluyó."
+    }
+
+
+async def handle_auditar_api(request):
+    """Endpoint público con caché y rate-limit para auditar cualquier código SUB-... del BOE desde la web."""
+    import re as _re
+    import time as _time
+    import hashlib as _hashlib
+
+    cors_headers = {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Access-Control-Allow-Headers": "*"
+    }
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors_headers)
+
+    raw_id = (request.query.get("id") or "").strip().upper()
+    m = _re.search(r"SUB[-_][A-Z]{2}[-_]\d{4}[-_][A-Z0-9]{4,20}", raw_id)
+    if not m:
+        return web.json_response(
+            {"ok": False, "error": "Formato no válido. Pega un código oficial del BOE como SUB-JA-2026-263766 o SUB-AT-2026-26R2886002056."},
+            headers=cors_headers
+        )
+    id_sub = _re.sub(r"[-_]+", "-", m.group(0))
+
+    now = _time.time()
+    cached = _AUDIT_CACHE.get(id_sub)
+    if cached and (now - cached[0]) < 900:
+        return web.json_response(cached[1], headers=cors_headers)
+
+    # Rate limit suave por IP (15 auditorías por hora para evitar abuso)
+    ip = request.headers.get("X-Forwarded-For", "").split(",")[0].strip() or request.remote or "anon"
+    ip_h = _hashlib.sha256(ip.encode()).hexdigest()[:12]
+    hist = [ts for ts in _AUDIT_RATE.get(ip_h, []) if now - ts < 3600]
+    if len(hist) >= 15:
+        return web.json_response(
+            {"ok": False, "error": "Has alcanzado el límite de 15 auditorías en vivo por hora. Vuelve en unos minutos o usa el catálogo diario."},
+            status=429,
+            headers=cors_headers
+        )
+    hist.append(now)
+    _AUDIT_RATE[ip_h] = hist
+
+    try:
+        res = await asyncio.to_thread(_auditar_expediente_web_sync, id_sub)
+        if res.get("ok"):
+            if len(_AUDIT_CACHE) > 120:
+                _AUDIT_CACHE.clear()
+            _AUDIT_CACHE[id_sub] = (now, res)
+        return web.json_response(res, headers=cors_headers)
+    except Exception as e:
+        print(f"Error en /api/auditar {id_sub}: {e}")
+        return web.json_response(
+            {"ok": False, "error": "El portal subastas.boe.es tardó demasiado en responder. Inténtalo de nuevo en unos segundos."},
+            headers=cors_headers
+        )
 
 async def handle_landing_page(request):
     """Sirve la Landing Page oficial en la raíz del servidor."""
@@ -641,6 +938,8 @@ async def main():
     server.router.add_post("/api/visita", handle_track_visit)
     server.router.add_route("OPTIONS", "/api/visita", handle_track_visit)
     server.router.add_get("/api/stats", handle_stats_api)
+    server.router.add_get("/api/auditar", handle_auditar_api)
+    server.router.add_route("OPTIONS", "/api/auditar", handle_auditar_api)
     server.router.add_post("/webhook/stripe", handle_stripe_webhook)
 
     assets_dir = Path(__file__).resolve().parent.parent.parent / "assets"
