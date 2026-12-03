@@ -1,8 +1,9 @@
 // Service Worker para RadarAlertas PWA
-const CACHE_NAME = 'radaralertas-v2.0';
+const CACHE_NAME = 'radaralertas-v2.2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
+  '/analizar',
   '/manifest.json',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
@@ -45,7 +46,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Para navegación (páginas HTML): Red primero, fallback a cache
+  // Para navegación (páginas HTML): Red primero; nunca sustituir /analizar o /descarga-kit por /index.html
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
@@ -56,7 +57,18 @@ self.addEventListener('fetch', event => {
           }
           return response;
         })
-        .catch(() => caches.match('/index.html') || caches.match('/'))
+        .catch(() => {
+          return caches.match(event.request).then(cached => {
+            if (cached) return cached;
+            if (requestUrl.pathname === '/' || requestUrl.pathname === '/index.html') {
+              return caches.match('/index.html') || caches.match('/');
+            }
+            return new Response('Sin conexión con el servidor. Recarga la página en unos segundos.', {
+              status: 503,
+              headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+            });
+          });
+        })
     );
     return;
   }
