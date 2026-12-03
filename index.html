@@ -3588,6 +3588,7 @@ html, body {
             </a>
             <nav class="nav-links">
                 <a href="#catalogo" class="nav-link">Catálogo de Chollos</a>
+                <a href="/analizar" class="nav-link" style="color: #34d399; font-weight: 700;">🔎 Analizar BOE</a>
                 <a href="#calculadora" class="nav-link">Calculadora LEC</a>
                 <a href="#planes" class="nav-link">Planes & Precios</a>
                 <a href="javascript:void(0)" onclick="abrirModalTutorial()" class="nav-link" style="color: #38bdf8; font-weight: 700;">🎓 Mini-Curso & Guías</a>
@@ -3646,7 +3647,7 @@ html, body {
         <div class="search-row">
             <div class="input-wrap">
                 <span class="input-icon">🔍</span>
-                <input type="text" id="searchInput" placeholder="Busca ciudad, coche, empleo o pega código BOE (SUB-JA-...)" oninput="filtrarOportunidades()" onkeydown="if(event.key==='Enter'){const c=detectarCodigoBoe(this.value);if(c){event.preventDefault();auditarCodigoBoeEnVivo(c);}}">
+                <input type="text" id="searchInput" placeholder="Busca tu ciudad, modelo de coche o plaza de empleo..." oninput="filtrarOportunidades()" onkeydown="if(event.key==='Enter'){const c=detectarCodigoBoe(this.value);if(c){event.preventDefault();auditarCodigoBoeEnVivo(c);}}">
             </div>
             <select class="select-prov" id="provSelect" onchange="filtrarOportunidades()">
                 <option value="">Toda España (Todas las Provincias)</option>
@@ -3661,13 +3662,13 @@ html, body {
             </select>
         </div>
 
-        <!-- Barra dinámica de Auditoría BOE (solo aparece si el usuario pega un código SUB-...) -->
+        <!-- Barra dinámica de Análisis BOE (solo aparece si el usuario pega un enlace o código de subastas.boe.es) -->
         <div id="boeAuditBar" class="boe-audit-bar">
             <div class="boe-audit-info">
-                <span>🔎 Código BOE detectado:</span>
+                <span>🔎 Subasta del BOE detectada:</span>
                 <code id="boeAuditCodePreview">SUB-JA-...</code>
             </div>
-            <button type="button" id="btnAuditarLive" class="boe-audit-btn" onclick="auditarCodigoBoeEnVivo(document.getElementById('boeAuditCodePreview').textContent)">⚡ Auditar en Vivo en el BOE (Gratis) →</button>
+            <button type="button" id="btnAuditarLive" class="boe-audit-btn" onclick="auditarCodigoBoeEnVivo(document.getElementById('boeAuditCodePreview').textContent)">⚡ Comprobar si es chollo o trampa (Gratis) →</button>
             <div id="boeAuditError" class="boe-audit-err"></div>
         </div>
 
@@ -6055,7 +6056,9 @@ html, body {
         let filtroPerfilActivo = null;
 
         function detectarCodigoBoe(texto) {
-            const m = String(texto || '').trim().toUpperCase().match(/SUB[-_\s][A-Z]{2}[-_\s]\d{4}[-_\s][A-Z0-9]{4,20}/);
+            let s = String(texto || '').trim();
+            try { s = decodeURIComponent(s); } catch (e) {}
+            const m = s.toUpperCase().match(/SUB[-_\s][A-Z]{2}[-_\s]\d{4}[-_\s][A-Z0-9]{4,20}/);
             return m ? m[0].replace(/[-_\s]+/g, '-') : null;
         }
 
@@ -6154,9 +6157,9 @@ html, body {
                     grid.innerHTML = `
                         <div style="grid-column: 1/-1; text-align: center; padding: 48px 20px; background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.35); border-radius: 16px;">
                             <div style="font-size: 38px; margin-bottom: 10px;">🔎</div>
-                            <h3 style="color:#ffffff; font-size:20px; margin-bottom: 8px;">Expediente ${safeBoe} detectado</h3>
-                            <p style="color:#cbd5e1; margin-bottom: 16px; font-size: 13.5px;">No está en el escaparate de hoy, pero podemos auditarlo en directo en <strong>subastas.boe.es</strong> (Street View, Catastro, ITP, Puja Máxima y PDF).</p>
-                            <button type="button" class="boe-audit-btn" style="padding: 12px 22px; font-size: 14px;" onclick="auditarCodigoBoeEnVivo('${safeBoe}')">⚡ Auditar ${safeBoe} en Vivo (Gratis) →</button>
+                            <h3 style="color:#ffffff; font-size:20px; margin-bottom: 8px;">Subasta del BOE detectada (${safeBoe})</h3>
+                            <p style="color:#cbd5e1; margin-bottom: 16px; font-size: 13.5px;">Leemos ahora mismo sus 4 pestañas en <strong>subastas.boe.es</strong> y te sacamos Street View, Catastro, ITP de su provincia, si tiene cargas y tu puja máxima + PDF.</p>
+                            <button type="button" class="boe-audit-btn" style="padding: 12px 22px; font-size: 14px;" onclick="auditarCodigoBoeEnVivo('${safeBoe}')">⚡ Comprobar si es chollo o trampa (Gratis) →</button>
                         </div>
                     `;
                 } else {
@@ -6164,8 +6167,11 @@ html, body {
                         <div style="grid-column: 1/-1; text-align: center; padding: 52px 20px; color: #94a3b8;">
                             <div style="font-size: 40px; margin-bottom: 12px;">🔍</div>
                             <h3 style="color:#ffffff; font-size:20px; margin-bottom: 8px;">No hay expedientes con ese filtro hoy</h3>
-                            <p style="margin-bottom: 14px;">Prueba otro término, selecciona "Toda España" o pega directamente cualquier código <code>SUB-...</code> del BOE para auditarlo en vivo.</p>
-                            <a href="https://t.me/RadarAletasSubastas_bot?start=alerta_provincia" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding: 10px 18px; border-radius: 10px; background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.45); color: #7dd3fc; font-weight: 800; font-size: 13px; text-decoration: none;">📍 ¿No ves tu provincia? Activa alerta gratis en Telegram →</a>
+                            <p style="margin-bottom: 16px;">Prueba otro término o selecciona "Toda España". Si ya tienes el enlace de una subasta en <strong>subastas.boe.es</strong>, puedes analizarlo gratis aquí.</p>
+                            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                                <a href="/analizar" style="display:inline-block; padding: 10px 18px; border-radius: 10px; background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.45); color: #34d399; font-weight: 800; font-size: 13px; text-decoration: none;">🔎 Analizar enlace del BOE (Gratis) →</a>
+                                <a href="https://t.me/RadarAletasSubastas_bot?start=alerta_provincia" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding: 10px 18px; border-radius: 10px; background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.45); color: #7dd3fc; font-weight: 800; font-size: 13px; text-decoration: none;">📍 Activar alerta de tu provincia en Telegram →</a>
+                            </div>
                         </div>
                     `;
                 }
