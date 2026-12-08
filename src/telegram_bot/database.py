@@ -453,15 +453,20 @@ def obtener_metricas_globales() -> Dict:
     }
 
 _CACHE_NUBE_VISITAS = None
+_CACHE_NUBE_TS = 0.0
+_LAST_CLOUD_SYNC_TS = 0.0
 
 def _cargar_estado_nube_telegram() -> Dict:
     """Recupera el contador persistente desde la nube de Telegram (language_code='zu') para sobrevivir a despliegues de Render."""
-    global _CACHE_NUBE_VISITAS
-    if _CACHE_NUBE_VISITAS is not None:
+    global _CACHE_NUBE_VISITAS, _CACHE_NUBE_TS
+    import time as _time
+    ahora_ts = _time.time()
+    if _CACHE_NUBE_VISITAS is not None and (_CACHE_NUBE_VISITAS or (ahora_ts - _CACHE_NUBE_TS) < 60):
         return _CACHE_NUBE_VISITAS
     token = os.getenv("TELEGRAM_BOT_TOKEN", "")
     if not token or token == "TU_TOKEN_AQUI":
         _CACHE_NUBE_VISITAS = {}
+        _CACHE_NUBE_TS = ahora_ts
         return _CACHE_NUBE_VISITAS
     try:
         import urllib.request
@@ -471,31 +476,41 @@ def _cargar_estado_nube_telegram() -> Dict:
             desc = (data.get("result") or {}).get("description") or ""
             if desc.startswith("{"):
                 _CACHE_NUBE_VISITAS = json.loads(desc)
+                _CACHE_NUBE_TS = ahora_ts
                 return _CACHE_NUBE_VISITAS
     except Exception:
         pass
-    _CACHE_NUBE_VISITAS = {}
-    return _CACHE_NUBE_VISITAS
+    _CACHE_NUBE_TS = ahora_ts
+    return _CACHE_NUBE_VISITAS or {}
 
 def _guardar_estado_nube_telegram(estado: Dict):
-    """Guarda el resumen de visitas en la nube de Telegram (language_code='zu', hasta 512 chars, invisible a usuarios)."""
-    global _CACHE_NUBE_VISITAS
+    """Guarda el resumen de visitas en la nube de Telegram de forma asíncrona y limitada en frecuencia para no bloquear ni superar rate limits."""
+    global _CACHE_NUBE_VISITAS, _LAST_CLOUD_SYNC_TS
+    import time as _time, threading as _threading
     _CACHE_NUBE_VISITAS = estado
     token = os.getenv("TELEGRAM_BOT_TOKEN", "")
     if not token or token == "TU_TOKEN_AQUI":
         return
-    try:
-        import urllib.request
-        payload_str = json.dumps(estado, separators=(",", ":"))[:510]
-        body = json.dumps({"description": payload_str, "language_code": "zu"}).encode("utf-8")
-        req = urllib.request.Request(
-            f"https://api.telegram.org/bot{token}/setMyDescription",
-            data=body,
-            headers={"Content-Type": "application/json"},
-        )
-        urllib.request.urlopen(req, timeout=5).read()
-    except Exception:
-        pass
+    ahora_ts = _time.time()
+    if (ahora_ts - _LAST_CLOUD_SYNC_TS) < 12:
+        return
+    _LAST_CLOUD_SYNC_TS = ahora_ts
+    payload_str = json.dumps(estado, separators=(",", ":"))[:510]
+
+    def _sync():
+        try:
+            import urllib.request
+            body = json.dumps({"description": payload_str, "language_code": "zu"}).encode("utf-8")
+            req = urllib.request.Request(
+                f"https://api.telegram.org/bot{token}/setMyDescription",
+                data=body,
+                headers={"Content-Type": "application/json"},
+            )
+            urllib.request.urlopen(req, timeout=5).read()
+        except Exception:
+            pass
+
+    _threading.Thread(target=_sync, daemon=True).start()
 
 def registrar_visita_web(origen: str = "directo", pagina: str = "/", dispositivo: str = "movil", user_agent: str = "", ip_hash: str = ""):
     """Registra una visita en la web de forma anónima y la respalda en la nube de Telegram para no perderla en despliegues."""

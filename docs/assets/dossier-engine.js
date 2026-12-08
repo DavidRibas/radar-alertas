@@ -28,6 +28,18 @@
             .trim();
     }
 
+    function depositoLabel(d, ascii) {
+        const tas = Number((d && d.tasacionNum) || 0);
+        const dep = Number((d && d.depositoNum) || 0);
+        if (tas > 0 && dep > 0) {
+            const pct = Math.round((dep / tas) * 100);
+            if (pct >= 1 && pct <= 50) {
+                return ascii ? ('Deposito BOE (' + pct + '% - Reembolsable)') : ('Depósito BOE (' + pct + '% · Reembolsable)');
+            }
+        }
+        return ascii ? 'Deposito BOE (Reembolsable)' : 'Depósito BOE (Reembolsable)';
+    }
+
     function fmtNumES(n) {
         const num = Math.round(Number(n) || 0);
         return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -138,8 +150,8 @@
                             <strong class="dm-val dm-green">${escapeHtml(d.salidaFmt || item.precioBoe)}</strong>
                         </div>
                         <div class="dossier-metric">
-                            <span class="dm-lbl">Fianza 5% (Reembolsable)</span>
-                            <strong class="dm-val dm-blue">${escapeHtml(d.depositoFmt || '5% Legal')}</strong>
+                            <span class="dm-lbl">${escapeHtml(depositoLabel(d, false))}</span>
+                            <strong class="dm-val dm-blue">${escapeHtml(d.depositoFmt || 'Ver BOE')}</strong>
                         </div>
                         <div class="dossier-metric">
                             <span class="dm-lbl">ITP Est. + Registro</span>
@@ -207,8 +219,8 @@
                             <strong class="dm-val dm-green">${escapeHtml(d.salidaFmt || item.precioBoe)}</strong>
                         </div>
                         <div class="dossier-metric">
-                            <span class="dm-lbl">Fianza 5% (Reembolsable)</span>
-                            <strong class="dm-val dm-blue">${escapeHtml(d.depositoFmt || '5% Legal')}</strong>
+                            <span class="dm-lbl">${escapeHtml(depositoLabel(d, false))}</span>
+                            <strong class="dm-val dm-blue">${escapeHtml(d.depositoFmt || 'Ver BOE')}</strong>
                         </div>
                         <div class="dossier-metric dm-highlight">
                             <span class="dm-lbl">🎯 Puja Máxima Recomendada</span>
@@ -574,7 +586,7 @@
                 drawKVRows([
                     ['Valor Oficial / Tasacion', d.tasacionFmt || item.precioMercado, true],
                     ['Precio de Salida BOE', (d.salidaFmt || item.precioBoe) + ' (' + (item.ahorro || '') + ')', true, [5, 150, 105]],
-                    ['Fianza 5% (Reembolsable)', d.depositoFmt || '5% del valor de subasta', true, [37, 99, 235]],
+                    [depositoLabel(d, true), d.depositoFmt || 'Consultar en BOE', true, [37, 99, 235]],
                     ['Impuesto ITP Estimado', (d.itpEstimadoFmt || 'Segun CCAA') + ' - ' + (d.ccaaLabel || '')],
                     ['Registro y Notaria', 'Registro est. 450 EUR | Notaria: 0 EUR (Decreto Judicial)'],
                     ['PUJA MAXIMA RENTABLE', (d.pujaMaximaFmt || item.precioBoe) + ' (Tope recomendado con impuestos y margen)', true, [180, 83, 9]],
@@ -608,7 +620,7 @@
                 drawKVRows([
                     ['Valor de Tasacion', d.tasacionFmt || item.precioMercado, true],
                     ['Precio de Salida BOE', (d.salidaFmt || item.precioBoe) + ' (' + (item.ahorro || '') + ')', true, [5, 150, 105]],
-                    ['Fianza 5% (Reembolsable)', d.depositoFmt || '5% Legal', true, [37, 99, 235]],
+                    [depositoLabel(d, true), d.depositoFmt || 'Consultar en BOE', true, [37, 99, 235]],
                     ['PUJA MAXIMA RECOMENDADA', (d.pujaMaximaFmt || item.precioBoe) + ' (Descuenta ITP 4%, DGT 56 EUR e ITV)', true, [180, 83, 9]],
                     ['Margen Reventa Estimado', d.margenReventaFmt ? '+' + d.margenReventaFmt : 'Segun estado mecanico', true, [5, 150, 105]]
                 ]);

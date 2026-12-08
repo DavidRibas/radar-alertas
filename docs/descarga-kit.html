@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>¡Pago Confirmado! · Tu Dossier Pericial Oficial | RadarAlertas</title>
     <!-- Vercel Web Analytics -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
     <script defer src="/_vercel/insights/script.js"></script>
     <!-- jsPDF para generar el Dossier PDF personalizado del expediente comprado -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="/assets/dossier-engine.js?v=2.2"></script>
+    <script src="/assets/dossier-engine.js?v=2.3"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@700;900&display=swap" rel="stylesheet">
@@ -362,6 +365,10 @@
                     window.RadarDossier.bindDossierEvents(container, exp, {});
                     document.getElementById('fallbackKitBox').style.display = 'none';
                 }
+                if (typeof window.va === 'function') {
+                    window.va('event', { name: 'compra_confirmada', data: { id: exp.id || 'kit' } });
+                }
+                fetch('https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=evt_compra_confirmada&p=%2Fdescarga-kit', { mode: 'cors', keepalive: true }).catch(() => {});
             } catch (e) {
                 console.error('Error hidratando expediente en descarga-kit:', e);
             }

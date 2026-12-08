@@ -152,6 +152,15 @@ def limpiar_fecha_fin(fecha_raw: str) -> str:
     return s or "Consultar en BOE"
 
 
+def etiqueta_deposito_boe(deposito_num: float, tasacion_num: float, deposito_fmt: str) -> str:
+    dep_txt = deposito_fmt or "Ver BOE"
+    if tasacion_num > 0 and deposito_num > 0:
+        pct = round((deposito_num / tasacion_num) * 100)
+        if 1 <= pct <= 50:
+            return f"Depósito BOE ({pct}%): {dep_txt}"
+    return f"Depósito BOE: {dep_txt}"
+
+
 def compilar_catalogo_web():
     print("🚀 Iniciando compilación de oportunidades oficiales + dossiers completos para la Web App...")
     oportunidades_finales = []
@@ -212,7 +221,7 @@ def compilar_catalogo_web():
                             "titulo": tit,
                             "ubicacion": f"{nombre_prov.capitalize()} • {loc}",
                             "specs": [
-                                f"Fianza 5%: {item.get('deposito', '5% Legal')}",
+                                etiqueta_deposito_boe(deposito_num, tasacion_num, item.get('deposito', 'Ver BOE')),
                                 f"Tasación: {item.get('valor_referencia_formato', 'Oficial')}",
                                 item.get("score_badge", "⭐ Auditado BOE"),
                                 "Cargas Art. 674 LEC: 0 €"
@@ -316,7 +325,7 @@ def compilar_catalogo_web():
                     "titulo": titulo_veh,
                     "ubicacion": f"{prov_raw.title()} • {deposito_lugar[:36]}",
                     "specs": [
-                        f"Fianza 5%: {v.get('deposito', '5% Legal')}",
+                        etiqueta_deposito_boe(deposito_num, tasacion_num, v.get('deposito', 'Ver BOE')),
                         v.get("score_badge", "⭐ Auditado BOE"),
                         f"Visitable: {v.get('visitable', 'Consultar')}",
                         "Cancelación Precintos DGT"

@@ -10,7 +10,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
-    <script src="/assets/dossier-engine.js?v=2.2"></script>
+    <script src="/assets/dossier-engine.js?v=2.3"></script>
+    <!-- Vercel Web Analytics -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
     <style>
         :root {
             --bg-dark: #060913;
@@ -460,6 +465,12 @@
                 if (inp) inp.value = paramId;
                 ejecutarAnalisis(paramId);
             }
+            // Registrar visita a /analizar
+            try {
+                const ref = params.get('ref') || params.get('utm_source') || (document.referrer.toLowerCase().includes('tiktok') ? 'tiktok' : 'directo_analizar');
+                fetch('https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=' + encodeURIComponent(ref) + '&p=%2Fanalizar', { mode: 'cors', keepalive: true }).catch(() => {});
+                if (typeof window.va === 'function') window.va('event', { name: 'view_analizar', data: { ref } });
+            } catch (e) {}
         })();
     </script>
 </body>
