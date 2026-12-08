@@ -219,19 +219,23 @@ def obtener_empleo_publico_reciente(fecha: str = None, max_enriquecer: int = 4) 
     abiertas_reales = []
     respaldo_otras = []
     dt = datetime.datetime.strptime(fecha, "%Y%m%d")
-    fechas_a_probar = [(dt - datetime.timedelta(days=i)).strftime("%Y%m%d") for i in range(0, 5)]
+    fechas_a_probar = [(dt - datetime.timedelta(days=i)).strftime("%Y%m%d") for i in range(0, 12)]
 
     bloqueadas = [
         "libre designación", "provisión de puesto", "personas aprobadas",
         "relación de aprobados", "corrección de errores", "nombramiento",
         "concurso específico", "concurso de traslados", "tribunal calificador",
-        "lista de admitidos", "relación definitiva", "relación provisional",
-        "adjudicación de puesto", "formalización", "emplaza a los interesados"
+        "lista de admitidos", "admitidos y excluidos", "relación definitiva",
+        "relación provisional", "relación de aspirantes", "superado la fase",
+        "superado el proceso", "aspirantes que han superado", "nombran funcionarios",
+        "adjudicación de puesto", "formalización", "emplaza a los interesados",
+        "convocado por resolución", "convocadas por resolución", "convocado por orden",
+        "promoción interna", "promocion interna", "declara desiert", "se declara desiert"
     ]
     claves_libre = [
         "acceso libre", "convoca proceso selectivo", "convoca el proceso selectivo",
         "convocan pruebas selectivas", "convoca concurso-oposición",
-        "bolsa de empleo", "ingreso, por el sistema general"
+        "bolsa de empleo", "bolsa de trabajo", "ingreso, por el sistema general"
     ]
 
     for f in fechas_a_probar:
@@ -277,6 +281,12 @@ def obtener_empleo_publico_reciente(fecha: str = None, max_enriquecer: int = 4) 
 
                     if any(b in t_low for b in bloqueadas):
                         continue
+                    # Exigir que sea apertura real de convocatoria (evitar listas/actos de procesos antiguos)
+                    es_apertura = any(a in t_low for a in [
+                        "se convoca", "se convocan", "se abre plazo", "bolsa de empleo", "bolsa de trabajo"
+                    ])
+                    if not es_apertura:
+                        continue
 
                     entry = {
                         "id_convocatoria": id_boe,
@@ -292,16 +302,18 @@ def obtener_empleo_publico_reciente(fecha: str = None, max_enriquecer: int = 4) 
                     elif "convoca" in t_low and ("plaza" in t_low or "oposici" in t_low or "concurso" in t_low):
                         respaldo_otras.append(entry)
 
-            if len(abiertas_reales) >= max(max_enriquecer * 2, 8):
+            if len(abiertas_reales) >= max(max_enriquecer * 4, 16):
                 break
         except Exception as e:
             print(f"⚠️ Error al consultar empleo BOE para fecha {f}: {e}")
 
-    pool = max(max_enriquecer * 2, 8)
+    pool = max(max_enriquecer * 3, 14)
     seleccion = (abiertas_reales + respaldo_otras)[:pool]
     print(f"📦 Analizando {len(seleccion)} convocatorias ABIERTAS de Acceso Libre ({len(abiertas_reales)} acceso libre directas) vía XML BOE...")
 
     enriquecidas = [enriquecer_detalle_empleo_boe(c) for c in seleccion]
+    hoy_iso = datetime.date.today().strftime("%Y-%m-%d")
+    enriquecidas = [x for x in enriquecidas if x.get("fecha_limite_iso", "9999-12-31") >= hoy_iso]
     # Ordenar priorizando las convocatorias abiertas con mayor número de plazas reales
     enriquecidas.sort(key=lambda x: x.get("num_plazas", 0), reverse=True)
     return enriquecidas[:max_enriquecer]

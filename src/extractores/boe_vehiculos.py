@@ -296,8 +296,16 @@ def filtrar_mejores_vehiculos(ids_subastas: List[str], max_resultados: int = 5) 
         if not detalle:
             continue
 
-        # Descartar lotes vacíos o sin valor
+        # Descartar lotes vacíos, sin valor o bienes que no son vehículos enteros (partes indivisas / garajes mal etiquetados en BOE)
         if detalle["valor_referencia"] < 300 and detalle["precio_salida"] < 300:
+            continue
+        texto_check = f"{detalle.get('titulo', '')} {detalle.get('descripcion', '')}".lower()
+        if any(k in texto_check for k in [
+            "parte indivisa", "ava parte", "mitad indivisa", "plaza de garaje", "garaje",
+            "trastero", "vivienda", "finca urbana", "finca rústica", "finca rustica",
+            "local comercial", "parcela", "usufructo", "nuda propiedad", "cuota indivisa"
+        ]):
+            print(f"  ⏭️ Descartado no-vehículo / parte indivisa [{detalle['id_subasta']}]: {detalle['titulo'][:50]}")
             continue
 
         vehiculos.append(detalle)

@@ -93,6 +93,9 @@ def filtrar_mejores_ayudas(convocatorias: List[Dict], max_resultados: int = 5) -
         es_nominativa = any(b in desc_completa for b in [
             "nominativa", "nominatica", "nominatic", "concesión directa", "concesion directa",
             "resolución de concesión", "resolucion de concesion", "subvención directa", "subvencion directa",
+            "convenio", "colaboración", "colaboracion", "asociación", "asociacion",
+            "fundación", "fundacion", "federación", "federacion", "club deportivo",
+            "cofradía", "cofradia", "hermandad", "mancomunidad", "consorcio",
             "ayuntamiento de ", "diputación de ", "premios \""
         ])
         if es_nominativa:
@@ -173,9 +176,14 @@ def obtener_ayudas_desde_boe(max_resultados: int = 3) -> List[Dict]:
                     for it in items:
                         tit = it.get("titulo", "")
                         t_low = tit.lower()
-                        if any(b in t_low for b in ["nominativa", "corrección de errores", "concesión directa"]):
+                        if any(b in t_low for b in [
+                            "nominativa", "corrección de errores", "concesión directa", "concesion directa",
+                            "convenio", "adenda", "bonos y obligaciones", "letras del tesoro", "deuda del estado",
+                            "resolución de concesión", "resolucion de concesion", "se conceden", "se publican las subvenciones concedidas",
+                            "prórroga", "prorroga", "asociación", "fundación", "consejo general"
+                        ]):
                             continue
-                        if any(k in t_low for k in ["subvencion", "subvención", "ayuda", "beca", "convocatoria de ayudas", "bono"]):
+                        if any(k in t_low for k in ["subvencion", "subvención", "ayuda", "beca", "convocatoria de ayudas", "bono alquiler", "bono joven", "bono digital"]):
                             id_boe = it.get("identificador", "")
                             url_pdf = it.get("url_pdf", {}).get("texto", f"https://www.boe.es/diario_boe/txt.php?id={id_boe}")
                             url_html = f"https://www.boe.es/diario_boe/txt.php?id={id_boe}"
