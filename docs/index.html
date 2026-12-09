@@ -3544,6 +3544,18 @@ body.theme-light .subf-pill { background: #ffffff; border-color: #cbd5e1; color:
 body.theme-light .subf-pill.active { background: #ecfdf5; border-color: #059669; color: #065f46; }
 body.theme-light .sort-select { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
 body.theme-light .btn-login-pro { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+.home-email-bar { max-width: 1120px; width: calc(100% - 32px); margin: 28px auto 6px; padding: 20px 24px; border-radius: 18px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.11) 0%, rgba(37, 99, 235, 0.12) 100%); border: 1px solid rgba(56, 189, 248, 0.35); display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.home-email-info { flex: 1 1 320px; min-width: 0; }
+.home-email-info h3 { font-size: 17px; font-weight: 800; color: #ffffff; margin: 0 0 4px 0; }
+.home-email-info p { font-size: 13px; color: #cbd5e1; margin: 0; line-height: 1.45; }
+.home-email-form { flex: 1 1 400px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-width: 0; }
+.home-email-form select, .home-email-form input { flex: 1 1 150px; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(6, 9, 19, 0.78); color: #ffffff; font-size: 13.5px; }
+.home-email-form button { padding: 10px 16px; border-radius: 10px; border: none; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.home-email-res { width: 100%; display: none; font-size: 13px; font-weight: 700; color: #34d399; margin-top: 6px; }
+body.theme-light .home-email-bar { background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%); border-color: #93c5fd; }
+body.theme-light .home-email-info h3 { color: #0f172a; }
+body.theme-light .home-email-info p { color: #334155; }
+body.theme-light .home-email-form select, body.theme-light .home-email-form input { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
 
 @media (max-width: 520px) {
     .dossier-kv-grid, .dossier-metrics-grid, .dossier-tools-grid, .fee-options-grid { grid-template-columns: 1fr; }
@@ -3660,14 +3672,20 @@ html, body {
         <h1 style="font-size: 38px; font-weight: 900; letter-spacing: -0.5px; margin: 0 0 10px 0; color: #ffffff;">
             El Radar Oficial de Chollos del Estado
         </h1>
-        <p style="font-size: 16px; color: #94a3b8; max-width: 680px; margin: 0 auto 24px; line-height: 1.5;">
-            Revisamos cada mañana el BOE, Catastro y BDNS: dirección exacta, Street View, ocupación, fianza 5%, rentabilidad y puja máxima recomendada — listos en 1 clic.
+        <p style="font-size: 16px; color: #94a3b8; max-width: 720px; margin: 0 auto 24px; line-height: 1.5;">
+            Revisamos cada mañana las <strong>52 provincias</strong> en el BOE, Catastro y BDNS: edicto PDF y teléfono del Juzgado, derecho real (sin indivisos), Street View, ITP exacto y alertas diarias gratis por Email.
         </p>
 
         <!-- Canales y Guía en pastillas sutiles -->
         <div style="display: flex; gap: 10px; justify-content: center; align-items: center; margin-bottom: 24px; flex-wrap: wrap;">
             <a href="/analizar" style="text-decoration: none; font-size: 12px; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); padding: 6px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;">
                 🔎 Analizar Enlace BOE
+            </a>
+            <button type="button" onclick="abrirModalAlertaWeb()" style="cursor: pointer; font-size: 12px; font-weight: 800; color: #fbbf24; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); padding: 6px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;">
+                📧 Alerta Email Gratis
+            </button>
+            <a href="/subastas" style="text-decoration: none; font-size: 12px; font-weight: 800; color: #c084fc; background: rgba(168, 85, 247, 0.14); border: 1px solid rgba(168, 85, 247, 0.42); padding: 6px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;">
+                🗺️ 52 Provincias
             </a>
             <a href="/guia" style="text-decoration: none; font-size: 12px; font-weight: 800; color: #38bdf8; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); padding: 6px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;">
                 📘 Guía LEC (6 Fases + 32 FAQs)
@@ -3744,7 +3762,7 @@ html, body {
             <button class="chip-btn" id="chipBolsas" onclick="aplicarFiltroRapido('bolsas')">💼 Empleo Público Hoy</button>
             <button class="chip-btn" id="chipDescuentos" onclick="aplicarFiltroRapido('descuento_top')">🔥 Chollos ≥ 70%</button>
             <button class="chip-btn chip-perfil-btn" id="chipPerfil" onclick="abrirModalPerfil()">🎯 Filtrar por mi perfil</button>
-            <button class="chip-btn" id="chipAlertaWeb" onclick="abrirModalAlertaWeb()" style="border-color: rgba(245, 158, 11, 0.5); color: #fbbf24;">🔔 Crear Alerta Provincia</button>
+            <button class="chip-btn" id="chipAlertaWeb" onclick="abrirModalAlertaWeb()" style="border-color: rgba(245, 158, 11, 0.5); color: #fbbf24;">📧 Alerta Email Gratis (tu provincia)</button>
             <button class="chip-btn chip-clear" id="btnLimpiarChips" onclick="limpiarFiltrosRapidos()" style="display: none;">✖ Ver Todo</button>
         </div>
 
@@ -3806,6 +3824,22 @@ html, body {
         <div id="mapLeaflet"></div>
     </div>
 
+    <!-- Franja Compacta de Alertas Diarias Gratis por Email -->
+    <section class="home-email-bar" id="homeEmailAlertBar">
+        <div class="home-email-info">
+            <h3>📧 Recibe gratis por Email los chollos nuevos de tu provincia (09:30 h)</h3>
+            <p>Sin instalar Telegram ni spam. En cuanto el BOE publique pisos o coches en tu provincia te avisamos desde <strong>alertas@radaralertas.com</strong> · Baja en 1 clic (RGPD).</p>
+        </div>
+        <form class="home-email-form" onsubmit="enviarAlertaHomeEmail(event)">
+            <select id="homeAlertProv" aria-label="Provincia para alerta email">
+                <option value="todas">Toda España (52 prov.)</option>
+            </select>
+            <input type="email" id="homeAlertEmail" required placeholder="tu@email.com" aria-label="Tu correo electrónico">
+            <button type="submit" id="homeAlertBtn">Activar Alerta Gratis →</button>
+            <div class="home-email-res" id="homeAlertRes"></div>
+        </form>
+    </section>
+
     <!-- Tabla / Sección de Precios -->
     <section class="pricing-section" id="planes">
         <div class="pricing-header">
@@ -3821,9 +3855,10 @@ html, body {
                     <span class="period">para siempre</span>
                 </div>
                 <ul class="plan-features">
-                    <li><span class="check">✓</span> Acceso al catálogo web de subastas</li>
-                    <li><span class="check">✓</span> Alertas diarias en WhatsApp y Telegram</li>
-                    <li><span class="check">✓</span> Calculadora de rentabilidad y gastos LEC</li>
+                    <li><span class="check">✓</span> Catálogo de <strong>268+ subastas en las 52 provincias</strong> + mapa real</li>
+                    <li><span class="check">✓</span> <strong>Analizador gratis</strong> de cualquier enlace BOE (PDF + Juzgado)</li>
+                    <li><span class="check">✓</span> <strong>Alertas diarias gratis por Email (09:30 h)</strong>, WhatsApp y Telegram</li>
+                    <li><span class="check">✓</span> Guía LEC en abierto (Fases 1–2 y 8 FAQs) + Calculadora ITP/IBI</li>
                     <li><span class="check">✓</span> Desbloqueo puntual: <span style="text-decoration:line-through; color:#94a3b8;">2,90 €</span> <strong style="color:#34d399;">1,00 € / expediente (Promo)</strong></li>
                 </ul>
                 <a href="#catalogo" class="plan-btn plan-btn-free">Explorar Catálogo Gratis</a>
@@ -3838,11 +3873,11 @@ html, body {
                     <span class="period">/ mes</span>
                 </div>
                 <ul class="plan-features">
-                    <li><span class="check">✓</span> <strong>Desbloqueo ILIMITADO</strong> de todos los expedientes</li>
-                    <li><span class="check">✓</span> Enlaces directos a la puja oficial en el BOE</li>
-                    <li><span class="check">✓</span> Alertas instantáneas en WhatsApp y Telegram (0 delay)</li>
-                    <li><span class="check">✓</span> Filtros avanzados por provincia y rentabilidad</li>
-                    <li><span class="check">✓</span> Auditoría de cargas y situación posesoria</li>
+                    <li><span class="check">✓</span> <strong>Desbloqueo ILIMITADO</strong> de todos los expedientes y PDFs</li>
+                    <li><span class="check">✓</span> <strong>Guía LEC PRO completa:</strong> 6 Fases (Ley 2026 + NRC), 32 FAQs y <strong>2 Plantillas Judiciales</strong> (Art. 674 y 675 LEC)</li>
+                    <li><span class="check">✓</span> <strong>Acceso PRO multidispositivo + Favoritos ❤️ sincronizados</strong></li>
+                    <li><span class="check">✓</span> Auditoría PDF oficial del BOE, datos del Juzgado y filtro anti-indivisos</li>
+                    <li><span class="check">✓</span> Alertas diarias por <strong>Email (09:30 h)</strong>, WhatsApp y Telegram</li>
                     <li><span class="check">✓</span> Sin permanencia, cancelas con 1 clic</li>
                 </ul>
                 <a href="https://buy.stripe.com/14A4gAaUKcbNdgXfnfcQU05" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="plan-btn plan-btn-pro" style="text-decoration:none; display:block;">Activar Plan Mensual (9,90 €/mes) ➔</a>
@@ -3857,11 +3892,11 @@ html, body {
                     <span class="period">/ año (5,75 €/mes)</span>
                 </div>
                 <ul class="plan-features">
-                    <li><span class="check" style="color:#fbbf24;">✓</span> <strong>Todo lo del Plan PRO</strong> durante 12 meses</li>
-                    <li><span class="check" style="color:#fbbf24;">✓</span> Desbloqueo ILIMITADO de expedientes</li>
-                    <li><span class="check" style="color:#fbbf24;">✓</span> Alertas en tiempo real por WhatsApp y Telegram</li>
-                    <li><span class="check" style="color:#fbbf24;">✓</span> Pago único anual (ahorras un 42%)</li>
-                    <li><span class="check" style="color:#fbbf24;">✓</span> Acceso preferente a subastas antes de redes</li>
+                    <li><span class="check" style="color:#fbbf24;">✓</span> <strong>Todo lo del Plan PRO</strong> durante 12 meses (ahorras un 42%)</li>
+                    <li><span class="check" style="color:#fbbf24;">✓</span> Desbloqueo ILIMITADO en las 52 provincias + <strong>Guía y Plantillas LEC</strong></li>
+                    <li><span class="check" style="color:#fbbf24;">✓</span> Acceso multidispositivo + Favoritos sincronizados en la nube</li>
+                    <li><span class="check" style="color:#fbbf24;">✓</span> Alertas diarias por Email, WhatsApp y Telegram</li>
+                    <li><span class="check" style="color:#fbbf24;">✓</span> Pago único anual sin sorpresas</li>
                 </ul>
                 <a href="https://buy.stripe.com/dRm14oe6WcbN90HejbcQU06" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="plan-btn" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #ffffff; text-decoration:none; display:block; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);">Activar Plan Anual (69 €/año) ➔</a>
             </div>
@@ -6505,6 +6540,34 @@ html, body {
             if (m) m.classList.add('active');
         }
 
+        async function enviarAlertaHomeEmail(e) {
+            e.preventDefault();
+            const provincia = document.getElementById('homeAlertProv')?.value || 'todas';
+            const destino = (document.getElementById('homeAlertEmail')?.value || '').trim();
+            const btn = document.getElementById('homeAlertBtn');
+            const res = document.getElementById('homeAlertRes');
+            if (!destino) return;
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ Activando...'; }
+            try {
+                const r = await fetch('https://radar-alertas-bot.onrender.com/api/alertas', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ provincia, tipo: 'all', presupuesto_max: 0, destino, canal: 'email_home' })
+                });
+                const d = await r.json();
+                if (res) {
+                    res.style.display = 'block';
+                    res.innerHTML = d.ok
+                        ? `✅ ¡Alerta Email activada (#${d.alerta_id})! ${d.email_enviado ? 'Te acabamos de enviar tu primer correo.' : 'Te avisaremos a las 09:30 h.'} Hoy encajan <strong>${d.coincidencias_hoy} oportunidades</strong>. <a href="${d.telegram_link}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; margin-left:6px;">También en Telegram →</a>`
+                        : '❌ No se pudo guardar ahora. Reintenta en unos segundos.';
+                }
+                if (d.ok && typeof window.radarTrack === 'function') window.radarTrack('alerta_email_home', { provincia });
+            } catch (err) {
+                if (res) { res.style.display = 'block'; res.style.color = '#fbbf24'; res.textContent = '⚠️ Error temporal de conexión. Reintenta en unos segundos.'; }
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Activar Alerta Gratis →'; }
+            }
+        }
+
         async function guardarAlertaPersonalizada() {
             const provincia = document.getElementById('alertaProvSelect')?.value || 'todas';
             const tipo = document.getElementById('alertaTipoSelect')?.value || 'all';
@@ -7678,6 +7741,13 @@ html, body {
                         // Mantener también la muestra VPO real de Comunidad de Madrid
                         OPORTUNIDADES = [...gratisReales, ...restoBoe];
                         actualizarSelectorProvincias();
+                        try {
+                            const sMain = document.getElementById('provSelect');
+                            const sHome = document.getElementById('homeAlertProv');
+                            if (sMain && sHome) {
+                                sHome.innerHTML = Array.from(sMain.options).map(o => `<option value="${o.value === 'all' ? 'todas' : o.value}">${o.textContent}</option>`).join('');
+                            }
+                        } catch (e) {}
                         try {
                             const qpProv = (new URLSearchParams(window.location.search).get('prov') || '').toLowerCase().trim();
                             const selP = document.getElementById('provSelect');
