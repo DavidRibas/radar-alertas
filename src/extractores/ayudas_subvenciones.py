@@ -60,7 +60,7 @@ def filtrar_mejores_ayudas(convocatorias: List[Dict], max_resultados: int = 5) -
     ayudas_seleccionadas = []
     fallos_seguidos = 0
 
-    for c in convocatorias[:18]:
+    for c in convocatorias[:40]:
         num_conv = c.get("numeroConvocatoria")
         if not num_conv:
             continue
@@ -140,12 +140,13 @@ def filtrar_mejores_ayudas(convocatorias: List[Dict], max_resultados: int = 5) -
 
     return ayudas_seleccionadas
 
-def obtener_ayudas_desde_boe(max_resultados: int = 3) -> List[Dict]:
+def obtener_ayudas_desde_boe(max_resultados: int = 10) -> List[Dict]:
     """Respaldo oficial ultra-fiable: extrae extractos de ayudas, subvenciones y becas del BOE (Sección V.B / III)."""
     import datetime as dt_mod
     resultados = []
+    vistos = set()
     hoy = dt_mod.date.today()
-    for delta in range(0, 4):
+    for delta in range(0, 12):
         f = (hoy - dt_mod.timedelta(days=delta)).strftime("%Y%m%d")
         url = f"https://www.boe.es/datosabiertos/api/boe/sumario/{f}"
         try:
@@ -190,6 +191,9 @@ def obtener_ayudas_desde_boe(max_resultados: int = 3) -> List[Dict]:
                             continue
                         if any(k in t_low for k in ["subvencion", "subvención", "ayuda", "beca", "convocatoria de ayudas", "bono alquiler", "bono joven", "bono digital"]):
                             id_boe = it.get("identificador", "")
+                            if not id_boe or id_boe in vistos:
+                                continue
+                            vistos.add(id_boe)
                             url_pdf = it.get("url_pdf", {}).get("texto", f"https://www.boe.es/diario_boe/txt.php?id={id_boe}")
                             url_html = f"https://www.boe.es/diario_boe/txt.php?id={id_boe}"
                             resultados.append({
@@ -208,8 +212,6 @@ def obtener_ayudas_desde_boe(max_resultados: int = 3) -> List[Dict]:
                             })
                             if len(resultados) >= max_resultados:
                                 return resultados
-            if resultados:
-                return resultados
         except Exception as e:
             print(f"⚠️ Error al consultar ayudas en BOE ({f}): {e}")
     return resultados

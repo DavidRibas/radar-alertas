@@ -234,41 +234,57 @@ def compilar_catalogo_web():
                 pass
 
         reutilizados = 0
+        vehiculos_cache = []
+        empleos_cache = []
+        ayudas_cache = []
+        hoy_ymd = datetime.now().strftime("%Y-%m-%d")
         if cache_path.exists():
             try:
                 prev_cat = json.loads(cache_path.read_text(encoding="utf-8"))
                 for it in prev_cat:
-                    if it.get("tipo") != "inmueble":
-                        continue
+                    tipo_it = it.get("tipo")
                     exp_id = str(it.get("expedienteReal") or "").strip()
-                    cierre = str(it.get("cierreIso") or "2099-12-31T23:59:59")
-                    if not exp_id or exp_id in ids_vistos:
+                    if not exp_id:
                         continue
-                    if cierre > ahora_iso and it.get("derechoTipo") and it.get("subtipo"):
-                        ids_vistos.add(exp_id)
-                        pslug = it.get("provincia") or "madrid"
-                        conteo_prov[pslug] = conteo_prov.get(pslug, 0) + 1
-                        oportunidades_finales.append(it)
-                        reutilizados += 1
-                    elif cierre <= ahora_iso and cierre != "2099-12-31T23:59:59" and int(it.get("ahorroNum") or 0) >= 25:
-                        dos = it.get("dossier") or {}
-                        cerradas_map[exp_id] = {
-                            "expedienteReal": exp_id,
-                            "titulo": it.get("titulo", "Inmueble BOE"),
-                            "ubicacion": it.get("ubicacion", "España"),
-                            "provincia": it.get("provincia", ""),
-                            "subtipoLabel": re.sub(r"^[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F\s]+", "", str(it.get("subtipoLabel") or "Inmueble")).strip(),
-                            "precioMercado": it.get("precioMercado", ""),
-                            "precioBoe": it.get("precioBoe", ""),
-                            "ahorro": it.get("ahorro", ""),
-                            "ahorroNum": int(it.get("ahorroNum") or 0),
-                            "cierreIso": cierre,
-                            "fechaFin": dos.get("fechaFin") or cierre[:10],
-                            "enlaceBoeReal": it.get("enlaceBoeReal") or f"https://subastas.boe.es/detalleSubasta.php?idSub={exp_id}&ver=1",
-                        }
+                    if tipo_it == "inmueble":
+                        cierre = str(it.get("cierreIso") or "2099-12-31T23:59:59")
+                        if exp_id in ids_vistos:
+                            continue
+                        if cierre > ahora_iso and it.get("derechoTipo") and it.get("subtipo"):
+                            ids_vistos.add(exp_id)
+                            pslug = it.get("provincia") or "madrid"
+                            conteo_prov[pslug] = conteo_prov.get(pslug, 0) + 1
+                            oportunidades_finales.append(it)
+                            reutilizados += 1
+                        elif cierre <= ahora_iso and cierre != "2099-12-31T23:59:59" and int(it.get("ahorroNum") or 0) >= 25:
+                            dos = it.get("dossier") or {}
+                            cerradas_map[exp_id] = {
+                                "expedienteReal": exp_id,
+                                "titulo": it.get("titulo", "Inmueble BOE"),
+                                "ubicacion": it.get("ubicacion", "España"),
+                                "provincia": it.get("provincia", ""),
+                                "subtipoLabel": re.sub(r"^[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F\s]+", "", str(it.get("subtipoLabel") or "Inmueble")).strip(),
+                                "precioMercado": it.get("precioMercado", ""),
+                                "precioBoe": it.get("precioBoe", ""),
+                                "ahorro": it.get("ahorro", ""),
+                                "ahorroNum": int(it.get("ahorroNum") or 0),
+                                "cierreIso": cierre,
+                                "fechaFin": dos.get("fechaFin") or cierre[:10],
+                                "enlaceBoeReal": it.get("enlaceBoeReal") or f"https://subastas.boe.es/detalleSubasta.php?idSub={exp_id}&ver=1",
+                            }
+                    elif tipo_it == "vehiculo":
+                        cierre_v = str(it.get("cierreIso") or "2099-12-31T23:59:59")
+                        if cierre_v > ahora_iso:
+                            vehiculos_cache.append(it)
+                    elif tipo_it == "empleo":
+                        lim_iso = str((it.get("dossier") or {}).get("fechaLimiteIso") or "2099-12-31")
+                        if lim_iso >= hoy_ymd:
+                            empleos_cache.append(it)
+                    elif tipo_it == "ayuda":
+                        ayudas_cache.append(it)
             except Exception as err_cache:
                 print(f"⚠️ No se pudo leer caché incremental previa: {err_cache}")
-        print(f"♻️ Fase 0 (Incremental): {reutilizados} inmuebles abiertos reutilizados en {len(conteo_prov)} provincias | {len(cerradas_map)} cerradas archivadas.")
+        print(f"♻️ Fase 0 (Incremental): {reutilizados} inmuebles | {len(vehiculos_cache)} veh. | {len(empleos_cache)} emp. | {len(ayudas_cache)} ayudas en caché | {len(cerradas_map)} cerradas archivadas.")
 
         def _agregar_inmueble_al_catalogo(item: dict, fallback_cod: str = ""):
             id_sub = item.get("id_subasta", "BOE-INM")
@@ -448,109 +464,134 @@ def compilar_catalogo_web():
     except Exception as e:
         print(f"⚠️ Error general en extractor de inmuebles: {e}")
 
-    # 2. Extraer Vehículos Embargados del BOE (DGT / Judicial)
+    # 2. Extraer Vehículos Embargados del BOE (Caché incremental hasta 35 activos)
     try:
         from src.extractores.boe_vehiculos import buscar_subastas_vehiculos, filtrar_mejores_vehiculos
-        print("🚗 Rastreando vehículos embargados del BOE a nivel nacional...")
-        ids_v = buscar_subastas_vehiculos(limite=28)
-        if ids_v:
-            mejores_v = filtrar_mejores_vehiculos(ids_v, max_resultados=10)
-            for v in mejores_v:
-                id_sub = v.get("id_subasta", "BOE-VEH")
-                ahorro_pct = float(v.get("ahorro_porcentaje") or 0)
-                marca = v.get("marca", "Vehículo")
-                modelo = v.get("modelo", "")
-                titulo_veh = f"{marca} {modelo}".strip() or v.get("titulo", "Turismo Embargado")
-                prov_raw = v.get("provincia") or "España"
-                prov_slug = normalizar_slug_provincia(prov_raw)
-                deposito_lugar = v.get("deposito_lugar") or "Depósito judicial"
+        veh_vistos = set()
+        veh_finales = []
+        for vc in locals().get("vehiculos_cache", []):
+            ev = str(vc.get("expedienteReal") or "")
+            if ev and ev not in veh_vistos:
+                veh_vistos.add(ev)
+                veh_finales.append(vc)
 
-                tasacion_num = float(v.get("valor_referencia") or 0)
-                salida_num = float(v.get("precio_salida") or 0)
-                deposito_num = float(v.get("deposito_num") or 0)
+        cap_veh = 35
+        faltan_veh = max(0, cap_veh - len(veh_finales))
+        print(f"🚗 Rastreando vehículos embargados del BOE (caché: {len(veh_finales)}, objetivo nuevos: +{faltan_veh})...")
+        if faltan_veh > 0:
+            ids_v = [i for i in buscar_subastas_vehiculos(limite=60) if i not in veh_vistos]
+            if ids_v:
+                mejores_v = filtrar_mejores_vehiculos(ids_v[:45], max_resultados=min(22, faltan_veh))
+                for v in mejores_v:
+                    id_sub = v.get("id_subasta", "BOE-VEH")
+                    if id_sub in veh_vistos:
+                        continue
+                    veh_vistos.add(id_sub)
+                    ahorro_pct = float(v.get("ahorro_porcentaje") or 0)
+                    marca = v.get("marca", "Vehículo")
+                    modelo = v.get("modelo", "")
+                    titulo_veh = f"{marca} {modelo}".strip() or v.get("titulo", "Turismo Embargado")
+                    prov_raw = v.get("provincia") or "España"
+                    prov_slug = normalizar_slug_provincia(prov_raw)
+                    deposito_lugar = v.get("deposito_lugar") or "Depósito judicial"
 
-                # Puja máxima prudente vehículo: descuenta ITP 4%, transferencia DGT ~56€, ITV/batería y margen
-                if tasacion_num > 0:
-                    techo_v = round(tasacion_num * 0.62)
-                    puja_max_v = max(round(salida_num), techo_v if salida_num < techo_v else round(tasacion_num * 0.75))
-                else:
-                    puja_max_v = round(salida_num)
-                coste_est_v = round(salida_num * 1.04 + 250)
-                margen_reventa_v = max(0, round(tasacion_num - coste_est_v))
+                    tasacion_num = float(v.get("valor_referencia") or 0)
+                    salida_num = float(v.get("precio_salida") or 0)
+                    deposito_num = float(v.get("deposito_num") or 0)
 
-                lat, lng = obtener_coordenadas(prov_slug)
-                lat += random.uniform(-0.05, 0.05)
-                lng += random.uniform(-0.05, 0.05)
+                    if tasacion_num > 0:
+                        techo_v = round(tasacion_num * 0.62)
+                        puja_max_v = max(round(salida_num), techo_v if salida_num < techo_v else round(tasacion_num * 0.75))
+                    else:
+                        puja_max_v = round(salida_num)
+                    coste_est_v = round(salida_num * 1.04 + 250)
+                    margen_reventa_v = max(0, round(tasacion_num - coste_est_v))
 
-                foto_coche, badge_coche = asignar_foto_y_badge_vehiculo(titulo_veh, marca, modelo)
+                    lat, lng = obtener_coordenadas(prov_slug)
+                    lat += random.uniform(-0.05, 0.05)
+                    lng += random.uniform(-0.05, 0.05)
 
-                oportunidades_finales.append({
-                    "id": f"VEH-{id_sub}",
-                    "tipo": "vehiculo",
-                    "provincia": prov_slug,
-                    "titulo": titulo_veh,
-                    "ubicacion": f"{prov_raw.title()} • {deposito_lugar[:36]}",
-                    "specs": [
-                        etiqueta_deposito_boe(deposito_num, tasacion_num, v.get('deposito', 'Ver BOE')),
-                        v.get("score_badge", "⭐ Auditado BOE"),
-                        f"Visitable: {v.get('visitable', 'Consultar')}",
-                        "Cancelación Precintos DGT"
-                    ],
-                    "precioMercado": v.get("valor_referencia_formato", "Consulte Valor"),
-                    "precioBoe": v.get("precio_salida_formato", "Desde 500 €"),
-                    "ahorro": f"-{ahorro_pct:.0f}% DESCUENTO" if ahorro_pct > 0 else "CHOLLO BOE",
-                    "ahorroNum": int(round(ahorro_pct)),
-                    "legal": "DGT: 0,00 € • Precintos y embargos cancelados por Mandamiento Judicial",
-                    "img": foto_coche,
-                    "badgeVisual": badge_coche,
-                    "tag": "DGT / EMBARGO",
-                    "tagClass": "tag-dgt",
-                    "expedienteReal": id_sub,
-                    "enlaceBoeReal": v.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1"),
-                    "desbloqueado": False,
-                    "lat": round(lat, 4),
-                    "lng": round(lng, 4),
-                    "dossier": {
-                        "score": v.get("score_oportunidad", 7.0),
-                        "scoreBadge": v.get("score_badge", "⭐ 7.0/10 (Auditado BOE)"),
-                        "marca": marca,
-                        "modelo": modelo or "Ver descripción oficial",
-                        "matricula": v.get("matricula", "No consta"),
-                        "bastidor": v.get("bastidor", "No consta"),
-                        "fechaMatriculacion": v.get("fecha_matriculacion", "No consta"),
-                        "provincia": prov_raw,
-                        "depositoLugar": deposito_lugar,
-                        "visitable": v.get("visitable", "Consultar"),
-                        "cargas": v.get("cargas", "Sin cargas preferentes conocidas"),
-                        "descripcion": v.get("descripcion", ""),
-                        "tasacionNum": round(tasacion_num),
-                        "tasacionFmt": v.get("valor_referencia_formato", fmt_eur(tasacion_num)),
-                        "salidaNum": round(salida_num),
-                        "salidaFmt": v.get("precio_salida_formato", fmt_eur(salida_num)),
-                        "depositoNum": round(deposito_num),
-                        "depositoFmt": v.get("deposito", fmt_eur(deposito_num)),
-                        "ahorroPct": int(round(ahorro_pct)),
-                        "pujaMaximaNum": puja_max_v,
-                        "pujaMaximaFmt": fmt_eur(puja_max_v),
-                        "margenReventaFmt": fmt_eur(margen_reventa_v),
-                        "cantidadReclamada": v.get("cantidad_reclamada", "Consultar en BOE"),
-                        "tramosPujas": v.get("tramos_pujas", "Consultar en BOE"),
-                        "fechaFin": limpiar_fecha_fin(v.get("fecha_fin", "Consultar en BOE")),
-                        "urlMaps": v.get("url_maps", ""),
-                        "urlCochesNet": v.get("url_coches_net", ""),
-                        "urlCalendar": v.get("url_calendar", ""),
-                        "urlBoe": v.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1")
-                    }
-                })
+                    foto_coche, badge_coche = asignar_foto_y_badge_vehiculo(titulo_veh, marca, modelo)
+                    m_iso_v = re.search(r"ISO:\s*([0-9T:\-]+)", str(v.get("fecha_fin") or ""))
+                    cierre_v_iso = m_iso_v.group(1)[:19] if m_iso_v else (datetime.now() + timedelta(days=14)).isoformat(timespec="seconds")
+
+                    veh_finales.append({
+                        "id": f"VEH-{id_sub}",
+                        "tipo": "vehiculo",
+                        "cierreIso": cierre_v_iso,
+                        "provincia": prov_slug,
+                        "titulo": titulo_veh,
+                        "ubicacion": f"{prov_raw.title()} • {deposito_lugar[:36]}",
+                        "specs": [
+                            etiqueta_deposito_boe(deposito_num, tasacion_num, v.get('deposito', 'Ver BOE')),
+                            v.get("score_badge", "⭐ Auditado BOE"),
+                            f"Visitable: {v.get('visitable', 'Consultar')}",
+                            "Cancelación Precintos DGT"
+                        ],
+                        "precioMercado": v.get("valor_referencia_formato", "Consulte Valor"),
+                        "precioBoe": v.get("precio_salida_formato", "Desde 500 €"),
+                        "ahorro": f"-{ahorro_pct:.0f}% DESCUENTO" if ahorro_pct > 0 else "CHOLLO BOE",
+                        "ahorroNum": int(round(ahorro_pct)),
+                        "legal": "DGT: 0,00 € • Precintos y embargos cancelados por Mandamiento Judicial",
+                        "img": foto_coche,
+                        "badgeVisual": badge_coche,
+                        "tag": "SUBASTA VEHÍCULO BOE",
+                        "tagClass": "tag-dgt",
+                        "expedienteReal": id_sub,
+                        "enlaceBoeReal": v.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1"),
+                        "desbloqueado": False,
+                        "lat": round(lat, 4),
+                        "lng": round(lng, 4),
+                        "dossier": {
+                            "score": v.get("score_oportunidad", 7.0),
+                            "scoreBadge": v.get("score_badge", "⭐ 7.0/10 (Auditado BOE)"),
+                            "marca": marca,
+                            "modelo": modelo or "Ver descripción oficial",
+                            "matricula": v.get("matricula", "No consta"),
+                            "bastidor": v.get("bastidor", "No consta"),
+                            "fechaMatriculacion": v.get("fecha_matriculacion", "No consta"),
+                            "provincia": prov_raw,
+                            "depositoLugar": deposito_lugar,
+                            "visitable": v.get("visitable", "Consultar"),
+                            "cargas": v.get("cargas", "Sin cargas preferentes conocidas"),
+                            "descripcion": v.get("descripcion", ""),
+                            "tasacionNum": round(tasacion_num),
+                            "tasacionFmt": v.get("valor_referencia_formato", fmt_eur(tasacion_num)),
+                            "salidaNum": round(salida_num),
+                            "salidaFmt": v.get("precio_salida_formato", fmt_eur(salida_num)),
+                            "depositoNum": round(deposito_num),
+                            "depositoFmt": v.get("deposito", fmt_eur(deposito_num)),
+                            "ahorroPct": int(round(ahorro_pct)),
+                            "pujaMaximaNum": puja_max_v,
+                            "pujaMaximaFmt": fmt_eur(puja_max_v),
+                            "margenReventaFmt": fmt_eur(margen_reventa_v),
+                            "cantidadReclamada": v.get("cantidad_reclamada", "Consultar en BOE"),
+                            "tramosPujas": v.get("tramos_pujas", "Consultar en BOE"),
+                            "fechaFin": limpiar_fecha_fin(v.get("fecha_fin", "Consultar en BOE")),
+                            "urlMaps": v.get("url_maps", ""),
+                            "urlCochesNet": v.get("url_coches_net", ""),
+                            "urlCalendar": v.get("url_calendar", ""),
+                            "urlBoe": v.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1")
+                        }
+                    })
+        oportunidades_finales.extend(veh_finales[:cap_veh])
+        print(f"🚗 Vehículos activos finales en catálogo: {min(len(veh_finales), cap_veh)}")
     except Exception as e:
         print(f"⚠️ Error general en extractor de vehículos: {e}")
 
-    # 3. Extraer Empleo Público y Convocatorias de ACCESO LIBRE del BOE (Sección 2B)
+    # 3. Extraer Empleo Público y Convocatorias de ACCESO LIBRE del BOE (Caché incremental hasta 20 activos)
     empleo_real_count = 0
     try:
         from src.extractores.empleo_oposiciones import obtener_empleo_publico_reciente
-        print("💼 Rastreando convocatorias ABIERTAS de Acceso Libre del BOE (con análisis XML)...")
-        convs = obtener_empleo_publico_reciente(max_enriquecer=8)
+        emp_vistos = set()
+        emp_finales = []
+        for ec in locals().get("empleos_cache", []):
+            ee = str(ec.get("expedienteReal") or "")
+            if ee and ee not in emp_vistos:
+                emp_vistos.add(ee)
+                emp_finales.append(ec)
+        print(f"💼 Rastreando convocatorias ABIERTAS de Acceso Libre del BOE (caché: {len(emp_finales)})...")
+        convs = obtener_empleo_publico_reciente(max_enriquecer=14)
 
         def _fmt_org_es(texto: str) -> str:
             preps = {"de", "del", "la", "las", "los", "y", "e", "en", "para", "por", "a", "el"}
@@ -561,8 +602,11 @@ def compilar_catalogo_web():
             return " ".join(out) or "Administración del Estado"
 
         if convs:
-            for c in convs[:8]:
+            for c in convs[:14]:
                 id_conv = c.get("id_convocatoria", "BOE-EMP")
+                if id_conv in emp_vistos:
+                    continue
+                emp_vistos.add(id_conv)
                 org_raw = c.get("organismo", "Administración del Estado")
                 org_fmt = _fmt_org_es(org_raw)
                 tit_full = c.get("titulo", f"Convocatoria de Plazas en {org_fmt}")
@@ -613,7 +657,7 @@ def compilar_catalogo_web():
                 lat += random.uniform(-0.03, 0.03)
                 lng += random.uniform(-0.03, 0.03)
 
-                oportunidades_finales.append({
+                emp_finales.append({
                     "id": f"EMP-{id_conv}",
                     "tipo": "empleo",
                     "provincia": "nacional",
@@ -664,7 +708,9 @@ def compilar_catalogo_web():
                         "urlCalendar": url_cal
                     }
                 })
-                empleo_real_count += 1
+        oportunidades_finales.extend(emp_finales[:20])
+        empleo_real_count = min(len(emp_finales), 20)
+        print(f"💼 Convocatorias Empleo activas en catálogo: {empleo_real_count}")
     except Exception as e:
         print(f"⚠️ Error rastreando empleo público: {e}")
 
@@ -730,19 +776,31 @@ def compilar_catalogo_web():
     except Exception as e:
         print(f"⚠️ Error rastreando licitaciones: {e}")
 
-    # 5. Extraer Ayudas y Subvenciones Reales Competitivas (BDNS + Respaldo Oficial BOE)
+    # 5. Extraer Ayudas y Subvenciones Reales Competitivas (BDNS + Respaldo Oficial BOE + Caché incremental hasta 18)
     try:
         from src.extractores.ayudas_subvenciones import (
             obtener_convocatorias_recientes,
             filtrar_mejores_ayudas,
             obtener_ayudas_desde_boe,
         )
-        print("💰 Rastreando ayudas y subvenciones competitivas oficiales en BDNS / BOE...")
-        ayudas_raw = obtener_convocatorias_recientes(max_paginas=2)
-        ayudas_filtradas = filtrar_mejores_ayudas(ayudas_raw, max_resultados=3) if ayudas_raw else []
-        if not ayudas_filtradas:
-            print("ℹ️ BDNS sin respuesta rápida; activando respaldo oficial de extractos de ayudas del BOE...")
-            ayudas_filtradas = obtener_ayudas_desde_boe(max_resultados=3)
+        ay_vistos = set()
+        ay_finales = []
+        for ac in locals().get("ayudas_cache", []):
+            ea = str(ac.get("expedienteReal") or "")
+            if ea and ea not in ay_vistos:
+                ay_vistos.add(ea)
+                ay_finales.append(ac)
+
+        print(f"💰 Rastreando ayudas y subvenciones competitivas (BDNS / BOE, caché: {len(ay_finales)})...")
+        ayudas_raw = obtener_convocatorias_recientes(max_paginas=3)
+        ayudas_filtradas = filtrar_mejores_ayudas(ayudas_raw, max_resultados=10) if ayudas_raw else []
+        if len(ayudas_filtradas) < 8:
+            print("ℹ️ Complementando ayudas con extractos oficiales abiertos del BOE (últimos 12 días)...")
+            extras_boe = obtener_ayudas_desde_boe(max_resultados=12 - len(ayudas_filtradas))
+            ids_f = set(str(x.get("id_convocatoria") or "") for x in ayudas_filtradas)
+            for eb in extras_boe:
+                if str(eb.get("id_convocatoria") or "") not in ids_f:
+                    ayudas_filtradas.append(eb)
         if ayudas_filtradas:
             for a in ayudas_filtradas:
                 num_conv = str(a.get("id_convocatoria") or "BDNS")
@@ -761,12 +819,15 @@ def compilar_catalogo_web():
                 sede = a.get("sede_electronica") or url_bdns
                 url_bases = a.get("url_bases") or ""
                 exp_code = num_conv if es_boe_directo else f"BDNS-{num_conv}"
+                if exp_code in ay_vistos:
+                    continue
+                ay_vistos.add(exp_code)
 
                 lat, lng = obtener_coordenadas(str(org_a))
                 lat += random.uniform(-0.04, 0.04)
                 lng += random.uniform(-0.04, 0.04)
 
-                oportunidades_finales.append({
+                ay_finales.append({
                     "id": f"AYU-{exp_code}",
                     "tipo": "ayuda",
                     "provincia": "nacional",
@@ -823,7 +884,7 @@ def compilar_catalogo_web():
                 lat, lng = obtener_coordenadas(str(org_a))
                 lat += random.uniform(-0.04, 0.04)
                 lng += random.uniform(-0.04, 0.04)
-                oportunidades_finales.append({
+                ay_finales.append({
                     "id": f"AYU-BDNS-{num_conv}",
                     "tipo": "ayuda",
                     "provincia": "nacional",
@@ -863,8 +924,10 @@ def compilar_catalogo_web():
                     }
                 })
                 added_a += 1
-                if added_a >= 3:
+                if added_a >= 8:
                     break
+        oportunidades_finales.extend(ay_finales[:18])
+        print(f"💰 Ayudas y subvenciones activas en catálogo: {min(len(ay_finales), 18)}")
     except Exception as e:
         print(f"⚠️ Error rastreando ayudas BDNS: {e}")
 

@@ -828,5 +828,180 @@ def desactivar_alerta_web(alerta_id: int) -> bool:
     conn.close()
     return changed
 
+
+def obtener_metricas_embudo_admin(dias: int = 7) -> Dict:
+    """Agrega el embudo completo de conversión (visitas por red, /analizar, PDFs, alertas email, PRO y Telegram) para /admin y resumen nocturno."""
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    hoy_dt = datetime.now()
+    hoy = hoy_dt.strftime("%Y-%m-%d")
+    desde = (hoy_dt - timedelta(days=max(1, dias - 1))).strftime("%Y-%m-%d")
+
+    def _safe_one(sql, params=(), default=0):
+        try:
+            cursor.execute(sql, params)
+            r = cursor.fetchone()
+            return r[0] if r and r[0] is not None else default
+        except Exception:
+            return default
+
+    visitas_hoy = int(_safe_one("SELECT COUNT(*) FROM visitas_web WHERE fecha_dia = ?", (hoy,), 0))
+    unicas_hoy = int(_safe_one("SELECT COUNT(DISTINCT ip_hash) FROM visitas_web WHERE fecha_dia = ?", (hoy,), 0))
+    visitas_7d = int(_safe_one("SELECT COUNT(*) FROM visitas_web WHERE fecha_dia >= ?", (desde,), 0))
+    unicas_7d = int(_safe_one("SELECT COUNT(DISTINCT ip_hash) FROM visitas_web WHERE fecha_dia >= ?", (desde,), 0))
+
+    auditorias_hoy = int(_safe_one(
+        "SELECT COUNT(*) FROM visitas_web WHERE fecha_dia = ? AND (LOWER(origen) LIKE '%analizar%' OR LOWER(pagina) LIKE '%/analizar%' OR UPPER(pagina) LIKE 'SUB-%')",
+        (hoy,), 0
+    ))
+    auditorias_7d = int(_safe_one(
+        "SELECT COUNT(*) FROM visitas_web WHERE fecha_dia >= ? AND (LOWER(origen) LIKE '%analizar%' OR LOWER(pagina) LIKE '%/analizar%' OR UPPER(pagina) LIKE 'SUB-%')",
+        (desde,), 0
+    ))
+    pdfs_7d = int(_safe_one(
+        "SELECT COUNT(*) FROM visitas_web WHERE fecha_dia >= ? AND LOWER(origen) LIKE 'dossier_pdf%'",
+        (desde,), 0
+    ))
+    compras_evt_7d = int(_safe_one(
+        "SELECT COUNT(*) FROM visitas_web WHERE fecha_dia >= ? AND LOWER(origen) LIKE '%compra_confirmada%'",
+        (desde,), 0
+    ))
+
+    # Evolución diaria últimos N días
+    serie_diaria = []
+    try:
+        cursor.execute("""
+            SELECT fecha_dia, COUNT(*) as visitas, COUNT(DISTINCT ip_hash) as unicas
+            FROM visitas_web WHERE fecha_dia >= ?
+            GROUP BY fecha_dia ORDER BY fecha_dia ASC
+        """, (desde,))
+        mapa_dias = {r["fecha_dia"]: (int(r["visitas"]), int(r["unicas"])) for r in cursor.fetchall()}
+    except Exception:
+        mapa_dias = {}
+    for i in range(dias - 1, -1, -1):
+        d_str = (hoy_dt - timedelta(days=i)).strftime("%Y-%m-%d")
+        v_d, u_d = mapa_dias.get(d_str, (0, 0))
+        serie_diaria.append({"dia": d_str, "visitas": v_d, "unicas": u_d})
+
+    # Orígenes (7 días)
+    origenes_7d = []
+    try:
+        cursor.execute("""
+            SELECT origen, COUNT(*) as c FROM visitas_web
+            WHERE fecha_dia >= ?
+            GROUP BY origen ORDER BY c DESC LIMIT 12
+        """, (desde,))
+        origenes_7d = [{"origen": r["origen"] or "directo", "count": int(r["c"])} for r in cursor.fetchall()]
+    except Exception:
+        pass
+
+    # Páginas más visitadas (7 días)
+    paginas_7d = []
+    try:
+        cursor.execute("""
+            SELECT pagina, COUNT(*) as c FROM visitas_web
+            WHERE fecha_dia >= ?
+            GROUP BY pagina ORDER BY c DESC LIMIT 10
+        """, (desde,))
+        paginas_7d = [{"pagina": r["pagina"] or "/", "count": int(r["c"])} for r in cursor.fetchall()]
+    except Exception:
+        pass
+
+    # Dispositivos (7 días)
+    dispositivos_7d = []
+    try:
+        cursor.execute("""
+            SELECT dispositivo, COUNT(*) as c FROM visitas_web
+            WHERE fecha_dia >= ?
+            GROUP BY dispositivo ORDER BY c DESC LIMIT 6
+        """, (desde,))
+        dispositivos_7d = [{"dispositivo": r["dispositivo"] or "Otro", "count": int(r["c"])} for r in cursor.fetchall()]
+    except Exception:
+        pass
+
+    # Alertas por Email
+    alertas_email_activas = int(_safe_one(
+        "SELECT COUNT(*) FROM alertas_web WHERE COALESCE(activa, 1) = 1 AND destino LIKE '%@%.%'", (), 0
+    ))
+    alertas_email_hoy = int(_safe_one(
+        "SELECT COUNT(*) FROM alertas_web WHERE destino LIKE '%@%.%' AND SUBSTR(fecha_creacion, 1, 10) = ?", (hoy,), 0
+    ))
+    alertas_por_provincia = []
+    try:
+        cursor.execute("""
+            SELECT provincia, COUNT(*) as c FROM alertas_web
+            WHERE COALESCE(activa, 1) = 1
+            GROUP BY provincia ORDER BY c DESC LIMIT 10
+        """)
+        alertas_por_provincia = [{"provincia": r["provincia"] or "todas", "count": int(r["c"])} for r in cursor.fetchall()]
+    except Exception:
+        pass
+
+    ultimas_alertas = []
+    try:
+        cursor.execute("""
+            SELECT id, destino, canal, provincia, tipo, presupuesto_max, fecha_creacion, COALESCE(activa,1) as activa
+            FROM alertas_web ORDER BY id DESC LIMIT 20
+        """)
+        for r in cursor.fetchall():
+            dest = str(r["destino"] or "")
+            if "@" in dest:
+                u_p, dom_p = dest.split("@", 1)
+                dest_mask = (u_p[:2] + "***@" + dom_p) if len(u_p) > 2 else ("***@" + dom_p)
+            else:
+                dest_mask = dest[:18]
+            ultimas_alertas.append({
+                "id": r["id"],
+                "destino": dest_mask,
+                "canal": r["canal"],
+                "provincia": r["provincia"],
+                "tipo": r["tipo"],
+                "presupuesto_max": int(r["presupuesto_max"] or 0),
+                "fecha": str(r["fecha_creacion"] or "")[:16].replace("T", " "),
+                "activa": bool(r["activa"]),
+            })
+    except Exception:
+        pass
+
+    # Cuentas PRO, Pagos Stripe y Usuarios Telegram
+    cuentas_pro = int(_safe_one("SELECT COUNT(*) FROM cuentas_pro", (), 0))
+    pagos_total_eur = float(_safe_one("SELECT COALESCE(SUM(amount_total), 0) FROM pagos_stripe", (), 0.0))
+    pagos_count = int(_safe_one("SELECT COUNT(*) FROM pagos_stripe", (), 0))
+    usuarios_tg = int(_safe_one("SELECT COUNT(*) FROM usuarios", (), 0))
+    vips_tg = int(_safe_one("SELECT COUNT(*) FROM usuarios WHERE suscripcion_activa = 1", (), 0))
+
+    conn.close()
+
+    base_vis = obtener_metricas_visitas()
+    return {
+        "generado_en": hoy_dt.strftime("%d/%m/%Y %H:%M"),
+        "fecha_hoy": hoy,
+        "resumen": {
+            "visitas_hoy": max(visitas_hoy, int(base_vis.get("visitas_hoy") or 0)),
+            "unicas_hoy": max(unicas_hoy, int(base_vis.get("unicas_hoy") or 0)),
+            "visitas_total": int(base_vis.get("visitas_total") or visitas_7d),
+            "visitas_7d": visitas_7d,
+            "unicas_7d": unicas_7d,
+            "auditorias_hoy": auditorias_hoy,
+            "auditorias_7d": auditorias_7d,
+            "pdfs_7d": pdfs_7d,
+            "compras_evt_7d": compras_evt_7d,
+            "alertas_email_activas": alertas_email_activas,
+            "alertas_email_hoy": alertas_email_hoy,
+            "cuentas_pro": cuentas_pro,
+            "pagos_count": pagos_count,
+            "pagos_total_eur": round(pagos_total_eur, 2),
+            "usuarios_tg": usuarios_tg,
+            "vips_tg": vips_tg,
+        },
+        "serie_diaria": serie_diaria,
+        "origenes_7d": origenes_7d,
+        "paginas_7d": paginas_7d,
+        "dispositivos_7d": dispositivos_7d,
+        "alertas_por_provincia": alertas_por_provincia,
+        "ultimas_alertas": ultimas_alertas,
+    }
+
+
 if __name__ == "__main__":
     inicializar_bd()

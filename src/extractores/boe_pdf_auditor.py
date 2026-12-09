@@ -323,22 +323,24 @@ def _extraer_hallazgos_pdf(docs_leidos: List[Tuple[str, str, str]]) -> Tuple[Lis
                     _limpiar_fragmento(clean_txt, m_ocup.start(), m_ocup.end()),
                 )
 
-        # 4. Derecho real / Titularidad literal en Certificación
+        # 4. Derecho real / Titularidad literal en Certificación (ignorando citas genéricas de la LEC)
         m_der = re.search(
             r"(mitad\s+indivisa|cuota\s+indivisa|nuda\s+propiedad|usufructo|100\s*%\s+del\s+pleno\s+dominio|totalidad\s+del\s+pleno\s+dominio)",
             clean_txt,
             re.I,
         )
         if m_der:
-            txt_m = m_der.group(0).lower()
-            es_alerta = any(k in txt_m for k in ("indivis", "nuda", "usufructo"))
-            add_hallazgo(
-                "derecho_real",
-                fuente,
-                "danger" if es_alerta else "ok",
-                "Derecho real / titularidad literal",
-                _limpiar_fragmento(clean_txt, m_der.start(), m_der.end()),
-            )
+            frag_der = _limpiar_fragmento(clean_txt, m_der.start(), m_der.end())
+            if not re.search(r"hubiere\s+adquirido\s+solamente|apartado\s+anterior|art[ií]culo\s+\d+", frag_der, re.I):
+                txt_m = m_der.group(0).lower()
+                es_alerta = any(k in txt_m for k in ("indivis", "nuda", "usufructo"))
+                add_hallazgo(
+                    "derecho_real",
+                    fuente,
+                    "danger" if es_alerta else "ok",
+                    "Derecho real / titularidad literal",
+                    frag_der,
+                )
 
         # 5. Superficie / Finca registral
         m_sup = re.search(

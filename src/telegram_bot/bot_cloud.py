@@ -42,7 +42,8 @@ from src.telegram_bot.database import (
     obtener_alerta_web_por_id,
     obtener_alertas_email_activas,
     marcar_alerta_email_enviada,
-    desactivar_alerta_web
+    desactivar_alerta_web,
+    obtener_metricas_embudo_admin
 )
 from src.telegram_bot.email_alertas import (
     resend_configurado,
@@ -83,7 +84,7 @@ async def handle_ping(request):
     return web.json_response({
         "status": "online",
         "service": "RadarAlertas Telegram Bot 24/7",
-        "version": "v4.2-cargas-pdf-pro",
+        "version": "v4.3-admin-guion-cache",
         "bot": "@RadarAletasSubastas_bot",
         "polling_active": polling_ok,
         "email_resend_ready": resend_configurado()
@@ -1076,6 +1077,167 @@ async def tarea_vigilancia_salud(app):
             print(f"Error en tarea_vigilancia_salud: {e}")
             await asyncio.sleep(1800)
 
+def _obtener_clave_admin() -> str:
+    """Clave privada para /admin y /api/admin/embudo (usa ADMIN_PANEL_KEY o deriva una clave estable de ADMIN_ID + TOKEN)."""
+    env_k = (os.getenv("ADMIN_PANEL_KEY") or "").strip()
+    if env_k:
+        return env_k
+    import hashlib
+    semilla = f"RADAR_ADMIN_2026:{ADMIN_ID or '0'}:{(TELEGRAM_TOKEN or '')[:14]}"
+    return "RA-" + hashlib.sha256(semilla.encode()).hexdigest()[:16].upper()
+
+
+def _formatear_resumen_embudo_telegram(data: dict) -> str:
+    r = data.get("resumen") or {}
+    origs = data.get("origenes_7d") or []
+    provs = data.get("alertas_por_provincia") or []
+    top_orig = ", ".join(f"{html_lib.escape(str(o['origen']))} ({o['count']})" for o in origs[:5]) or "Sin tráfico aún"
+    top_prov = ", ".join(f"{html_lib.escape(str(p['provincia']))} ({p['count']})" for p in provs[:5]) or "Sin alertas aún"
+    return (
+        f"📊 <b>EMBUDO RADARALERTAS · {html_lib.escape(str(data.get('generado_en', '')))}</b>\n\n"
+        f"👀 <b>Visitas hoy:</b> {r.get('visitas_hoy', 0)} ({r.get('unicas_hoy', 0)} únicas)\n"
+        f"📈 <b>Últimos 7 días:</b> {r.get('visitas_7d', 0)} visitas ({r.get('unicas_7d', 0)} únicas) · Total histórico: {r.get('visitas_total', 0)}\n"
+        f"🔎 <b>Auditorías /analizar:</b> {r.get('auditorias_hoy', 0)} hoy · {r.get('auditorias_7d', 0)} (7d)\n"
+        f"📄 <b>PDFs descargados (7d):</b> {r.get('pdfs_7d', 0)}\n"
+        f"📧 <b>Alertas Email activas:</b> {r.get('alertas_email_activas', 0)} (+{r.get('alertas_email_hoy', 0)} hoy)\n"
+        f"⭐ <b>Cuentas PRO / Telegram:</b> {r.get('cuentas_pro', 0)} PRO · {r.get('usuarios_tg', 0)} usuarios TG ({r.get('vips_tg', 0)} VIP) · {r.get('pagos_total_eur', 0):.2f} €\n\n"
+        f"🌐 <b>Top orígenes (7d):</b> {top_orig}\n"
+        f"🗺️ <b>Top provincias alertas:</b> {top_prov}"
+    )
+
+
+async def handle_admin_embudo_api(request):
+    """Endpoint privado protegido por clave para el panel /admin de analítica y embudo."""
+    cors_headers = {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Access-Control-Allow-Headers": "*"
+    }
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors_headers)
+
+    key = (request.query.get("key") or request.headers.get("X-Admin-Key") or "").strip()
+    if not key or key != _obtener_clave_admin():
+        return web.json_response({"ok": False, "error": "Clave de administrador inválida."}, status=401, headers=cors_headers)
+
+    try:
+        dias = min(30, max(1, int(request.query.get("dias") or 7)))
+    except Exception:
+        dias = 7
+
+    try:
+        data = await asyncio.to_thread(obtener_metricas_embudo_admin, dias)
+        cat = cargar_catalogo_local()
+        from collections import Counter
+        por_tipo = dict(Counter(x.get("tipo", "otro") for x in cat))
+        polling_ok = bool(app_instance and getattr(app_instance, "updater", None) and app_instance.updater.running)
+        return web.json_response({
+            "ok": True,
+            "embudo": data,
+            "catalogo": {"total": len(cat), "por_tipo": por_tipo},
+            "sistema": {
+                "version": "v4.3-admin-guion-cache",
+                "polling_active": polling_ok,
+                "email_resend_ready": resend_configurado(),
+            }
+        }, headers=cors_headers)
+    except Exception as e:
+        return web.json_response({"ok": False, "error": str(e)}, status=500, headers=cors_headers)
+
+
+async def comando_guion_diario(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Genera al instante el guión de vídeo «¿Chollo o Trampa?» del día leyendo PDFs reales de Certificación de Cargas."""
+    user = update.effective_user
+    if str(user.id) != str(ADMIN_ID):
+        await update.message.reply_text("⛔ Comando exclusivo para el administrador.")
+        return
+    await update.message.reply_text("🎬 Buscando la mejor subasta abierta con Certificación de Cargas PDF y redactando tu guión…")
+    try:
+        from src.telegram_bot.generador_guion_diario import generar_pack_guion_diario
+        pack = await asyncio.to_thread(generar_pack_guion_diario)
+        await update.message.reply_text(pack["mensaje_html"], parse_mode="HTML", disable_web_page_preview=True)
+    except Exception as e:
+        await update.message.reply_text(f"⚠️ No se pudo generar el guión ahora: {e}")
+
+
+async def comando_embudo_admin(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Envía el informe del embudo (tráfico, /analizar, emails, PRO) al admin."""
+    user = update.effective_user
+    if str(user.id) != str(ADMIN_ID):
+        await update.message.reply_text("⛔ Comando exclusivo para el administrador.")
+        return
+    data = await asyncio.to_thread(obtener_metricas_embudo_admin, 7)
+    txt = _formatear_resumen_embudo_telegram(data)
+    url_panel = f"https://radaralertas.com/admin?key={_obtener_clave_admin()}"
+    await update.message.reply_text(
+        txt + f"\n\n🔐 <b>Abrir panel visual privado:</b>\n{url_panel}",
+        parse_mode="HTML",
+        disable_web_page_preview=True,
+    )
+
+
+async def tarea_guion_diario_admin(app):
+    """Envía automáticamente cada mañana (08:30 Madrid / 07:30 UTC) el guión del vídeo del día al Telegram privado del admin."""
+    print("🎬 Fábrica diaria de guiones de vídeo (08:30 Madrid / 07:30 UTC) iniciada...")
+    await asyncio.sleep(50)
+    while True:
+        try:
+            ahora_utc = datetime.utcnow()
+            if ADMIN_ID and ahora_utc.hour == 7 and ahora_utc.minute >= 25:
+                hoy = ahora_utc.strftime("%Y-%m-%d")
+                clave_id = f"GUION-DIA-{hoy}"
+                if not ya_fue_enviada(clave_id):
+                    from src.telegram_bot.generador_guion_diario import generar_pack_guion_diario
+                    pack = await asyncio.to_thread(generar_pack_guion_diario)
+                    if pack.get("ok"):
+                        await app.bot.send_message(
+                            chat_id=int(ADMIN_ID),
+                            text=pack["mensaje_html"],
+                            parse_mode="HTML",
+                            disable_web_page_preview=True,
+                        )
+                        registrar_alerta_enviada(clave_id, f"Guión {pack.get('expediente', '')}", "OK")
+                await asyncio.sleep(3600)
+            else:
+                await asyncio.sleep(900)
+        except asyncio.CancelledError:
+            break
+        except Exception as e:
+            print(f"Error en tarea_guion_diario_admin: {e}")
+            await asyncio.sleep(1800)
+
+
+async def tarea_resumen_embudo_nocturno(app):
+    """Envía cada noche a las 21:30 Madrid (20:30 UTC) el resumen del embudo y conversiones al Telegram privado del admin."""
+    print("📊 Monitor nocturno de embudo y conversiones (21:30 Madrid / 20:30 UTC) iniciado...")
+    await asyncio.sleep(60)
+    while True:
+        try:
+            ahora_utc = datetime.utcnow()
+            if ADMIN_ID and ahora_utc.hour == 20 and ahora_utc.minute >= 25:
+                hoy = ahora_utc.strftime("%Y-%m-%d")
+                clave_id = f"EMBUDO-NOCHE-{hoy}"
+                if not ya_fue_enviada(clave_id):
+                    data = await asyncio.to_thread(obtener_metricas_embudo_admin, 7)
+                    txt = _formatear_resumen_embudo_telegram(data)
+                    url_panel = f"https://radaralertas.com/admin?key={_obtener_clave_admin()}"
+                    await app.bot.send_message(
+                        chat_id=int(ADMIN_ID),
+                        text=f"🌙 <b>RESUMEN NOCTURNO DE EMBUDO</b>\n\n{txt}\n\n🔐 Panel: {url_panel}",
+                        parse_mode="HTML",
+                        disable_web_page_preview=True,
+                    )
+                    registrar_alerta_enviada(clave_id, "Resumen embudo nocturno", "OK")
+                await asyncio.sleep(3600)
+            else:
+                await asyncio.sleep(900)
+        except asyncio.CancelledError:
+            break
+        except Exception as e:
+            print(f"Error en tarea_resumen_embudo_nocturno: {e}")
+            await asyncio.sleep(1800)
+
+
 async def comando_emitir_ahora(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Permite al administrador forzar el envío de alertas diarias a todos los canales."""
     user = update.effective_user
@@ -1215,6 +1377,9 @@ async def main():
     app.add_handler(CommandHandler("calculadora", comando_web))
     app.add_handler(CommandHandler("stats", comando_stats))
     app.add_handler(CommandHandler("salud", comando_salud))
+    app.add_handler(CommandHandler("guion", comando_guion_diario))
+    app.add_handler(CommandHandler("embudo", comando_embudo_admin))
+    app.add_handler(CommandHandler("admin", comando_embudo_admin))
     app.add_handler(CommandHandler("emitir_ahora", comando_emitir_ahora))
     app.add_handler(CommandHandler("activar", comando_activar_manual))
     app.add_handler(CommandHandler("invitar", comando_invitar))
@@ -1235,6 +1400,8 @@ async def main():
     server.router.add_post("/api/visita", handle_track_visit)
     server.router.add_route("OPTIONS", "/api/visita", handle_track_visit)
     server.router.add_get("/api/stats", handle_stats_api)
+    server.router.add_get("/api/admin/embudo", handle_admin_embudo_api)
+    server.router.add_route("OPTIONS", "/api/admin/embudo", handle_admin_embudo_api)
     server.router.add_get("/api/auditar", handle_auditar_api)
     server.router.add_route("OPTIONS", "/api/auditar", handle_auditar_api)
     server.router.add_post("/api/auth/verificar", handle_auth_verificar)
@@ -1263,6 +1430,8 @@ async def main():
     asyncio.create_task(tarea_publicar_chollo_diario(app))
     asyncio.create_task(tarea_enviar_emails_diarios(app))
     asyncio.create_task(tarea_vigilancia_salud(app))
+    asyncio.create_task(tarea_guion_diario_admin(app))
+    asyncio.create_task(tarea_resumen_embudo_nocturno(app))
 
     try:
         # Mantener en ejecución indefinida

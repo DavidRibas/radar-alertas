@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Privado de Embudo y Analítica | RadarAlertas</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="/assets/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F8FAFC; --surface: #FFFFFF; --surface-subtle: #F1F5F9;
+            --border: #E2E8F0; --border-strong: #CBD5E1;
+            --ink: #0F172A; --text-secondary: #475569; --text-muted: #64748B;
+            --primary: #1D4ED8; --primary-hover: #1E40AF;
+            --success-bg: #ECFDF5; --success-ink: #047857;
+            --warning-bg: #FFFBEB; --warning-ink: #92400E;
+            --danger-bg: #FEF2F2; --danger-ink: #B91C1C;
+            --info-bg: #EFF6FF; --info-ink: #1D4ED8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; line-height: 1.5; }
+        header {
+            position: sticky; top: 0; z-index: 50; height: 64px;
+            background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center;
+        }
+        .nav { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 16px; }
+        .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+        .nav-actions { display: flex; gap: 8px; align-items: center; }
+        .btn { padding: 8px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); text-decoration: none; }
+        .btn:hover { background: var(--surface-subtle); }
+        .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+        .login-box {
+            max-width: 440px; margin: 60px auto; background: var(--surface);
+            border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px;
+        }
+        .login-box h1 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+        .login-box p { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 16px; }
+        .login-box input {
+            width: 100%; padding: 11px 13px; border-radius: 8px; border: 1px solid var(--border-strong);
+            font-size: 14px; margin-bottom: 12px; outline: none;
+        }
+        .login-box input:focus { border-color: var(--primary); }
+        .err-msg { display: none; margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--danger-bg); color: var(--danger-ink); font-size: 13px; font-weight: 600; }
+
+        .dash-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+        .dash-head h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+        .dash-meta { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+        .status-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .pill { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+        .pill-ok { background: var(--success-bg); color: var(--success-ink); border-color: #A7F3D0; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; font-variant-numeric: tabular-nums; }
+        .kpi-lbl { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); }
+        .kpi-val { font-size: 26px; font-weight: 800; color: var(--ink); margin: 4px 0 2px; }
+        .kpi-sub { font-size: 12.5px; color: var(--text-secondary); }
+
+        .panels-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+        .panel h2 { font-size: 15.5px; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+
+        .bars-chart { display: flex; align-items: flex-end; gap: 10px; height: 155px; padding-top: 16px; }
+        .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+        .bar-num { font-size: 11.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+        .bar-fill { width: 100%; max-width: 44px; min-height: 4px; border-radius: 6px 6px 2px 2px; background: var(--primary); transition: height 0.25s; }
+        .bar-lbl { font-size: 11px; color: var(--text-muted); }
+
+        .kv-list { display: flex; flex-direction: column; gap: 9px; }
+        .kv-row { display: flex; flex-direction: column; gap: 4px; }
+        .kv-top { display: flex; justify-content: space-between; font-size: 13px; }
+        .kv-top strong { font-variant-numeric: tabular-nums; }
+        .kv-track { height: 7px; border-radius: 999px; background: var(--surface-subtle); overflow: hidden; }
+        .kv-bar { height: 100%; border-radius: 999px; background: var(--primary); }
+
+        .tbl-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        th { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); background: var(--surface-subtle); }
+
+        @media (max-width: 860px) { .panels-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <a href="/" class="brand">
+                <span class="brand-mark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="2"/></svg>
+                </span>
+                RadarAlertas · Admin
+            </a>
+            <div class="nav-actions">
+                <button type="button" id="btnRefresh" class="btn" style="display:none;" onclick="cargarEmbudo()">Actualizar</button>
+                <button type="button" id="btnCsv" class="btn" style="display:none;" onclick="exportarCsv()">Exportar CSV</button>
+                <button type="button" id="btnLogout" class="btn" style="display:none;" onclick="cerrarSesionAdmin()">Salir</button>
+                <a href="/" class="btn">← Web pública</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="loginView" class="login-box">
+            <h1>Acceso Privado · Analítica y Embudo</h1>
+            <p>Introduce tu clave de administrador o abre el enlace directo escribiendo <code>/admin</code> en tu bot de Telegram.</p>
+            <form onsubmit="iniciarAdmin(event)">
+                <input type="password" id="adminKeyInput" placeholder="Clave de administrador (ej. RA-XXXX...)" required autocomplete="off">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Entrar al panel</button>
+            </form>
+            <div id="loginErr" class="err-msg"></div>
+        </section>
+
+        <section id="dashView" style="display:none;">
+            <div class="dash-head">
+                <div>
+                    <h1>Embudo de Conversión y Tráfico Real</h1>
+                    <div class="dash-meta" id="dashMeta">Cargando datos en vivo desde Render…</div>
+                </div>
+                <div class="status-pills" id="sysPills"></div>
+            </div>
+
+            <div class="kpi-grid" id="kpiGrid"></div>
+
+            <div class="panels-2">
+                <div class="panel">
+                    <h2><span>Evolución de visitas (últimos 7 días)</span><span id="catSummary" style="font-size:12px;color:var(--text-muted);font-weight:500;"></span></h2>
+                    <div class="bars-chart" id="dailyChart"></div>
+                </div>
+                <div class="panel">
+                    <h2>Orígenes de tráfico (7 días)</h2>
+                    <div class="kv-list" id="origList"></div>
+                </div>
+            </div>
+
+            <div class="panels-2">
+                <div class="panel">
+                    <h2>Provincias más pedidas (Alertas Email)</h2>
+                    <div class="kv-list" id="provList"></div>
+                </div>
+                <div class="panel">
+                    <h2>Páginas y expedientes más vistos (7 días)</h2>
+                    <div class="kv-list" id="pageList"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Últimas alertas registradas (Email / Telegram)</h2>
+                <div class="tbl-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>#</th><th>Destino</th><th>Provincia</th><th>Tipo</th><th>Presup. máx.</th><th>Canal</th><th>Fecha</th><th>Estado</th></tr>
+                        </thead>
+                        <tbody id="alertsTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const API_URL = 'https://radar-alertas-bot.onrender.com/api/admin/embudo';
+        let lastData = null;
+
+        function esc(s) {
+            return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        function getKey() {
+            return sessionStorage.getItem('radar_admin_key') || '';
+        }
+
+        function cerrarSesionAdmin() {
+            sessionStorage.removeItem('radar_admin_key');
+            document.getElementById('dashView').style.display = 'none';
+            document.getElementById('loginView').style.display = 'block';
+            ['btnRefresh','btnCsv','btnLogout'].forEach(id => document.getElementById(id).style.display = 'none');
+        }
+
+        async function iniciarAdmin(e) {
+            e.preventDefault();
+            const k = document.getElementById('adminKeyInput').value.trim();
+            if (!k) return;
+            sessionStorage.setItem('radar_admin_key', k);
+            await cargarEmbudo();
+        }
+
+        function renderKvBars(elId, rows, lblKey, valKey) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            if (!rows || !rows.length) {
+                el.innerHTML = '<div style="font-size:13px;color:var(--text-muted);">Sin registros en este periodo.</div>';
+                return;
+            }
+            const maxV = Math.max(...rows.map(r => Number(r[valKey] || 0)), 1);
+            el.innerHTML = rows.map(r => {
+                const v = Number(r[valKey] || 0);
+                const pct = Math.max(4, Math.round((v / maxV) * 100));
+                return `
+                    <div class="kv-row">
+                        <div class="kv-top"><span>${esc(r[lblKey])}</span><strong>${v}</strong></div>
+                        <div class="kv-track"><div class="kv-bar" style="width:${pct}%;"></div></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function cargarEmbudo() {
+            const key = getKey();
+            const errEl = document.getElementById('loginErr');
+            if (!key) return;
+            errEl.style.display = 'none';
+            try {
+                const resp = await fetch(API_URL + '?dias=7&key=' + encodeURIComponent(key), { mode: 'cors' });
+                const payload = await resp.json();
+                if (!resp.ok || !payload.ok) {
+                    sessionStorage.removeItem('radar_admin_key');
+                    errEl.textContent = payload.error || 'Clave no válida.';
+                    errEl.style.display = 'block';
+                    return;
+                }
+                lastData = payload;
+                document.getElementById('loginView').style.display = 'none';
+                document.getElementById('dashView').style.display = 'block';
+                ['btnRefresh','btnCsv','btnLogout'].forEach(id => document.getElementById(id).style.display = 'inline-block');
+
+                const e = payload.embudo || {};
+                const r = e.resumen || {};
+                const sys = payload.sistema || {};
+                const cat = payload.catalogo || {};
+
+                document.getElementById('dashMeta').textContent = `Actualizado: ${e.generado_en || 'ahora'} · Versión backend ${sys.version || ''}`;
+                document.getElementById('sysPills').innerHTML = `
+                    <span class="pill ${sys.polling_active ? 'pill-ok' : ''}">Telegram Bot: ${sys.polling_active ? 'Online 24/7' : 'Inactivo'}</span>
+                    <span class="pill ${sys.email_resend_ready ? 'pill-ok' : ''}">Resend Email: ${sys.email_resend_ready ? 'Activo' : 'Sin clave'}</span>
+                `;
+
+                const convAudit = r.visitas_7d > 0 ? Math.round((r.auditorias_7d / r.visitas_7d) * 100) : 0;
+                document.getElementById('kpiGrid').innerHTML = `
+                    <div class="kpi"><div class="kpi-lbl">Visitas hoy</div><div class="kpi-val">${r.visitas_hoy ?? 0}</div><div class="kpi-sub">${r.unicas_hoy ?? 0} únicas · Hist. ${r.visitas_total ?? 0}</div></div>
+                    <div class="kpi"><div class="kpi-lbl">Visitas 7 días</div><div class="kpi-val">${r.visitas_7d ?? 0}</div><div class="kpi-sub">${r.unicas_7d ?? 0} visitantes únicos</div></div>
+                    <div class="kpi"><div class="kpi-lbl">Auditorías /analizar</div><div class="kpi-val">${r.auditorias_7d ?? 0}</div><div class="kpi-sub">${r.auditorias_hoy ?? 0} hoy · ${convAudit}% del tráfico · ${r.pdfs_7d ?? 0} PDFs</div></div>
+                    <div class="kpi"><div class="kpi-lbl">Alertas Email activas</div><div class="kpi-val">${r.alertas_email_activas ?? 0}</div><div class="kpi-sub">+${r.alertas_email_hoy ?? 0} altas hoy</div></div>
+                    <div class="kpi"><div class="kpi-lbl">PRO · Telegram · Stripe</div><div class="kpi-val">${r.cuentas_pro ?? 0} PRO</div><div class="kpi-sub">${r.usuarios_tg ?? 0} TG (${r.vips_tg ?? 0} VIP) · ${Number(r.pagos_total_eur || 0).toFixed(2)} €</div></div>
+                `;
+
+                const pt = cat.por_tipo || {};
+                document.getElementById('catSummary').textContent = `Catálogo vivo: ${cat.total || 0} (Inm: ${pt.inmueble||0} · Veh: ${pt.vehiculo||0} · Emp: ${pt.empleo||0} · Ayu: ${pt.ayuda||0})`;
+
+                const serie = e.serie_diaria || [];
+                const maxBar = Math.max(...serie.map(s => s.visitas), 1);
+                document.getElementById('dailyChart').innerHTML = serie.map(s => {
+                    const h = Math.max(4, Math.round((s.visitas / maxBar) * 105));
+                    return `
+                        <div class="bar-col">
+                            <span class="bar-num">${s.visitas}</span>
+                            <div class="bar-fill" style="height:${h}px;" title="${esc(s.dia)}: ${s.visitas} visitas (${s.unicas} únicas)"></div>
+                            <span class="bar-lbl">${esc(s.dia.slice(5))}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                renderKvBars('origList', e.origenes_7d, 'origen', 'count');
+                renderKvBars('provList', e.alertas_por_provincia, 'provincia', 'count');
+                renderKvBars('pageList', e.paginas_7d, 'pagina', 'count');
+
+                const tbody = document.getElementById('alertsTbody');
+                const als = e.ultimas_alertas || [];
+                tbody.innerHTML = als.length ? als.map(a => `
+                    <tr>
+                        <td>#${a.id}</td>
+                        <td><code>${esc(a.destino)}</code></td>
+                        <td>${esc(a.provincia)}</td>
+                        <td>${esc(a.tipo)}</td>
+                        <td>${a.presupuesto_max > 0 ? a.presupuesto_max.toLocaleString('es-ES') + ' €' : 'Sin tope'}</td>
+                        <td>${esc(a.canal)}</td>
+                        <td>${esc(a.fecha)}</td>
+                        <td><span class="pill ${a.activa ? 'pill-ok' : ''}">${a.activa ? 'Activa' : 'Baja'}</span></td>
+                    </tr>
+                `).join('') : '<tr><td colspan="8" style="color:var(--text-muted);">Aún no hay alertas registradas.</td></tr>';
+            } catch (err) {
+                errEl.textContent = 'No se pudo conectar con el servidor de Render. Reintenta en unos segundos.';
+                errEl.style.display = 'block';
+            }
+        }
+
+        function exportarCsv() {
+            if (!lastData || !lastData.embudo) return;
+            const rows = [['id','destino','provincia','tipo','presupuesto_max','canal','fecha','activa']];
+            (lastData.embudo.ultimas_alertas || []).forEach(a => {
+                rows.push([a.id, a.destino, a.provincia, a.tipo, a.presupuesto_max, a.canal, a.fecha, a.activa]);
+            });
+            const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'radaralertas_embudo.csv'; a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        (function init() {
+            const params = new URLSearchParams(window.location.search);
+            const urlKey = params.get('key');
+            if (urlKey) {
+                sessionStorage.setItem('radar_admin_key', urlKey.trim());
+                try { history.replaceState({}, '', '/admin'); } catch (e) {}
+            }
+            if (getKey()) cargarEmbudo();
+        })();
+    </script>
+</body>
+</html>
