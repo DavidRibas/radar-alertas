@@ -19,6 +19,10 @@
     39.00437,
     -1.8668
   ],
+  "alberite|la rioja": [
+    42.40674,
+    -2.43991
+  ],
   "albuera (la)|badajoz": [
     38.71933,
     -6.82198
@@ -103,6 +107,10 @@
     41.66738,
     2.2619
   ],
+  "andratx|islas baleares": [
+    39.58611,
+    2.42468
+  ],
   "andújar|jaén": [
     38.04125,
     -4.04657
@@ -159,6 +167,10 @@
     41.37794,
     2.15668
   ],
+  "bellvei (baronia de mar)|tarragona": [
+    41.21901,
+    1.56532
+  ],
   "benahavis|málaga": [
     36.4971,
     -5.04167
@@ -203,6 +215,10 @@
     39.53412,
     2.57616
   ],
+  "caravaca de la cruz|murcia": [
+    38.01952,
+    -1.94609
+  ],
   "carcaixent|valencia": [
     39.11737,
     -0.43777
@@ -226,6 +242,10 @@
   "casares|málaga": [
     36.40737,
     -5.24139
+  ],
+  "casavieja|ávila": [
+    40.28178,
+    -4.76599
   ],
   "castell -platja d'aro|girona": [
     41.82194,
@@ -294,6 +314,10 @@
   "donostia|guipúzcoa": [
     43.31654,
     -1.93479
+  ],
+  "dosrius|barcelona": [
+    41.59562,
+    2.4089
   ],
   "eguzkialdea|navarra": [
     43.20264,
@@ -415,6 +439,10 @@
     36.68107,
     -6.12908
   ],
+  "jijona|alicante": [
+    38.53452,
+    -0.50629
+  ],
   "jumilla|murcia": [
     38.47537,
     -1.32832
@@ -442,6 +470,14 @@
   "langreo|asturias": [
     43.32746,
     -5.72005
+  ],
+  "lanjaron|granada": [
+    36.91864,
+    -3.48496
+  ],
+  "laredo|cantabria": [
+    43.41223,
+    -3.42766
   ],
   "las palmas de gran canaria|las palmas": [
     28.12076,
@@ -535,9 +571,25 @@
     35.29367,
     -2.93871
   ],
+  "merida|badajoz": [
+    38.91785,
+    -6.34625
+  ],
   "miguelturra|ciudad real": [
     38.96578,
     -3.89392
+  ],
+  "mijas|málaga": [
+    36.51482,
+    -4.66509
+  ],
+  "mocejon|toledo": [
+    39.93946,
+    -3.91943
+  ],
+  "mojacar|almería": [
+    37.12895,
+    -1.83773
   ],
   "molina de segura|murcia": [
     38.05723,
@@ -562,6 +614,10 @@
   "montijo|badajoz": [
     38.90811,
     -6.61575
+  ],
+  "montroi|valencia": [
+    39.34184,
+    -0.61347
   ],
   "monzón|huesca": [
     41.92109,
@@ -675,6 +731,10 @@
     42.19687,
     -1.33711
   ],
+  "pontevedra|pontevedra": [
+    42.42952,
+    -8.64367
+  ],
   "puebla de guzman|huelva": [
     37.6105,
     -7.25399
@@ -698,6 +758,10 @@
   "ribeira|a coruña": [
     42.56803,
     -8.99484
+  ],
+  "ripoll|girona": [
+    42.20315,
+    2.19374
   ],
   "rojales|alicante": [
     38.06027,
@@ -743,6 +807,10 @@
     37.97469,
     -0.78776
   ],
+  "san sebastian de los reyes|madrid": [
+    40.54925,
+    -3.6177
+  ],
   "sanlucar de barrameda|cádiz": [
     36.77771,
     -6.35144
@@ -786,6 +854,10 @@
   "selva|islas baleares": [
     39.76468,
     2.9365
+  ],
+  "sepulveda|segovia": [
+    41.29725,
+    -3.74865
   ],
   "seva|barcelona": [
     41.83729,
