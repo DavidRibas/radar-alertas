@@ -2,6 +2,8 @@
 Base de datos SQLite local para gestión de usuarios, membresías y alertas enviadas.
 Coste 0 € y cero dependencias de servidores externos.
 """
+import os
+import json
 import sqlite3
 from pathlib import Path
 from datetime import datetime, timedelta

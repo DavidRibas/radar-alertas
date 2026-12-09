@@ -447,7 +447,11 @@ async def handle_auth_verificar(request):
     codigo = str(body.get("codigo") or "").strip()
     if not email and not codigo:
         return web.json_response({"ok": False, "error": "Introduce tu email de compra en Stripe o tu código PRO."}, headers=cors_headers)
-    cuenta = await asyncio.to_thread(verificar_cuenta_pro, email, codigo)
+    try:
+        cuenta = await asyncio.to_thread(verificar_cuenta_pro, email, codigo)
+    except Exception as e:
+        print(f"Error en /api/auth/verificar: {e}")
+        return web.json_response({"ok": False, "pro": False, "error": "Error temporal comprobando tu suscripción. Reintenta en unos segundos."}, headers=cors_headers)
     if cuenta:
         return web.json_response({"ok": True, "pro": True, **cuenta}, headers=cors_headers)
     return web.json_response(
@@ -472,8 +476,12 @@ async def handle_favoritos_api(request):
     email = str(body.get("email") or "").strip().lower()
     favs = body.get("favoritos")
     if email and isinstance(favs, list):
-        saved = await asyncio.to_thread(guardar_favoritos_cuenta, email, favs)
-        return web.json_response({"ok": True, "favoritos": saved}, headers=cors_headers)
+        try:
+            saved = await asyncio.to_thread(guardar_favoritos_cuenta, email, favs)
+            return web.json_response({"ok": True, "favoritos": saved}, headers=cors_headers)
+        except Exception as e:
+            print(f"Error en /api/favoritos: {e}")
+            return web.json_response({"ok": False}, headers=cors_headers)
     return web.json_response({"ok": False}, headers=cors_headers)
 
 
