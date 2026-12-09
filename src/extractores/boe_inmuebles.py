@@ -52,7 +52,7 @@ def limpiar_precio(texto_precio: str) -> float:
     except ValueError:
         return 0.0
 
-def buscar_subastas_inmuebles(provincia_cod: str = "28", limite: int = 15) -> List[Dict]:
+def buscar_subastas_inmuebles(provincia_cod: str = "28", limite: int = 15) -> List[str]:
     """
     Busca subastas activas de inmuebles en la provincia especificada (28 = Madrid, 08 = Barcelona, etc.).
     Si provincia_cod = '', busca en toda España.
@@ -61,12 +61,14 @@ def buscar_subastas_inmuebles(provincia_cod: str = "28", limite: int = 15) -> Li
         "campo[0]": "SUBASTA.ORIGEN", "dato[0]": "",
         "campo[2]": "SUBASTA.ESTADO.CODIGO", "dato[2]": "EJ", # En celebración (abiertas)
         "campo[3]": "BIEN.TIPO", "dato[3]": "I",              # Inmuebles
-        "campo[8]": "BIEN.COD_PROVINCIA", "dato[8]": provincia_cod,
         "page_hits": str(limite),
         "sort_field[0]": "SUBASTA.FECHA_FIN",
         "sort_order[0]": "asc",
         "accion": "Buscar"
     }
+    if provincia_cod:
+        data["campo[8]"] = "BIEN.COD_PROVINCIA"
+        data["dato[8]"] = provincia_cod
 
     try:
         r = requests.post(BOE_SEARCH_URL, headers=HEADERS, data=data, timeout=15)
@@ -98,7 +100,7 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
     # 1. Pestaña 1: Información General
     url_gen = f"https://subastas.boe.es/detalleSubasta.php?idSub={id_subasta}&ver=1"
     try:
-        r_gen = requests.get(url_gen, headers=HEADERS, timeout=12)
+        r_gen = requests.get(url_gen, headers=HEADERS, timeout=(5, 7))
         soup_gen = BeautifulSoup(r_gen.text, "html.parser")
     except Exception as e:
         print(f"❌ Error al leer información general de {id_subasta}: {e}")
@@ -113,7 +115,7 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
     # 2. Pestaña 3: Bienes y Lotes
     url_bien = f"https://subastas.boe.es/detalleSubasta.php?idSub={id_subasta}&ver=3"
     try:
-        r_bien = requests.get(url_bien, headers=HEADERS, timeout=12)
+        r_bien = requests.get(url_bien, headers=HEADERS, timeout=(5, 7))
         soup_bien = BeautifulSoup(r_bien.text, "html.parser")
     except Exception as e:
         print(f"❌ Error al leer bienes de {id_subasta}: {e}")
@@ -148,8 +150,9 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
         ahorro_pct = int(((valor_referencia - precio_salida) / valor_referencia) * 100)
 
     direccion = datos_bien.get("dirección", "")
-    localidad = datos_bien.get("localidad", "Madrid")
-    cp = datos_bien.get("código postal", "")
+    localidad = datos_bien.get("localidad", "") or "España"
+    provincia_bien = datos_bien.get("provincia", "").strip()
+    cp = datos_bien.get("código postal", "").strip()
     ref_catastral = datos_bien.get("referencia catastral", "No consta").strip()
     descripcion = datos_bien.get("descripción", "")
 
@@ -234,9 +237,10 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
 
     return {
         "id_subasta": id_subasta,
-        "titulo": f"Inmueble en {localidad} ({cp})",
+        "titulo": f"Inmueble en {localidad} ({cp})" if cp else f"Inmueble en {localidad}",
         "direccion": dir_completa,
         "localidad": localidad,
+        "provincia": provincia_bien,
         "codigo_postal": cp,
         "referencia_catastral": ref_catastral,
         "descripcion": descripcion[:380] + "..." if len(descripcion) > 380 else descripcion,
@@ -265,31 +269,57 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
         "url_oficial": url_gen
     }
 
-def filtrar_mejores_chollos(ids_subastas: List[str], max_resultados: int = 3) -> List[Dict]:
-    """Analiza las subastas y devuelve las que tienen mejor descuento y datos completos."""
+def filtrar_mejores_chollos(ids_subastas: List[str], max_resultados: int = 3, min_valor: float = 20000.0, min_ahorro: int = 25, max_por_provincia: int = 0, max_segundos: int = 65) -> List[Dict]:
+    """Analiza subastas en paralelo respetuoso (3 hilos, límite de tiempo duro para no colgarse nunca en BOE)."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FutTimeout
     chollos = []
-    print("⏳ Analizando expedientes detallados en el BOE...")
-    for id_sub in ids_subastas:
-        detalle = obtener_detalle_subasta(id_sub)
-        if not detalle:
-            continue
-        # Filtros de calidad:
-        # 1. Debe tener dirección conocida
-        if len(detalle["direccion"]) < 5:
-            continue
-        # 2. Debe tener un valor de tasación significativo (> 50.000 €)
-        if detalle["valor_referencia"] < 50000:
-            continue
-        # 3. Debe representar un ahorro potencial
-        if detalle["ahorro_porcentaje"] >= 30:
-            chollos.append(detalle)
-            print(f"  ⭐ CHOLLO DETECTADO [{detalle['id_subasta']}]: {detalle['direccion']} | Val: {detalle['valor_referencia_formato']} -> Salida: {detalle['precio_salida_formato']} (-{detalle['ahorro_porcentaje']}%)")
+    por_prov = {}
+    ids_unicos = list(dict.fromkeys(ids_subastas))
+    print(f"⏳ Analizando {len(ids_unicos)} expedientes detallados en el BOE (3 hilos respetuosos)...")
 
+    detalles_ordenados = []
+    ex = ThreadPoolExecutor(max_workers=3)
+    fut_map = {ex.submit(obtener_detalle_subasta, id_sub): idx for idx, id_sub in enumerate(ids_unicos)}
+    hechos = 0
+    try:
+        for fut in as_completed(fut_map, timeout=max_segundos):
+            idx = fut_map[fut]
+            hechos += 1
+            try:
+                det = fut.result(timeout=1)
+                if det:
+                    detalles_ordenados.append((idx, det))
+            except Exception:
+                pass
+            if hechos % 20 == 0:
+                print(f"   ... progreso BOE: {hechos}/{len(ids_unicos)} leídos ({len(detalles_ordenados)} OK)")
+    except FutTimeout:
+        print(f"   ⏱️ Corte limpio a los {max_segundos}s ({hechos}/{len(ids_unicos)} leídos).")
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
+
+    detalles_ordenados.sort(key=lambda x: x[0])
+
+    for _, detalle in detalles_ordenados:
+        if len(detalle.get("direccion", "")) < 5:
+            continue
+        if detalle["valor_referencia"] < min_valor:
+            continue
+        if detalle["ahorro_porcentaje"] < min_ahorro:
+            continue
+        if max_por_provincia > 0:
+            cp2 = (detalle.get("codigo_postal") or "").strip()[:2]
+            prov_key = cp2 if len(cp2) == 2 and cp2.isdigit() else (detalle.get("provincia") or "otros").strip().lower()
+            if por_prov.get(prov_key, 0) >= max_por_provincia:
+                continue
+            por_prov[prov_key] = por_prov.get(prov_key, 0) + 1
+
+        chollos.append(detalle)
         if len(chollos) >= max_resultados:
             break
 
-    # Ordenar de mayor a menor descuento
-    chollos.sort(key=lambda x: x["ahorro_porcentaje"], reverse=True)
+    chollos.sort(key=lambda x: (x.get("score_oportunidad", 0), x["ahorro_porcentaje"]), reverse=True)
+    print(f"  ✅ {len(chollos)} inmuebles válidos seleccionados (en {len(por_prov) or 1} zonas).")
     return chollos
 
 if __name__ == "__main__":

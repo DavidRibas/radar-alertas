@@ -288,14 +288,31 @@ def obtener_detalle_vehiculo(id_subasta: str) -> Optional[Dict]:
     }
 
 def filtrar_mejores_vehiculos(ids_subastas: List[str], max_resultados: int = 5) -> List[Dict]:
-    """Analiza las subastas de vehículos y devuelve las que tienen mejor descuento o marcas atractivas."""
+    """Analiza las subastas de vehículos en paralelo respetuoso (3 hilos, tope 35s)."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FutTimeout
     vehiculos = []
-    print("⏳ Analizando expedientes de vehículos en el BOE...")
-    for id_sub in ids_subastas:
-        detalle = obtener_detalle_vehiculo(id_sub)
-        if not detalle:
-            continue
+    ids_unicos = list(dict.fromkeys(ids_subastas))
+    print(f"⏳ Analizando {len(ids_unicos)} expedientes de vehículos en el BOE (3 hilos)...")
 
+    detalles = []
+    ex = ThreadPoolExecutor(max_workers=3)
+    futs = {ex.submit(obtener_detalle_vehiculo, id_sub): idx for idx, id_sub in enumerate(ids_unicos)}
+    try:
+        for fut in as_completed(futs, timeout=35):
+            idx = futs[fut]
+            try:
+                det = fut.result(timeout=1)
+                if det:
+                    detalles.append((idx, det))
+            except Exception:
+                pass
+    except FutTimeout:
+        print("   ⏱️ Corte limpio vehículos a los 35s.")
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
+    detalles.sort(key=lambda x: x[0])
+
+    for _, detalle in detalles:
         # Descartar lotes vacíos, sin valor o bienes que no son vehículos enteros (partes indivisas / garajes mal etiquetados en BOE)
         if detalle["valor_referencia"] < 300 and detalle["precio_salida"] < 300:
             continue

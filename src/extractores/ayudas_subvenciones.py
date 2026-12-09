@@ -42,7 +42,7 @@ def obtener_detalle_convocatoria(num_convocatoria: str) -> Optional[Dict]:
             URL_DETALLE,
             params={"numConv": num_convocatoria, "vpd": "GE"},
             headers=HEADERS,
-            timeout=10
+            timeout=5
         )
         if resp.status_code == 200:
             return resp.json()
@@ -58,15 +58,20 @@ def filtrar_mejores_ayudas(convocatorias: List[Dict], max_resultados: int = 5) -
     - Con plazo de solicitud abierto y presupuesto relevante.
     """
     ayudas_seleccionadas = []
+    fallos_seguidos = 0
 
-    for c in convocatorias:
+    for c in convocatorias[:18]:
         num_conv = c.get("numeroConvocatoria")
         if not num_conv:
             continue
 
         detalle = obtener_detalle_convocatoria(num_conv)
         if not detalle:
+            fallos_seguidos += 1
+            if fallos_seguidos >= 3:
+                break
             continue
+        fallos_seguidos = 0
 
         # 1. Comprobar si está abierta y no caducada
         abierto = detalle.get("abierto", False)

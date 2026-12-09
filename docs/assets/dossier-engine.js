@@ -304,6 +304,15 @@
                     </div>
                 </div>
 
+                <div class="dossier-section" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);">
+                    <div class="dossier-sec-title" style="color: #34d399; margin-bottom: 6px;">🔔 ¿Quieres avisos gratis cuando salgan nuevas plazas de tu nivel?</div>
+                    <p class="dossier-desc-text" style="margin-bottom: 10px;">Te avisamos al móvil en cuanto se abran nuevas plazas de Acceso Libre (ESO, FP, Bachiller o Grado) antes de que cierre el plazo.</p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <a href="https://t.me/+JoX17328N-VkMWVk" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn" style="flex: 1; min-width: 150px; justify-content: center; border-color: rgba(56,189,248,0.45); color: #38bdf8;">✈️ Canal Telegram Gratis ↗</a>
+                        <a href="https://whatsapp.com/channel/0029Vb99ohpB4hdUuVdOHt2Q" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn" style="flex: 1; min-width: 150px; justify-content: center; border-color: rgba(16,185,129,0.45); color: #34d399;">💬 Canal WhatsApp Gratis ↗</a>
+                    </div>
+                </div>
+
                 <div class="dossier-section">
                     <div class="dossier-sec-title">🏛️ Organismo Convocante, Perfiles y Resolución</div>
                     <div class="dossier-address">${escapeHtml(d.organismo || item.ubicacion)}</div>

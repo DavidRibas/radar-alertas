@@ -18,42 +18,101 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-# Coordenadas de capitales y provincias españolas
-COORDENADAS_PROVINCIAS = {
-    "madrid": (40.4168, -3.7038),
-    "barcelona": (41.3879, 2.1699),
-    "valencia": (39.4699, -0.3763),
-    "sevilla": (37.3891, -5.9845),
-    "malaga": (36.7213, -4.4214),
-    "málaga": (36.7213, -4.4214),
-    "alicante": (38.3452, -0.4810),
-    "zaragoza": (41.6488, -0.8891),
-    "murcia": (37.9922, -1.1307),
-    "cadiz": (36.5271, -6.2886),
-    "cádiz": (36.5271, -6.2886),
-    "baleares": (39.5696, 2.6502),
-    "las palmas": (28.1248, -15.4300),
-    "santa cruz de tenerife": (28.4636, -16.2518),
-    "vizcaya": (43.2630, -2.9350),
-    "la coruña": (43.3623, -8.4115),
-    "a coruña": (43.3623, -8.4115),
-    "asturias": (43.3619, -5.8494),
-    "granada": (37.1773, -3.5986),
-    "nacional": (40.4300, -3.7000)
+# Catálogo completo de las 52 provincias de España (CP2 -> slug, nombre, lat, lng, itp_pct, ccaa_label)
+PROVINCIAS_52_CP = {
+    "01": ("alava", "Álava", 42.8467, -2.6716, 0.04, "País Vasco (4%)"),
+    "02": ("albacete", "Albacete", 38.9943, -1.8585, 0.09, "Castilla-La Mancha (9%)"),
+    "03": ("alicante", "Alicante", 38.3452, -0.4810, 0.10, "Comunidad Valenciana (10%)"),
+    "04": ("almeria", "Almería", 36.8340, -2.4637, 0.07, "Andalucía (7%)"),
+    "05": ("avila", "Ávila", 40.6567, -4.6812, 0.08, "Castilla y León (8%)"),
+    "06": ("badajoz", "Badajoz", 38.8794, -6.9707, 0.08, "Extremadura (8%)"),
+    "07": ("baleares", "Islas Baleares", 39.5696, 2.6502, 0.08, "Islas Baleares (8%)"),
+    "08": ("barcelona", "Barcelona", 41.3879, 2.1699, 0.10, "Cataluña (10%)"),
+    "09": ("burgos", "Burgos", 42.3439, -3.6969, 0.08, "Castilla y León (8%)"),
+    "10": ("caceres", "Cáceres", 39.4753, -6.3724, 0.08, "Extremadura (8%)"),
+    "11": ("cadiz", "Cádiz", 36.5271, -6.2886, 0.07, "Andalucía (7%)"),
+    "12": ("castellon", "Castellón", 39.9864, -0.0513, 0.10, "Comunidad Valenciana (10%)"),
+    "13": ("ciudad-real", "Ciudad Real", 38.9848, -3.9274, 0.09, "Castilla-La Mancha (9%)"),
+    "14": ("cordoba", "Córdoba", 37.8882, -4.7794, 0.07, "Andalucía (7%)"),
+    "15": ("a-coruna", "A Coruña", 43.3623, -8.4115, 0.08, "Galicia (8%)"),
+    "16": ("cuenca", "Cuenca", 40.0704, -2.1374, 0.09, "Castilla-La Mancha (9%)"),
+    "17": ("girona", "Girona", 41.9794, 2.8214, 0.10, "Cataluña (10%)"),
+    "18": ("granada", "Granada", 37.1773, -3.5986, 0.07, "Andalucía (7%)"),
+    "19": ("guadalajara", "Guadalajara", 40.6337, -3.1674, 0.09, "Castilla-La Mancha (9%)"),
+    "20": ("guipuzcoa", "Guipúzcoa", 43.3183, -1.9812, 0.04, "País Vasco (4%)"),
+    "21": ("huelva", "Huelva", 37.2614, -6.9447, 0.07, "Andalucía (7%)"),
+    "22": ("huesca", "Huesca", 42.1401, -0.4089, 0.08, "Aragón (8%)"),
+    "23": ("jaen", "Jaén", 37.7796, -3.7849, 0.07, "Andalucía (7%)"),
+    "24": ("leon", "León", 42.5987, -5.5671, 0.08, "Castilla y León (8%)"),
+    "25": ("lleida", "Lleida", 41.6176, 0.6200, 0.10, "Cataluña (10%)"),
+    "26": ("la-rioja", "La Rioja", 42.4627, -2.4450, 0.07, "La Rioja (7%)"),
+    "27": ("lugo", "Lugo", 43.0097, -7.5567, 0.08, "Galicia (8%)"),
+    "28": ("madrid", "Madrid", 40.4168, -3.7038, 0.06, "Comunidad de Madrid (6%)"),
+    "29": ("malaga", "Málaga", 36.7213, -4.4214, 0.07, "Andalucía (7%)"),
+    "30": ("murcia", "Murcia", 37.9922, -1.1307, 0.08, "Región de Murcia (8%)"),
+    "31": ("navarra", "Navarra", 42.8125, -1.6458, 0.06, "Navarra (6%)"),
+    "32": ("ourense", "Ourense", 42.3358, -7.8639, 0.08, "Galicia (8%)"),
+    "33": ("asturias", "Asturias", 43.3619, -5.8494, 0.08, "Asturias (8%)"),
+    "34": ("palencia", "Palencia", 42.0096, -4.5288, 0.08, "Castilla y León (8%)"),
+    "35": ("las-palmas", "Las Palmas", 28.1248, -15.4300, 0.065, "Canarias (6,5%)"),
+    "36": ("pontevedra", "Pontevedra", 42.4310, -8.6444, 0.08, "Galicia (8%)"),
+    "37": ("salamanca", "Salamanca", 40.9701, -5.6635, 0.08, "Castilla y León (8%)"),
+    "38": ("tenerife", "S.C. Tenerife", 28.4636, -16.2518, 0.065, "Canarias (6,5%)"),
+    "39": ("cantabria", "Cantabria", 43.4623, -3.8099, 0.09, "Cantabria (9%)"),
+    "40": ("segovia", "Segovia", 40.9429, -4.1088, 0.08, "Castilla y León (8%)"),
+    "41": ("sevilla", "Sevilla", 37.3891, -5.9845, 0.07, "Andalucía (7%)"),
+    "42": ("soria", "Soria", 41.7665, -2.4790, 0.08, "Castilla y León (8%)"),
+    "43": ("tarragona", "Tarragona", 41.1189, 1.2445, 0.10, "Cataluña (10%)"),
+    "44": ("teruel", "Teruel", 40.3456, -1.1065, 0.08, "Aragón (8%)"),
+    "45": ("toledo", "Toledo", 39.8628, -4.0273, 0.09, "Castilla-La Mancha (9%)"),
+    "46": ("valencia", "Valencia", 39.4699, -0.3763, 0.10, "Comunidad Valenciana (10%)"),
+    "47": ("valladolid", "Valladolid", 41.6523, -4.7245, 0.08, "Castilla y León (8%)"),
+    "48": ("vizcaya", "Vizcaya", 43.2630, -2.9350, 0.04, "País Vasco (4%)"),
+    "49": ("zamora", "Zamora", 41.5035, -5.7468, 0.08, "Castilla y León (8%)"),
+    "50": ("zaragoza", "Zaragoza", 41.6488, -0.8891, 0.08, "Aragón (8%)"),
+    "51": ("ceuta", "Ceuta", 35.8894, -5.3213, 0.06, "Ceuta (6%)"),
+    "52": ("melilla", "Melilla", 35.2923, -2.9381, 0.06, "Melilla (6%)"),
 }
 
-ITP_POR_PROVINCIA = {
-    "madrid": (0.06, "Comunidad de Madrid (6%)"),
-    "barcelona": (0.10, "Cataluña (10%)"),
-    "valencia": (0.10, "Comunidad Valenciana (10%)"),
-    "alicante": (0.10, "Comunidad Valenciana (10%)"),
-    "sevilla": (0.07, "Andalucía (7%)"),
-    "malaga": (0.07, "Andalucía (7%)"),
-    "granada": (0.07, "Andalucía (7%)"),
-    "cadiz": (0.07, "Andalucía (7%)"),
-    "zaragoza": (0.08, "Aragón (8%)"),
-    "murcia": (0.08, "Región de Murcia (8%)"),
-}
+COORDENADAS_PROVINCIAS = {v[0]: (v[2], v[3]) for v in PROVINCIAS_52_CP.values()}
+COORDENADAS_PROVINCIAS["nacional"] = (40.4300, -3.7000)
+
+ITP_POR_PROVINCIA = {v[0]: (v[4], v[5]) for v in PROVINCIAS_52_CP.values()}
+NOMBRE_BONITO_PROVINCIA = {v[0]: v[1] for v in PROVINCIAS_52_CP.values()}
+NOMBRE_BONITO_PROVINCIA["nacional"] = "Nacional"
+
+
+def _limpiar_ascii_prov(texto: str) -> str:
+    p = (texto or "").strip().lower()
+    for k, v in {"á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ü": "u", "ñ": "n"}.items():
+        p = p.replace(k, v)
+    return p
+
+
+def resolver_provincia_espana(prov_raw: str = "", cp: str = "", fallback_cod: str = "") -> tuple:
+    """Devuelve (slug, nombre_bonito, lat, lng, itp_pct, ccaa_label) usando CP exacto o nombre."""
+    cp_clean = re.sub(r"\D", "", str(cp or ""))
+    if len(cp_clean) >= 2 and cp_clean[:2] in PROVINCIAS_52_CP:
+        return PROVINCIAS_52_CP[cp_clean[:2]]
+    if fallback_cod and fallback_cod in PROVINCIAS_52_CP:
+        return PROVINCIAS_52_CP[fallback_cod]
+    p = _limpiar_ascii_prov(prov_raw)
+    alias = {
+        "bizkaia": "48", "bilbao": "48", "gipuzkoa": "20", "donostia": "20", "san sebastian": "20",
+        "araba": "01", "vitoria": "01", "illes balears": "07", "palma": "07", "mallorca": "07", "ibiza": "07",
+        "coruna": "15", "la coruna": "15", "a coruna": "15", "ourense": "32", "orense": "32",
+        "girona": "17", "gerona": "17", "lleida": "25", "lerida": "25", "castello": "12",
+        "alacant": "03", "valencia": "46", "tenerife": "38", "santa cruz": "38", "gran canaria": "35",
+        "las palmas": "35", "rioja": "26", "oviedo": "33", "gijon": "33", "santander": "39",
+        "pamplona": "31", "logrono": "26", "vigo": "36", "ciudad real": "13",
+    }
+    for k, cod in alias.items():
+        if k in p:
+            return PROVINCIAS_52_CP[cod]
+    for cod, info in PROVINCIAS_52_CP.items():
+        if info[0].replace("-", " ") in p or _limpiar_ascii_prov(info[1]) in p:
+            return info
+    return ("nacional", "España", 40.4168, -3.7038, 0.08, "ITP Medio España (8%)")
 
 
 def fmt_eur(num: float) -> str:
@@ -63,25 +122,13 @@ def fmt_eur(num: float) -> str:
         return "0 €"
 
 
-def normalizar_slug_provincia(provincia: str) -> str:
-    p = (provincia or "").strip().lower()
-    reemplazos = {
-        "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ñ": "n"
-    }
-    for k, v in reemplazos.items():
-        p = p.replace(k, v)
-    for slug in ["madrid", "barcelona", "valencia", "sevilla", "malaga", "alicante", "zaragoza", "murcia", "cadiz", "granada"]:
-        if slug in p:
-            return slug
-    return "nacional" if not p or p == "espana" else p.split("/")[0].strip()
+def normalizar_slug_provincia(provincia: str, cp: str = "") -> str:
+    return resolver_provincia_espana(provincia, cp)[0]
 
 
 def obtener_coordenadas(provincia: str, ciudad: str = "") -> tuple:
-    prov_clean = (provincia or "").strip().lower()
-    for k, v in COORDENADAS_PROVINCIAS.items():
-        if k in prov_clean:
-            return v
-    return COORDENADAS_PROVINCIAS["madrid"]
+    info = resolver_provincia_espana(provincia)
+    return (info[2], info[3])
 
 
 def generar_calendar_generico(titulo: str, detalle: str, dias_plazo: int = 12) -> str:
@@ -165,120 +212,144 @@ def compilar_catalogo_web():
     print("🚀 Iniciando compilación de oportunidades oficiales + dossiers completos para la Web App...")
     oportunidades_finales = []
 
-    # 1. Extraer Chollos de Inmuebles del BOE (Madrid, Barcelona, Valencia, Sevilla, Málaga, Alicante, Zaragoza)
+    # 1. Escaneo NACIONAL de Inmuebles del BOE (52 provincias: barrido global + refuerzo capitales)
     try:
         from src.extractores.boe_inmuebles import buscar_subastas_inmuebles, filtrar_mejores_chollos
-        provincias_a_rastrear = [
-            ("28", "madrid", 2),
-            ("08", "barcelona", 2),
-            ("46", "valencia", 2),
-            ("41", "sevilla", 2),
-            ("29", "malaga", 1),
-            ("03", "alicante", 1),
-            ("50", "zaragoza", 1),
+        ids_vistos = set()
+        conteo_prov = {}
+
+        def _agregar_inmueble_al_catalogo(item: dict, fallback_cod: str = ""):
+            id_sub = item.get("id_subasta", "BOE-INM")
+            if id_sub in ids_vistos:
+                return False
+            ids_vistos.add(id_sub)
+
+            cp_item = item.get("codigo_postal", "")
+            prov_slug, prov_bonito, base_lat, base_lng, itp_pct, ccaa_label = resolver_provincia_espana(
+                item.get("provincia", ""), cp_item, fallback_cod=fallback_cod
+            )
+            conteo_prov[prov_slug] = conteo_prov.get(prov_slug, 0) + 1
+
+            ahorro_pct = float(item.get("ahorro_porcentaje") or 0)
+            tit = item.get("titulo", f"Inmueble en Subasta Judicial en {prov_bonito}")
+            loc = item.get("localidad", prov_bonito)
+            desc_inm = item.get("descripcion", "")
+
+            tasacion_num = float(item.get("valor_referencia") or 0)
+            salida_num = float(item.get("precio_salida") or 0)
+            deposito_num = float(item.get("deposito_num") or 0)
+
+            itp_est = round(salida_num * itp_pct)
+            gastos_reg = 450
+            coste_total_salida = round(salida_num + itp_est + gastos_reg)
+            margen_neto_salida = max(0, round(tasacion_num - coste_total_salida))
+
+            if tasacion_num > 0:
+                techo_base = round(tasacion_num * 0.65)
+                puja_max_num = max(round(salida_num), techo_base if salida_num < techo_base else round(tasacion_num * 0.78))
+            else:
+                puja_max_num = round(salida_num)
+
+            lat = base_lat + random.uniform(-0.045, 0.045)
+            lng = base_lng + random.uniform(-0.045, 0.045)
+            foto_especifica, badge_visual = asignar_foto_y_badge_inmueble(f"{tit} {desc_inm}", loc, prov_bonito)
+
+            oportunidades_finales.append({
+                "id": f"INM-{id_sub}",
+                "tipo": "inmueble",
+                "provincia": prov_slug,
+                "titulo": tit,
+                "ubicacion": f"{prov_bonito} • {loc}",
+                "specs": [
+                    etiqueta_deposito_boe(deposito_num, tasacion_num, item.get('deposito', 'Ver BOE')),
+                    f"Tasación: {item.get('valor_referencia_formato', 'Oficial')}",
+                    item.get("score_badge", "⭐ Auditado BOE"),
+                    "Cargas Art. 674 LEC: 0 €"
+                ],
+                "precioMercado": item.get("valor_referencia_formato", "Consulte Tasación"),
+                "precioBoe": item.get("precio_salida_formato", "0 €"),
+                "ahorro": f"-{ahorro_pct:.0f}% DESCUENTO" if ahorro_pct > 0 else "CHOLLO BOE",
+                "ahorroNum": int(round(ahorro_pct)),
+                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "img": foto_especifica,
+                "badgeVisual": badge_visual,
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": id_sub,
+                "enlaceBoeReal": item.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1"),
+                "desbloqueado": False,
+                "lat": round(lat, 4),
+                "lng": round(lng, 4),
+                "dossier": {
+                    "score": item.get("score_oportunidad", 7.5),
+                    "scoreBadge": item.get("score_badge", "⭐ 7.5/10 (Auditado BOE)"),
+                    "direccion": item.get("direccion", f"{loc}, {prov_bonito}"),
+                    "localidad": loc,
+                    "codigoPostal": cp_item,
+                    "referenciaCatastral": item.get("referencia_catastral", "No consta en edicto"),
+                    "descripcion": desc_inm,
+                    "situacionPosesoria": item.get("situacion_posesoria", "⚪ No especificada en edicto (consultar juzgado)"),
+                    "visitable": item.get("visitable", "No consta"),
+                    "tasacionNum": round(tasacion_num),
+                    "tasacionFmt": item.get("valor_referencia_formato", fmt_eur(tasacion_num)),
+                    "salidaNum": round(salida_num),
+                    "salidaFmt": item.get("precio_salida_formato", fmt_eur(salida_num)),
+                    "depositoNum": round(deposito_num),
+                    "depositoFmt": item.get("deposito", fmt_eur(deposito_num)),
+                    "ahorroPct": int(round(ahorro_pct)),
+                    "itpPct": itp_pct,
+                    "ccaaLabel": ccaa_label,
+                    "itpEstimadoFmt": fmt_eur(itp_est),
+                    "costeTotalSalidaFmt": fmt_eur(coste_total_salida),
+                    "margenNetoSalidaFmt": fmt_eur(margen_neto_salida),
+                    "pujaMaximaNum": puja_max_num,
+                    "pujaMaximaFmt": fmt_eur(puja_max_num),
+                    "alquilerEstimadoMes": item.get("alquiler_estimado_mes", 0),
+                    "roiAlquiler": item.get("roi_alquiler", 0.0),
+                    "cantidadReclamada": item.get("cantidad_reclamada", "Consultar en BOE"),
+                    "tramosPujas": item.get("tramos_pujas", "Consultar en BOE"),
+                    "tipoSubasta": item.get("tipo_subasta", "Judicial en vía de apremio"),
+                    "fechaFin": limpiar_fecha_fin(item.get("fecha_fin", "Consultar en BOE")),
+                    "urlMaps": item.get("url_maps", ""),
+                    "urlCatastro": item.get("url_catastro") or "",
+                    "urlIdealista": item.get("url_idealista", ""),
+                    "urlCalendar": item.get("url_calendar", ""),
+                    "urlBoe": item.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1")
+                }
+            })
+            return True
+
+        # Fase A: Barrido nacional de toda España (1 sola búsqueda global al BOE)
+        print("🇪🇸 Fase A: Barrido nacional de inmuebles en toda España (52 provincias)...")
+        ids_nacional = buscar_subastas_inmuebles(provincia_cod="", limite=90)
+        if ids_nacional:
+            mejores_nac = filtrar_mejores_chollos(
+                ids_nacional, max_resultados=65, min_valor=20000.0, min_ahorro=25, max_por_provincia=5, max_segundos=120
+            )
+            for item in mejores_nac:
+                _agregar_inmueble_al_catalogo(item)
+
+        # Fase B: Garantizar cobertura mínima (al menos 2 fichas) en las 14 provincias más buscadas
+        provincias_prioritarias = [
+            "28", "08", "46", "41", "29", "03", "30", "50",
+            "11", "18", "48", "33", "15", "07"
         ]
-
-        for cod_prov, nombre_prov, max_res in provincias_a_rastrear:
+        for cod_prov in provincias_prioritarias:
+            slug_p = PROVINCIAS_52_CP[cod_prov][0]
+            faltan = 2 - conteo_prov.get(slug_p, 0)
+            if faltan <= 0:
+                continue
             try:
-                print(f"📡 Rastreando inmuebles en {nombre_prov.capitalize()} (código {cod_prov})...")
-                ids = buscar_subastas_inmuebles(provincia_cod=cod_prov, limite=10)
-                if ids:
-                    mejores = filtrar_mejores_chollos(ids, max_resultados=max_res)
-                    for item in mejores:
-                        ahorro_pct = float(item.get("ahorro_porcentaje") or 0)
-                        id_sub = item.get("id_subasta", "BOE-INM")
-                        tit = item.get("titulo", f"Inmueble en Subasta Judicial en {nombre_prov.capitalize()}")
-                        loc = item.get("localidad", "Área Metropolitana")
-                        desc_inm = item.get("descripcion", "")
-
-                        tasacion_num = float(item.get("valor_referencia") or 0)
-                        salida_num = float(item.get("precio_salida") or 0)
-                        deposito_num = float(item.get("deposito_num") or 0)
-
-                        itp_pct, ccaa_label = ITP_POR_PROVINCIA.get(nombre_prov, (0.08, "ITP Medio España (8%)"))
-                        itp_est = round(salida_num * itp_pct)
-                        gastos_reg = 450
-                        coste_total_salida = round(salida_num + itp_est + gastos_reg)
-                        margen_neto_salida = max(0, round(tasacion_num - coste_total_salida))
-
-                        # Puja máxima prudente: reserva ITP + registro + margen inversor (~32-35% bajo tasación)
-                        if tasacion_num > 0:
-                            techo_base = round(tasacion_num * 0.65)
-                            puja_max_num = max(round(salida_num), techo_base if salida_num < techo_base else round(tasacion_num * 0.78))
-                        else:
-                            puja_max_num = round(salida_num)
-
-                        lat, lng = obtener_coordenadas(nombre_prov)
-                        lat += random.uniform(-0.04, 0.04)
-                        lng += random.uniform(-0.04, 0.04)
-
-                        foto_especifica, badge_visual = asignar_foto_y_badge_inmueble(f"{tit} {desc_inm}", loc, nombre_prov)
-
-                        oportunidades_finales.append({
-                            "id": f"INM-{id_sub}",
-                            "tipo": "inmueble",
-                            "provincia": nombre_prov,
-                            "titulo": tit,
-                            "ubicacion": f"{nombre_prov.capitalize()} • {loc}",
-                            "specs": [
-                                etiqueta_deposito_boe(deposito_num, tasacion_num, item.get('deposito', 'Ver BOE')),
-                                f"Tasación: {item.get('valor_referencia_formato', 'Oficial')}",
-                                item.get("score_badge", "⭐ Auditado BOE"),
-                                "Cargas Art. 674 LEC: 0 €"
-                            ],
-                            "precioMercado": item.get("valor_referencia_formato", "Consulte Tasación"),
-                            "precioBoe": item.get("precio_salida_formato", "0 €"),
-                            "ahorro": f"-{ahorro_pct:.0f}% DESCUENTO" if ahorro_pct > 0 else "CHOLLO BOE",
-                            "ahorroNum": int(round(ahorro_pct)),
-                            "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
-                            "img": foto_especifica,
-                            "badgeVisual": badge_visual,
-                            "tag": "SUBASTA JUDICIAL BOE",
-                            "tagClass": "tag-boe",
-                            "expedienteReal": id_sub,
-                            "enlaceBoeReal": item.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1"),
-                            "desbloqueado": False,
-                            "lat": round(lat, 4),
-                            "lng": round(lng, 4),
-                            "dossier": {
-                                "score": item.get("score_oportunidad", 7.5),
-                                "scoreBadge": item.get("score_badge", "⭐ 7.5/10 (Auditado BOE)"),
-                                "direccion": item.get("direccion", f"{loc}, {nombre_prov.capitalize()}"),
-                                "localidad": loc,
-                                "codigoPostal": item.get("codigo_postal", ""),
-                                "referenciaCatastral": item.get("referencia_catastral", "No consta en edicto"),
-                                "descripcion": desc_inm,
-                                "situacionPosesoria": item.get("situacion_posesoria", "⚪ No especificada en edicto (consultar juzgado)"),
-                                "visitable": item.get("visitable", "No consta"),
-                                "tasacionNum": round(tasacion_num),
-                                "tasacionFmt": item.get("valor_referencia_formato", fmt_eur(tasacion_num)),
-                                "salidaNum": round(salida_num),
-                                "salidaFmt": item.get("precio_salida_formato", fmt_eur(salida_num)),
-                                "depositoNum": round(deposito_num),
-                                "depositoFmt": item.get("deposito", fmt_eur(deposito_num)),
-                                "ahorroPct": int(round(ahorro_pct)),
-                                "itpPct": itp_pct,
-                                "ccaaLabel": ccaa_label,
-                                "itpEstimadoFmt": fmt_eur(itp_est),
-                                "costeTotalSalidaFmt": fmt_eur(coste_total_salida),
-                                "margenNetoSalidaFmt": fmt_eur(margen_neto_salida),
-                                "pujaMaximaNum": puja_max_num,
-                                "pujaMaximaFmt": fmt_eur(puja_max_num),
-                                "alquilerEstimadoMes": item.get("alquiler_estimado_mes", 0),
-                                "roiAlquiler": item.get("roi_alquiler", 0.0),
-                                "cantidadReclamada": item.get("cantidad_reclamada", "Consultar en BOE"),
-                                "tramosPujas": item.get("tramos_pujas", "Consultar en BOE"),
-                                "tipoSubasta": item.get("tipo_subasta", "Judicial en vía de apremio"),
-                                "fechaFin": limpiar_fecha_fin(item.get("fecha_fin", "Consultar en BOE")),
-                                "urlMaps": item.get("url_maps", ""),
-                                "urlCatastro": item.get("url_catastro") or "",
-                                "urlIdealista": item.get("url_idealista", ""),
-                                "urlCalendar": item.get("url_calendar", ""),
-                                "urlBoe": item.get("url_oficial", f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1")
-                            }
-                        })
+                print(f"📡 Refuerzo provincial {PROVINCIAS_52_CP[cod_prov][1]} (faltan {faltan})...")
+                ids_p = [i for i in buscar_subastas_inmuebles(provincia_cod=cod_prov, limite=5) if i not in ids_vistos]
+                if ids_p:
+                    extras = filtrar_mejores_chollos(ids_p, max_resultados=faltan, min_valor=20000.0, min_ahorro=25, max_segundos=18)
+                    for item in extras:
+                        _agregar_inmueble_al_catalogo(item, fallback_cod=cod_prov)
             except Exception as err:
-                print(f"⚠️ Error rastreando inmuebles en {nombre_prov}: {err}")
+                print(f"⚠️ Error refuerzo {slug_p}: {err}")
+
+        print(f"🗺️ Cobertura nacional inmuebles: {len(ids_vistos)} subastas en {len(conteo_prov)} provincias de España.")
     except Exception as e:
         print(f"⚠️ Error general en extractor de inmuebles: {e}")
 
@@ -286,9 +357,9 @@ def compilar_catalogo_web():
     try:
         from src.extractores.boe_vehiculos import buscar_subastas_vehiculos, filtrar_mejores_vehiculos
         print("🚗 Rastreando vehículos embargados del BOE a nivel nacional...")
-        ids_v = buscar_subastas_vehiculos(limite=15)
+        ids_v = buscar_subastas_vehiculos(limite=28)
         if ids_v:
-            mejores_v = filtrar_mejores_vehiculos(ids_v, max_resultados=4)
+            mejores_v = filtrar_mejores_vehiculos(ids_v, max_resultados=10)
             for v in mejores_v:
                 id_sub = v.get("id_subasta", "BOE-VEH")
                 ahorro_pct = float(v.get("ahorro_porcentaje") or 0)
@@ -384,7 +455,7 @@ def compilar_catalogo_web():
     try:
         from src.extractores.empleo_oposiciones import obtener_empleo_publico_reciente
         print("💼 Rastreando convocatorias ABIERTAS de Acceso Libre del BOE (con análisis XML)...")
-        convs = obtener_empleo_publico_reciente(max_enriquecer=4)
+        convs = obtener_empleo_publico_reciente(max_enriquecer=8)
 
         def _fmt_org_es(texto: str) -> str:
             preps = {"de", "del", "la", "las", "los", "y", "e", "en", "para", "por", "a", "el"}
@@ -395,7 +466,7 @@ def compilar_catalogo_web():
             return " ".join(out) or "Administración del Estado"
 
         if convs:
-            for c in convs[:4]:
+            for c in convs[:8]:
                 id_conv = c.get("id_convocatoria", "BOE-EMP")
                 org_raw = c.get("organismo", "Administración del Estado")
                 org_fmt = _fmt_org_es(org_raw)
@@ -775,8 +846,8 @@ def compilar_catalogo_web():
             json.dump(oportunidades_finales, f, ensure_ascii=False, indent=2)
         print(f"📁 Catálogo generado con éxito en: {out_file}")
 
-    # Sincronizar también el array inline let OPORTUNIDADES en docs/index.html e index.html
-    inline_json_str = json.dumps(oportunidades_finales, ensure_ascii=False, indent=8)
+    # Sincronizar solo las primeras 20 fichas inline en index.html (arranque ultra-ligero; el resto carga en <80ms vía oportunidades.json)
+    inline_json_str = json.dumps(oportunidades_finales[:20], ensure_ascii=False, indent=8)
     for html_path in [BASE_DIR / "docs" / "index.html", BASE_DIR / "index.html"]:
         if html_path.exists():
             txt = html_path.read_text(encoding="utf-8")
