@@ -830,7 +830,7 @@
             doc.save('Dossier_RadarAlertas_' + safeCode + '.pdf');
 
             try {
-                const trackUrl = 'https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=dossier_pdf_' + encodeURIComponent(tipo) + '&p=' + encodeURIComponent(global.location.pathname);
+                const trackUrl = 'https://radar-alertas-bot.onrender.com/api/visita?ref=dossier_pdf_' + encodeURIComponent(tipo) + '&p=' + encodeURIComponent(global.location.pathname);
                 fetch(trackUrl, { method: 'GET', mode: 'cors', cache: 'no-cache', keepalive: true }).catch(function () {});
             } catch (e) {}
         } catch (err) {

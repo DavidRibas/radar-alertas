@@ -243,7 +243,7 @@ footer a { color:#94a3b8; text-decoration:none; margin:0 8px; }
       const res = document.getElementById('provAlertRes');
       btn.disabled = true; btn.textContent = '⏳ Guardando...';
       try {
-        const r = await fetch('https://radar-alertas-bot-du2p.onrender.com/api/alertas', {
+        const r = await fetch('https://radar-alertas-bot.onrender.com/api/alertas', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ provincia: 'badajoz', tipo: 'inmueble', presupuesto_max: pmax, destino: email, canal: 'email_seo' })
         });

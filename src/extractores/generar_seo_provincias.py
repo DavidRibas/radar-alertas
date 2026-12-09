@@ -292,7 +292,7 @@ def _render_provincia_html(
       const res = document.getElementById('provAlertRes');
       btn.disabled = true; btn.textContent = '⏳ Guardando...';
       try {{
-        const r = await fetch('https://radar-alertas-bot-du2p.onrender.com/api/alertas', {{
+        const r = await fetch('https://radar-alertas-bot.onrender.com/api/alertas', {{
           method: 'POST', headers: {{ 'Content-Type': 'application/json' }},
           body: JSON.stringify({{ provincia: '{_esc(slug)}', tipo: 'inmueble', presupuesto_max: pmax, destino: email, canal: 'email_seo' }})
         }});

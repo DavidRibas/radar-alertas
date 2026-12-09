@@ -368,7 +368,7 @@
                 if (typeof window.va === 'function') {
                     window.va('event', { name: 'compra_confirmada', data: { id: exp.id || 'kit' } });
                 }
-                fetch('https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=evt_compra_confirmada&p=%2Fdescarga-kit', { mode: 'cors', keepalive: true }).catch(() => {});
+                fetch('https://radar-alertas-bot.onrender.com/api/visita?ref=evt_compra_confirmada&p=%2Fdescarga-kit', { mode: 'cors', keepalive: true }).catch(() => {});
             } catch (e) {
                 console.error('Error hidratando expediente en descarga-kit:', e);
             }

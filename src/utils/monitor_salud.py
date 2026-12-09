@@ -44,7 +44,7 @@ def ejecutar_chequeo():
     resultados.append(("Catálogo oportunidades.json", ok and n_items > 0, f"HTTP {st} ({n_items} items)"))
 
     # 4. Bot Render /ping
-    ok, st, body = check_url("https://radar-alertas-bot-du2p.onrender.com/ping", timeout=25)
+    ok, st, body = check_url("https://radar-alertas-bot.onrender.com/ping", timeout=25)
     ver = ""
     if ok:
         try:
@@ -54,7 +54,7 @@ def ejecutar_chequeo():
     resultados.append(("Bot Render 24/7", ok, f"HTTP {st} {ver}".strip()))
 
     # 5. Contador /api/stats
-    ok, st, body = check_url("https://radar-alertas-bot-du2p.onrender.com/api/stats", timeout=20)
+    ok, st, body = check_url("https://radar-alertas-bot.onrender.com/api/stats", timeout=20)
     vis = ""
     if ok:
         try:

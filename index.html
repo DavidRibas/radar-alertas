@@ -6395,7 +6395,7 @@ html, body {
             actualizarBadgeFavoritos();
             const proEmail = (function(){ try { return localStorage.getItem('radar_pro_email') || ''; } catch(e) { return ''; } })();
             if (proEmail) {
-                fetch('https://radar-alertas-bot-du2p.onrender.com/api/favoritos', {
+                fetch('https://radar-alertas-bot.onrender.com/api/favoritos', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email: proEmail, favoritos: favs })
                 }).catch(() => {});
@@ -6453,7 +6453,7 @@ html, body {
             }
             if (btn) { btn.disabled = true; btn.textContent = '⏳ Verificando acceso PRO...'; }
             try {
-                const r = await fetch('https://radar-alertas-bot-du2p.onrender.com/api/auth/verificar', {
+                const r = await fetch('https://radar-alertas-bot.onrender.com/api/auth/verificar', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, codigo })
                 });
@@ -6514,7 +6514,7 @@ html, body {
             const resBox = document.getElementById('alertaWebResult');
             if (btn) { btn.disabled = true; btn.textContent = '⏳ Guardando alerta...'; }
             try {
-                const r = await fetch('https://radar-alertas-bot-du2p.onrender.com/api/alertas', {
+                const r = await fetch('https://radar-alertas-bot.onrender.com/api/alertas', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ provincia, tipo, presupuesto_max, destino, canal: destino ? 'email+telegram' : 'telegram' })
                 });
@@ -6930,7 +6930,7 @@ html, body {
             try {
                 const ctrl = new AbortController();
                 const timer = setTimeout(() => ctrl.abort(), 28000);
-                const resp = await fetch('https://radar-alertas-bot-du2p.onrender.com/api/auditar?id=' + encodeURIComponent(code), {
+                const resp = await fetch('https://radar-alertas-bot.onrender.com/api/auditar?id=' + encodeURIComponent(code), {
                     method: 'GET',
                     mode: 'cors',
                     signal: ctrl.signal
@@ -6940,7 +6940,7 @@ html, body {
                 if (data && data.ok && data.item) {
                     abrirDossierItemObjeto(data.item, '🔎 Auditoría BOE en Vivo Completada (0 €)');
                     try {
-                        fetch('https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=auditor_web_live&p=' + encodeURIComponent(code), { mode: 'cors', keepalive: true }).catch(() => {});
+                        fetch('https://radar-alertas-bot.onrender.com/api/visita?ref=auditor_web_live&p=' + encodeURIComponent(code), { mode: 'cors', keepalive: true }).catch(() => {});
                     } catch (e) {}
                 } else {
                     const msg = (data && data.error) || 'No se pudo localizar el expediente activo en el BOE.';
@@ -7476,7 +7476,7 @@ html, body {
                 doc.save('Dictamen_Art_674_LEC_RadarAlertas_' + refId + '.pdf');
 
                 try {
-                    const trackUrl = 'https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=dictamen_pdf_descargado&p=' + encodeURIComponent(window.location.pathname);
+                    const trackUrl = 'https://radar-alertas-bot.onrender.com/api/visita?ref=dictamen_pdf_descargado&p=' + encodeURIComponent(window.location.pathname);
                     if (navigator.sendBeacon) navigator.sendBeacon(trackUrl);
                 } catch(e) {}
             } catch (err) {
@@ -7514,7 +7514,7 @@ html, body {
                     else if (referrer) ref = 'web_externa';
                     else ref = 'directo_perfil';
                 }
-                const trackUrl = 'https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=' + encodeURIComponent(ref) + '&p=' + encodeURIComponent(window.location.pathname);
+                const trackUrl = 'https://radar-alertas-bot.onrender.com/api/visita?ref=' + encodeURIComponent(ref) + '&p=' + encodeURIComponent(window.location.pathname);
                 fetch(trackUrl, { method: 'GET', mode: 'cors', cache: 'no-cache', keepalive: true })
                     .catch(() => {
                         fetch(trackUrl, { mode: 'no-cors', cache: 'no-cache' }).catch(() => {});
@@ -7526,7 +7526,7 @@ html, body {
                         if (typeof window.va === 'function') {
                             window.va('event', { name: evName, data: detail || {} });
                         }
-                        const u = 'https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=evt_' + encodeURIComponent(evName) + '&p=' + encodeURIComponent(window.location.pathname);
+                        const u = 'https://radar-alertas-bot.onrender.com/api/visita?ref=evt_' + encodeURIComponent(evName) + '&p=' + encodeURIComponent(window.location.pathname);
                         fetch(u, { method: 'GET', mode: 'cors', cache: 'no-cache', keepalive: true }).catch(() => {});
                     } catch(e) {}
                 };
@@ -7607,7 +7607,7 @@ html, body {
                     if (choiceResult.outcome === 'accepted') {
                         console.log('Usuario instaló RadarAlertas PWA');
                         try {
-                            const trackUrl = 'https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=pwa_installed&p=' + encodeURIComponent(window.location.pathname);
+                            const trackUrl = 'https://radar-alertas-bot.onrender.com/api/visita?ref=pwa_installed&p=' + encodeURIComponent(window.location.pathname);
                             if (navigator.sendBeacon) navigator.sendBeacon(trackUrl);
                         } catch(e) {}
                     }
@@ -7651,7 +7651,7 @@ html, body {
             console.log('RadarAlertas instalada con éxito');
             cerrarBannerPwa();
             try {
-                const trackUrl = 'https://radar-alertas-bot-du2p.onrender.com/api/visita?ref=pwa_installed&p=' + encodeURIComponent(window.location.pathname);
+                const trackUrl = 'https://radar-alertas-bot.onrender.com/api/visita?ref=pwa_installed&p=' + encodeURIComponent(window.location.pathname);
                 if (navigator.sendBeacon) navigator.sendBeacon(trackUrl);
             } catch(e) {}
         });

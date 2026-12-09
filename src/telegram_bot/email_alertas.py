@@ -18,7 +18,7 @@ from typing import List, Dict, Optional
 
 RESEND_API_URL = "https://api.resend.com/emails"
 BASE_WEB = "https://radaralertas.com"
-BASE_API = "https://radar-alertas-bot-du2p.onrender.com"
+BASE_API = "https://radar-alertas-bot.onrender.com"
 
 
 def _secret_baja() -> str:
@@ -49,7 +49,7 @@ def _from_address() -> str:
 
 
 def enviar_email_resend(destinatario: str, asunto: str, html_body: str) -> Dict:
-    """Envía un correo HTML mediante Resend REST API (0 dependencias extra, urllib estándar)."""
+    """Envía un correo HTML mediante Resend REST API (con respaldo automático a onboarding@resend.dev si el dominio propio aún no está verificado)."""
     api_key = (os.getenv("RESEND_API_KEY") or "").strip()
     if not api_key:
         return {"ok": False, "motivo": "RESEND_API_KEY no configurada"}
@@ -57,32 +57,42 @@ def enviar_email_resend(destinatario: str, asunto: str, html_body: str) -> Dict:
     if not dest or "@" not in dest or "." not in dest.split("@")[-1]:
         return {"ok": False, "motivo": "Email inválido"}
 
-    payload = json.dumps({
-        "from": _from_address(),
-        "to": [dest],
-        "subject": asunto,
-        "html": html_body,
-    }).encode("utf-8")
+    remitentes = [_from_address()]
+    if "onboarding@resend.dev" not in remitentes[0]:
+        remitentes.append("RadarAlertas BOE <onboarding@resend.dev>")
 
-    req = urllib.request.Request(
-        RESEND_API_URL,
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "User-Agent": "RadarAlertas-Mailer/4.1",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            body = json.loads(resp.read().decode("utf-8", errors="ignore") or "{}")
-            return {"ok": True, "id": body.get("id", ""), "status": resp.status}
-    except urllib.error.HTTPError as e:
-        err_txt = e.read().decode("utf-8", errors="ignore")[:300]
-        return {"ok": False, "status": e.code, "motivo": err_txt}
-    except Exception as e:
-        return {"ok": False, "motivo": str(e)}
+    ultimo_err = {"ok": False, "motivo": "Error desconocido"}
+    for remitente in remitentes:
+        payload = json.dumps({
+            "from": remitente,
+            "to": [dest],
+            "subject": asunto,
+            "html": html_body,
+        }).encode("utf-8")
+
+        req = urllib.request.Request(
+            RESEND_API_URL,
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "User-Agent": "RadarAlertas-Mailer/4.1",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                body = json.loads(resp.read().decode("utf-8", errors="ignore") or "{}")
+                return {"ok": True, "id": body.get("id", ""), "status": resp.status, "from": remitente}
+        except urllib.error.HTTPError as e:
+            err_txt = e.read().decode("utf-8", errors="ignore")[:300]
+            ultimo_err = {"ok": False, "status": e.code, "motivo": err_txt}
+            if e.code == 403 and "domain" in err_txt.lower():
+                continue
+            return ultimo_err
+        except Exception as e:
+            return {"ok": False, "motivo": str(e)}
+    return ultimo_err
 
 
 def filtrar_coincidencias_catalogo(
