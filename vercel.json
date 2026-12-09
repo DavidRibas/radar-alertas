@@ -2,5 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "docs",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/analizar.html", "destination": "/analizar", "permanent": true },
+    { "source": "/guia.html", "destination": "/guia", "permanent": true },
+    { "source": "/legal.html", "destination": "/legal", "permanent": true },
+    { "source": "/descarga-kit.html", "destination": "/descarga-kit", "permanent": true }
+  ]
 }

@@ -1,8 +1,7 @@
 // Service Worker para RadarAlertas PWA
-const CACHE_NAME = 'radaralertas-v2.3';
+const CACHE_NAME = 'radaralertas-v2.4';
 const STATIC_ASSETS = [
   '/',
-  '/index.html',
   '/analizar',
   '/guia',
   '/legal',
@@ -13,11 +12,11 @@ const STATIC_ASSETS = [
   '/assets/favicon.png'
 ];
 
-// Instalación: Precargar recursos esenciales
+// Instalación: Precargar recursos esenciales de forma tolerante (nunca bloquear actualización si falla 1 recurso)
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(STATIC_ASSETS);
+      return Promise.allSettled(STATIC_ASSETS.map(url => cache.add(url)));
     }).then(() => self.skipWaiting())
   );
 });
@@ -63,7 +62,7 @@ self.addEventListener('fetch', event => {
           return caches.match(event.request).then(cached => {
             if (cached) return cached;
             if (requestUrl.pathname === '/' || requestUrl.pathname === '/index.html') {
-              return caches.match('/index.html') || caches.match('/');
+              return caches.match('/');
             }
             return new Response('Sin conexión con el servidor. Recarga la página en unos segundos.', {
               status: 503,
