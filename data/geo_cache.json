@@ -19,6 +19,10 @@
     39.00437,
     -1.8668
   ],
+  "alberite|la rioja": [
+    42.40674,
+    -2.43991
+  ],
   "albuera (la)|badajoz": [
     38.71933,
     -6.82198
@@ -30,6 +34,18 @@
   "alcala de la selva|teruel": [
     40.37364,
     -0.71957
+  ],
+  "alcalá de guadaira|sevilla": [
+    37.34298,
+    -5.84032
+  ],
+  "alcalá de guadaíra|sevilla": [
+    37.34298,
+    -5.84032
+  ],
+  "alcalá de henares|madrid": [
+    40.48195,
+    -3.36398
   ],
   "alcantarilla|murcia": [
     37.98303,
@@ -46,6 +62,10 @@
   "alcazar de san juan|ciudad real": [
     39.38747,
     -3.21137
+  ],
+  "alcora|castellón": [
+    40.07007,
+    -0.2079
   ],
   "alcorcón|madrid": [
     40.33928,
@@ -91,6 +111,10 @@
     41.66738,
     2.2619
   ],
+  "andratx|islas baleares": [
+    39.58611,
+    2.42468
+  ],
   "andújar|jaén": [
     38.04125,
     -4.04657
@@ -98,6 +122,26 @@
   "archena|murcia": [
     38.12302,
     -1.28461
+  ],
+  "arguineguín, mogán|las palmas": [
+    27.75908,
+    -15.68135
+  ],
+  "arjonilla|jaén": [
+    37.97357,
+    -4.10672
+  ],
+  "arona|s.c. tenerife": [
+    28.00757,
+    -16.65525
+  ],
+  "arrankudiaga|vizcaya": [
+    43.17314,
+    -2.91991
+  ],
+  "as pontes de garcía rodríguez|a coruña": [
+    43.45298,
+    -7.8472
   ],
   "atarfe|granada": [
     37.22168,
@@ -135,9 +179,17 @@
     41.37794,
     2.15668
   ],
+  "bellvei (baronia de mar)|tarragona": [
+    41.21901,
+    1.56532
+  ],
   "benahavis|málaga": [
     36.4971,
     -5.04167
+  ],
+  "benavente|zamora": [
+    42.00234,
+    -5.67678
   ],
   "benijofar|alicante": [
     38.07907,
@@ -146,6 +198,14 @@
   "bilbao|vizcaya": [
     43.25586,
     -2.91802
+  ],
+  "blanes|girona": [
+    41.67476,
+    2.7902
+  ],
+  "bocairent|valencia": [
+    38.75094,
+    -0.55795
   ],
   "boiro|a coruña": [
     42.6482,
@@ -159,9 +219,25 @@
     42.35405,
     -3.65638
   ],
+  "cabanillas del campo|guadalajara": [
+    40.63091,
+    -3.23887
+  ],
+  "calamonte|badajoz": [
+    38.88839,
+    -6.38653
+  ],
+  "callosa de segura|alicante": [
+    38.12434,
+    -0.87668
+  ],
   "calvia|islas baleares": [
     39.53412,
     2.57616
+  ],
+  "caravaca de la cruz|murcia": [
+    38.01952,
+    -1.94609
   ],
   "carcaixent|valencia": [
     39.11737,
@@ -187,6 +263,10 @@
     36.40737,
     -5.24139
   ],
+  "casavieja|ávila": [
+    40.28178,
+    -4.76599
+  ],
   "castell -platja d'aro|girona": [
     41.82194,
     3.06672
@@ -194,6 +274,14 @@
   "castellanos de moriscos|salamanca": [
     41.0185,
     -5.5902
+  ],
+  "castellon|castellón": [
+    39.97992,
+    -0.03328
+  ],
+  "cazorla|jaén": [
+    37.91361,
+    -3.00091
   ],
   "cerdanyola del vallès|barcelona": [
     41.49209,
@@ -246,6 +334,10 @@
   "donostia|guipúzcoa": [
     43.31654,
     -1.93479
+  ],
+  "dosrius|barcelona": [
+    41.59562,
+    2.4089
   ],
   "eguzkialdea|navarra": [
     43.20264,
@@ -319,6 +411,10 @@
     43.53762,
     -5.63051
   ],
+  "girona|girona": [
+    41.97342,
+    2.81131
+  ],
   "golmes|lleida": [
     41.63164,
     0.92386
@@ -363,6 +459,10 @@
     36.68107,
     -6.12908
   ],
+  "jijona|alicante": [
+    38.53452,
+    -0.50629
+  ],
   "jumilla|murcia": [
     38.47537,
     -1.32832
@@ -379,9 +479,25 @@
     41.60842,
     -4.68128
   ],
+  "la nucia|alicante": [
+    38.61337,
+    -0.12573
+  ],
+  "la rápita|tarragona": [
+    38.27388,
+    -0.73319
+  ],
   "langreo|asturias": [
     43.32746,
     -5.72005
+  ],
+  "lanjaron|granada": [
+    36.91864,
+    -3.48496
+  ],
+  "laredo|cantabria": [
+    43.41223,
+    -3.42766
   ],
   "las palmas de gran canaria|las palmas": [
     28.12076,
@@ -391,9 +507,21 @@
     38.0244,
     -1.24712
   ],
+  "les franqueses del valles|barcelona": [
+    41.62885,
+    2.29682
+  ],
+  "les roquetes, sant pere de ribes|barcelona": [
+    41.2274,
+    1.74601
+  ],
   "león|león": [
     42.6119,
     -5.57959
+  ],
+  "linares|jaén": [
+    38.09362,
+    -3.63748
   ],
   "lleida|lleida": [
     41.60696,
@@ -410,6 +538,10 @@
   "logroño|la rioja": [
     42.46612,
     -2.43967
+  ],
+  "los montesinos|alicante": [
+    38.0237,
+    -0.74725
   ],
   "lucena|córdoba": [
     37.40861,
@@ -443,6 +575,10 @@
     37.72226,
     -3.97032
   ],
+  "maría de huerva|zaragoza": [
+    41.54135,
+    -0.9963
+  ],
   "mazarron|murcia": [
     37.59844,
     -1.31515
@@ -455,9 +591,25 @@
     35.29367,
     -2.93871
   ],
+  "merida|badajoz": [
+    38.91785,
+    -6.34625
+  ],
   "miguelturra|ciudad real": [
     38.96578,
     -3.89392
+  ],
+  "mijas|málaga": [
+    36.51482,
+    -4.66509
+  ],
+  "mocejon|toledo": [
+    39.93946,
+    -3.91943
+  ],
+  "mojacar|almería": [
+    37.12895,
+    -1.83773
   ],
   "molina de segura|murcia": [
     38.05723,
@@ -471,13 +623,33 @@
     38.37938,
     -0.72895
   ],
+  "monovar|alicante": [
+    38.44069,
+    -0.84608
+  ],
+  "montbrio del camp|tarragona": [
+    41.12251,
+    1.00571
+  ],
   "montijo|badajoz": [
     38.90811,
     -6.61575
   ],
+  "montroi|valencia": [
+    39.34184,
+    -0.61347
+  ],
   "monzón|huesca": [
     41.92109,
     0.19128
+  ],
+  "moralzarzal|madrid": [
+    40.68196,
+    -3.96724
+  ],
+  "mosteiro meis|pontevedra": [
+    42.51684,
+    -8.70404
   ],
   "mostoles|madrid": [
     40.32383,
@@ -490,6 +662,10 @@
   "málaga|málaga": [
     36.73224,
     -4.41592
+  ],
+  "navas de san juan|jaén": [
+    38.18283,
+    -3.32039
   ],
   "novelda|alicante": [
     38.38364,
@@ -547,6 +723,10 @@
     38.79142,
     0.02625
   ],
+  "peñiscola|castellón": [
+    40.36865,
+    0.39963
+  ],
   "piera|barcelona": [
     41.5241,
     1.74235
@@ -571,9 +751,17 @@
     42.19687,
     -1.33711
   ],
+  "pontevedra|pontevedra": [
+    42.42952,
+    -8.64367
+  ],
   "puebla de guzman|huelva": [
     37.6105,
     -7.25399
+  ],
+  "puente genil|córdoba": [
+    37.39421,
+    -4.7647
   ],
   "quintanar de la orden|toledo": [
     39.59145,
@@ -591,6 +779,10 @@
     42.56803,
     -8.99484
   ],
+  "ripoll|girona": [
+    42.20315,
+    2.19374
+  ],
   "rojales|alicante": [
     38.06027,
     -0.71132
@@ -602,6 +794,10 @@
   "roquetas de mar|almería": [
     36.77377,
     -2.60909
+  ],
+  "rota|cádiz": [
+    36.65578,
+    -6.38534
   ],
   "rubí|barcelona": [
     41.49855,
@@ -615,6 +811,14 @@
     40.95177,
     -5.67833
   ],
+  "salou|tarragona": [
+    41.07076,
+    1.14648
+  ],
+  "san ciprian de viñas|ourense": [
+    42.30238,
+    -7.87062
+  ],
   "san fulgencio|alicante": [
     38.13153,
     -0.68066
@@ -626,6 +830,10 @@
   "san miguel de salinas|alicante": [
     37.97469,
     -0.78776
+  ],
+  "san sebastian de los reyes|madrid": [
+    40.54925,
+    -3.6177
   ],
   "sanlucar de barrameda|cádiz": [
     36.77771,
@@ -671,6 +879,10 @@
     39.76468,
     2.9365
   ],
+  "sepulveda|segovia": [
+    41.29725,
+    -3.74865
+  ],
   "seva|barcelona": [
     41.83729,
     2.27965
@@ -707,6 +919,10 @@
     39.86109,
     -4.00596
   ],
+  "toro|zamora": [
+    41.51625,
+    -5.41684
+  ],
   "torre de santa maria|cáceres": [
     39.25289,
     -6.11733
@@ -715,9 +931,17 @@
     41.84109,
     3.09399
   ],
+  "torrelodones|madrid": [
+    40.57681,
+    -3.92569
+  ],
   "torrevieja|alicante": [
     37.98299,
     -0.7056
+  ],
+  "tudela|navarra": [
+    42.05916,
+    -1.60602
   ],
   "valdeaveruelo|guadalajara": [
     40.6364,
@@ -746,6 +970,10 @@
   "vigo|pontevedra": [
     42.24759,
     -8.69977
+  ],
+  "vilanova del camí|barcelona": [
+    41.57142,
+    1.64095
   ],
   "vilanova i la geltru|barcelona": [
     41.22352,
