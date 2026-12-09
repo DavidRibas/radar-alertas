@@ -113,6 +113,31 @@ def inicializar_bd():
     );
     """)
 
+    # 5. Tabla de cuentas PRO multi-dispositivo y favoritos sincronizados
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS cuentas_pro (
+        email TEXT PRIMARY KEY,
+        access_code TEXT UNIQUE,
+        plan TEXT,
+        fecha_inicio TEXT,
+        fecha_fin TEXT,
+        favoritos_json TEXT DEFAULT '[]'
+    );
+    """)
+
+    # 6. Tabla de alertas personalizadas creadas desde la web
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS alertas_web (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        destino TEXT,
+        canal TEXT,
+        provincia TEXT,
+        tipo TEXT,
+        presupuesto_max INTEGER DEFAULT 0,
+        fecha_creacion TEXT
+    );
+    """)
+
     conn.commit()
     conn.close()
     print("✅ Base de datos SQLite inicializada en data/radar_usuarios.db")
@@ -612,6 +637,141 @@ def obtener_metricas_visitas() -> Dict:
         "origenes_hoy": origenes_hoy,
         "dispositivos_hoy": dispositivos_hoy
     }
+
+
+def crear_o_renovar_cuenta_pro(email: str, plan: str = "Plan PRO Mensual", dias: int = 30) -> str:
+    """Crea o renueva una cuenta PRO multi-dispositivo vinculada al email de compra en Stripe."""
+    import hashlib
+    email_norm = (email or "").strip().lower()
+    if not email_norm:
+        return ""
+    h = hashlib.sha256(f"RADAR_PRO_2026:{email_norm}".encode()).hexdigest().upper()
+    code = f"PRO-{h[:4]}-{h[4:8]}"
+    ahora = datetime.now()
+    fin = ahora + timedelta(days=dias)
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("SELECT favoritos_json FROM cuentas_pro WHERE email = ?", (email_norm,))
+    row = cursor.fetchone()
+    favs = row["favoritos_json"] if row else "[]"
+    cursor.execute("""
+        INSERT OR REPLACE INTO cuentas_pro (email, access_code, plan, fecha_inicio, fecha_fin, favoritos_json)
+        VALUES (?, ?, ?, ?, ?, ?)
+    """, (email_norm, code, plan, ahora.isoformat(), fin.isoformat(), favs))
+    conn.commit()
+    conn.close()
+    return code
+
+
+def _verificar_email_en_stripe_live(email_norm: str) -> Optional[Dict]:
+    """Consulta en vivo a Stripe API (si STRIPE_SECRET_KEY está configurada) para sobrevivir a reinicios de Render."""
+    sk = (os.getenv("STRIPE_SECRET_KEY") or "").strip()
+    if not sk or not email_norm or "@" not in email_norm:
+        return None
+    try:
+        import urllib.request, urllib.parse, base64
+        auth = base64.b64encode(f"{sk}:".encode()).decode()
+        headers = {"Authorization": f"Basic {auth}"}
+        q = urllib.parse.urlencode({"email": email_norm, "limit": 3})
+        req = urllib.request.Request(f"https://api.stripe.com/v1/customers?{q}", headers=headers)
+        with urllib.request.urlopen(req, timeout=6) as r:
+            custs = json.loads(r.read().decode("utf-8")).get("data") or []
+        for c in custs:
+            cid = c.get("id")
+            if not cid:
+                continue
+            rs = urllib.request.Request(f"https://api.stripe.com/v1/subscriptions?customer={cid}&status=active&limit=3", headers=headers)
+            with urllib.request.urlopen(rs, timeout=6) as r2:
+                subs = json.loads(r2.read().decode("utf-8")).get("data") or []
+            if subs:
+                code = crear_o_renovar_cuenta_pro(email_norm, "Plan PRO (Verificado Stripe)", dias=35)
+                return {"email": email_norm, "access_code": code, "plan": "Plan PRO Activo", "fecha_fin": (datetime.now() + timedelta(days=35)).strftime("%d/%m/%Y"), "favoritos": []}
+    except Exception:
+        pass
+    return None
+
+
+def verificar_cuenta_pro(email: str = "", codigo: str = "") -> Optional[Dict]:
+    """Valida el acceso PRO multi-dispositivo por email de Stripe o código PRO-XXXX-YYYY."""
+    email_norm = (email or "").strip().lower()
+    cod_norm = (codigo or "").strip().upper()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    row = None
+    if email_norm:
+        cursor.execute("SELECT * FROM cuentas_pro WHERE email = ?", (email_norm,))
+        row = cursor.fetchone()
+    if not row and cod_norm:
+        cursor.execute("SELECT * FROM cuentas_pro WHERE access_code = ?", (cod_norm,))
+        row = cursor.fetchone()
+    if row:
+        conn.close()
+        try:
+            fin_dt = datetime.fromisoformat(row["fecha_fin"])
+            if fin_dt >= datetime.now():
+                favs = json.loads(row["favoritos_json"] or "[]")
+                return {
+                    "email": row["email"],
+                    "access_code": row["access_code"],
+                    "plan": row["plan"],
+                    "fecha_fin": fin_dt.strftime("%d/%m/%Y"),
+                    "favoritos": favs if isinstance(favs, list) else []
+                }
+        except Exception:
+            pass
+        return None
+
+    # Comprobar pagos_stripe locales (>= 4 € = PRO Mensual o Anual)
+    if email_norm:
+        cursor.execute(
+            "SELECT plan, amount_total, fecha_pago FROM pagos_stripe WHERE LOWER(customer_email) = ? AND amount_total >= 4.0 ORDER BY fecha_pago DESC LIMIT 1",
+            (email_norm,)
+        )
+        prow = cursor.fetchone()
+        conn.close()
+        if prow:
+            dias = 365 if (prow["amount_total"] or 0) >= 50.0 else 30
+            code = crear_o_renovar_cuenta_pro(email_norm, prow["plan"] or "Plan PRO", dias=dias)
+            return {
+                "email": email_norm,
+                "access_code": code,
+                "plan": prow["plan"] or "Plan PRO",
+                "fecha_fin": (datetime.now() + timedelta(days=dias)).strftime("%d/%m/%Y"),
+                "favoritos": []
+            }
+    else:
+        conn.close()
+
+    # Fallback en vivo contra Stripe API si está configurada
+    if email_norm:
+        return _verificar_email_en_stripe_live(email_norm)
+    return None
+
+
+def guardar_favoritos_cuenta(email: str, favoritos: list) -> list:
+    email_norm = (email or "").strip().lower()
+    fav_clean = [str(x)[:60] for x in (favoritos or []) if x][:80]
+    if not email_norm:
+        return fav_clean
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("UPDATE cuentas_pro SET favoritos_json = ? WHERE email = ?", (json.dumps(fav_clean), email_norm))
+    conn.commit()
+    conn.close()
+    return fav_clean
+
+
+def registrar_alerta_web(destino: str, canal: str, provincia: str, tipo: str, presupuesto_max: int = 0) -> int:
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        INSERT INTO alertas_web (destino, canal, provincia, tipo, presupuesto_max, fecha_creacion)
+        VALUES (?, ?, ?, ?, ?, ?)
+    """, (destino[:120], canal[:30], provincia[:40], tipo[:30], int(presupuesto_max or 0), datetime.now().isoformat()))
+    alerta_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    return alerta_id
 
 if __name__ == "__main__":
     inicializar_bd()

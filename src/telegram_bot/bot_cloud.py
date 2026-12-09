@@ -34,7 +34,11 @@ from src.telegram_bot.database import (
     registrar_visita_web,
     obtener_metricas_visitas,
     ya_fue_enviada,
-    registrar_alerta_enviada
+    registrar_alerta_enviada,
+    crear_o_renovar_cuenta_pro,
+    verificar_cuenta_pro,
+    guardar_favoritos_cuenta,
+    registrar_alerta_web
 )
 from src.telegram_bot.bot_alertas import (
     comando_start,
@@ -67,7 +71,7 @@ async def handle_ping(request):
     return web.json_response({
         "status": "online",
         "service": "RadarAlertas Telegram Bot 24/7",
-        "version": "v3.1-auditor",
+        "version": "v4.0-pro-suite",
         "bot": "@RadarAletasSubastas_bot",
         "polling_active": polling_ok
     })
@@ -175,11 +179,12 @@ def _itp_ccaa_desde_texto(txt: str, cp: str = ""):
 
 
 def _auditar_expediente_web_sync(id_sub: str) -> dict:
-    """Audita cualquier expediente oficial del BOE en vivo y lo devuelve en formato RadarDossier."""
+    """Audita cualquier expediente oficial del BOE en vivo (incluyendo Edicto PDF + Juzgado) y lo devuelve en formato RadarDossier."""
     from src.extractores.boe_inmuebles import obtener_detalle_subasta
     from src.extractores.boe_vehiculos import obtener_detalle_vehiculo
+    from src.extractores.boe_pdf_auditor import auditar_documentos_boe
 
-    # 1. Comprobar primero si ya está auditado en nuestro catálogo local (respuesta < 1ms)
+    # 1. Comprobar primero si ya está auditado en nuestro catálogo local y enriquecer con auditoría PDF/Juzgado en vivo
     try:
         cat_path = Path(__file__).resolve().parent.parent.parent / "docs" / "data" / "oportunidades.json"
         if cat_path.exists():
@@ -187,8 +192,13 @@ def _auditar_expediente_web_sync(id_sub: str) -> dict:
             for it in cat:
                 if str(it.get("expedienteReal", "")).upper() == id_sub:
                     copia = dict(it)
+                    copia["dossier"] = dict(it.get("dossier") or {})
                     copia["esGratis"] = True
                     copia["desbloqueado"] = True
+                    try:
+                        copia["dossier"]["auditoriaPdf"] = auditar_documentos_boe(id_sub, copia["dossier"])
+                    except Exception:
+                        pass
                     return {"ok": True, "source": "catalogo", "item": copia}
     except Exception:
         pass
@@ -346,7 +356,15 @@ def _auditar_expediente_web_sync(id_sub: str) -> dict:
                     "urlCatastro": det_inm.get("url_catastro") or "",
                     "urlIdealista": det_inm.get("url_idealista", ""),
                     "urlCalendar": det_inm.get("url_calendar", ""),
-                    "urlBoe": url_boe
+                    "urlBoe": url_boe,
+                    "derechoTipo": det_inm.get("derecho_tipo", "verificar_edicto"),
+                    "derechoBadge": det_inm.get("derecho_badge", "📋 Verificar Derecho en Edicto"),
+                    "subtipo": det_inm.get("subtipo", "vivienda"),
+                    "subtipoLabel": det_inm.get("subtipo_label", "🏠 Vivienda"),
+                    "viviendaHabitual": det_inm.get("vivienda_habitual", "No consta"),
+                    "idufir": det_inm.get("idufir", "No consta"),
+                    "superficieM2": det_inm.get("superficie_m2", "No consta en resumen"),
+                    "auditoriaPdf": auditar_documentos_boe(id_sub, det_inm)
                 }
             }
         }
@@ -412,6 +430,120 @@ async def handle_auditar_api(request):
             headers=cors_headers
         )
 
+async def handle_auth_verificar(request):
+    """Valida acceso PRO multi-dispositivo por email de compra en Stripe o código PRO-XXXX-YYYY."""
+    cors_headers = {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+    }
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors_headers)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    email = str(body.get("email") or "").strip()
+    codigo = str(body.get("codigo") or "").strip()
+    if not email and not codigo:
+        return web.json_response({"ok": False, "error": "Introduce tu email de compra en Stripe o tu código PRO."}, headers=cors_headers)
+    cuenta = await asyncio.to_thread(verificar_cuenta_pro, email, codigo)
+    if cuenta:
+        return web.json_response({"ok": True, "pro": True, **cuenta}, headers=cors_headers)
+    return web.json_response(
+        {"ok": False, "pro": False, "error": "No encontramos una suscripción PRO activa con esos datos. Usa el mismo email con el que pagaste en Stripe o escribe a @RadarAletasSubastas_bot."},
+        headers=cors_headers
+    )
+
+
+async def handle_favoritos_api(request):
+    """Sincroniza favoritos en la nube para usuarios PRO."""
+    cors_headers = {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+    }
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors_headers)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    email = str(body.get("email") or "").strip().lower()
+    favs = body.get("favoritos")
+    if email and isinstance(favs, list):
+        saved = await asyncio.to_thread(guardar_favoritos_cuenta, email, favs)
+        return web.json_response({"ok": True, "favoritos": saved}, headers=cors_headers)
+    return web.json_response({"ok": False}, headers=cors_headers)
+
+
+async def handle_alertas_web_api(request):
+    """Guarda una alerta personalizada por provincia y presupuesto desde la web y genera enlace directo al bot."""
+    global app_instance
+    cors_headers = {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+    }
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors_headers)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    destino = str(body.get("destino") or "").strip()
+    canal = str(body.get("canal") or "telegram").strip()
+    provincia = str(body.get("provincia") or "todas").strip().lower()
+    tipo = str(body.get("tipo") or "all").strip().lower()
+    try:
+        presupuesto_max = int(float(body.get("presupuesto_max") or 0))
+    except Exception:
+        presupuesto_max = 0
+
+    alerta_id = await asyncio.to_thread(registrar_alerta_web, destino or "telegram_directo", canal, provincia, tipo, presupuesto_max)
+
+    # Contar cuántas oportunidades activas hoy ya encajan
+    coincidencias = 0
+    try:
+        cat_path = Path(__file__).resolve().parent.parent.parent / "docs" / "data" / "oportunidades.json"
+        if cat_path.exists():
+            cat = json.loads(cat_path.read_text(encoding="utf-8"))
+            for it in cat:
+                ok_p = (provincia in ("", "todas", "all")) or (str(it.get("provincia", "")).lower() == provincia)
+                ok_t = (tipo in ("", "all", "todo")) or (it.get("tipo") == tipo)
+                sal = float((it.get("dossier") or {}).get("salidaNum") or 0)
+                ok_pr = (presupuesto_max <= 0) or (sal <= presupuesto_max)
+                if ok_p and ok_t and ok_pr:
+                    coincidencias += 1
+    except Exception:
+        pass
+
+    import re as _re
+    prov_slug_safe = _re.sub(r"[^a-z0-9\-]", "", provincia) or "todas"
+    deep_link = f"https://t.me/RadarAletasSubastas_bot?start=alerta_{prov_slug_safe}_{presupuesto_max}"
+
+    if ADMIN_ID and app_instance:
+        try:
+            pres_txt = f"≤ {presupuesto_max:,} €".replace(",", ".") if presupuesto_max > 0 else "Sin límite"
+            await app_instance.bot.send_message(
+                chat_id=int(ADMIN_ID),
+                text=(
+                    f"🔔 *NUEVA ALERTA PERSONALIZADA WEB (#{alerta_id})*\n"
+                    f"📍 Provincia: `{provincia}` | Tipo: `{tipo}`\n"
+                    f"💶 Presupuesto: `{pres_txt}`\n"
+                    f"📩 Contacto: `{destino or 'Bot Telegram'}` ({canal})"
+                ),
+                parse_mode="Markdown"
+            )
+        except Exception:
+            pass
+
+    return web.json_response(
+        {"ok": True, "alerta_id": alerta_id, "coincidencias_hoy": coincidencias, "telegram_link": deep_link},
+        headers=cors_headers
+    )
+
+
 async def handle_landing_page(request):
     """Sirve la Landing Page oficial en la raíz del servidor."""
     ruta_html = Path(__file__).resolve().parent.parent.parent / "docs" / "index.html"
@@ -449,8 +581,11 @@ async def handle_stripe_webhook(request):
 
             uid_int = int(client_ref) if client_ref and str(client_ref).isdigit() else None
 
-            # 1. Registrar en Base de Datos
+            # 1. Registrar en Base de Datos + generar cuenta PRO multi-dispositivo si aplica
             registrar_pago_stripe(session_id, uid_int, customer_email, amount_total, currency, plan_nombre)
+            codigo_pro = ""
+            if es_pack_total and customer_email and customer_email != "desconocido":
+                codigo_pro = crear_o_renovar_cuenta_pro(customer_email, plan_nombre, dias=dias_suscripcion)
 
             # 2. Si tenemos el ID de Telegram del usuario, activar y entregar accesos automáticamente
             if uid_int and app_instance:
@@ -502,6 +637,7 @@ async def handle_stripe_webhook(request):
                     f"💶 *Importe:* {amount_total:.2f} {currency}\n"
                     f"📦 *Plan:* {plan_nombre}\n"
                     f"📧 *Email Cliente:* {customer_email}\n"
+                    f"🔑 *Código Acceso Web PRO:* `{codigo_pro or 'N/A (puntual 1 €)'}`\n"
                     f"🆔 *Telegram User ID:* `{client_ref or 'Directo Web'}`\n"
                     "━━━━━━━━━━━━━━━━━━━━\n"
                     "🟢 *Estado:* Activado y entregado automáticamente."
@@ -940,6 +1076,12 @@ async def main():
     server.router.add_get("/api/stats", handle_stats_api)
     server.router.add_get("/api/auditar", handle_auditar_api)
     server.router.add_route("OPTIONS", "/api/auditar", handle_auditar_api)
+    server.router.add_post("/api/auth/verificar", handle_auth_verificar)
+    server.router.add_route("OPTIONS", "/api/auth/verificar", handle_auth_verificar)
+    server.router.add_post("/api/favoritos", handle_favoritos_api)
+    server.router.add_route("OPTIONS", "/api/favoritos", handle_favoritos_api)
+    server.router.add_post("/api/alertas", handle_alertas_web_api)
+    server.router.add_route("OPTIONS", "/api/alertas", handle_alertas_web_api)
     server.router.add_post("/webhook/stripe", handle_stripe_webhook)
 
     assets_dir = Path(__file__).resolve().parent.parent.parent / "assets"

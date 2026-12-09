@@ -250,27 +250,41 @@ def compilar_catalogo_web():
             else:
                 puja_max_num = round(salida_num)
 
-            lat = base_lat + random.uniform(-0.045, 0.045)
-            lng = base_lng + random.uniform(-0.045, 0.045)
+            from src.extractores.geocoder_es import geocodificar_municipio_es
+            lat, lng = geocodificar_municipio_es(
+                localidad=loc, provincia=prov_bonito, cp=cp_item,
+                fallback_lat=base_lat, fallback_lng=base_lng, permitir_red=True
+            )
             foto_especifica, badge_visual = asignar_foto_y_badge_inmueble(f"{tit} {desc_inm}", loc, prov_bonito)
+
+            derecho_tipo = item.get("derecho_tipo", "verificar_edicto")
+            derecho_badge = item.get("derecho_badge", "📋 Verificar Derecho en Edicto")
+            subtipo_slug = item.get("subtipo", "vivienda")
+            subtipo_label = item.get("subtipo_label", "🏠 Vivienda")
+            cierre_iso = item.get("cierre_iso", "2099-12-31T23:59:59")
 
             oportunidades_finales.append({
                 "id": f"INM-{id_sub}",
                 "tipo": "inmueble",
+                "subtipo": subtipo_slug,
+                "subtipoLabel": subtipo_label,
+                "derechoTipo": derecho_tipo,
+                "derechoBadge": derecho_badge,
+                "cierreIso": cierre_iso,
                 "provincia": prov_slug,
                 "titulo": tit,
                 "ubicacion": f"{prov_bonito} • {loc}",
                 "specs": [
                     etiqueta_deposito_boe(deposito_num, tasacion_num, item.get('deposito', 'Ver BOE')),
-                    f"Tasación: {item.get('valor_referencia_formato', 'Oficial')}",
+                    subtipo_label,
                     item.get("score_badge", "⭐ Auditado BOE"),
-                    "Cargas Art. 674 LEC: 0 €"
+                    derecho_badge
                 ],
                 "precioMercado": item.get("valor_referencia_formato", "Consulte Tasación"),
                 "precioBoe": item.get("precio_salida_formato", "0 €"),
                 "ahorro": f"-{ahorro_pct:.0f}% DESCUENTO" if ahorro_pct > 0 else "CHOLLO BOE",
                 "ahorroNum": int(round(ahorro_pct)),
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": f"{derecho_badge} • Cargas posteriores canceladas Art. 674 LEC",
                 "img": foto_especifica,
                 "badgeVisual": badge_visual,
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -283,6 +297,16 @@ def compilar_catalogo_web():
                 "dossier": {
                     "score": item.get("score_oportunidad", 7.5),
                     "scoreBadge": item.get("score_badge", "⭐ 7.5/10 (Auditado BOE)"),
+                    "subtipo": subtipo_slug,
+                    "subtipoLabel": subtipo_label,
+                    "derechoTipo": derecho_tipo,
+                    "derechoBadge": derecho_badge,
+                    "viviendaHabitual": item.get("vivienda_habitual", "No consta"),
+                    "idufir": item.get("idufir", "No consta"),
+                    "inscripcionRegistral": item.get("inscripcion_registral", ""),
+                    "anuncioBoe": item.get("anuncio_boe", ""),
+                    "superficieM2": item.get("superficie_m2", "No consta en resumen"),
+                    "cierreIso": cierre_iso,
                     "direccion": item.get("direccion", f"{loc}, {prov_bonito}"),
                     "localidad": loc,
                     "codigoPostal": cp_item,
@@ -837,6 +861,11 @@ def compilar_catalogo_web():
     oportunidades_finales = gratis_top + resto_cat
 
     print(f"✅ Total de oportunidades listas para la web: {len(oportunidades_finales)} ({len(gratis_top)} muestras gratis arriba)")
+    try:
+        from src.extractores.geocoder_es import guardar_cache_geo
+        guardar_cache_geo()
+    except Exception:
+        pass
 
     # Guardar en docs/data/oportunidades.json y data/oportunidades.json
     for out_dir in [BASE_DIR / "docs" / "data", BASE_DIR / "data"]:

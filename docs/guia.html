@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Oficial Subastas BOE (6 Fases, 32 FAQs y Plantillas LEC) | RadarAlertas</title>
+    <meta name="description" content="Manual práctico actualizado a la Ley de Eficiencia 2026: cómo pujar en subastas.boe.es desde cero, código NRC, cargas Art. 674 LEC, posesión Art. 675 LEC, 32 preguntas frecuentes y plantillas judiciales.">
+    <link rel="icon" type="image/png" href="/assets/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Vercel Web Analytics -->
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --card: rgba(17, 25, 45, 0.88);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { max-width: 100%; overflow-x: clip; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.14), transparent 45%),
+                radial-gradient(circle at 82% 8%, rgba(16, 185, 129, 0.12), transparent 45%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.55;
+        }
+        header {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(6, 9, 19, 0.9);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 13px 18px;
+        }
+        .nav-wrap { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 18px; }
+        .brand-ico { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg,#2563eb,#10b981); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+        .nav-r { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .nav-btn { text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); color: #e2e8f0; background: rgba(255,255,255,0.05); }
+        .nav-btn.green { border-color: rgba(16,185,129,0.45); color: #34d399; background: rgba(16,185,129,0.12); }
+
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 34px 18px 60px; }
+        .hero { text-align: center; margin-bottom: 34px; }
+        .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.38); color: #38bdf8; font-size: 12px; font-weight: 800; margin-bottom: 14px; }
+        h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4.8vw, 44px); font-weight: 900; line-height: 1.12; margin-bottom: 12px; }
+        .hero p { color: var(--muted); max-width: 720px; margin: 0 auto 18px; font-size: 15.5px; }
+        .pro-banner { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 10px 18px; border-radius: 14px; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.4); font-size: 13px; color: #fde68a; }
+        .pro-banner.unlocked { background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+        .pro-banner a { color: #fff; background: linear-gradient(135deg,#f59e0b,#d97706); padding: 6px 14px; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 12px; }
+
+        .sec-title { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 800; margin: 36px 0 8px; }
+        .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+
+        /* 6 Fases Grid */
+        .phases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+        .phase-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; position: relative; }
+        .phase-card.pro-locked { border-color: rgba(245,158,11,0.35); }
+        .phase-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+        .phase-num { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg,#2563eb,#10b981); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; }
+        .badge-free { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+        .badge-pro { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); }
+        .phase-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+        .phase-card p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 10px; }
+        .phase-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #cbd5e1; }
+        .phase-list li::before { content: '✓ '; color: #34d399; font-weight: 900; }
+        .locked-blur { filter: blur(4px); user-select: none; pointer-events: none; opacity: 0.6; }
+        .lock-overlay { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.4); text-align: center; font-size: 12.5px; }
+        .lock-overlay a { display: inline-block; margin-top: 8px; padding: 7px 14px; border-radius: 8px; background: linear-gradient(135deg,#f59e0b,#d97706); color: #0f172a; font-weight: 900; text-decoration: none; font-size: 12px; }
+
+        /* FAQs */
+        .faq-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+        .faq-search { flex: 1; min-width: 240px; padding: 11px 16px; border-radius: 12px; border: 1px solid var(--border); background: rgba(15,23,42,0.9); color: #fff; font-size: 14px; }
+        .faq-cats { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+        .fcat-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .fcat-btn.active { background: rgba(56,189,248,0.18); border-color: #38bdf8; color: #38bdf8; }
+        .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+        .faq-q { width: 100%; text-align: left; background: none; border: none; color: #f8fafc; padding: 15px 18px; font-size: 14.5px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .faq-a { display: none; padding: 0 18px 16px; font-size: 13.5px; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 12px; }
+        .faq-item.open .faq-a { display: block; }
+
+        /* Plantillas Judiciales */
+        .tpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 12px; }
+        .tpl-card { background: var(--card); border: 1px solid rgba(56,189,248,0.35); border-radius: 16px; padding: 20px; }
+        .tpl-pre { background: rgba(6,9,19,0.85); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: ui-monospace, monospace; font-size: 12px; color: #cbd5e1; white-space: pre-wrap; max-height: 220px; overflow-y: auto; margin: 12px 0; }
+        .btn-copy-tpl { padding: 9px 16px; border-radius: 10px; border: none; background: #2563eb; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; }
+
+        footer { border-top: 1px solid var(--border); text-align: center; padding: 28px 18px; color: var(--muted); font-size: 12.5px; }
+        footer a { color: #94a3b8; text-decoration: none; margin: 0 8px; }
+        footer a:hover { color: #38bdf8; }
+
+        @media (max-width: 600px) {
+            .phases-grid, .tpl-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-wrap">
+            <a href="/" class="brand"><span class="brand-ico">⚡</span> RadarAlertas</a>
+            <div class="nav-r">
+                <a href="/" class="nav-btn">← Catálogo España</a>
+                <a href="/analizar" class="nav-btn green">🔎 Analizar BOE</a>
+                <a href="/#planes" class="nav-btn" style="border-color:rgba(245,158,11,0.5); color:#fbbf24;">⭐ Plan PRO</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <div class="pill">📘 MANUAL ACTUALIZADO · LEC & LEY DE EFICIENCIA 2026</div>
+            <h1>Cómo Comprar en Subastas del BOE sin Cometer Errores</h1>
+            <p>Sin tecnicismos de juzgado ni humo. Las 6 fases reales del proceso, 32 preguntas técnicas resueltas y las plantillas de escrito al juzgado (Art. 674 y 675 LEC).</p>
+            <div id="proStatusBanner" class="pro-banner">
+                <span>🔒 Fases 1–2 y primeras 8 FAQs en abierto · Fases 3–6, 24 FAQs técnicas y Plantillas Judiciales incluidas en Plan PRO</span>
+                <a href="/#planes">Desbloquear PRO (9,90 €/mes) →</a>
+            </div>
+        </section>
+
+        <!-- 6 FASES -->
+        <h2 class="sec-title">1. El Mapa del Proceso en 6 Fases</h2>
+        <p class="sec-sub">Cualquier ciudadano mayor de edad puede pujar 100% online desde casa sin abogado ni procurador.</p>
+        <div class="phases-grid" id="phasesGrid"></div>
+
+        <!-- 32 FAQS -->
+        <h2 class="sec-title" style="margin-top:46px;">2. Enciclopedia Práctica: 32 Preguntas Frecuentes del BOE</h2>
+        <p class="sec-sub">Escribe una palabra clave (ej. <em>okupa</em>, <em>hipoteca</em>, <em>NRC</em>, <em>IBI</em>, <em>indiviso</em>) o filtra por bloque.</p>
+        <div class="faq-controls">
+            <input type="search" id="faqSearch" class="faq-search" placeholder="🔎 Buscar duda (ej. NRC, okupas, hipoteca, 70%, IBI, comunidad...)" oninput="renderFaqs()">
+        </div>
+        <div class="faq-cats" id="faqCats"></div>
+        <div id="faqList"></div>
+
+        <!-- PLANTILLAS JUDICIALES -->
+        <h2 class="sec-title" style="margin-top:46px;">3. Plantillas de Escrito al Juzgado (Exclusivo PRO)</h2>
+        <p class="sec-sub">Modelos prácticos tras ganar la subasta para agilizar el Mandamiento de Cancelación de Cargas y la entrega de llaves.</p>
+        <div class="tpl-grid" id="tplGrid"></div>
+    </main>
+
+    <footer>
+        <p>© 2026 RadarAlertas • Guía informativa basada en la Ley de Enjuiciamiento Civil (LEC) y Portal Oficial de Subastas del BOE.</p>
+        <p style="margin-top:8px;">
+            <a href="/">Catálogo</a> ·
+            <a href="/analizar">Analizar BOE</a> ·
+            <a href="/legal">Aviso Legal, Términos y Privacidad</a>
+        </p>
+    </footer>
+
+    <script>
+        const ES_PRO = (function(){ try { return localStorage.getItem('radar_pro_activo') === 'true'; } catch(e){ return false; } })();
+
+        if (ES_PRO) {
+            const b = document.getElementById('proStatusBanner');
+            if (b) {
+                b.className = 'pro-banner unlocked';
+                b.innerHTML = '<span>✅ <strong>Plan PRO Activo:</strong> Tienes desbloqueadas las 6 fases completas, las 32 FAQs técnicas y las plantillas judiciales.</span>';
+            }
+        }
+
+        const PHASES = [
+            {
+                n: 1, pro: false, title: 'Identidad Digital y Alta en subastas.boe.es',
+                desc: 'El 100% del trámite es telemático y oficial. No hace falta intermediario ni acudir al juzgado.',
+                items: [
+                    'Activa tu Certificado Digital FNMT, DNIe o Cl@ve Permanente.',
+                    'Regístrate gratis en subastas.boe.es con una cuenta IBAN española a tu nombre.',
+                    'Instala AutoFirma en tu ordenador para firmar pujas y justificantes.'
+                ]
+            },
+            {
+                n: 2, pro: false, title: 'Auditoría Real de Cargas, Derecho y Posesión',
+                desc: 'Nunca pujes solo mirando el descuento. Comprueba estos 4 puntos antes de poner 1 euro:',
+                items: [
+                    'Confirma que se subasta el 100% del Pleno Dominio (evita cuotas indivisas o nuda propiedad salvo estrategia experta).',
+                    'Pide una Nota Simple actualizada en registradores.org (~9 €) usando el IDUFIR o Ref. Catastral.',
+                    'Verifica si hay cargas ANTERIORES (las heredas tú) vs POSTERIORES (se borran a 0 € por Art. 674 LEC).',
+                    'Revisa si es Vivienda Habitual (Art. 671 LEC) y la situación posesoria.'
+                ]
+            },
+            {
+                n: 3, pro: true, title: 'Constitución del Depósito Judicial (Código NRC)',
+                desc: 'Cómo ingresar la fianza reembolsable sin bloqueos bancarios de última hora.',
+                items: [
+                    'Depósito habitual: 5% del valor de subasta (algunos edictos piden 20%, y en muebles/garajes según Ley de Eficiencia puede aplicarse mínimo fijo).',
+                    'El pago se ordena desde subastas.boe.es vía pasarela AEAT con cargo en cuenta o tarjeta de entidad colaboradora.',
+                    'Al completarlo recibes un código NRC (Número de Referencia Completo) que habilita tu botón de puja al instante.',
+                    'Truco PRO: haz el depósito al menos 48 horas antes del cierre para evitar límites diarios de tu banco.'
+                ]
+            },
+            {
+                n: 4, pro: true, title: 'Estrategia de Puja y Ley de Eficiencia (Subasta Ciega)',
+                desc: 'Reglas clave durante los 20 días naturales de celebración para no regalar tu margen.',
+                items: [
+                    'Fija tu Puja Máxima Rentable antes de entrar (descontando ITP, Registro, 4 años de IBI/Comunidad y margen mínimo del 25-30%).',
+                    'Reserva de Postura: márcala solo si tu puja está cerca del ganador y quieres quedarte el bien si el primero quiebra la subasta.',
+                    'Ley de Eficiencia 2025/2026: elimina prórrogas interminables de último minuto en nuevas subastas y refuerza la puja en sobre cerrado/simultánea.',
+                    'Nunca pujes en los primeros 15 días: solo calientas el precio y atraes competidores.'
+                ]
+            },
+            {
+                n: 5, pro: true, title: 'Adjudicación, Pago del Resto, Cargas y Posesión',
+                desc: 'Qué ocurre desde que ganas la subasta hasta que tienes las llaves y las escrituras a tu nombre.',
+                items: [
+                    'Si superas el 70% (o 50% en bienes no vivienda habitual), la aprobación es directa (Art. 670 LEC).',
+                    'Plazos estrictos para ingresar el resto del dinero en la Cuenta de Consignaciones: 40 días hábiles (judicial inmuebles), 20 días (hipotecarias) o 10 días (vehículos/muebles).',
+                    'El Juzgado emite Decreto de Adjudicación (sustituye a la escritura notarial → 0 € de notaría) + Mandamiento de Cancelación de Cargas (Art. 674 LEC).',
+                    'Si el bien está ocupado por el ejecutado, solicitas lanzamiento y posesión directa al mismo Juzgado (Art. 675 LEC).'
+                ]
+            },
+            {
+                n: 6, pro: true, title: 'Devolución Íntegra del Depósito y Liquidación Fiscal',
+                desc: 'Tu fianza está custodiada por el Tesoro Público y si no ganas vuelve íntegra a tu cuenta.',
+                items: [
+                    'Sin reserva de postura: devolución telemática automática en 24–72 horas hábiles tras el cierre.',
+                    'Con reserva de postura: se retiene hasta que el ganador paga el resto del precio (o te adjudican el bien si incumple).',
+                    'Liquidación de ITP (Modelo 600 de tu CCAA): tienes 30 días hábiles desde el Decreto de Adjudicación.',
+                    'Inscripción en el Registro de la Propiedad (~400–600 €) presentando Decreto + Mandamiento + Modelo 600.'
+                ]
+            }
+        ];
+
+        const FAQS = [
+            { c: 'Primeros Pasos', pro: false, q: '1. ¿Puede participar cualquier persona normal o hace falta ser empresa o abogado?', a: 'Cualquier ciudadano mayor de edad con DNI/NIE y cuenta bancaria española puede pujar gratis en subastas.boe.es sin abogado ni procurador.' },
+            { c: 'Primeros Pasos', pro: false, q: '2. ¿Qué requisitos técnicos necesito hoy mismo para darme de alta?', a: 'Certificado Digital FNMT, DNIe o Cl@ve Permanente, cuenta IBAN a tu nombre en banco colaborador de la AEAT y AutoFirma instalado.' },
+            { c: 'Primeros Pasos', pro: false, q: '3. ¿Cuál es la web oficial donde se puja? ¿Hay intermediarios?', a: 'La única sede oficial es subastas.boe.es. RadarAlertas no intermedia ni cobra comisiones por adjudicación; te da los datos analizados y el enlace directo.' },
+            { c: 'Primeros Pasos', pro: false, q: '4. ¿Qué diferencia hay entre subasta Judicial, de Hacienda (AEAT) y Seguridad Social?', a: 'En Judiciales se aplica la LEC (plazo 20 días y cancelación por Decreto Judicial). En AEAT (Hacienda) suele pedirse depósito del 5% o 10% y plazos propios de pago de 15 días.' },
+            { c: 'Primeros Pasos', pro: false, q: '5. ¿Se puede visitar por dentro una vivienda antes de pujar?', a: 'En la mayoría de subastas judiciales el inmueble NO es visitable por dentro (salvo que conste expresamente). Por eso conviene visitar el edificio por fuera, hablar con vecinos/portero y revisar Catastro y Street View.' },
+            { c: 'Primeros Pasos', pro: false, q: '6. ¿Puedo comprar a medias con mi pareja o socio?', a: 'Sí, en subastas judiciales puedes indicar copartícipes o ceder el remate si eres el acreedor ejecutante; si compras con otra persona revisa el formato de participación conjunta en el portal.' },
+            { c: 'Dinero e Hipotecas', pro: false, q: '7. ¿Puedo pedir una hipoteca normal para pagar un piso ganado en subasta?', a: 'Es difícil con bancos tradicionales porque el inmueble aún no está inscrito a tu nombre durante los 20–40 días de pago. Lo habitual es contar con liquidez propia, préstamo puente o hipoteca sobre otra propiedad libre.' },
+            { c: 'Cargas y Okupas', pro: false, q: '8. ¿Qué es una Cuota Indivisa y por qué hay que tener tanto cuidado?', a: 'Significa que NO compras el piso entero, sino un porcentaje (ej. 50% o 1/70 parte). Tendrías que compartir propiedad con otros dueños o ir a un procedimiento de división de cosa común.' },
+            { c: 'Dinero e Hipotecas', pro: true, q: '9. ¿Qué diferencia hay entre Valor de Subasta, Tasación y Puja Mínima?', a: 'El Valor de Subasta es el tipo fijado para calcular el depósito y los porcentajes del Art. 670 LEC (50%/70%). La Puja Mínima es el importe mínimo para poder lanzar una oferta válida (muchas salen "Sin puja mínima").' },
+            { c: 'Dinero e Hipotecas', pro: true, q: '10. ¿Qué pasa si gano la subasta y luego no consigo reunir el dinero a tiempo?', a: 'Se declara la "quiebra de la subasta" y pierdes el depósito (5% o 20%) como penalización para cubrir costas y perjuicios. Nunca pujes sin tener los fondos confirmados.' },
+            { c: 'Dinero e Hipotecas', pro: true, q: '11. ¿Qué es la "Cantidad Reclamada" del expediente BOE?', a: 'Es la deuda exacta que motivó el embargo. Es clave porque si tu puja cubre la cantidad reclamada + costas, el juzgado puede aprobarla incluso por debajo del 70% (Art. 670.4 LEC).' },
+            { c: 'Dinero e Hipotecas', pro: true, q: '12. ¿Cuánto dinero mínimo necesito para empezar en subastas con poco capital?', a: 'En vehículos embargados y plazas de garaje puedes entrar con 300 € – 3.000 € de depósito. En vivienda económica de provincias pequeñas existen salidas reales desde 15.000 € – 35.000 €.' },
+            { c: 'Depósitos NRC', pro: true, q: '13. ¿Cómo se paga el depósito y qué es el código NRC?', a: 'Se ordena desde el propio portal subastas.boe.es conectando con la pasarela de la AEAT. Al realizar el cargo en tu banco colaborador, se genera un código NRC de 22 caracteres que valida tu fianza al instante.' },
+            { c: 'Depósitos NRC', pro: true, q: '14. ¿Puedo hacer el depósito desde una cuenta bancaria que no esté a mi nombre?', a: 'No. La AEAT exige que el titular de la cuenta bancaria o tarjeta coincida con el NIF del usuario registrado que realiza la puja.' },
+            { c: 'Depósitos NRC', pro: true, q: '15. ¿Por qué algunas subastas piden un 20% de depósito en lugar del 5%?', a: 'Aunque la norma general judicial es el 5% (Art. 647 LEC), en determinadas ejecuciones, subastas administrativas o condiciones especiales del edicto se exige el 10% o 20%. RadarAlertas te calcula el % exacto automáticamente.' },
+            { c: 'Depósitos NRC', pro: true, q: '16. Si pierdo la subasta, ¿tengo que reclamar la devolución del depósito?', a: 'No. Si no marcaste "reserva de postura", la devolución se ordena de oficio telemáticamente y llega a tu misma cuenta en 24–72 horas hábiles.' },
+            { c: 'Depósitos NRC', pro: true, q: '17. ¿Qué pasa con mi dinero si la subasta se suspende o se cancela antes del cierre?', a: 'Si se suspende más de 15 días o se cancela (por ejemplo, si el deudor paga su deuda a última hora), el portal libera y devuelve íntegro el 100% de tu depósito.' },
+            { c: 'Cargas y Okupas', pro: true, q: '18. ¿Qué son exactamente las Cargas Anteriores y las Cargas Posteriores?', a: 'Las cargas en el Registro van por orden de fecha. Las POSTERIORES a la deuda que se ejecuta se borran gratis por Mandamiento Judicial (Art. 674 LEC). Las ANTERIORES (ej. una 1ª hipoteca previa) subsisten y las asumes tú.' },
+            { c: 'Cargas y Okupas', pro: true, q: '19. ¿Cómo compruebo si hay cargas anteriores antes de pujar?', a: 'Pidiendo una Nota Simple actualizada en registradores.org (~9 €) usando el IDUFIR o la finca registral, y revisando la Certificación de Cargas adjunta en el expediente judicial.' },
+            { c: 'Cargas y Okupas', pro: true, q: '20. ¿Qué es la Nuda Propiedad frente al Pleno Dominio?', a: 'En la Nuda Propiedad compras la titularidad pero NO puedes usar ni alquilar la vivienda mientras viva el usufructuario. Busca siempre 100% Pleno Dominio si quieres posesión inmediata.' },
+            { c: 'Cargas y Okupas', pro: true, q: '21. ¿Qué ocurre si el piso está ocupado por el antiguo dueño o tiene inquilinos?', a: 'Si vive el ejecutado, pides el lanzamiento dentro del mismo procedimiento judicial (Art. 675 LEC). Si hay un contrato de arrendamiento legal anterior a la hipoteca, deberás respetar su plazo según la LAU.' },
+            { c: 'Cargas y Okupas', pro: true, q: '22. ¿Tengo que pagar las facturas impagadas de luz, agua o gas del anterior dueño?', a: 'No. Los suministros son deudas personales del anterior titular. Con tu Decreto de Adjudicación solicitas alta nueva o cambio de titularidad sin asumir recibos antiguos.' },
+            { c: 'Cargas y Okupas', pro: true, q: '23. ¿Y qué pasa con el IBI y la Comunidad de Propietarios impagados?', a: 'Por afección real legal SÍ respondes del año en curso y los 3 años naturales anteriores de Comunidad (Art. 9.1.e LPH) y de los recibos de IBI no prescritos con afección real. Reserva siempre 1.000–2.500 € en la calculadora.' },
+            { c: 'Durante la Puja', pro: true, q: '24. ¿Cuánto tiempo dura abierta una subasta del BOE?', a: '20 días naturales desde su apertura oficial (salvo suspensiones puntuales ordenadas por el Letrado de la Administración de Justicia).' },
+            { c: 'Durante la Puja', pro: true, q: '25. ¿Cómo funciona la Puja Máxima Automática?', a: 'Introduces tu techo máximo y el sistema del BOE puja automáticamente por ti solo el mínimo tramo necesario para superar a otros postores, sin revelar nunca tu techo.' },
+            { c: 'Durante la Puja', pro: true, q: '26. ¿Conviene marcar la casilla "Reserva de Postura"?', a: 'Solo si pujaste cerca de la oferta ganadora y no te importa tener el depósito retenido 20–40 días extra por si el adjudicatario no paga. Si necesitas liquidez rápida para otra subasta, déjala desmarcada.' },
+            { c: 'Durante la Puja', pro: true, q: '27. ¿Puedo retirar o cancelar una puja una vez enviada?', a: 'No. Todas las pujas emitidas y firmadas en el Portal de Subastas del BOE son irrevocables y vinculantes.' },
+            { c: 'Durante la Puja', pro: true, q: '28. ¿Se prorroga la subasta si alguien puja en el último minuto?', a: 'En subastas regidas por el régimen anterior existían prórrogas de 1 hora hasta 24h máx.; con la reforma de la Ley de Eficiencia Procesal (2025/2026) las nuevas subastas cierran a su hora exacta con pujas secretas.' },
+            { c: 'Post-Subasta', pro: true, q: '29. He ganado la subasta: ¿cuántos días tengo para pagar el resto?', a: '40 días hábiles en subasta judicial de inmuebles (Art. 670 LEC), 20 días hábiles en ejecuciones hipotecarias directas y 10 días hábiles en bienes muebles/vehículos.' },
+            { c: 'Post-Subasta', pro: true, q: '30. ¿Qué impuestos pago al adjudicarme un piso: IVA o ITP?', a: 'En viviendas de segunda mano pagas ITP (Impuesto de Transmisiones Patrimoniales) según tu Comunidad Autónoma (entre 4% País Vasco, 6% Madrid y 10% Cataluña/Valencia) sobre el valor de referencia/adjudicación.' },
+            { c: 'Post-Subasta', pro: true, q: '31. ¿Qué pasa si mi puja ganadora es inferior al 70% del valor de subasta?', a: 'El ejecutado dispone de 10 días para presentar un tercero que mejore la postura por encima del 70%; si no lo hace y tu puja supera el 50% (o cubre la deuda), el Letrado aprueba el remate a tu favor.' },
+            { c: 'Post-Subasta', pro: true, q: '32. ¿Puedo vender el piso inmediatamente tras adjudicármelo?', a: 'Sí. Una vez inscrito tu Decreto de Adjudicación en el Registro de la Propiedad (o incluso cediendo derechos si aplicara), eres pleno propietario y puedes reformar, alquilar o vender libremente.' }
+        ];
+
+        const TEMPLATES = [
+            {
+                title: '1. Escrito de Adjudicación y Cancelación de Cargas (Art. 674 LEC)',
+                desc: 'Preséntalo en el Juzgado tras ingresar el resto del precio para recibir tu Decreto de Adjudicación + Mandamiento al Registro.',
+                text: `AL JUZGADO DE PRIMERA INSTANCIA Nº [NÚMERO] DE [LOCALIDAD]\nProcedimiento: Ejecución [Hipotecaria / Títulos Judiciales] Nº [AÑO/NÚMERO]\nExpediente Subasta BOE: [SUB-JA-2026-XXXXXX]\n\nD./Dña. [TU NOMBRE COMPLETO], con DNI [TU DNI] y domicilio a efectos de notificaciones en [TU DIRECCIÓN], comparezco como adjudicatario/a en la subasta electrónica de referencia y, como mejor proceda en Derecho, DIGO:\n\nPRIMERO.- Que habiendo resultado mejor postor en la subasta del bien inmueble Finca Registral nº [FINCA] del Registro de la Propiedad de [REGISTRO], y habiendo consignado íntegramente el resto del precio de remate en la Cuenta de Depósitos y Consignaciones de este Juzgado (se adjunta justificante bancario).\n\nSEGUNDO.- Que al amparo de los artículos 670 y 674 de la Ley de Enjuiciamiento Civil, SOLICITO AL JUZGADO:\n1. Se dicte Decreto de Adjudicación a mi favor con testimonio literal bastante para su inscripción en el Registro de la Propiedad.\n2. Se expida Mandamiento de Cancelación de la carga que dio lugar a la ejecución y de TODAS las inscripciones y anotaciones posteriores (Art. 674 LEC).\n\nEn [LOCALIDAD], a [DÍA] de [MES] de 2026.\nFdo.: [TU NOMBRE]`
+            },
+            {
+                title: '2. Escrito de Solicitud de Posesión y Lanzamiento (Art. 675 LEC)',
+                desc: 'Úsalo si el antiguo propietario sigue ocupando el inmueble tras dictarse el Decreto de Adjudicación.',
+                text: `AL JUZGADO DE PRIMERA INSTANCIA Nº [NÚMERO] DE [LOCALIDAD]\nProcedimiento: Ejecución Nº [AÑO/NÚMERO] | Expediente BOE: [SUB-JA-2026-XXXXXX]\n\nD./Dña. [TU NOMBRE COMPLETO], con DNI [TU DNI], en calidad de adjudicatario/a de la Finca Registral nº [FINCA] sita en [DIRECCIÓN EXACTA DEL INMUEBLE], ante el Juzgado comparezco y DIGO:\n\nÚNICO.- Que dictado Decreto de Adjudicación firme a mi favor respecto del citado inmueble, y no habiéndose hecho entrega voluntaria de las llaves ni de la posesión pacífica del mismo, al amparo del artículo 675 de la Ley de Enjuiciamiento Civil,\n\nSOLICITO AL JUZGADO: Que acuerde ponerme en posesión inmediata del inmueble adjudicado, requiriendo a los ocupantes para que desalojen la finca en el plazo legal y señalando fecha y hora para la práctica de la diligencia de lanzamiento en caso de desatención.\n\nEn [LOCALIDAD], a [DÍA] de [MES] de 2026.\nFdo.: [TU NOMBRE]`
+            }
+        ];
+
+        // Render Fases
+        document.getElementById('phasesGrid').innerHTML = PHASES.map(ph => {
+            const locked = ph.pro && !ES_PRO;
+            return `
+            <article class="phase-card ${locked ? 'pro-locked' : ''}">
+                <div class="phase-top">
+                    <span class="phase-num">${ph.n}</span>
+                    ${ph.pro ? '<span class="badge-pro">⭐ PROTOCOLO PRO</span>' : '<span class="badge-free">✓ EN ABIERTO</span>'}
+                </div>
+                <h3>${ph.title}</h3>
+                <p>${ph.desc}</p>
+                <ul class="phase-list ${locked ? 'locked-blur' : ''}">
+                    ${ph.items.map(i => `<li>${i}</li>`).join('')}
+                </ul>
+                ${locked ? `<div class="lock-overlay">🔒 Incluido en el <strong>Plan PRO (9,90 €/mes)</strong> junto al acceso ilimitado a todas las subastas.<br><a href="/#planes">Desbloquear Protocolo PRO →</a></div>` : ''}
+            </article>`;
+        }).join('');
+
+        // Render FAQs
+        let catActiva = 'Todas';
+        const cats = ['Todas', ...new Set(FAQS.map(f => f.c))];
+        function renderCatBtns() {
+            document.getElementById('faqCats').innerHTML = cats.map(c =>
+                `<button type="button" class="fcat-btn ${c === catActiva ? 'active' : ''}" onclick="catActiva='${c}';renderCatBtns();renderFaqs();">${c}</button>`
+            ).join('');
+        }
+        function renderFaqs() {
+            const q = (document.getElementById('faqSearch').value || '').toLowerCase().trim();
+            const list = FAQS.filter(f => (catActiva === 'Todas' || f.c === catActiva) && (!q || f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q)));
+            document.getElementById('faqList').innerHTML = list.map((f, idx) => {
+                const locked = f.pro && !ES_PRO;
+                return `
+                <div class="faq-item ${idx === 0 && !locked ? 'open' : ''}">
+                    <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+                        <span>${f.q}</span>
+                        <span class="${f.pro ? 'badge-pro' : 'badge-free'}" style="flex-shrink:0;">${f.pro ? (ES_PRO ? 'PRO ✓' : '🔒 PRO') : 'GRATIS'}</span>
+                    </button>
+                    <div class="faq-a">
+                        ${locked
+                            ? `<p style="color:#fbbf24; font-weight:700;">🔒 Respuesta técnica exclusiva para miembros PRO.</p><p style="margin-top:6px;">Activa tu Plan PRO para desbloquear las 32 respuestas legales, las 6 fases y todos los dossiers ilimitados.</p><a href="/#planes" style="display:inline-block;margin-top:10px;padding:7px 14px;border-radius:8px;background:#f59e0b;color:#0f172a;font-weight:900;text-decoration:none;font-size:12px;">Desbloquear PRO (9,90 €/mes) →</a>`
+                            : `<p>${f.a}</p>`}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        renderCatBtns();
+        renderFaqs();
+
+        // Render Plantillas
+        document.getElementById('tplGrid').innerHTML = TEMPLATES.map((t, i) => `
+            <article class="tpl-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                    <h3 style="font-size:16px; font-weight:800;">${t.title}</h3>
+                    <span class="badge-pro">${ES_PRO ? 'PRO ✓' : '🔒 PRO'}</span>
+                </div>
+                <p style="font-size:13px; color:#94a3b8;">${t.desc}</p>
+                <div class="tpl-pre ${ES_PRO ? '' : 'locked-blur'}" id="tplTxt${i}">${t.text}</div>
+                ${ES_PRO
+                    ? `<button type="button" class="btn-copy-tpl" onclick="navigator.clipboard.writeText(document.getElementById('tplTxt${i}').textContent); this.textContent='✅ Plantilla copiada';">📋 Copiar Escrito Completo</button>`
+                    : `<div class="lock-overlay">🔒 Disponible al instante con tu suscripción <strong>Plan PRO</strong>.<br><a href="/#planes">Activar PRO →</a></div>`}
+            </article>
+        `).join('');
+    </script>
+</body>
+</html>

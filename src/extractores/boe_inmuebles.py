@@ -154,7 +154,26 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
     provincia_bien = datos_bien.get("provincia", "").strip()
     cp = datos_bien.get("código postal", "").strip()
     ref_catastral = datos_bien.get("referencia catastral", "No consta").strip()
+    idufir = datos_bien.get("idufir", "No consta").strip()
+    inscripcion_reg = datos_bien.get("inscripción registral", "").strip()
+    vivienda_habitual = datos_bien.get("vivienda habitual", "No consta").strip()
+    anuncio_boe = datos_gen.get("anuncio boe", "").strip()
     descripcion = datos_bien.get("descripción", "")
+
+    from src.extractores.boe_pdf_auditor import detectar_derecho_legal, clasificar_subtipo_inmueble, extraer_superficie_m2
+    texto_legal = f"{descripcion} {inscripcion_reg}"
+    derecho_tipo, derecho_badge = detectar_derecho_legal(texto_legal)
+    subtipo_slug, subtipo_label = clasificar_subtipo_inmueble(direccion, descripcion)
+    superficie_m2 = extraer_superficie_m2(texto_legal)
+
+    # Extraer fecha de cierre en ISO limpio para ordenación exacta
+    fecha_fin_raw_gen = datos_gen.get("fecha de conclusión", "")
+    m_iso_fin = re.search(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", fecha_fin_raw_gen)
+    if m_iso_fin:
+        cierre_iso = m_iso_fin.group(1)
+    else:
+        m_es_fin = re.search(r"(\d{2})-(\d{2})-(\d{4})\s+(\d{2}):(\d{2})", fecha_fin_raw_gen)
+        cierre_iso = f"{m_es_fin.group(3)}-{m_es_fin.group(2)}-{m_es_fin.group(1)}T{m_es_fin.group(4)}:{m_es_fin.group(5)}:00" if m_es_fin else "2099-12-31T23:59:59"
 
     # Auditoría de Ocupación / Situación Posesoria
     sit_raw = datos_bien.get("situación posesoria", "No consta").strip()
@@ -243,6 +262,16 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
         "provincia": provincia_bien,
         "codigo_postal": cp,
         "referencia_catastral": ref_catastral,
+        "idufir": idufir,
+        "inscripcion_registral": inscripcion_reg[:260],
+        "vivienda_habitual": vivienda_habitual,
+        "anuncio_boe": anuncio_boe,
+        "derecho_tipo": derecho_tipo,
+        "derecho_badge": derecho_badge,
+        "subtipo": subtipo_slug,
+        "subtipo_label": subtipo_label,
+        "superficie_m2": superficie_m2,
+        "cierre_iso": cierre_iso,
         "descripcion": descripcion[:380] + "..." if len(descripcion) > 380 else descripcion,
         "situacion_posesoria": situacion_formato,
         "situacion_posesoria_raw": sit_raw,

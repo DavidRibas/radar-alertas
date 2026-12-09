@@ -34,7 +34,7 @@
 
     <!-- jsPDF Library Oficial para Dictamen Pericial Vectorial -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="assets/dossier-engine.js?v=2.4"></script>
+    <script src="assets/dossier-engine.js?v=2.5"></script>
 
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -3516,6 +3516,26 @@ body.theme-light .perfil-summary-box { background: #ecfdf5; border-color: #6ee7b
 body.theme-light .modal-ref-free { background: #f0fdf4; border-color: #86efac; color: #334155; }
 body.theme-light .modal-ref-free a { color: #059669; }
 
+/* Sub-filtros de inmuebles, ordenación, favoritos y acceso PRO */
+.subfilter-bar { display: none; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0 6px; padding: 10px 14px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 12px; }
+.subfilter-bar.visible { display: flex; }
+.subf-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #cbd5e1; transition: all 0.15s; }
+.subf-pill.active { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #34d399; }
+.sort-select { background: rgba(15, 23, 42, 0.9); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.fav-heart-btn { position: absolute; top: 10px; right: 10px; z-index: 6; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); background: rgba(6, 9, 19, 0.72); backdrop-filter: blur(6px); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; transition: transform 0.15s, background 0.15s; }
+.fav-heart-btn:hover { transform: scale(1.1); background: rgba(6, 9, 19, 0.92); }
+.fav-heart-btn.saved { background: rgba(239, 68, 68, 0.24); border-color: rgba(248, 113, 113, 0.75); }
+.btn-login-pro { padding: 7px 12px; border-radius: 999px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.btn-login-pro.is-pro { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #34d399; }
+.footer-links-bar { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; }
+.footer-links-bar a { color: #94a3b8; text-decoration: none; font-weight: 600; }
+.footer-links-bar a:hover { color: #38bdf8; text-decoration: underline; }
+body.theme-light .subfilter-bar { background: #f8fafc; border-color: #cbd5e1; }
+body.theme-light .subf-pill { background: #ffffff; border-color: #cbd5e1; color: #334155; }
+body.theme-light .subf-pill.active { background: #ecfdf5; border-color: #059669; color: #065f46; }
+body.theme-light .sort-select { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+body.theme-light .btn-login-pro { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+
 @media (max-width: 520px) {
     .dossier-kv-grid, .dossier-metrics-grid, .dossier-tools-grid, .fee-options-grid { grid-template-columns: 1fr; }
 }
@@ -3587,11 +3607,11 @@ html, body {
                 RadarAlertas
             </a>
             <nav class="nav-links">
-                <a href="#catalogo" class="nav-link">Catálogo de Chollos</a>
+                <a href="#catalogo" class="nav-link">Catálogo</a>
                 <a href="/analizar" class="nav-link" style="color: #34d399; font-weight: 700;">🔎 Analizar BOE</a>
-                <a href="#calculadora" class="nav-link">Calculadora LEC</a>
-                <a href="#planes" class="nav-link">Planes & Precios</a>
-                <a href="javascript:void(0)" onclick="abrirModalTutorial()" class="nav-link" style="color: #38bdf8; font-weight: 700;">🎓 Mini-Curso & Guías</a>
+                <a href="/guia" class="nav-link" style="color: #38bdf8; font-weight: 700;">📘 Guía LEC & FAQs</a>
+                <a href="#calculadora" class="nav-link">Calculadora</a>
+                <a href="#planes" class="nav-link">Precios</a>
             </nav>
             <div class="nav-actions">
                 <!-- Selector Deslizante Claro / Oscuro -->
@@ -3604,6 +3624,11 @@ html, body {
                 <!-- Botón App Móvil PWA -->
                 <button id="btnPwaNav" onclick="iniciarInstalacionPwa()" class="btn-pwa-nav" title="Instalar App en iPhone o Android">
                     📲 App Móvil
+                </button>
+
+                <!-- Iniciar Sesión PRO Multi-Dispositivo -->
+                <button id="btnNavLoginPro" type="button" onclick="abrirModalLoginPro()" class="btn-login-pro" title="Iniciar sesión PRO en cualquier dispositivo">
+                    🔑 Acceso PRO
                 </button>
 
                 <!-- Acceso Plan PRO -->
@@ -3633,14 +3658,17 @@ html, body {
             <a href="/analizar" style="text-decoration: none; font-size: 12px; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); padding: 6px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;">
                 🔎 Analizar Enlace BOE
             </a>
+            <a href="/guia" style="text-decoration: none; font-size: 12px; font-weight: 800; color: #38bdf8; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); padding: 6px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;">
+                📘 Guía LEC (6 Fases + 32 FAQs)
+            </a>
             <button onclick="abrirModalTutorial()" class="btn-tutorial-hero" style="padding: 6px 14px; font-size: 12px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 999px; color: #38bdf8;">
-                ▶️ Cómo Funciona (Vídeo 1 min)
+                ▶️ Vídeo 1 min
             </button>
             <a href="https://whatsapp.com/channel/0029Vb99ohpB4hdUuVdOHt2Q" target="_blank" style="text-decoration: none; font-size: 12px; font-weight: 700; color: #34d399; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;">
-                💬 Canal WhatsApp
+                💬 WhatsApp
             </a>
             <a href="https://t.me/+JoX17328N-VkMWVk" target="_blank" style="text-decoration: none; font-size: 12px; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); padding: 6px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;">
-                ✈️ Canal Telegram
+                ✈️ Telegram
             </a>
         </div>
     </section>
@@ -3685,15 +3713,27 @@ html, body {
             <button class="tab-btn" onclick="setCategory('ayuda', this)">💰 Ayudas & Subvenciones</button>
         </div>
 
+        <!-- Sub-filtros de Inmuebles (solo visibles al seleccionar Subastas Pisos BOE) -->
+        <div id="inmSubfilters" class="subfilter-bar">
+            <span style="font-size:12px; font-weight:800; color:#94a3b8;">Tipo inmueble:</span>
+            <button type="button" class="subf-pill active" data-sub="all" onclick="setSubtipoInmueble('all', this)">Todos</button>
+            <button type="button" class="subf-pill" data-sub="vivienda" onclick="setSubtipoInmueble('vivienda', this)">🏠 Viviendas</button>
+            <button type="button" class="subf-pill" data-sub="garaje" onclick="setSubtipoInmueble('garaje', this)">🅿️ Garajes</button>
+            <button type="button" class="subf-pill" data-sub="local_nave" onclick="setSubtipoInmueble('local_nave', this)">🏢 Locales / Naves</button>
+            <button type="button" class="subf-pill" data-sub="suelo" onclick="setSubtipoInmueble('suelo', this)">🌾 Solares / Fincas</button>
+            <button type="button" class="subf-pill" id="btnSoloPleno" onclick="toggleSoloPlenoDominio(this)" style="margin-left:auto; border-color:rgba(16,185,129,0.45); color:#34d399;">✓ Evitar Indivisos / Usufructos</button>
+        </div>
+
         <!-- Chips de Filtros Rápidos -->
         <div class="quick-filter-chips">
             <span class="chip-label">Filtros exprés:</span>
-            <button class="chip-btn chip-free-highlight" id="chipGratis" onclick="aplicarFiltroRapido('solo_gratis')" style="background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #34d399; font-weight: 800; box-shadow: 0 0 10px rgba(16,185,129,0.2);">🟢 5 Muestras Gratis (Dossier Completo)</button>
+            <button class="chip-btn chip-free-highlight" id="chipGratis" onclick="aplicarFiltroRapido('solo_gratis')" style="background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #34d399; font-weight: 800; box-shadow: 0 0 10px rgba(16,185,129,0.2);">🟢 Muestras Gratis (0 €)</button>
             <button class="chip-btn" id="chipOro" onclick="aplicarFiltroRapido('score_oro')">⭐ Puntuación Oro (≥ 8.5)</button>
-            <button class="chip-btn" id="chipDecomisos" onclick="aplicarFiltroRapido('coches_boe')">🚗 Coches Embargados BOE</button>
+            <button class="chip-btn" id="chipFavoritos" onclick="aplicarFiltroRapido('favoritos')">❤️ Favoritos (<span id="favCountBadge">0</span>)</button>
             <button class="chip-btn" id="chipBolsas" onclick="aplicarFiltroRapido('bolsas')">💼 Empleo Público Hoy</button>
-            <button class="chip-btn" id="chipDescuentos" onclick="aplicarFiltroRapido('descuento_top')">🔥 Chollos ≥ 70% Ahorro</button>
+            <button class="chip-btn" id="chipDescuentos" onclick="aplicarFiltroRapido('descuento_top')">🔥 Chollos ≥ 70%</button>
             <button class="chip-btn chip-perfil-btn" id="chipPerfil" onclick="abrirModalPerfil()">🎯 Filtrar por mi perfil</button>
+            <button class="chip-btn" id="chipAlertaWeb" onclick="abrirModalAlertaWeb()" style="border-color: rgba(245, 158, 11, 0.5); color: #fbbf24;">🔔 Crear Alerta Provincia</button>
             <button class="chip-btn chip-clear" id="btnLimpiarChips" onclick="limpiarFiltrosRapidos()" style="display: none;">✖ Ver Todo</button>
         </div>
 
@@ -3702,18 +3742,28 @@ html, body {
             <button type="button" class="perfil-clear-btn" onclick="limpiarFiltroPerfil()">✖ Quitar filtro</button>
         </div>
 
-        <!-- Barra de Cambio de Vista: Lista vs Mapa -->
+        <!-- Barra de Cambio de Vista: Lista vs Mapa + Ordenación -->
         <div class="view-mode-bar">
             <div class="view-mode-info">
-                Mostrando <strong id="catalogoCount">11</strong> oportunidades oficiales auditadas
+                Mostrando <strong id="catalogoCount">12</strong> oportunidades oficiales
             </div>
-            <div class="view-mode-toggle">
-                <button id="btnViewList" class="view-toggle-btn active" onclick="cambiarModoVista('lista')">
-                    📋 Vista Lista
-                </button>
-                <button id="btnViewMap" class="view-toggle-btn" onclick="cambiarModoVista('mapa')">
-                    🗺️ Modo Mapa Interactivo 🇪🇸
-                </button>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <select id="sortSelect" class="sort-select" onchange="filtrarOportunidades()" aria-label="Ordenar oportunidades">
+                    <option value="destacados">Orden: Destacados</option>
+                    <option value="precio_asc">Menor precio de salida (€ ↑)</option>
+                    <option value="tasacion_asc">Menor tasación (€ ↑)</option>
+                    <option value="deposito_asc">Menor depósito BOE (€ ↑)</option>
+                    <option value="ahorro_desc">Mayor descuento (% ↓)</option>
+                    <option value="cierre_asc">Cierre más próximo (⏰)</option>
+                </select>
+                <div class="view-mode-toggle">
+                    <button id="btnViewList" class="view-toggle-btn active" onclick="cambiarModoVista('lista')">
+                        📋 Lista
+                    </button>
+                    <button id="btnViewMap" class="view-toggle-btn" onclick="cambiarModoVista('mapa')">
+                        🗺️ Mapa 🇪🇸
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -3876,7 +3926,7 @@ html, body {
                     </div>
                 </div>
                 <div class="calc-field">
-                    <label>Provisión IBI / Comunidad Pendiente Estimada</label>
+                    <label>Provisión IBI + Comunidad (Afección Real: año en curso + 3 años anteriores)</label>
                     <div class="calc-input-wrap">
                         <input type="number" id="calcGastosExtra" value="1200" step="100" min="0" oninput="actualizarCalculadora()">
                         <span>€</span>
@@ -4420,10 +4470,71 @@ html, body {
         </div>
     </div>
 
+    <!-- Modal Acceso PRO Multi-Dispositivo -->
+    <div class="modal-overlay" id="modalLoginPro" onclick="if(event.target.id==='modalLoginPro') cerrarModales()">
+        <div class="modal-box" style="max-width: 460px;">
+            <button class="modal-close" onclick="cerrarModales()">✕</button>
+            <div style="text-align:center; margin-bottom:14px;">
+                <div style="font-size:34px; margin-bottom:6px;">🔑</div>
+                <h3 style="font-size:21px; font-weight:900; margin-bottom:6px;">Acceso PRO Multi-Dispositivo</h3>
+                <p style="font-size:13px; color:#94a3b8; line-height:1.45;">Sincroniza tu suscripción PRO y tus favoritos entre móvil y ordenador usando el email de compra en Stripe o tu código PRO.</p>
+            </div>
+            <div id="proSessionActiveBox" style="display:none; padding:14px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); margin-bottom:14px; font-size:13px;">
+                <strong style="color:#34d399;">✅ Plan PRO Activo en este navegador</strong>
+                <div id="proSessionMeta" style="color:#cbd5e1; margin-top:4px;"></div>
+                <button type="button" onclick="cerrarSesionPro()" style="margin-top:10px; padding:7px 14px; border-radius:8px; border:1px solid rgba(239,68,68,0.5); background:rgba(239,68,68,0.12); color:#fca5a5; font-weight:700; cursor:pointer; font-size:12px;">Cerrar sesión PRO en este dispositivo</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <input type="email" id="proLoginEmail" class="perfil-input" placeholder="Email usado en Stripe (ej. tu@correo.com)">
+                <input type="text" id="proLoginCodigo" class="perfil-input" placeholder="O código PRO (ej. PRO-XXXX-YYYY)">
+                <button type="button" id="btnVerifyPro" onclick="verificarAccesoProWeb()" class="btn-pay-single" style="margin-top:4px; background:linear-gradient(135deg,#10b981,#059669);">🔓 Activar mi Acceso PRO →</button>
+                <div id="proLoginMsg" style="font-size:12.5px; text-align:center; min-height:18px;"></div>
+            </div>
+            <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1); text-align:center; font-size:12px; color:#94a3b8;">
+                ¿Todavía no eres PRO? <a href="#planes" onclick="cerrarModales()" style="color:#38bdf8; font-weight:700;">Ver Plan PRO (9,90 €/mes)</a> o <a href="https://t.me/RadarAletasSubastas_bot?start=invitar" target="_blank" rel="noopener noreferrer" style="color:#34d399; font-weight:700;">conseguir 1 mes gratis</a>.
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear Alerta Personalizada por Provincia y Presupuesto -->
+    <div class="modal-overlay" id="modalAlertaWeb" onclick="if(event.target.id==='modalAlertaWeb') cerrarModales()">
+        <div class="modal-box" style="max-width: 480px;">
+            <button class="modal-close" onclick="cerrarModales()">✕</button>
+            <div style="text-align:center; margin-bottom:14px;">
+                <div style="font-size:34px; margin-bottom:6px;">🔔</div>
+                <h3 style="font-size:21px; font-weight:900; margin-bottom:6px;">Crear Alerta Gratis de tu Provincia</h3>
+                <p style="font-size:13px; color:#94a3b8; line-height:1.45;">Dinos qué buscas y te avisamos al instante en cuanto salga un chollo o convocatoria nueva del BOE en tu zona.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <label style="font-size:12px; font-weight:700; color:#cbd5e1;">📍 Provincia de España</label>
+                <select id="alertaProvSelect" class="perfil-select"></select>
+                <label style="font-size:12px; font-weight:700; color:#cbd5e1;">📂 Categoría</label>
+                <select id="alertaTipoSelect" class="perfil-select">
+                    <option value="all">Todas (Pisos + Coches + Empleo + Ayudas)</option>
+                    <option value="inmueble">🏛️ Solo Subastas de Inmuebles</option>
+                    <option value="vehiculo">🚗 Solo Vehículos Embargados</option>
+                    <option value="empleo">💼 Solo Empleo Público BOE</option>
+                </select>
+                <label style="font-size:12px; font-weight:700; color:#cbd5e1;">💶 Presupuesto máximo de salida (opcional)</label>
+                <input type="number" id="alertaPresupuesto" class="perfil-input" placeholder="Ej. 60000 (dejar vacío = sin límite)" min="0" step="5000">
+                <label style="font-size:12px; font-weight:700; color:#cbd5e1;">📧 Tu email (opcional, para resumen semanal)</label>
+                <input type="email" id="alertaEmail" class="perfil-input" placeholder="Opcional · las alertas instantáneas salen por Telegram">
+                <button type="button" id="btnGuardarAlerta" onclick="guardarAlertaPersonalizada()" class="btn-pay-single" style="margin-top:4px; background:linear-gradient(135deg,#f59e0b,#d97706); color:#0f172a;">🔔 Guardar Alerta y Activar Avisos →</button>
+                <div id="alertaWebResult" style="display:none; padding:12px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); font-size:13px; line-height:1.45;"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer>
         <p>© 2026 RadarAlertas • Tecnología de Inteligencia y Datos Abiertos del Estado.</p>
         <p style="margin-top: 8px; font-size: 12px;">Datos cruzados en tiempo real con el Boletín Oficial del Estado (BOE), Catastro, DGT y BDNS. Sin intermediarios.</p>
+        <div class="footer-links-bar">
+            <a href="/analizar">🔎 Analizar Enlace BOE</a>
+            <a href="/guia">📘 Guía LEC (6 Fases + 32 FAQs)</a>
+            <a href="/legal">⚖️ Aviso Legal, Términos y Privacidad (RGPD)</a>
+            <a href="javascript:void(0)" onclick="abrirModalLoginPro()">🔑 Acceso PRO</a>
+        </div>
     </footer>
 
     <!-- Leaflet Map JS -->
@@ -4433,66 +4544,81 @@ html, body {
     <script>
         let OPORTUNIDADES = [
         {
-                "id": "INM-SUB-JA-2026-265999",
+                "id": "INM-SUB-JA-2026-268746",
                 "tipo": "inmueble",
-                "provincia": "sevilla",
-                "titulo": "Inmueble en SEVILLA (41019)",
-                "ubicacion": "Sevilla • SEVILLA",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
+                "provincia": "cantabria",
+                "titulo": "Inmueble en SANTILLANA DEL MAR (39314)",
+                "ubicacion": "Cantabria • SANTILLANA DEL MAR",
                 "specs": [
-                        "Depósito BOE (5%): 3.350 €",
-                        "Tasación: 67.000 €",
+                        "Depósito BOE (5%): 4.760 €",
+                        "🏠 Vivienda",
                         "⭐ 9.5/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
-                "precioMercado": "67.000 €",
-                "precioBoe": "20.100 €",
-                "ahorro": "-70% DESCUENTO",
-                "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
-                "img": "assets/templates/inmueble_sevilla_casco.jpg",
-                "badgeVisual": "🏘️ VIVIENDA ANDALUCÍA",
+                "precioMercado": "95.194 €",
+                "precioBoe": "1.000 €",
+                "ahorro": "-98% DESCUENTO",
+                "ahorroNum": 98,
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
+                "img": "assets/templates/fachada_edificio.jpg",
+                "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
                 "tag": "SUBASTA JUDICIAL BOE",
                 "tagClass": "tag-boe",
-                "expedienteReal": "SUB-JA-2026-265999",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-265999&ver=1",
+                "expedienteReal": "SUB-JA-2026-268746",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268746&ver=1",
                 "desbloqueado": true,
-                "lat": 37.4132,
-                "lng": -5.9981,
+                "lat": 43.3756,
+                "lng": -4.0603,
                 "dossier": {
                         "score": 9.5,
                         "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
-                        "direccion": "calle GANDIA, PORTAL 6, 5ª PLANTA, PTA 24 - PARQUE ALCOSA, 41019 SEVILLA",
-                        "localidad": "SEVILLA",
-                        "codigoPostal": "41019",
-                        "referenciaCatastral": "0647204TG4404N0024TF",
-                        "descripcion": "Vivienda tipo F, en la quinta planta alta, puerta veinticuatro, con acceso por el portal seis de la calle II del plano, denominada Gandia, perteneciente al bloque número dos en el Parque Alcosa en el Polígono Aeropuerto de Sevilla.",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "Sí",
+                        "idufir": "No consta",
+                        "inscripcionRegistral": "INSCRIPCIÓN: La Hipoteca se halla inscrita en el Tomo 390, Libro 139, Folio 49, Finca Registral 20.113 de Santillana, del antiguo Registro de la Propiedad núm. 3 de Torrelavega, Inscripción 9ª.",
+                        "anuncioBoe": "BOE-B-2026-37568",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
+                        "direccion": "SIERRA DE LA PELIA, HOYA DE LA RAPOSA, BL. 1, 1º B, VIVEDA, 39314 SANTILLANA DEL MAR",
+                        "localidad": "SANTILLANA DEL MAR",
+                        "codigoPostal": "39314",
+                        "referenciaCatastral": "5042407VP1054S0004XP.",
+                        "descripcion": "URBANA.- TRES: Vivienda letra B del piso primero, en el Bloque I, del edificio sito en Viveda, término municipal de Santillana del Mar (Cantabria), Sierra de la Pelia, sitio de la Hoya de la Raposa. Se compone de salón vestíbulo, pasillo, cocina, baño, aseo, tres dormitorios y balcón.\n          DIRECCIÓN: SIERRA DE LA PELIA, HOYA DE LA RAPOSA, BL. 1, 1º B, VIVEDA.\n          CÓD...",
                         "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
-                        "visitable": "No consta",
-                        "tasacionNum": 67000,
-                        "tasacionFmt": "67.000 €",
-                        "salidaNum": 20100,
-                        "salidaFmt": "20.100 €",
-                        "depositoNum": 3350,
-                        "depositoFmt": "3.350 €",
-                        "ahorroPct": 70,
-                        "itpPct": 0.07,
-                        "ccaaLabel": "Andalucía (7%)",
-                        "itpEstimadoFmt": "1.407 €",
-                        "costeTotalSalidaFmt": "21.957 €",
-                        "margenNetoSalidaFmt": "45.043 €",
-                        "pujaMaximaNum": 43550,
-                        "pujaMaximaFmt": "43.550 €",
-                        "alquilerEstimadoMes": 400,
-                        "roiAlquiler": 23.9,
-                        "cantidadReclamada": "70.271,29 €",
-                        "tramosPujas": "1.340,00 €",
+                        "visitable": "No",
+                        "tasacionNum": 95194,
+                        "tasacionFmt": "95.194 €",
+                        "salidaNum": 1000,
+                        "salidaFmt": "1.000 €",
+                        "depositoNum": 4760,
+                        "depositoFmt": "4.760 €",
+                        "ahorroPct": 98,
+                        "itpPct": 0.09,
+                        "ccaaLabel": "Cantabria (9%)",
+                        "itpEstimadoFmt": "90 €",
+                        "costeTotalSalidaFmt": "1.540 €",
+                        "margenNetoSalidaFmt": "93.654 €",
+                        "pujaMaximaNum": 61876,
+                        "pujaMaximaFmt": "61.876 €",
+                        "alquilerEstimadoMes": 520,
+                        "roiAlquiler": 624.0,
+                        "cantidadReclamada": "86.185,42 €",
+                        "tramosPujas": "1.903,88 €",
                         "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
                         "fechaFin": "09-12-2026 18:00:00 CET",
-                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=calle+GANDIA%2C+PORTAL+6%2C+5%C2%AA+PLANTA%2C+PTA+24+-+PARQUE+ALCOSA%2C+41019+SEVILLA%2C+Espa%C3%B1a",
-                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=0647204TG4404N0024TF",
-                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+SEVILLA+41019",
-                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+SEVILLA+%2841019%29&dates=20261209T160000Z/20261209T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-265999%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-265999%26ver%3D1&location=calle+GANDIA%2C+PORTAL+6%2C+5%C2%AA+PLANTA%2C+PTA+24+-+PARQUE+ALCOSA%2C+41019+SEVILLA",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-265999&ver=1"
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=SIERRA+DE+LA+PELIA%2C+HOYA+DE+LA+RAPOSA%2C+BL.+1%2C+1%C2%BA+B%2C+VIVEDA%2C+39314+SANTILLANA+DEL+MAR%2C+Espa%C3%B1a",
+                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=5042407VP1054S0004XP.",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+SANTILLANA+DEL+MAR+39314",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+SANTILLANA+DEL+MAR+%2839314%29&dates=20261209T160000Z/20261209T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-268746%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-268746%26ver%3D1&location=SIERRA+DE+LA+PELIA%2C+HOYA+DE+LA+RAPOSA%2C+BL.+1%2C+1%C2%BA+B%2C+VIVEDA%2C+39314+SANTILLANA+DEL+MAR",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268746&ver=1"
                 },
                 "esGratis": true
         },
@@ -4520,8 +4646,8 @@ html, body {
                 "expedienteReal": "SUB-AT-2026-26R0886002166",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0886002166&ver=1",
                 "desbloqueado": true,
-                "lat": 40.4006,
-                "lng": -3.6845,
+                "lat": 40.4432,
+                "lng": -3.7376,
                 "dossier": {
                         "score": 8.5,
                         "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
@@ -4579,8 +4705,8 @@ html, body {
                 "expedienteReal": "BOE-A-2026-25213",
                 "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25213.pdf",
                 "desbloqueado": true,
-                "lat": 40.4042,
-                "lng": -3.6948,
+                "lat": 40.4189,
+                "lng": -3.7272,
                 "dossier": {
                         "organismo": "Ministerio de Defensa",
                         "descripcionCompleta": "Resolución 430/38469/2026, de 19 de noviembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, a la condición de personal estatutario fijo en plazas de las categorías de Técnico/a Superior, Técnico/a Medio Sanitario: Cuidados Auxiliares de Enfermería y Técnico/a Medio Sanitario: Farmacia, en la Red Sanitaria Militar.",
@@ -4631,8 +4757,8 @@ html, body {
                 "expedienteReal": "BOE-A-2026-25728",
                 "enlaceBoeReal": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25728",
                 "desbloqueado": true,
-                "lat": 40.3821,
-                "lng": -3.7337,
+                "lat": 40.3935,
+                "lng": -3.714,
                 "dossier": {
                         "organismo": "MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES",
                         "descripcionCompleta": "Orden CNU/1345/2026, de 27 de noviembre, por la que se aprueban las bases reguladoras para la concesión de ayudas públicas correspondientes a varias de las actuaciones del Plan Estatal de Investigación Científica y Técnica y de Innovación 2024-2027, cuya gestión corresponde a la Agencia Espacial Española.",
@@ -4649,22 +4775,106 @@ html, body {
                 "esGratis": true
         },
         {
+                "id": "INM-SUB-JA-2026-265999",
+                "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
+                "provincia": "sevilla",
+                "titulo": "Inmueble en SEVILLA (41019)",
+                "ubicacion": "Sevilla • SEVILLA",
+                "specs": [
+                        "Depósito BOE (5%): 3.350 €",
+                        "🏠 Vivienda",
+                        "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "📋 Verificar Derecho en Edicto"
+                ],
+                "precioMercado": "67.000 €",
+                "precioBoe": "20.100 €",
+                "ahorro": "-70% DESCUENTO",
+                "ahorroNum": 70,
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
+                "img": "assets/templates/inmueble_sevilla_casco.jpg",
+                "badgeVisual": "🏘️ VIVIENDA ANDALUCÍA",
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": "SUB-JA-2026-265999",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-265999&ver=1",
+                "desbloqueado": false,
+                "lat": 37.4068,
+                "lng": -5.9177,
+                "dossier": {
+                        "score": 9.5,
+                        "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "Sí",
+                        "idufir": "41031000361164",
+                        "inscripcionRegistral": "Inscrita en el Registro de la Propiedad nº 4 de Sevilla como finca nº 155, en la inscripción quinta, al folio 15, del tomo 3.273, libro 778",
+                        "anuncioBoe": "BOE-B-2026-37588",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
+                        "direccion": "calle GANDIA, PORTAL 6, 5ª PLANTA, PTA 24 - PARQUE ALCOSA, 41019 SEVILLA",
+                        "localidad": "SEVILLA",
+                        "codigoPostal": "41019",
+                        "referenciaCatastral": "0647204TG4404N0024TF",
+                        "descripcion": "Vivienda tipo F, en la quinta planta alta, puerta veinticuatro, con acceso por el portal seis de la calle II del plano, denominada Gandia, perteneciente al bloque número dos en el Parque Alcosa en el Polígono Aeropuerto de Sevilla.",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No consta",
+                        "tasacionNum": 67000,
+                        "tasacionFmt": "67.000 €",
+                        "salidaNum": 20100,
+                        "salidaFmt": "20.100 €",
+                        "depositoNum": 3350,
+                        "depositoFmt": "3.350 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.07,
+                        "ccaaLabel": "Andalucía (7%)",
+                        "itpEstimadoFmt": "1.407 €",
+                        "costeTotalSalidaFmt": "21.957 €",
+                        "margenNetoSalidaFmt": "45.043 €",
+                        "pujaMaximaNum": 43550,
+                        "pujaMaximaFmt": "43.550 €",
+                        "alquilerEstimadoMes": 400,
+                        "roiAlquiler": 23.9,
+                        "cantidadReclamada": "70.271,29 €",
+                        "tramosPujas": "1.340,00 €",
+                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
+                        "fechaFin": "09-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=calle+GANDIA%2C+PORTAL+6%2C+5%C2%AA+PLANTA%2C+PTA+24+-+PARQUE+ALCOSA%2C+41019+SEVILLA%2C+Espa%C3%B1a",
+                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=0647204TG4404N0024TF",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+SEVILLA+41019",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+SEVILLA+%2841019%29&dates=20261209T160000Z/20261209T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-265999%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-265999%26ver%3D1&location=calle+GANDIA%2C+PORTAL+6%2C+5%C2%AA+PLANTA%2C+PTA+24+-+PARQUE+ALCOSA%2C+41019+SEVILLA",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-265999&ver=1"
+                },
+                "esGratis": false
+        },
+        {
                 "id": "INM-SUB-JA-2026-266681",
                 "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "lugo",
                 "titulo": "Inmueble en Lugo (27004)",
                 "ubicacion": "Lugo • Lugo",
                 "specs": [
                         "Depósito BOE (5%): 2.413 €",
-                        "Tasación: 48.263 €",
+                        "🏠 Vivienda",
                         "⭐ 9.5/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "48.263 €",
                 "precioBoe": "14.479 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/fachada_edificio.jpg",
                 "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -4672,11 +4882,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-266681",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-266681&ver=1",
                 "desbloqueado": false,
-                "lat": 43.0324,
-                "lng": -7.5717,
+                "lat": 43.0179,
+                "lng": -7.5645,
                 "dossier": {
                         "score": 9.5,
                         "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "Sí",
+                        "idufir": "No consta",
+                        "inscripcionRegistral": "FINCA REGISTRAL NÚMERO 44.609, INSCRITA EN EL REGISTRO DE LA PROPIEDAD NÚMERO UNO DE LOS DE LUGO, AL TOMO 1.837, LIBRO 1.398, FOLIO 2, INSCRIPCIÓN 4.ª\n          LA HIPOTECA QUE SE EJECUTA CONSTA CONSTITUIDA POR LA INSCRIPCIÓN 5.ª, NOVADA POR LAS INSCRIPCIONES ",
+                        "anuncioBoe": "BOE-B-2026-37582",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "RUA DO CAMIÑO REAL, N.º 42 - 2.º, 27004 Lugo",
                         "localidad": "Lugo",
                         "codigoPostal": "27004",
@@ -4715,20 +4935,25 @@ html, body {
         {
                 "id": "INM-SUB-JA-2026-267043",
                 "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Inmueble Urbano",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "toledo",
                 "titulo": "Inmueble en QUINTANAR DE LA ORDEN (45800)",
                 "ubicacion": "Toledo • QUINTANAR DE LA ORDEN",
                 "specs": [
                         "Depósito BOE (5%): 3.138 €",
-                        "Tasación: 62.762 €",
+                        "🏠 Inmueble Urbano",
                         "⭐ 9.5/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "62.762 €",
                 "precioBoe": "18.829 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/fachada_edificio.jpg",
                 "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -4736,11 +4961,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-267043",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267043&ver=1",
                 "desbloqueado": false,
-                "lat": 39.8651,
-                "lng": -4.0195,
+                "lat": 39.5911,
+                "lng": -3.0394,
                 "dossier": {
                         "score": 9.5,
                         "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Inmueble Urbano",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "Sí",
+                        "idufir": "No consta",
+                        "inscripcionRegistral": "",
+                        "anuncioBoe": "BOE-B-2026-37560",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "Calle Pablo VI, número 32, 45800 QUINTANAR DE LA ORDEN",
                         "localidad": "QUINTANAR DE LA ORDEN",
                         "codigoPostal": "45800",
@@ -4779,20 +5014,25 @@ html, body {
         {
                 "id": "INM-SUB-JA-2026-268527",
                 "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "alicante",
                 "titulo": "Inmueble en TORREVIEJA (03185)",
                 "ubicacion": "Alicante • TORREVIEJA",
                 "specs": [
                         "Depósito BOE (5%): 3.050 €",
-                        "Tasación: 61.000 €",
+                        "🏠 Vivienda",
                         "⭐ 9.5/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "61.000 €",
                 "precioBoe": "18.300 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/fachada_edificio.jpg",
                 "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -4800,11 +5040,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-268527",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268527&ver=1",
                 "desbloqueado": false,
-                "lat": 38.31,
-                "lng": -0.4657,
+                "lat": 37.9832,
+                "lng": -0.7083,
                 "dossier": {
                         "score": 9.5,
                         "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "Sí",
+                        "idufir": "03051000025705",
+                        "inscripcionRegistral": "Finca registral nº 16.323, inscrita en el Registro de la Propiedad nº UNO TORREVIEJA al tomo 1316, libro 224, folio 74 , inscripción 7ª.",
+                        "anuncioBoe": "BOE-B-2026-37592",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "UR MAR AZUL-ELISEOS PLAYAS 1 Es:1 Pl:03 Pt:36, 03185 TORREVIEJA",
                         "localidad": "TORREVIEJA",
                         "codigoPostal": "03185",
@@ -4841,22 +5091,264 @@ html, body {
                 "esGratis": false
         },
         {
+                "id": "INM-SUB-JA-2026-268918",
+                "tipo": "inmueble",
+                "subtipo": "garaje",
+                "subtipoLabel": "🅿️ Garaje / Trastero",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
+                "provincia": "valencia",
+                "titulo": "Inmueble en VALENCIA (46014)",
+                "ubicacion": "Valencia • VALENCIA",
+                "specs": [
+                        "Depósito BOE (5%): 1.154 €",
+                        "🅿️ Garaje / Trastero",
+                        "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "📋 Verificar Derecho en Edicto"
+                ],
+                "precioMercado": "23.075 €",
+                "precioBoe": "6.922 €",
+                "ahorro": "-70% DESCUENTO",
+                "ahorroNum": 70,
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
+                "img": "assets/templates/inmueble_valencia_edificio.jpg",
+                "badgeVisual": "🏢 RESIDENCIAL MEDITERRÁNEO",
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": "SUB-JA-2026-268918",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268918&ver=1",
+                "desbloqueado": false,
+                "lat": 39.4602,
+                "lng": -0.4067,
+                "dossier": {
+                        "score": 9.5,
+                        "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "garaje",
+                        "subtipoLabel": "🅿️ Garaje / Trastero",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "No",
+                        "idufir": "46051000622985",
+                        "inscripcionRegistral": "Registro de la Propiedad nº 2 de Valencia, al Tomo 2.780, Libro 80, Folio 1, finca registral nº 3.764 de la Sección 7ª A Afueras de VALENCIA",
+                        "anuncioBoe": "BOE-B-2026-37609",
+                        "superficieM2": "14,01 m²",
+                        "cierreIso": "2026-12-09T18:00:00",
+                        "direccion": "CL DR PEREZ FELIU 1- PLANTA SOTANO- PLAZA 1, 46014 VALENCIA",
+                        "localidad": "VALENCIA",
+                        "codigoPostal": "46014",
+                        "referenciaCatastral": "3713701YJ2731DO001WG",
+                        "descripcion": "Finca registral nº 3764, URBANA.- edificio en Valencia, calle doctor Pérez Feliu, número uno. Es objeto de este asiento finca 1.-plaza de aparcamiento señalada con el número UNO ubicada en planta de sótano . Tiene las siguientes superficies útil con repercusión el elementos comunes de 14,01 metros cuadrados, y construida con repercusión de elementos comunes de 34,98 metros cuad...",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No",
+                        "tasacionNum": 23075,
+                        "tasacionFmt": "23.075 €",
+                        "salidaNum": 6922,
+                        "salidaFmt": "6.922 €",
+                        "depositoNum": 1154,
+                        "depositoFmt": "1.154 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.1,
+                        "ccaaLabel": "Comunidad Valenciana (10%)",
+                        "itpEstimadoFmt": "692 €",
+                        "costeTotalSalidaFmt": "8.064 €",
+                        "margenNetoSalidaFmt": "15.011 €",
+                        "pujaMaximaNum": 14999,
+                        "pujaMaximaFmt": "14.999 €",
+                        "alquilerEstimadoMes": 400,
+                        "roiAlquiler": 69.3,
+                        "cantidadReclamada": "1.776,94 €",
+                        "tramosPujas": "Sin tramos",
+                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
+                        "fechaFin": "09-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=CL+DR+PEREZ+FELIU+1-+PLANTA+SOTANO-+PLAZA+1%2C+46014+VALENCIA%2C+Espa%C3%B1a",
+                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=3713701YJ2731DO001WG",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+VALENCIA+46014",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+VALENCIA+%2846014%29&dates=20261209T160000Z/20261209T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-268918%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-268918%26ver%3D1&location=CL+DR+PEREZ+FELIU+1-+PLANTA+SOTANO-+PLAZA+1%2C+46014+VALENCIA",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268918&ver=1"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "INM-SUB-JA-2026-268979",
+                "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
+                "provincia": "barcelona",
+                "titulo": "Inmueble en Terrassa (08228)",
+                "ubicacion": "Barcelona • Terrassa",
+                "specs": [
+                        "Depósito BOE (5%): 3.205 €",
+                        "🏠 Vivienda",
+                        "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "📋 Verificar Derecho en Edicto"
+                ],
+                "precioMercado": "64.100 €",
+                "precioBoe": "19.230 €",
+                "ahorro": "-70% DESCUENTO",
+                "ahorroNum": 70,
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
+                "img": "assets/templates/inmueble_eixample_bcn.jpg",
+                "badgeVisual": "🏢 RESIDENCIAL BARCELONA",
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": "SUB-JA-2026-268979",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268979&ver=1",
+                "desbloqueado": false,
+                "lat": 41.5402,
+                "lng": 2.037,
+                "dossier": {
+                        "score": 9.5,
+                        "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "Sí",
+                        "idufir": "08108000317899",
+                        "inscripcionRegistral": "Registro de la Propiedad nº 1 de Terrassa al tomo\n          2420, libro 1318, folio 156, finca 37278",
+                        "anuncioBoe": "BOE-B-2026-37590",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
+                        "direccion": "C/ ROMANIA Nº5 ,1º 4ª, 08228 Terrassa",
+                        "localidad": "Terrassa",
+                        "codigoPostal": "08228",
+                        "referenciaCatastral": "0090206DF2909G0024RI",
+                        "descripcion": "NÚMERO CINCUENTA Y TRES.-\n          Vivienda puerta cuarta del piso primero o planta alta primera, de la\n          escalera número CINCO, antes quince, del edificio o bloque denominado\n          \"BLOQUE E\", situado en la manzana número diez del plano general de la zona\n          residencial de la urbanización Can Parellada, sita en la barriada de Les Fonts,\n          término mu...",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No consta",
+                        "tasacionNum": 64100,
+                        "tasacionFmt": "64.100 €",
+                        "salidaNum": 19230,
+                        "salidaFmt": "19.230 €",
+                        "depositoNum": 3205,
+                        "depositoFmt": "3.205 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.1,
+                        "ccaaLabel": "Cataluña (10%)",
+                        "itpEstimadoFmt": "1.923 €",
+                        "costeTotalSalidaFmt": "21.603 €",
+                        "margenNetoSalidaFmt": "42.497 €",
+                        "pujaMaximaNum": 41665,
+                        "pujaMaximaFmt": "41.665 €",
+                        "alquilerEstimadoMes": 400,
+                        "roiAlquiler": 25.0,
+                        "cantidadReclamada": "26.776,04 €",
+                        "tramosPujas": "1.282,00 €",
+                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
+                        "fechaFin": "09-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=C%2F+ROMANIA+N%C2%BA5+%2C1%C2%BA+4%C2%AA%2C+08228+Terrassa%2C+Espa%C3%B1a",
+                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=0090206DF2909G0024RI",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+Terrassa+08228",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+Terrassa+%2808228%29&dates=20261209T160000Z/20261209T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-268979%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-268979%26ver%3D1&location=C%2F+ROMANIA+N%C2%BA5+%2C1%C2%BA+4%C2%AA%2C+08228+Terrassa",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268979&ver=1"
+                },
+                "esGratis": false
+        },
+        {
+                "id": "INM-SUB-RC-2026-0155000390073",
+                "tipo": "inmueble",
+                "subtipo": "garaje",
+                "subtipoLabel": "🅿️ Garaje / Trastero",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
+                "provincia": "jaen",
+                "titulo": "Inmueble en MARTOS",
+                "ubicacion": "Jaén • MARTOS",
+                "specs": [
+                        "Depósito BOE (5%): 1.776 €",
+                        "🅿️ Garaje / Trastero",
+                        "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "📋 Verificar Derecho en Edicto"
+                ],
+                "precioMercado": "35.525 €",
+                "precioBoe": "10.658 €",
+                "ahorro": "-70% DESCUENTO",
+                "ahorroNum": 70,
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
+                "img": "assets/templates/fachada_edificio.jpg",
+                "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
+                "tag": "SUBASTA JUDICIAL BOE",
+                "tagClass": "tag-boe",
+                "expedienteReal": "SUB-RC-2026-0155000390073",
+                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-RC-2026-0155000390073&ver=1",
+                "desbloqueado": false,
+                "lat": 37.7221,
+                "lng": -3.9693,
+                "dossier": {
+                        "score": 9.5,
+                        "scoreBadge": "⭐ 9.5/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "garaje",
+                        "subtipoLabel": "🅿️ Garaje / Trastero",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "No consta",
+                        "idufir": "23010001276657",
+                        "inscripcionRegistral": "-Registro de la Propiedad: MARTOS JAEN 1, Finca: 14706 , Sección: , Tomo: 2480, Libro: 195, Folio: 151",
+                        "anuncioBoe": "BOE-B-2026-37701",
+                        "superficieM2": "45 m²",
+                        "cierreIso": "2026-12-09T18:00:00",
+                        "direccion": "Local independiente en Paseo de Colón, 12 de FUENSANTA DE MARTOS con 45 m² construidos,  MARTOS",
+                        "localidad": "MARTOS",
+                        "codigoPostal": "",
+                        "referenciaCatastral": "0473018VG2607S0080TI",
+                        "descripcion": "Local totalmente independiente, con puerta de entrada por el Paseo de su situación, en la planta baja, del edificio en el Paseo de Colón, número 12, de Fuensanta de Martos. Está señalado con el número veinticinco.- Consta de una superficie construida de 45 m². Linda mirando desde del paseo de su situación: frente, dicho paseo; derecha, portal de entrada número 1y zona de circul...",
+                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
+                        "visitable": "No consta",
+                        "tasacionNum": 35525,
+                        "tasacionFmt": "35.525 €",
+                        "salidaNum": 10658,
+                        "salidaFmt": "10.658 €",
+                        "depositoNum": 1776,
+                        "depositoFmt": "1.776 €",
+                        "ahorroPct": 70,
+                        "itpPct": 0.07,
+                        "ccaaLabel": "Andalucía (7%)",
+                        "itpEstimadoFmt": "746 €",
+                        "costeTotalSalidaFmt": "11.854 €",
+                        "margenNetoSalidaFmt": "23.671 €",
+                        "pujaMaximaNum": 23091,
+                        "pujaMaximaFmt": "23.091 €",
+                        "alquilerEstimadoMes": 400,
+                        "roiAlquiler": 45.0,
+                        "cantidadReclamada": "Consultar en BOE",
+                        "tramosPujas": "Ver tramos de cada lote (adjudicación independiente)",
+                        "tipoSubasta": "RECAUDACIÓN TRIBUTARIA",
+                        "fechaFin": "09-12-2026 18:00:00 CET",
+                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=Local+independiente+en+Paseo+de+Col%C3%B3n%2C+12+de+FUENSANTA+DE+MARTOS+con+45+m%C2%B2+construidos%2C++MARTOS%2C+Espa%C3%B1a",
+                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=0473018VG2607S0080TI",
+                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+MARTOS",
+                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+MARTOS+%28%29&dates=20261209T160000Z/20261209T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-RC-2026-0155000390073%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-RC-2026-0155000390073%26ver%3D1&location=Local+independiente+en+Paseo+de+Col%C3%B3n%2C+12+de+FUENSANTA+DE+MARTOS+con+45+m%C2%B2+construidos%2C++MARTOS",
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-RC-2026-0155000390073&ver=1"
+                },
+                "esGratis": false
+        },
+        {
                 "id": "INM-SUB-JA-2026-256462",
                 "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "murcia",
                 "titulo": "Inmueble en Jumilla (30520)",
                 "ubicacion": "Murcia • Jumilla",
                 "specs": [
                         "Depósito BOE (5%): 10.696 €",
-                        "Tasación: 213.930 €",
+                        "🏠 Vivienda",
                         "⭐ 9.0/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "213.930 €",
                 "precioBoe": "64.179 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/fachada_edificio.jpg",
                 "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -4864,11 +5356,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-256462",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-256462&ver=1",
                 "desbloqueado": false,
-                "lat": 37.9705,
-                "lng": -1.0953,
+                "lat": 38.4708,
+                "lng": -1.3268,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "No consta",
+                        "idufir": "30010000222051",
+                        "inscripcionRegistral": "Finca registral 25951. Registro de la Propiedad de Jumilla, Finca de Jumilla, sección 1ª",
+                        "anuncioBoe": "BOE-B-2026-37606",
+                        "superficieM2": "125,3 m²",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "Travesía de la Libertad, 3, 30520 Jumilla",
                         "localidad": "Jumilla",
                         "codigoPostal": "30520",
@@ -4907,20 +5409,25 @@ html, body {
         {
                 "id": "INM-SUB-JA-2026-262379",
                 "tipo": "inmueble",
+                "subtipo": "suelo",
+                "subtipoLabel": "🌾 Suelo / Finca",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "granada",
                 "titulo": "Inmueble en Iznalloz (18550)",
                 "ubicacion": "Granada • Iznalloz",
                 "specs": [
                         "Depósito BOE (5%): 3.320 €",
-                        "Tasación: 66.407 €",
+                        "🌾 Suelo / Finca",
                         "⭐ 9.0/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "66.407 €",
                 "precioBoe": "19.922 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/fachada_edificio.jpg",
                 "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -4928,11 +5435,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-262379",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-262379&ver=1",
                 "desbloqueado": false,
-                "lat": 37.1551,
-                "lng": -3.6215,
+                "lat": 37.411,
+                "lng": -3.5368,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "suelo",
+                        "subtipoLabel": "🌾 Suelo / Finca",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "No",
+                        "idufir": "No consta",
+                        "inscripcionRegistral": "",
+                        "anuncioBoe": "BOE-B-2026-37579",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "Cañada de Periate, Ladero de Jesús, Iznalloz,, 18550 Iznalloz",
                         "localidad": "Iznalloz",
                         "codigoPostal": "18550",
@@ -4971,20 +5488,25 @@ html, body {
         {
                 "id": "INM-SUB-JA-2026-262778",
                 "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "alava",
                 "titulo": "Inmueble en Vitoria-Gasteiz (01015)",
                 "ubicacion": "Álava • Vitoria-Gasteiz",
                 "specs": [
                         "Depósito BOE (5%): 3.506 €",
-                        "Tasación: 70.119 €",
+                        "🏠 Vivienda",
                         "⭐ 9.0/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "70.119 €",
                 "precioBoe": "21.036 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/fachada_edificio.jpg",
                 "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -4992,11 +5514,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-262778",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-262778&ver=1",
                 "desbloqueado": false,
-                "lat": 42.881,
-                "lng": -2.6457,
+                "lat": 42.8407,
+                "lng": -2.7294,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "No consta",
+                        "idufir": "01007000744766",
+                        "inscripcionRegistral": "Finca Nº 37125. Registro de la Propiedad nº3 de\n          Vitoria-Gasteiz",
+                        "anuncioBoe": "BOE-B-2026-37598",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "CALLE ALTO DE ARMENTIA 48, 2º B, 01015 Vitoria-Gasteiz",
                         "localidad": "Vitoria-Gasteiz",
                         "codigoPostal": "01015",
@@ -5035,20 +5567,25 @@ html, body {
         {
                 "id": "INM-SUB-JA-2026-265841",
                 "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "almeria",
                 "titulo": "Inmueble en ROQUETAS DE MAR (04740)",
                 "ubicacion": "Almería • ROQUETAS DE MAR",
                 "specs": [
                         "Depósito BOE (5%): 3.328 €",
-                        "Tasación: 66.554 €",
+                        "🏠 Vivienda",
                         "⭐ 9.0/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "66.554 €",
                 "precioBoe": "19.966 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/fachada_edificio.jpg",
                 "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -5056,11 +5593,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-265841",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-265841&ver=1",
                 "desbloqueado": false,
-                "lat": 36.8355,
-                "lng": -2.4989,
+                "lat": 36.7713,
+                "lng": -2.6052,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "No consta",
+                        "idufir": "No consta",
+                        "inscripcionRegistral": "",
+                        "anuncioBoe": "BOE-B-2026-37563",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "Calle  Doctor  Manuel  Galvez  (R)  nº25,  Escalera 1, Planta 0, Puerta B., 04740 ROQUETAS DE MAR",
                         "localidad": "ROQUETAS DE MAR",
                         "codigoPostal": "04740",
@@ -5099,20 +5646,25 @@ html, body {
         {
                 "id": "INM-SUB-JA-2026-266234",
                 "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "zaragoza",
                 "titulo": "Inmueble en ZARAGOZA (50010)",
                 "ubicacion": "Zaragoza • ZARAGOZA",
                 "specs": [
                         "Depósito BOE (5%): 8.122 €",
-                        "Tasación: 162.440 €",
+                        "🏠 Vivienda",
                         "⭐ 9.0/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "162.440 €",
                 "precioBoe": "48.732 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/fachada_edificio.jpg",
                 "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -5120,11 +5672,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-266234",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-266234&ver=1",
                 "desbloqueado": false,
-                "lat": 41.6061,
-                "lng": -0.877,
+                "lat": 41.6491,
+                "lng": -0.9044,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "No",
+                        "idufir": "50027000550828",
+                        "inscripcionRegistral": ": Inscrita en el Registro de la Propiedad nº 11 de\n          Zaragoza, Tomo 2965, Libro 1037 de la Sección 3ª D, Folio 78, Inscripción\n          3ª, Finca Registral nº 28.413 (anteriormente finca nº 3.510).",
+                        "anuncioBoe": "BOE-B-2026-37601",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "Calle Bolivia nº 25,4º izda, 50010 ZARAGOZA",
                         "localidad": "ZARAGOZA",
                         "codigoPostal": "50010",
@@ -5163,20 +5725,25 @@ html, body {
         {
                 "id": "INM-SUB-JA-2026-266915",
                 "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "vizcaya",
                 "titulo": "Inmueble en Bilbao (48006)",
                 "ubicacion": "Vizcaya • Bilbao",
                 "specs": [
                         "Depósito BOE (5%): 3.695 €",
-                        "Tasación: 73.900 €",
+                        "🏠 Vivienda",
                         "⭐ 9.0/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "73.900 €",
                 "precioBoe": "22.170 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/fachada_edificio.jpg",
                 "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -5184,11 +5751,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-266915",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-266915&ver=1",
                 "desbloqueado": false,
-                "lat": 43.2929,
-                "lng": -2.904,
+                "lat": 43.2553,
+                "lng": -2.9195,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "No consta",
+                        "idufir": "No consta",
+                        "inscripcionRegistral": "",
+                        "anuncioBoe": "BOE-B-2026-37573",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "Encarnación 3, 48006 Bilbao",
                         "localidad": "Bilbao",
                         "codigoPostal": "48006",
@@ -5227,20 +5804,25 @@ html, body {
         {
                 "id": "INM-SUB-JA-2026-267796",
                 "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "murcia",
                 "titulo": "Inmueble en Murcia (30169)",
                 "ubicacion": "Murcia • Murcia",
                 "specs": [
                         "Depósito BOE (5%): 7.190 €",
-                        "Tasación: 143.800 €",
+                        "🏠 Vivienda",
                         "⭐ 9.0/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "143.800 €",
                 "precioBoe": "43.140 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/inmueble_chalet_piscina.jpg",
                 "badgeVisual": "🏡 VIVIENDA UNIFAMILIAR",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -5248,11 +5830,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-267796",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267796&ver=1",
                 "desbloqueado": false,
-                "lat": 38.0037,
-                "lng": -1.0874,
+                "lat": 37.9581,
+                "lng": -1.181,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "Sí",
+                        "idufir": "30025000060756",
+                        "inscripcionRegistral": "Finca registral 12694. Registro de la Propiedad nº 6 de Murcia, Sección 11ª",
+                        "anuncioBoe": "BOE-B-2026-37608",
+                        "superficieM2": "90 m²",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "c/ Juan Carlos I, 78. San Ginés, 30169 Murcia",
                         "localidad": "Murcia",
                         "codigoPostal": "30169",
@@ -5291,20 +5883,25 @@ html, body {
         {
                 "id": "INM-SUB-JA-2026-268003",
                 "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Vivienda",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "madrid",
                 "titulo": "Inmueble en ALDEA DEL FRESNO (28620)",
                 "ubicacion": "Madrid • ALDEA DEL FRESNO",
                 "specs": [
                         "Depósito BOE (5%): 10.214 €",
-                        "Tasación: 204.287 €",
+                        "🏠 Vivienda",
                         "⭐ 9.0/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "204.287 €",
                 "precioBoe": "61.286 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/inmueble_chalet_piscina.jpg",
                 "badgeVisual": "🏡 VIVIENDA UNIFAMILIAR",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -5312,11 +5909,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-268003",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268003&ver=1",
                 "desbloqueado": false,
-                "lat": 40.3767,
-                "lng": -3.7161,
+                "lat": 40.3281,
+                "lng": -4.2006,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Vivienda",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "Sí",
+                        "idufir": "28031000066990",
+                        "inscripcionRegistral": "FINCA Nº 4286 Inscrita en el Registro de la Propiedad número 1 de\n          Navalcarnero, al tomo 1049, libro 52, folio 13, inscripciones\n          2ª y 3ª",
+                        "anuncioBoe": "BOE-B-2026-37561",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "señalada con el número 91-C. Le corresponde el número 7 de la calle Mirador, si bien, catastralmente, es el número 3 de dicha calle., 28620 ALDEA DEL FRESNO",
                         "localidad": "ALDEA DEL FRESNO",
                         "codigoPostal": "28620",
@@ -5355,20 +5962,25 @@ html, body {
         {
                 "id": "INM-SUB-JA-2026-268600",
                 "tipo": "inmueble",
+                "subtipo": "vivienda",
+                "subtipoLabel": "🏠 Inmueble Urbano",
+                "derechoTipo": "verificar_edicto",
+                "derechoBadge": "📋 Verificar Derecho en Edicto",
+                "cierreIso": "2026-12-09T18:00:00",
                 "provincia": "alicante",
                 "titulo": "Inmueble en ROJALES (03170)",
                 "ubicacion": "Alicante • ROJALES",
                 "specs": [
                         "Depósito BOE (20%): 7.947 €",
-                        "Tasación: 39.736 €",
+                        "🏠 Inmueble Urbano",
                         "⭐ 9.0/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
+                        "📋 Verificar Derecho en Edicto"
                 ],
                 "precioMercado": "39.736 €",
                 "precioBoe": "11.921 €",
                 "ahorro": "-70% DESCUENTO",
                 "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
+                "legal": "📋 Verificar Derecho en Edicto • Cargas posteriores canceladas Art. 674 LEC",
                 "img": "assets/templates/fachada_edificio.jpg",
                 "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
                 "tag": "SUBASTA JUDICIAL BOE",
@@ -5376,11 +5988,21 @@ html, body {
                 "expedienteReal": "SUB-JA-2026-268600",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268600&ver=1",
                 "desbloqueado": false,
-                "lat": 38.3563,
-                "lng": -0.5145,
+                "lat": 38.0626,
+                "lng": -0.7152,
                 "dossier": {
                         "score": 9.0,
                         "scoreBadge": "⭐ 9.0/10 (Oportunidad Oro 🏆)",
+                        "subtipo": "vivienda",
+                        "subtipoLabel": "🏠 Inmueble Urbano",
+                        "derechoTipo": "verificar_edicto",
+                        "derechoBadge": "📋 Verificar Derecho en Edicto",
+                        "viviendaHabitual": "No",
+                        "idufir": "03057000680845",
+                        "inscripcionRegistral": "",
+                        "anuncioBoe": "BOE-B-2026-37594",
+                        "superficieM2": "No consta en resumen",
+                        "cierreIso": "2026-12-09T18:00:00",
                         "direccion": "URBANIZACIÓN SCANDIA-CIUDAD, Nº 27, 03170 ROJALES",
                         "localidad": "ROJALES",
                         "codigoPostal": "03170",
@@ -5413,262 +6035,6 @@ html, body {
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+ROJALES+03170",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+ROJALES+%2803170%29&dates=20261209T160000Z/20261209T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-268600%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-268600%26ver%3D1&location=URBANIZACI%C3%93N+SCANDIA-CIUDAD%2C+N%C2%BA+27%2C+03170+ROJALES",
                         "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268600&ver=1"
-                },
-                "esGratis": false
-        },
-        {
-                "id": "INM-SUB-JA-2026-268372",
-                "tipo": "inmueble",
-                "provincia": "madrid",
-                "titulo": "Inmueble en Madrid (28044)",
-                "ubicacion": "Madrid • Madrid",
-                "specs": [
-                        "Depósito BOE (5%): 12.775 €",
-                        "Tasación: 255.506 €",
-                        "⭐ 8.5/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
-                ],
-                "precioMercado": "255.506 €",
-                "precioBoe": "200 €",
-                "ahorro": "-99% DESCUENTO",
-                "ahorroNum": 99,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
-                "img": "assets/templates/inmueble_madrid_residencial.jpg",
-                "badgeVisual": "🏢 RESIDENCIAL MADRID",
-                "tag": "SUBASTA JUDICIAL BOE",
-                "tagClass": "tag-boe",
-                "expedienteReal": "SUB-JA-2026-268372",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268372&ver=1",
-                "desbloqueado": false,
-                "lat": 40.4256,
-                "lng": -3.6866,
-                "dossier": {
-                        "score": 8.5,
-                        "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
-                        "direccion": "Calle Oliva de Plasencia, 9 - Piso: 2 - Puerta: C, 28044 Madrid",
-                        "localidad": "Madrid",
-                        "codigoPostal": "28044",
-                        "referenciaCatastral": "4004939VK3740C0011KA",
-                        "descripcion": "FINCA 23.392 DEL REGISTRO PROPIEDAD 15 DE MADRID-C/ OLIVA DE PLASENCIA Nº. 9 - 2º C de MADRID",
-                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
-                        "visitable": "No consta",
-                        "tasacionNum": 255506,
-                        "tasacionFmt": "255.506 €",
-                        "salidaNum": 200,
-                        "salidaFmt": "200 €",
-                        "depositoNum": 12775,
-                        "depositoFmt": "12.775 €",
-                        "ahorroPct": 99,
-                        "itpPct": 0.06,
-                        "ccaaLabel": "Comunidad de Madrid (6%)",
-                        "itpEstimadoFmt": "12 €",
-                        "costeTotalSalidaFmt": "662 €",
-                        "margenNetoSalidaFmt": "254.844 €",
-                        "pujaMaximaNum": 166079,
-                        "pujaMaximaFmt": "166.079 €",
-                        "alquilerEstimadoMes": 1380,
-                        "roiAlquiler": 8280.0,
-                        "cantidadReclamada": "77.505,66 €",
-                        "tramosPujas": "5.200,00 €",
-                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
-                        "fechaFin": "09-12-2026 18:00:00 CET",
-                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=Calle+Oliva+de+Plasencia%2C+9+-+Piso%3A+2+-+Puerta%3A+C%2C+28044+Madrid%2C+Espa%C3%B1a",
-                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=4004939VK3740C0011KA",
-                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+Madrid+28044",
-                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+Madrid+%2828044%29&dates=20261209T160000Z/20261209T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-268372%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-268372%26ver%3D1&location=Calle+Oliva+de+Plasencia%2C+9+-+Piso%3A+2+-+Puerta%3A+C%2C+28044+Madrid",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268372&ver=1"
-                },
-                "esGratis": false
-        },
-        {
-                "id": "INM-SUB-JA-2026-266409",
-                "tipo": "inmueble",
-                "provincia": "jaen",
-                "titulo": "Inmueble en Andújar (23740)",
-                "ubicacion": "Jaén • Andújar",
-                "specs": [
-                        "Depósito BOE (5%): 9.257 €",
-                        "Tasación: 185.135 €",
-                        "⭐ 8.5/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
-                ],
-                "precioMercado": "185.135 €",
-                "precioBoe": "55.540 €",
-                "ahorro": "-70% DESCUENTO",
-                "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
-                "img": "assets/templates/fachada_edificio.jpg",
-                "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
-                "tag": "SUBASTA JUDICIAL BOE",
-                "tagClass": "tag-boe",
-                "expedienteReal": "SUB-JA-2026-266409",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-266409&ver=1",
-                "desbloqueado": false,
-                "lat": 37.7361,
-                "lng": -3.7647,
-                "dossier": {
-                        "score": 8.5,
-                        "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
-                        "direccion": "Olivar Sitio del Repiso termino de Andujar, 23740 Andújar",
-                        "localidad": "Andújar",
-                        "codigoPostal": "23740",
-                        "referenciaCatastral": "no consta",
-                        "descripcion": "RUSTICA. Olivar en el sitio del Repiso, del término de Andújar, compuesto hoy\n          de quinientas dos plantas más doce estacas jóvenes, antes solo cuatrocientas\n          noventa y seis plantas, en extensión de cinco hectáreas, setenta áreas y\n          noventa centiáreas, que linda al Norte con olivar de los señores García Morón;\n          al Sur, con la vereda de la Loma ...",
-                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
-                        "visitable": "No",
-                        "tasacionNum": 185135,
-                        "tasacionFmt": "185.135 €",
-                        "salidaNum": 55540,
-                        "salidaFmt": "55.540 €",
-                        "depositoNum": 9257,
-                        "depositoFmt": "9.257 €",
-                        "ahorroPct": 70,
-                        "itpPct": 0.07,
-                        "ccaaLabel": "Andalucía (7%)",
-                        "itpEstimadoFmt": "3.888 €",
-                        "costeTotalSalidaFmt": "59.878 €",
-                        "margenNetoSalidaFmt": "125.257 €",
-                        "pujaMaximaNum": 120338,
-                        "pujaMaximaFmt": "120.338 €",
-                        "alquilerEstimadoMes": 1000,
-                        "roiAlquiler": 21.6,
-                        "cantidadReclamada": "46.210,93 €",
-                        "tramosPujas": "3.702,70 €",
-                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
-                        "fechaFin": "09-12-2026 15:51:38 CET",
-                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=Olivar+Sitio+del+Repiso+termino+de+Andujar%2C+23740+And%C3%BAjar%2C+Espa%C3%B1a",
-                        "urlCatastro": "",
-                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+And%C3%BAjar+23740",
-                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+And%C3%BAjar+%2823740%29&dates=20261209T135138Z/20261209T155138Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-266409%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-266409%26ver%3D1&location=Olivar+Sitio+del+Repiso+termino+de+Andujar%2C+23740+And%C3%BAjar",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-266409&ver=1"
-                },
-                "esGratis": false
-        },
-        {
-                "id": "INM-SUB-JA-2024-227403",
-                "tipo": "inmueble",
-                "provincia": "zaragoza",
-                "titulo": "Inmueble en Pinsoro (50694)",
-                "ubicacion": "Zaragoza • Pinsoro",
-                "specs": [
-                        "Depósito BOE (5%): 7.150 €",
-                        "Tasación: 143.000 €",
-                        "⭐ 8.5/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
-                ],
-                "precioMercado": "143.000 €",
-                "precioBoe": "42.900 €",
-                "ahorro": "-70% DESCUENTO",
-                "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
-                "img": "assets/templates/fachada_edificio.jpg",
-                "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
-                "tag": "SUBASTA JUDICIAL BOE",
-                "tagClass": "tag-boe",
-                "expedienteReal": "SUB-JA-2024-227403",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2024-227403&ver=1",
-                "desbloqueado": false,
-                "lat": 41.6271,
-                "lng": -0.911,
-                "dossier": {
-                        "score": 8.5,
-                        "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
-                        "direccion": "Calle Universo nº 10,, 50694 Pinsoro",
-                        "localidad": "Pinsoro",
-                        "codigoPostal": "50694",
-                        "referenciaCatastral": "No consta",
-                        "descripcion": "CASA en el nuevo poblado de Pinsoro, término de Ejea de los Caballeros, en la calle Universo, número 10. Tienes una superficie de 605 metros cuadrados, de los que se destinan cincuenta y nueve metros cuadrados a una de las plantas primera y segunda, a vivienda tipo C-4-a; ochenta y cinco metros cuadrados en primera planta y cincuenta y tres metros cuadrados en segunda planta a ...",
-                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
-                        "visitable": "No consta",
-                        "tasacionNum": 143000,
-                        "tasacionFmt": "143.000 €",
-                        "salidaNum": 42900,
-                        "salidaFmt": "42.900 €",
-                        "depositoNum": 7150,
-                        "depositoFmt": "7.150 €",
-                        "ahorroPct": 70,
-                        "itpPct": 0.08,
-                        "ccaaLabel": "Aragón (8%)",
-                        "itpEstimadoFmt": "3.432 €",
-                        "costeTotalSalidaFmt": "46.782 €",
-                        "margenNetoSalidaFmt": "96.218 €",
-                        "pujaMaximaNum": 92950,
-                        "pujaMaximaFmt": "92.950 €",
-                        "alquilerEstimadoMes": 770,
-                        "roiAlquiler": 21.5,
-                        "cantidadReclamada": "70.780,77 €",
-                        "tramosPujas": "2.860,00 €",
-                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
-                        "fechaFin": "09-12-2026 18:00:00 CET",
-                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=Calle+Universo+n%C2%BA+10%2C%2C+50694+Pinsoro%2C+Espa%C3%B1a",
-                        "urlCatastro": "",
-                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+Pinsoro+50694",
-                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+Pinsoro+%2850694%29&dates=20261209T160000Z/20261209T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2024-227403%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2024-227403%26ver%3D1&location=Calle+Universo+n%C2%BA+10%2C%2C+50694+Pinsoro",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2024-227403&ver=1"
-                },
-                "esGratis": false
-        },
-        {
-                "id": "INM-SUB-JA-2026-261276",
-                "tipo": "inmueble",
-                "provincia": "zaragoza",
-                "titulo": "Inmueble en ZARAGOZA (50011)",
-                "ubicacion": "Zaragoza • ZARAGOZA",
-                "specs": [
-                        "Depósito BOE (5%): 13.255 €",
-                        "Tasación: 265.100 €",
-                        "⭐ 8.5/10 (Oportunidad Oro 🏆)",
-                        "Cargas Art. 674 LEC: 0 €"
-                ],
-                "precioMercado": "265.100 €",
-                "precioBoe": "79.530 €",
-                "ahorro": "-70% DESCUENTO",
-                "ahorroNum": 70,
-                "legal": "Cargas: 0,00 € (Canceladas Art. 674 LEC) • Dossier Pericial Completo",
-                "img": "assets/templates/fachada_edificio.jpg",
-                "badgeVisual": "🏢 EDIFICIO RESIDENCIAL",
-                "tag": "SUBASTA JUDICIAL BOE",
-                "tagClass": "tag-boe",
-                "expedienteReal": "SUB-JA-2026-261276",
-                "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-261276&ver=1",
-                "desbloqueado": false,
-                "lat": 41.6593,
-                "lng": -0.9309,
-                "dossier": {
-                        "score": 8.5,
-                        "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
-                        "direccion": "CALLE MUNIESA 20-22, 50011 ZARAGOZA",
-                        "localidad": "ZARAGOZA",
-                        "codigoPostal": "50011",
-                        "referenciaCatastral": "4943612XM7154C0020QW",
-                        "descripcion": "Finca sita en la finca sita en la Calle Río Cinca nº 20-22, 2º C, angular con\n          la Calle Reina Felicia nº 20 (teniendo la entrada por esta calle), de Zaragoza FINCA NÚMERO 25.455 R.P. 11 DE ZARAGOZA",
-                        "situacionPosesoria": "⚪ No especificada en edicto (consultar juzgado)",
-                        "visitable": "No",
-                        "tasacionNum": 265100,
-                        "tasacionFmt": "265.100 €",
-                        "salidaNum": 79530,
-                        "salidaFmt": "79.530 €",
-                        "depositoNum": 13255,
-                        "depositoFmt": "13.255 €",
-                        "ahorroPct": 70,
-                        "itpPct": 0.08,
-                        "ccaaLabel": "Aragón (8%)",
-                        "itpEstimadoFmt": "6.362 €",
-                        "costeTotalSalidaFmt": "86.342 €",
-                        "margenNetoSalidaFmt": "178.758 €",
-                        "pujaMaximaNum": 172315,
-                        "pujaMaximaFmt": "172.315 €",
-                        "alquilerEstimadoMes": 1440,
-                        "roiAlquiler": 21.7,
-                        "cantidadReclamada": "164.762,08 €",
-                        "tramosPujas": "Sin tramos",
-                        "tipoSubasta": "JUDICIAL EN VÍA DE APREMIO",
-                        "fechaFin": "09-12-2026 18:00:00 CET",
-                        "urlMaps": "https://www.google.com/maps/search/?api=1&query=CALLE+MUNIESA+20-22%2C+50011+ZARAGOZA%2C+Espa%C3%B1a",
-                        "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=4943612XM7154C0020QW",
-                        "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+ZARAGOZA+50011",
-                        "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+ZARAGOZA+%2850011%29&dates=20261209T160000Z/20261209T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-261276%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-261276%26ver%3D1&location=CALLE+MUNIESA+20-22%2C+50011+ZARAGOZA",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-261276&ver=1"
                 },
                 "esGratis": false
         }
@@ -5993,10 +6359,178 @@ html, body {
             return m ? m[0].replace(/[-_\s]+/g, '-') : null;
         }
 
+        let subtipoInmuebleActual = 'all';
+        let soloPlenoDominio = false;
+
+        function obtenerFavoritos() {
+            try {
+                const a = JSON.parse(localStorage.getItem('radar_favoritos') || '[]');
+                return Array.isArray(a) ? a : [];
+            } catch (e) { return []; }
+        }
+
+        function actualizarBadgeFavoritos() {
+            const b = document.getElementById('favCountBadge');
+            if (b) b.textContent = obtenerFavoritos().length;
+        }
+
+        function toggleFavorito(id, ev) {
+            if (ev) ev.stopPropagation();
+            let favs = obtenerFavoritos();
+            if (favs.includes(id)) favs = favs.filter(x => x !== id);
+            else favs.push(id);
+            try { localStorage.setItem('radar_favoritos', JSON.stringify(favs)); } catch (e) {}
+            actualizarBadgeFavoritos();
+            const proEmail = (function(){ try { return localStorage.getItem('radar_pro_email') || ''; } catch(e) { return ''; } })();
+            if (proEmail) {
+                fetch('https://radar-alertas-bot-du2p.onrender.com/api/favoritos', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: proEmail, favoritos: favs })
+                }).catch(() => {});
+            }
+            filtrarOportunidades(true);
+        }
+
+        function setSubtipoInmueble(sub, btn) {
+            subtipoInmuebleActual = sub;
+            document.querySelectorAll('#inmSubfilters .subf-pill[data-sub]').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            filtrarOportunidades();
+        }
+
+        function toggleSoloPlenoDominio(btn) {
+            soloPlenoDominio = !soloPlenoDominio;
+            if (btn) btn.classList.toggle('active', soloPlenoDominio);
+            filtrarOportunidades();
+        }
+
+        function actualizarEstadoBotonProNav() {
+            const btn = document.getElementById('btnNavLoginPro');
+            if (!btn) return;
+            const esPro = (function(){ try { return localStorage.getItem('radar_pro_activo') === 'true'; } catch(e){ return false; } })();
+            if (esPro) {
+                btn.classList.add('is-pro');
+                btn.textContent = '⭐ PRO Activo';
+            } else {
+                btn.classList.remove('is-pro');
+                btn.textContent = '🔑 Acceso PRO';
+            }
+        }
+
+        function abrirModalLoginPro() {
+            cerrarModales();
+            const m = document.getElementById('modalLoginPro');
+            if (!m) return;
+            const esPro = (function(){ try { return localStorage.getItem('radar_pro_activo') === 'true'; } catch(e){ return false; } })();
+            const em = (function(){ try { return localStorage.getItem('radar_pro_email') || ''; } catch(e){ return ''; } })();
+            const box = document.getElementById('proSessionActiveBox');
+            const meta = document.getElementById('proSessionMeta');
+            if (box) box.style.display = esPro ? 'block' : 'none';
+            if (meta && esPro) meta.textContent = em ? ('Cuenta vinculada: ' + em) : 'Activado en este dispositivo';
+            m.classList.add('active');
+        }
+
+        async function verificarAccesoProWeb() {
+            const email = (document.getElementById('proLoginEmail')?.value || '').trim();
+            const codigo = (document.getElementById('proLoginCodigo')?.value || '').trim();
+            const msg = document.getElementById('proLoginMsg');
+            const btn = document.getElementById('btnVerifyPro');
+            if (!email && !codigo) {
+                if (msg) { msg.style.color = '#fbbf24'; msg.textContent = 'Introduce tu email de compra en Stripe o tu código PRO.'; }
+                return;
+            }
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ Verificando acceso PRO...'; }
+            try {
+                const r = await fetch('https://radar-alertas-bot-du2p.onrender.com/api/auth/verificar', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, codigo })
+                });
+                const d = await r.json();
+                if (d.ok && d.pro) {
+                    localStorage.setItem('radar_pro_activo', 'true');
+                    if (d.email) localStorage.setItem('radar_pro_email', d.email);
+                    if (Array.isArray(d.favoritos) && d.favoritos.length) {
+                        const merged = [...new Set([...obtenerFavoritos(), ...d.favoritos])];
+                        localStorage.setItem('radar_favoritos', JSON.stringify(merged));
+                    }
+                    actualizarEstadoBotonProNav();
+                    actualizarBadgeFavoritos();
+                    filtrarOportunidades(true);
+                    if (msg) { msg.style.color = '#34d399'; msg.textContent = `✅ ¡Bienvenido! ${d.plan || 'Plan PRO'} activo hasta ${d.fecha_fin || 'vigente'}. Todos los dossiers desbloqueados.`; }
+                    setTimeout(cerrarModales, 1400);
+                } else {
+                    if (msg) { msg.style.color = '#fca5a5'; msg.textContent = d.error || 'No encontramos una suscripción PRO activa con esos datos.'; }
+                }
+            } catch (e) {
+                if (msg) { msg.style.color = '#fca5a5'; msg.textContent = 'Error de conexión con el servidor. Inténtalo de nuevo en unos segundos.'; }
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '🔓 Activar mi Acceso PRO →'; }
+            }
+        }
+
+        function cerrarSesionPro() {
+            try {
+                localStorage.removeItem('radar_pro_activo');
+                localStorage.removeItem('radar_pro_email');
+            } catch (e) {}
+            actualizarEstadoBotonProNav();
+            filtrarOportunidades(true);
+            cerrarModales();
+        }
+
+        function abrirModalAlertaWeb() {
+            cerrarModales();
+            const m = document.getElementById('modalAlertaWeb');
+            const selA = document.getElementById('alertaProvSelect');
+            const selMain = document.getElementById('provSelect');
+            if (selA && selMain) {
+                selA.innerHTML = '<option value="todas">Toda España (52 provincias)</option>' +
+                    Array.from(selMain.options).slice(1).map(o => `<option value="${o.value}">${o.text}</option>`).join('');
+                if (selMain.value) selA.value = selMain.value;
+            }
+            const resBox = document.getElementById('alertaWebResult');
+            if (resBox) resBox.style.display = 'none';
+            if (m) m.classList.add('active');
+        }
+
+        async function guardarAlertaPersonalizada() {
+            const provincia = document.getElementById('alertaProvSelect')?.value || 'todas';
+            const tipo = document.getElementById('alertaTipoSelect')?.value || 'all';
+            const presupuesto_max = parseInt(document.getElementById('alertaPresupuesto')?.value || '0', 10) || 0;
+            const destino = (document.getElementById('alertaEmail')?.value || '').trim();
+            const btn = document.getElementById('btnGuardarAlerta');
+            const resBox = document.getElementById('alertaWebResult');
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ Guardando alerta...'; }
+            try {
+                const r = await fetch('https://radar-alertas-bot-du2p.onrender.com/api/alertas', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ provincia, tipo, presupuesto_max, destino, canal: destino ? 'email+telegram' : 'telegram' })
+                });
+                const d = await r.json();
+                if (d.ok && resBox) {
+                    resBox.style.display = 'block';
+                    resBox.innerHTML = `
+                        <strong style="color:#34d399;">✅ ¡Alerta registrada (#${d.alerta_id})!</strong><br>
+                        Hoy ya tienes <strong>${d.coincidencias_hoy} oportunidades</strong> activas con ese criterio.<br>
+                        <a href="${d.telegram_link}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:10px; padding:9px 14px; border-radius:9px; background:#0ea5e9; color:#ffffff; font-weight:800; text-decoration:none;">✈️ Activar avisos instantáneos en tu Telegram →</a>
+                    `;
+                    if (typeof window.radarTrack === 'function') window.radarTrack('crear_alerta_web', { provincia, tipo });
+                }
+            } catch (e) {
+                if (resBox) { resBox.style.display = 'block'; resBox.textContent = 'No se pudo conectar ahora. Activa tu alerta directo en @RadarAletasSubastas_bot.'; }
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '🔔 Guardar Alerta y Activar Avisos →'; }
+            }
+        }
+
         function setCategory(cat, btn) {
             categoriaActual = cat;
             filtroRapidoActual = null;
             filtroPerfilActivo = null;
+            subtipoInmuebleActual = 'all';
+            const subBar = document.getElementById('inmSubfilters');
+            if (subBar) subBar.classList.toggle('visible', cat === 'inmueble');
+            document.querySelectorAll('#inmSubfilters .subf-pill[data-sub]').forEach(b => b.classList.toggle('active', b.getAttribute('data-sub') === 'all'));
             const pBanner = document.getElementById('perfilActiveBanner');
             if (pBanner) pBanner.classList.remove('visible');
             document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
@@ -6035,12 +6569,15 @@ html, body {
             const esUsuarioPro = (function() { try { return localStorage.getItem('radar_pro_activo') === 'true'; } catch(e) { return false; } })();
             const idsComprados = (function() { try { const a = JSON.parse(localStorage.getItem('radar_desbloqueados') || '[]'); return Array.isArray(a) ? a : []; } catch(e) { return []; } })();
 
+            const favsSet = new Set(obtenerFavoritos());
             const filtradas = OPORTUNIDADES.filter(item => {
                 let matchRapido = true;
                 if (filtroRapidoActual === 'solo_gratis') {
                     matchRapido = item.esGratis === true || item.desbloqueado === true;
                 } else if (filtroRapidoActual === 'score_oro') {
                     matchRapido = Number(item.dossier?.score || 0) >= 8.5;
+                } else if (filtroRapidoActual === 'favoritos') {
+                    matchRapido = favsSet.has(item.id);
                 } else if (filtroRapidoActual === 'coches_boe') {
                     matchRapido = item.tipo === 'vehiculo';
                 } else if (filtroRapidoActual === 'bolsas') {
@@ -6048,6 +6585,17 @@ html, body {
                 } else if (filtroRapidoActual === 'descuento_top') {
                     const pctNum = Number(item.ahorroNum || 0) || (parseInt(String(item.ahorro || '').replace(/[^0-9]/g, ''), 10) || 0);
                     matchRapido = pctNum >= 70;
+                }
+
+                let matchSub = true;
+                if (categoriaActual === 'inmueble') {
+                    if (subtipoInmuebleActual !== 'all') {
+                        matchSub = (item.subtipo || item.dossier?.subtipo || 'vivienda') === subtipoInmuebleActual;
+                    }
+                    if (soloPlenoDominio) {
+                        const dt = item.derechoTipo || item.dossier?.derechoTipo || '';
+                        matchSub = matchSub && !['indiviso', 'nuda_propiedad', 'usufructo'].includes(dt);
+                    }
                 }
 
                 let matchPerfil = true;
@@ -6073,8 +6621,22 @@ html, body {
                     (item.dossier?.direccion || '').toLowerCase().includes(query) ||
                     (item.dossier?.organismo || '').toLowerCase().includes(query) ||
                     item.specs.some(s => s.toLowerCase().includes(query));
-                return matchRapido && matchPerfil && matchCat && matchProv && matchText;
+                return matchRapido && matchSub && matchPerfil && matchCat && matchProv && matchText;
             });
+
+            // Ordenación profesional (Menor precio, Menor tasación, Menor depósito, Mayor descuento, Cierre más próximo)
+            const ordenSel = document.getElementById('sortSelect')?.value || 'destacados';
+            if (ordenSel !== 'destacados') {
+                filtradas.sort((a, b) => {
+                    const da = a.dossier || {}, db = b.dossier || {};
+                    if (ordenSel === 'precio_asc') return (da.salidaNum || 9e9) - (db.salidaNum || 9e9);
+                    if (ordenSel === 'tasacion_asc') return (da.tasacionNum || 9e9) - (db.tasacionNum || 9e9);
+                    if (ordenSel === 'deposito_asc') return (da.depositoNum || 9e9) - (db.depositoNum || 9e9);
+                    if (ordenSel === 'ahorro_desc') return (Number(b.ahorroNum || 0)) - (Number(a.ahorroNum || 0));
+                    if (ordenSel === 'cierre_asc') return String(a.cierreIso || da.cierreIso || da.fechaLimiteIso || '2099-12-31').localeCompare(String(b.cierreIso || db.cierreIso || db.fechaLimiteIso || '2099-12-31'));
+                    return 0;
+                });
+            }
 
             const countEl = document.getElementById('catalogoCount');
             if (countEl) countEl.textContent = filtradas.length;
@@ -6133,12 +6695,29 @@ html, body {
                     ? '🔓 Abrir Mi Dossier Completo + PDF →'
                     : '📋 Abrir Dossier Completo (0 €) →';
 
+                const esFav = favsSet.has(item.id);
+                const dTipo = item.derechoTipo || item.dossier?.derechoTipo || '';
+                const dBadge = item.derechoBadge || item.dossier?.derechoBadge || '';
+                let badgeInferior = '';
+                if (item.tipo === 'inmueble' && ['indiviso', 'nuda_propiedad', 'usufructo'].includes(dTipo)) {
+                    badgeInferior = `<span class="card-clean-badge-pleno" style="background:rgba(220,38,38,0.92); color:#fff; border-color:#f87171;">${dBadge}</span>`;
+                } else if (item.dossier?.score >= 8.5) {
+                    badgeInferior = `<span class="card-clean-badge-pleno">⭐ ${item.dossier.score}/10 Oro</span>`;
+                } else if (item.tipo === 'empleo' && item.dossier?.numPlazas > 0) {
+                    badgeInferior = `<span class="card-clean-badge-pleno">👥 ${item.dossier.numPlazas} Plazas Fijas</span>`;
+                } else if (item.tipo === 'inmueble' && dTipo === 'pleno_dominio') {
+                    badgeInferior = `<span class="card-clean-badge-pleno">✓ 100% Pleno Dominio</span>`;
+                } else if (item.tipo === 'inmueble' && (item.subtipoLabel || item.dossier?.subtipoLabel)) {
+                    badgeInferior = `<span class="card-clean-badge-pleno">${item.subtipoLabel || item.dossier.subtipoLabel}</span>`;
+                }
+
                 return `
                 <article class="card-clean-minimal">
                     <div class="card-clean-img-wrap" style="background-image: url('${item.img}');">
                         <div class="card-clean-overlay"></div>
                         ${tagSuperior}
-                        ${item.dossier?.score >= 8.5 ? `<span class="card-clean-badge-pleno">⭐ ${item.dossier.score}/10 Oro</span>` : (item.tipo === 'empleo' && item.dossier?.numPlazas > 0 ? `<span class="card-clean-badge-pleno">👥 ${item.dossier.numPlazas} Plazas Fijas</span>` : (!esDirecta && item.tipo === 'inmueble' ? '<span class="card-clean-badge-pleno">✓ 100% Pleno Dominio</span>' : ''))}
+                        <button type="button" class="fav-heart-btn ${esFav ? 'saved' : ''}" onclick="toggleFavorito('${item.id}', event)" title="${esFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}">${esFav ? '❤️' : '🤍'}</button>
+                        ${badgeInferior}
                     </div>
                     <div class="card-clean-content">
                         <div>
@@ -7092,6 +7671,8 @@ html, body {
 
         // Inicialización
         inicializarTema();
+        actualizarEstadoBotonProNav();
+        actualizarBadgeFavoritos();
         actualizarSelectorProvincias();
         try {
             const urlCat = new URLSearchParams(window.location.search).get('cat');

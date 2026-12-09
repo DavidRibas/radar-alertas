@@ -114,9 +114,36 @@
                 ? `${fmtNumES(d.alquilerEstimadoMes)} €/mes (${d.roiAlquiler || 0}% bruto)`
                 : 'Según testigos zona';
 
+            const derechoTxt = d.derechoBadge || item.derechoBadge || '📋 Verificar Derecho en Edicto';
+            const derechoEsRiesgo = ['indiviso', 'nuda_propiedad', 'usufructo'].includes(d.derechoTipo || item.derechoTipo || '');
+            const idufirTxt = d.idufir && d.idufir !== 'No consta' ? d.idufir : '';
+            const aud = d.auditoriaPdf || null;
+            const audSemClass = aud ? (aud.semaforo === 'rojo' ? 'sit-danger' : (aud.semaforo === 'verde' ? 'sit-ok' : 'sit-warn')) : '';
+
+            const audHtml = aud ? `
+                <div class="dossier-section" style="border: 1px solid rgba(56,189,248,0.35); background: rgba(15,23,42,0.55);">
+                    <div class="dossier-sec-title" style="color:#38bdf8;">📄 Auditoría Documental del Edicto PDF y Juzgado ${aud.pdfsAnalizados > 0 ? `(${aud.pdfsAnalizados} PDF oficial leído)` : ''}</div>
+                    <div class="dossier-sit-badge ${audSemClass}" style="margin-bottom:10px;">${escapeHtml(aud.semaforoLabel || '')}</div>
+                    ${Array.isArray(aud.alertas) && aud.alertas.length ? `
+                    <div class="dossier-checklist" style="margin-bottom:12px;">
+                        ${aud.alertas.map(al => `<div>${escapeHtml(al)}</div>`).join('')}
+                    </div>` : ''}
+                    ${aud.juzgado && aud.juzgado.nombre ? `
+                    <div class="dossier-kv-grid" style="margin-bottom:10px;">
+                        <div class="dossier-kv-chip"><span>🏛️ Juzgado / Órgano:</span> <strong>${escapeHtml(aud.juzgado.nombre)}</strong></div>
+                        ${aud.juzgado.telefono ? `<div class="dossier-kv-chip"><span>📞 Teléfono oficial:</span> <strong><a href="tel:${escapeHtml(aud.juzgado.telefono)}" style="color:#38bdf8; text-decoration:none;">${escapeHtml(aud.juzgado.telefono)}</a></strong></div>` : ''}
+                        ${aud.juzgado.email ? `<div class="dossier-kv-chip"><span>📧 Email Juzgado:</span> <strong>${escapeHtml(aud.juzgado.email)}</strong></div>` : ''}
+                        ${aud.juzgado.direccion ? `<div class="dossier-kv-chip"><span>📍 Sede:</span> <strong>${escapeHtml(aud.juzgado.direccion)}</strong></div>` : ''}
+                    </div>` : ''}
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        ${aud.urlPdfAnuncio ? `<a href="${escapeHtml(aud.urlPdfAnuncio)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn" style="flex:1; min-width:170px; justify-content:center; border-color:rgba(16,185,129,0.45); color:#34d399;">📑 Abrir PDF Oficial Edicto BOE (${escapeHtml(aud.anuncioBoe || 'PDF')}) ↗</a>` : ''}
+                        <a href="${escapeHtml(aud.urlRegistradores || 'https://sede.registradores.org/site/invitado/propiedad/busqueda')}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn" style="flex:1; min-width:170px; justify-content:center;">🏛️ Pedir Nota Simple Oficial (~9 €) ↗</a>
+                    </div>
+                </div>` : '';
+
             bodyHtml = `
                 <div class="dossier-section">
-                    <div class="dossier-sec-title">📍 Ubicación Exacta y Referencia Catastral</div>
+                    <div class="dossier-sec-title">📍 Ubicación Exacta, Catastro e IDUFIR</div>
                     <div class="dossier-address">${escapeHtml(d.direccion || item.ubicacion)}</div>
                     <div class="dossier-kv-row">
                         <span>Ref. Catastral:</span>
@@ -125,18 +152,31 @@
                             ${tieneCatastro ? `<button type="button" class="dossier-mini-copy" data-copy="${escapeHtml(refCat)}">📋 Copiar</button>` : ''}
                         </div>
                     </div>
+                    ${idufirTxt ? `
+                    <div class="dossier-kv-row" style="margin-top:6px;">
+                        <span>IDUFIR / CRU (Registro):</span>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <code class="dossier-code-sm">${escapeHtml(idufirTxt)}</code>
+                            <button type="button" class="dossier-mini-copy" data-copy="${escapeHtml(idufirTxt)}">📋 Copiar</button>
+                        </div>
+                    </div>` : ''}
                 </div>
 
                 <div class="dossier-section">
-                    <div class="dossier-sec-title">🕵️ Auditoría de Ocupación y Condiciones</div>
+                    <div class="dossier-sec-title">🕵️ Auditoría Jurídica: Derecho, Ocupación y Condiciones</div>
+                    <div class="dossier-sit-badge ${derechoEsRiesgo ? 'sit-danger' : 'sit-ok'}" style="margin-bottom:8px;">${escapeHtml(derechoTxt)}</div>
                     <div class="dossier-sit-badge ${sitClass}">${escapeHtml(situacion)}</div>
                     <div class="dossier-kv-grid">
+                        <div class="dossier-kv-chip"><span>Vivienda habitual:</span> <strong>${escapeHtml(d.viviendaHabitual || 'No consta')}</strong></div>
                         <div class="dossier-kv-chip"><span>Visitable:</span> <strong>${escapeHtml(d.visitable || 'No consta')}</strong></div>
                         <div class="dossier-kv-chip"><span>Tramos puja:</span> <strong>${escapeHtml(d.tramosPujas || 'Consultar BOE')}</strong></div>
                         <div class="dossier-kv-chip"><span>Reclamado:</span> <strong>${escapeHtml(d.cantidadReclamada || 'Consultar BOE')}</strong></div>
+                        <div class="dossier-kv-chip"><span>Superficie:</span> <strong>${escapeHtml(d.superficieM2 || 'Ver edicto')}</strong></div>
                         <div class="dossier-kv-chip"><span>Cargas post.:</span> <strong style="color:#34d399;">0 € (Art. 674 LEC)</strong></div>
                     </div>
                 </div>
+
+                ${audHtml}
 
                 <div class="dossier-section">
                     <div class="dossier-sec-title">💶 Radiografía Financiera y Puja Máxima Rentable</div>
@@ -584,6 +624,9 @@
                     ['Expediente Oficial BOE', code, true, [37, 99, 235]],
                     ['Direccion Completa', d.direccion || item.ubicacion, true],
                     ['Referencia Catastral', d.referenciaCatastral || 'No consta en edicto', true],
+                    ['IDUFIR / CRU Registro', d.idufir || 'No consta'],
+                    ['Derecho Subastado', d.derechoBadge || item.derechoBadge || 'Verificar en edicto', true],
+                    ['Vivienda Habitual', d.viviendaHabitual || 'No consta'],
                     ['Situacion Posesoria', d.situacionPosesoria || 'Consultar juzgado', true],
                     ['Visitable', d.visitable || 'No consta'],
                     ['Fecha de Conclusion', d.fechaFin || 'Consultar en sede BOE', true],

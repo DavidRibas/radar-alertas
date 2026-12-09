@@ -184,6 +184,21 @@ async def comando_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     )
 
         # Deep link Programa de Referidos (3 amigos = 1 Mes PRO Gratis) desde la web
+        elif primer_arg.startswith("alerta_"):
+            partes = primer_arg.split("_")
+            prov_arg = partes[1] if len(partes) > 1 and partes[1] not in ("provincia", "todas", "") else "toda España"
+            pres_arg = partes[2] if len(partes) > 2 and partes[2].isdigit() and int(partes[2]) > 0 else None
+            if prov_arg != "toda España":
+                guardar_provincia_usuario(user.id, prov_arg.replace("-", " ").title())
+            pres_txt = f" hasta *{int(pres_arg):,} €*".replace(",", ".") if pres_arg else ""
+            await update.message.reply_text(
+                f"🔔 *¡ALERTA PERSONALIZADA ACTIVADA!*\n\n"
+                f"📍 *Zona:* {prov_arg.replace('-', ' ').title()}{pres_txt}\n"
+                f"Te avisaremos aquí en cuanto el radar detecte nuevas oportunidades del BOE que encajen con tu filtro.\n\n"
+                f"Mientras tanto, puedes explorar ahora mismo todas las activas en tu provincia en 👉 {URL_WEB_APP}",
+                parse_mode="Markdown",
+            )
+            return
         elif any(k in args_text for k in ("invitar", "referido", "pro_gratis")):
             await comando_invitar(update, context)
             return
