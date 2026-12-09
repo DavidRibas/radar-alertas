@@ -212,11 +212,36 @@ def compilar_catalogo_web():
     print("🚀 Iniciando compilación de oportunidades oficiales + dossiers completos para la Web App...")
     oportunidades_finales = []
 
-    # 1. Escaneo NACIONAL de Inmuebles del BOE (52 provincias: barrido global + refuerzo capitales)
+    # 1. Escaneo NACIONAL INCREMENTAL de Inmuebles del BOE (52 provincias, objetivo 250-500 activos)
     try:
         from src.extractores.boe_inmuebles import buscar_subastas_inmuebles, filtrar_mejores_chollos
+        from datetime import timezone
         ids_vistos = set()
         conteo_prov = {}
+
+        # Fase 0: Caché incremental — conservar subastas ya analizadas que siguen ABIERTAS hoy (ahorra tiempo y evita bloqueos BOE)
+        ahora_iso = (datetime.now() + timedelta(hours=2)).isoformat(timespec="seconds")
+        cache_path = BASE_DIR / "docs" / "data" / "oportunidades.json"
+        reutilizados = 0
+        if cache_path.exists():
+            try:
+                prev_cat = json.loads(cache_path.read_text(encoding="utf-8"))
+                for it in prev_cat:
+                    if it.get("tipo") != "inmueble":
+                        continue
+                    exp_id = str(it.get("expedienteReal") or "").strip()
+                    cierre = str(it.get("cierreIso") or "2099-12-31T23:59:59")
+                    if not exp_id or exp_id in ids_vistos:
+                        continue
+                    if cierre > ahora_iso and it.get("derechoTipo") and it.get("subtipo"):
+                        ids_vistos.add(exp_id)
+                        pslug = it.get("provincia") or "madrid"
+                        conteo_prov[pslug] = conteo_prov.get(pslug, 0) + 1
+                        oportunidades_finales.append(it)
+                        reutilizados += 1
+            except Exception as err_cache:
+                print(f"⚠️ No se pudo leer caché incremental previa: {err_cache}")
+        print(f"♻️ Fase 0 (Incremental): {reutilizados} inmuebles abiertos reutilizados de caché en {len(conteo_prov)} provincias.")
 
         def _agregar_inmueble_al_catalogo(item: dict, fallback_cod: str = ""):
             id_sub = item.get("id_subasta", "BOE-INM")
@@ -343,37 +368,56 @@ def compilar_catalogo_web():
             })
             return True
 
-        # Fase A: Barrido nacional de toda España (1 sola búsqueda global al BOE)
-        print("🇪🇸 Fase A: Barrido nacional de inmuebles en toda España (52 provincias)...")
-        ids_nacional = buscar_subastas_inmuebles(provincia_cod="", limite=90)
-        if ids_nacional:
-            mejores_nac = filtrar_mejores_chollos(
-                ids_nacional, max_resultados=65, min_valor=20000.0, min_ahorro=25, max_por_provincia=5, max_segundos=120
-            )
-            for item in mejores_nac:
-                _agregar_inmueble_al_catalogo(item)
+        # Fase A: Barrido nacional amplio (500 IDs en 1 sola consulta, saltando las ya cacheadas)
+        cap_total_inm = int(os.getenv("BOE_CAP_INMUEBLES", "460"))
+        max_nuevas_fase_a = int(os.getenv("BOE_MAX_NUEVAS", "95"))
+        max_seg_fase_a = int(os.getenv("BOE_MAX_SEGUNDOS", "180"))
+        faltan_hasta_cap = max(0, cap_total_inm - len(ids_vistos))
+        objetivo_a = min(max_nuevas_fase_a, faltan_hasta_cap)
 
-        # Fase B: Garantizar cobertura mínima (al menos 2 fichas) en las 14 provincias más buscadas
-        provincias_prioritarias = [
-            "28", "08", "46", "41", "29", "03", "30", "50",
-            "11", "18", "48", "33", "15", "07"
-        ]
-        for cod_prov in provincias_prioritarias:
+        if objetivo_a > 0:
+            print(f"🇪🇸 Fase A: Barrido nacional incremental (objetivo +{objetivo_a} nuevas hasta {cap_total_inm} activas)...")
+            ids_nacional = [i for i in buscar_subastas_inmuebles(provincia_cod="", limite=500) if i not in ids_vistos]
+            if ids_nacional:
+                mejores_nac = filtrar_mejores_chollos(
+                    ids_nacional[:max(objetivo_a * 2, 140)],
+                    max_resultados=objetivo_a,
+                    min_valor=18000.0,
+                    min_ahorro=20,
+                    max_por_provincia=28,
+                    max_segundos=max_seg_fase_a
+                )
+                for item in mejores_nac:
+                    _agregar_inmueble_al_catalogo(item)
+
+        # Fase B: Garantizar cobertura en las 52 provincias de España (priorizando las que tienen 0–1 fichas)
+        max_prov_refuerzo = int(os.getenv("BOE_MAX_PROV_REFUERZO", "24"))
+        prov_reforzadas = 0
+        # Orden: primero grandes capitales, luego el resto de las 52 provincias con menos fichas
+        orden_52 = sorted(
+            PROVINCIAS_52_CP.keys(),
+            key=lambda c: (conteo_prov.get(PROVINCIAS_52_CP[c][0], 0), c)
+        )
+        for cod_prov in orden_52:
+            if len(ids_vistos) >= cap_total_inm or prov_reforzadas >= max_prov_refuerzo:
+                break
             slug_p = PROVINCIAS_52_CP[cod_prov][0]
-            faltan = 2 - conteo_prov.get(slug_p, 0)
+            min_obj = 3 if cod_prov in ("28","08","46","41","29","03","30","50","11","18","48","33","15","07") else 2
+            faltan = min_obj - conteo_prov.get(slug_p, 0)
             if faltan <= 0:
                 continue
+            prov_reforzadas += 1
             try:
-                print(f"📡 Refuerzo provincial {PROVINCIAS_52_CP[cod_prov][1]} (faltan {faltan})...")
-                ids_p = [i for i in buscar_subastas_inmuebles(provincia_cod=cod_prov, limite=5) if i not in ids_vistos]
+                print(f"📡 Refuerzo provincial {PROVINCIAS_52_CP[cod_prov][1]} ({cod_prov}) — faltan {faltan}...")
+                ids_p = [i for i in buscar_subastas_inmuebles(provincia_cod=cod_prov, limite=10) if i not in ids_vistos]
                 if ids_p:
-                    extras = filtrar_mejores_chollos(ids_p, max_resultados=faltan, min_valor=20000.0, min_ahorro=25, max_segundos=18)
+                    extras = filtrar_mejores_chollos(ids_p[:8], max_resultados=faltan, min_valor=15000.0, min_ahorro=15, max_segundos=18)
                     for item in extras:
                         _agregar_inmueble_al_catalogo(item, fallback_cod=cod_prov)
             except Exception as err:
                 print(f"⚠️ Error refuerzo {slug_p}: {err}")
 
-        print(f"🗺️ Cobertura nacional inmuebles: {len(ids_vistos)} subastas en {len(conteo_prov)} provincias de España.")
+        print(f"🗺️ Cobertura nacional inmuebles: {len(ids_vistos)} subastas activas en {len(conteo_prov)} provincias de España.")
     except Exception as e:
         print(f"⚠️ Error general en extractor de inmuebles: {e}")
 
@@ -890,6 +934,13 @@ def compilar_catalogo_web():
             if n_rep == 1:
                 html_path.write_text(txt, encoding="utf-8")
                 print(f"🔄 Sincronizado array inline OPORTUNIDADES en: {html_path.name}")
+
+    # Regenerar automáticamente las 52 páginas SEO estáticas /subastas/<provincia> + /subastas + sitemap.xml
+    try:
+        from src.extractores.generar_seo_provincias import generar_paginas_seo_provincias
+        generar_paginas_seo_provincias(oportunidades_finales)
+    except Exception as e_seo:
+        print(f"⚠️ Aviso generando páginas SEO provinciales: {e_seo}")
 
     return oportunidades_finales
 

@@ -136,9 +136,19 @@ def inicializar_bd():
         provincia TEXT,
         tipo TEXT,
         presupuesto_max INTEGER DEFAULT 0,
-        fecha_creacion TEXT
+        fecha_creacion TEXT,
+        activa INTEGER DEFAULT 1,
+        ultimo_envio_dia TEXT DEFAULT ''
     );
     """)
+    for col_sql in [
+        "ALTER TABLE alertas_web ADD COLUMN activa INTEGER DEFAULT 1;",
+        "ALTER TABLE alertas_web ADD COLUMN ultimo_envio_dia TEXT DEFAULT '';"
+    ]:
+        try:
+            cursor.execute(col_sql)
+        except Exception:
+            pass
 
     conn.commit()
     conn.close()
@@ -767,13 +777,56 @@ def registrar_alerta_web(destino: str, canal: str, provincia: str, tipo: str, pr
     conn = obtener_conexion()
     cursor = conn.cursor()
     cursor.execute("""
-        INSERT INTO alertas_web (destino, canal, provincia, tipo, presupuesto_max, fecha_creacion)
-        VALUES (?, ?, ?, ?, ?, ?)
+        INSERT INTO alertas_web (destino, canal, provincia, tipo, presupuesto_max, fecha_creacion, activa, ultimo_envio_dia)
+        VALUES (?, ?, ?, ?, ?, ?, 1, '')
     """, (destino[:120], canal[:30], provincia[:40], tipo[:30], int(presupuesto_max or 0), datetime.now().isoformat()))
     alerta_id = cursor.lastrowid
     conn.commit()
     conn.close()
     return alerta_id
+
+
+def obtener_alerta_web_por_id(alerta_id: int) -> Optional[Dict]:
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM alertas_web WHERE id = ?", (int(alerta_id),))
+    row = cursor.fetchone()
+    conn.close()
+    return dict(row) if row else None
+
+
+def obtener_alertas_email_activas(fecha_hoy: str = "") -> List[Dict]:
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT * FROM alertas_web
+        WHERE COALESCE(activa, 1) = 1
+          AND destino LIKE '%@%.%'
+          AND COALESCE(ultimo_envio_dia, '') != ?
+        ORDER BY id ASC
+        LIMIT 90
+    """, (fecha_hoy,))
+    rows = [dict(r) for r in cursor.fetchall()]
+    conn.close()
+    return rows
+
+
+def marcar_alerta_email_enviada(alerta_id: int, fecha_dia: str):
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("UPDATE alertas_web SET ultimo_envio_dia = ? WHERE id = ?", (fecha_dia, int(alerta_id)))
+    conn.commit()
+    conn.close()
+
+
+def desactivar_alerta_web(alerta_id: int) -> bool:
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("UPDATE alertas_web SET activa = 0 WHERE id = ?", (int(alerta_id),))
+    changed = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    return changed
 
 if __name__ == "__main__":
     inicializar_bd()

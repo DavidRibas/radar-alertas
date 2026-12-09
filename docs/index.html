@@ -4527,8 +4527,8 @@ html, body {
                 </select>
                 <label style="font-size:12px; font-weight:700; color:#cbd5e1;">💶 Presupuesto máximo de salida (opcional)</label>
                 <input type="number" id="alertaPresupuesto" class="perfil-input" placeholder="Ej. 60000 (dejar vacío = sin límite)" min="0" step="5000">
-                <label style="font-size:12px; font-weight:700; color:#cbd5e1;">📧 Tu email (opcional, para resumen semanal)</label>
-                <input type="email" id="alertaEmail" class="perfil-input" placeholder="Opcional · las alertas instantáneas salen por Telegram">
+                <label style="font-size:12px; font-weight:700; color:#cbd5e1;">📧 Tu email (aviso diario gratis a las 09:30 h · sin Telegram)</label>
+                <input type="email" id="alertaEmail" class="perfil-input" placeholder="tu@email.com (baja en 1 clic cuando quieras)">
                 <button type="button" id="btnGuardarAlerta" onclick="guardarAlertaPersonalizada()" class="btn-pay-single" style="margin-top:4px; background:linear-gradient(135deg,#f59e0b,#d97706); color:#0f172a;">🔔 Guardar Alerta y Activar Avisos →</button>
                 <div id="alertaWebResult" style="display:none; padding:12px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); font-size:13px; line-height:1.45;"></div>
             </div>
@@ -4540,6 +4540,7 @@ html, body {
         <p>© 2026 RadarAlertas • Tecnología de Inteligencia y Datos Abiertos del Estado.</p>
         <p style="margin-top: 8px; font-size: 12px;">Datos cruzados en tiempo real con el Boletín Oficial del Estado (BOE), Catastro, DGT y BDNS. Sin intermediarios.</p>
         <div class="footer-links-bar">
+            <a href="/subastas">🗺️ Subastas por Provincia (52)</a>
             <a href="/analizar">🔎 Analizar Enlace BOE</a>
             <a href="/guia">📘 Guía LEC (6 Fases + 32 FAQs)</a>
             <a href="/legal">⚖️ Aviso Legal, Términos y Privacidad (RGPD)</a>
@@ -4656,8 +4657,8 @@ html, body {
                 "expedienteReal": "SUB-AT-2026-26R0886002166",
                 "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0886002166&ver=1",
                 "desbloqueado": true,
-                "lat": 40.4432,
-                "lng": -3.7376,
+                "lat": 40.4116,
+                "lng": -3.7412,
                 "dossier": {
                         "score": 8.5,
                         "scoreBadge": "⭐ 8.5/10 (Oportunidad Oro 🏆)",
@@ -4715,8 +4716,8 @@ html, body {
                 "expedienteReal": "BOE-A-2026-25213",
                 "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25213.pdf",
                 "desbloqueado": true,
-                "lat": 40.4189,
-                "lng": -3.7272,
+                "lat": 40.4127,
+                "lng": -3.7129,
                 "dossier": {
                         "organismo": "Ministerio de Defensa",
                         "descripcionCompleta": "Resolución 430/38469/2026, de 19 de noviembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, a la condición de personal estatutario fijo en plazas de las categorías de Técnico/a Superior, Técnico/a Medio Sanitario: Cuidados Auxiliares de Enfermería y Técnico/a Medio Sanitario: Farmacia, en la Red Sanitaria Militar.",
@@ -4767,8 +4768,8 @@ html, body {
                 "expedienteReal": "BOE-A-2026-25728",
                 "enlaceBoeReal": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25728",
                 "desbloqueado": true,
-                "lat": 40.3935,
-                "lng": -3.714,
+                "lat": 40.4274,
+                "lng": -3.695,
                 "dossier": {
                         "organismo": "MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES",
                         "descripcionCompleta": "Orden CNU/1345/2026, de 27 de noviembre, por la que se aprueban las bases reguladoras para la concesión de ayudas públicas correspondientes a varias de las actuaciones del Plan Estatal de Investigación Científica y Técnica y de Innovación 2024-2027, cuya gestión corresponde a la Agencia Espacial Española.",
@@ -6519,10 +6520,16 @@ html, body {
                 const d = await r.json();
                 if (d.ok && resBox) {
                     resBox.style.display = 'block';
+                    const emailNota = d.email_enviado
+                        ? '<div style="margin-top:6px; color:#38bdf8; font-weight:700;">📧 Te acabamos de enviar un email de confirmación con las fichas activas hoy.</div>'
+                        : (d.email_registrado
+                            ? '<div style="margin-top:6px; color:#38bdf8; font-weight:700;">📧 Email registrado para tu resumen diario gratuito a las 09:30 h (baja en 1 clic).</div>'
+                            : '');
                     resBox.innerHTML = `
                         <strong style="color:#34d399;">✅ ¡Alerta registrada (#${d.alerta_id})!</strong><br>
-                        Hoy ya tienes <strong>${d.coincidencias_hoy} oportunidades</strong> activas con ese criterio.<br>
-                        <a href="${d.telegram_link}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:10px; padding:9px 14px; border-radius:9px; background:#0ea5e9; color:#ffffff; font-weight:800; text-decoration:none;">✈️ Activar avisos instantáneos en tu Telegram →</a>
+                        Hoy ya tienes <strong>${d.coincidencias_hoy} oportunidades</strong> activas con ese criterio.
+                        ${emailNota}
+                        <a href="${d.telegram_link}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:10px; padding:9px 14px; border-radius:9px; background:#0ea5e9; color:#ffffff; font-weight:800; text-decoration:none;">✈️ Activar también avisos en Telegram →</a>
                     `;
                     if (typeof window.radarTrack === 'function') window.radarTrack('crear_alerta_web', { provincia, tipo });
                 }
@@ -7670,6 +7677,13 @@ html, body {
                         // Mantener también la muestra VPO real de Comunidad de Madrid
                         OPORTUNIDADES = [...gratisReales, ...restoBoe];
                         actualizarSelectorProvincias();
+                        try {
+                            const qpProv = (new URLSearchParams(window.location.search).get('prov') || '').toLowerCase().trim();
+                            const selP = document.getElementById('provSelect');
+                            if (qpProv && selP && Array.from(selP.options).some(o => o.value === qpProv)) {
+                                selP.value = qpProv;
+                            }
+                        } catch (e) {}
                         filtrarOportunidades();
                         console.log('✅ Catálogo dinámico cargado con éxito:', OPORTUNIDADES.length, 'oportunidades (', gratisReales.length, 'muestras gratis con enlace oficial directo).');
                     }

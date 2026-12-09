@@ -38,7 +38,19 @@ from src.telegram_bot.database import (
     crear_o_renovar_cuenta_pro,
     verificar_cuenta_pro,
     guardar_favoritos_cuenta,
-    registrar_alerta_web
+    registrar_alerta_web,
+    obtener_alerta_web_por_id,
+    obtener_alertas_email_activas,
+    marcar_alerta_email_enviada,
+    desactivar_alerta_web
+)
+from src.telegram_bot.email_alertas import (
+    resend_configurado,
+    enviar_email_resend,
+    filtrar_coincidencias_catalogo,
+    render_email_alerta_html,
+    validar_token_baja,
+    cargar_catalogo_local
 )
 from src.telegram_bot.bot_alertas import (
     comando_start,
@@ -71,9 +83,10 @@ async def handle_ping(request):
     return web.json_response({
         "status": "online",
         "service": "RadarAlertas Telegram Bot 24/7",
-        "version": "v4.0-pro-suite",
+        "version": "v4.1-pro-seo-email",
         "bot": "@RadarAletasSubastas_bot",
-        "polling_active": polling_ok
+        "polling_active": polling_ok,
+        "email_resend_ready": resend_configurado()
     })
 
 async def handle_track_visit(request):
@@ -511,20 +524,41 @@ async def handle_alertas_web_api(request):
     alerta_id = await asyncio.to_thread(registrar_alerta_web, destino or "telegram_directo", canal, provincia, tipo, presupuesto_max)
 
     # Contar cuántas oportunidades activas hoy ya encajan
+    cat = cargar_catalogo_local()
+    matches = filtrar_coincidencias_catalogo(cat, provincia=provincia, tipo=tipo, presupuesto_max=presupuesto_max, max_items=6)
     coincidencias = 0
-    try:
-        cat_path = Path(__file__).resolve().parent.parent.parent / "docs" / "data" / "oportunidades.json"
-        if cat_path.exists():
-            cat = json.loads(cat_path.read_text(encoding="utf-8"))
-            for it in cat:
-                ok_p = (provincia in ("", "todas", "all")) or (str(it.get("provincia", "")).lower() == provincia)
-                ok_t = (tipo in ("", "all", "todo")) or (it.get("tipo") == tipo)
-                sal = float((it.get("dossier") or {}).get("salidaNum") or 0)
-                ok_pr = (presupuesto_max <= 0) or (sal <= presupuesto_max)
-                if ok_p and ok_t and ok_pr:
-                    coincidencias += 1
-    except Exception:
-        pass
+    for it in cat:
+        ok_p = (provincia in ("", "todas", "all")) or (str(it.get("provincia", "")).lower() == provincia)
+        ok_t = (tipo in ("", "all", "todo")) or (it.get("tipo") == tipo)
+        sal = float((it.get("dossier") or {}).get("salidaNum") or 0)
+        ok_pr = (presupuesto_max <= 0) or (sal <= presupuesto_max)
+        if ok_p and ok_t and ok_pr:
+            coincidencias += 1
+
+    # Enviar email de confirmación instantánea si indicó correo válido y Resend está activo
+    email_enviado = False
+    es_email = bool(destino and "@" in destino and "." in destino.split("@")[-1])
+    if es_email and resend_configurado():
+        try:
+            prov_lbl = "Toda España" if provincia in ("", "todas", "all") else provincia.replace("-", " ").title()
+            html_mail = render_email_alerta_html(
+                alerta_id=alerta_id,
+                email=destino,
+                provincia=provincia,
+                tipo=tipo,
+                presupuesto_max=presupuesto_max,
+                items=matches,
+                es_confirmacion=True,
+            )
+            res_mail = await asyncio.to_thread(
+                enviar_email_resend,
+                destino,
+                f"✅ Alerta BOE activada en {prov_lbl} ({coincidencias} activas hoy) — RadarAlertas",
+                html_mail,
+            )
+            email_enviado = bool(res_mail.get("ok"))
+        except Exception as e:
+            print(f"Error enviando confirmación email Resend: {e}")
 
     import re as _re
     prov_slug_safe = _re.sub(r"[^a-z0-9\-]", "", provincia) or "todas"
@@ -539,7 +573,7 @@ async def handle_alertas_web_api(request):
                     f"🔔 *NUEVA ALERTA PERSONALIZADA WEB (#{alerta_id})*\n"
                     f"📍 Provincia: `{provincia}` | Tipo: `{tipo}`\n"
                     f"💶 Presupuesto: `{pres_txt}`\n"
-                    f"📩 Contacto: `{destino or 'Bot Telegram'}` ({canal})"
+                    f"📩 Contacto: `{destino or 'Bot Telegram'}` ({canal}) | Email enviado: `{'Sí' if email_enviado else 'No'}`"
                 ),
                 parse_mode="Markdown"
             )
@@ -547,9 +581,43 @@ async def handle_alertas_web_api(request):
             pass
 
     return web.json_response(
-        {"ok": True, "alerta_id": alerta_id, "coincidencias_hoy": coincidencias, "telegram_link": deep_link},
+        {
+            "ok": True,
+            "alerta_id": alerta_id,
+            "coincidencias_hoy": coincidencias,
+            "telegram_link": deep_link,
+            "email_enviado": email_enviado,
+            "email_registrado": es_email,
+            "resend_activo": resend_configurado()
+        },
         headers=cors_headers
     )
+
+
+async def handle_alertas_baja(request):
+    """Baja RGPD en 1 clic desde los emails diarios de RadarAlertas."""
+    try:
+        alerta_id = int(request.query.get("id", "0"))
+    except Exception:
+        alerta_id = 0
+    token = (request.query.get("token") or "").strip()
+    alerta = await asyncio.to_thread(obtener_alerta_web_por_id, alerta_id) if alerta_id > 0 else None
+    ok = False
+    if alerta and validar_token_baja(alerta_id, alerta.get("destino", ""), token):
+        ok = await asyncio.to_thread(desactivar_alerta_web, alerta_id)
+    html_page = f"""<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Baja de Alertas | RadarAlertas</title></head>
+    <body style="margin:0;padding:40px 18px;background:#060913;color:#f8fafc;font-family:Inter,sans-serif;text-align:center;">
+      <div style="max-width:480px;margin:40px auto;background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:28px;">
+        <div style="font-size:36px;margin-bottom:10px;">{'✅' if ok else 'ℹ️'}</div>
+        <h1 style="font-size:20px;margin:0 0 10px;">{'Alerta cancelada correctamente' if ok else 'Enlace de baja ya usado o no válido'}</h1>
+        <p style="font-size:14px;color:#94a3b8;margin-bottom:20px;">
+          {'No volverás a recibir correos automáticos de esta alerta. Tus datos quedan desactivados conforme al RGPD.' if ok else 'Esta alerta ya estaba desactivada o el enlace ha caducado.'}
+        </p>
+        <a href="https://radaralertas.com/" style="display:inline-block;padding:10px 18px;background:#2563eb;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;font-size:13.5px;">← Volver a RadarAlertas</a>
+      </div>
+    </body></html>"""
+    return web.Response(text=html_page, content_type="text/html", charset="utf-8")
 
 
 async def handle_landing_page(request):
@@ -1017,6 +1085,70 @@ async def tarea_publicar_chollo_diario(app):
             print(f"Error en tarea_publicar_chollo_diario: {e}")
             await asyncio.sleep(1800)
 
+async def tarea_enviar_emails_diarios(app):
+    """Envía el resumen diario personalizado por Email (Resend) a las 09:30 AM Madrid (08:30 UTC)."""
+    print("📧 Motor autónomo de alertas diarias por Email (Resend) iniciado...")
+    await asyncio.sleep(45)
+    while True:
+        try:
+            ahora_utc = datetime.utcnow()
+            if ahora_utc.hour == 8 and ahora_utc.minute >= 25 and resend_configurado():
+                hoy = ahora_utc.strftime("%Y-%m-%d")
+                alertas = await asyncio.to_thread(obtener_alertas_email_activas, hoy)
+                if alertas:
+                    cat = cargar_catalogo_local()
+                    enviados = 0
+                    for al in alertas:
+                        matches = filtrar_coincidencias_catalogo(
+                            cat,
+                            provincia=al.get("provincia", "todas"),
+                            tipo=al.get("tipo", "all"),
+                            presupuesto_max=int(al.get("presupuesto_max") or 0),
+                            max_items=6,
+                        )
+                        if not matches:
+                            await asyncio.to_thread(marcar_alerta_email_enviada, al["id"], hoy)
+                            continue
+                        prov_lbl = "España" if al.get("provincia") in ("", "todas", "all") else str(al.get("provincia")).replace("-", " ").title()
+                        html_mail = render_email_alerta_html(
+                            alerta_id=al["id"],
+                            email=al["destino"],
+                            provincia=al.get("provincia", "todas"),
+                            tipo=al.get("tipo", "all"),
+                            presupuesto_max=int(al.get("presupuesto_max") or 0),
+                            items=matches,
+                            es_confirmacion=False,
+                        )
+                        res = await asyncio.to_thread(
+                            enviar_email_resend,
+                            al["destino"],
+                            f"🔔 {len(matches)} chollos BOE hoy en {prov_lbl} — RadarAlertas",
+                            html_mail,
+                        )
+                        if res.get("ok"):
+                            enviados += 1
+                            await asyncio.to_thread(marcar_alerta_email_enviada, al["id"], hoy)
+                        await asyncio.sleep(0.7)
+                    print(f"📧 Resumen diario Resend completado: {enviados}/{len(alertas)} emails enviados.")
+                    if enviados > 0 and ADMIN_ID:
+                        try:
+                            await app.bot.send_message(
+                                chat_id=int(ADMIN_ID),
+                                text=f"📧 *Resumen diario Email (Resend)*: `{enviados}` correos enviados hoy ({hoy}).",
+                                parse_mode="Markdown"
+                            )
+                        except Exception:
+                            pass
+                await asyncio.sleep(3600)
+            else:
+                await asyncio.sleep(900)
+        except asyncio.CancelledError:
+            break
+        except Exception as e:
+            print(f"Error en tarea_enviar_emails_diarios: {e}")
+            await asyncio.sleep(1800)
+
+
 async def tarea_mantener_polling_telegram(app):
     """Mantiene vivo el bucle de escucha de Telegram y lo auto-reconecta tras un 502 de Telegram o solapamiento de despliegue en Render."""
     print("⏳ Esperando 10s tras abrir puerto HTTP para que Render cierre el contenedor anterior...")
@@ -1090,6 +1222,7 @@ async def main():
     server.router.add_route("OPTIONS", "/api/favoritos", handle_favoritos_api)
     server.router.add_post("/api/alertas", handle_alertas_web_api)
     server.router.add_route("OPTIONS", "/api/alertas", handle_alertas_web_api)
+    server.router.add_get("/api/alertas/baja", handle_alertas_baja)
     server.router.add_post("/webhook/stripe", handle_stripe_webhook)
 
     assets_dir = Path(__file__).resolve().parent.parent.parent / "assets"
@@ -1107,6 +1240,7 @@ async def main():
     asyncio.create_task(tarea_retargeting_periodica(app))
     asyncio.create_task(tarea_renovaciones_periodica(app))
     asyncio.create_task(tarea_publicar_chollo_diario(app))
+    asyncio.create_task(tarea_enviar_emails_diarios(app))
     asyncio.create_task(tarea_vigilancia_salud(app))
 
     try:

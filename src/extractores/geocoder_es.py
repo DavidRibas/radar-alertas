@@ -109,6 +109,8 @@ def geocodificar_municipio_es(
                         # Validar caja geográfica de España (Península + Baleares + Canarias + Ceuta/Melilla)
                         if 27.4 <= lat <= 44.0 and -18.5 <= lng <= 4.7:
                             cache[clave] = [round(lat, 5), round(lng, 5)]
+                            if len(cache) % 20 == 0:
+                                guardar_cache_geo()
                             return (
                                 round(lat + random.uniform(-0.005, 0.005), 4),
                                 round(lng + random.uniform(-0.005, 0.005), 4),

@@ -1,0 +1,207 @@
+# -*- coding: utf-8 -*-
+"""
+Motor de Alertas Diarias por Email (Resend API Free: 3.000 emails/mes a 0 €).
+- Confirmación instantánea al registrar una alerta con email en radaralertas.com.
+- Resumen diario automático (09:30 Madrid) con las oportunidades nuevas del BOE
+  que coinciden con la provincia, tipo y presupuesto máximo de cada suscriptor.
+- Enlace de baja en 1 clic firmado con HMAC (cumplimiento RGPD).
+"""
+import os
+import json
+import hmac
+import hashlib
+import urllib.request
+import urllib.error
+from datetime import datetime
+from pathlib import Path
+from typing import List, Dict, Optional
+
+RESEND_API_URL = "https://api.resend.com/emails"
+BASE_WEB = "https://radaralertas.com"
+BASE_API = "https://radar-alertas-bot-du2p.onrender.com"
+
+
+def _secret_baja() -> str:
+    return (os.getenv("RESEND_API_KEY") or os.getenv("TELEGRAM_BOT_TOKEN") or "radar_rgpd_2026_secret")[:48]
+
+
+def generar_token_baja(alerta_id: int, email: str) -> str:
+    msg = f"{alerta_id}:{(email or '').strip().lower()}".encode("utf-8")
+    return hmac.new(_secret_baja().encode("utf-8"), msg, hashlib.sha256).hexdigest()[:24]
+
+
+def validar_token_baja(alerta_id: int, email: str, token: str) -> bool:
+    esperado = generar_token_baja(alerta_id, email)
+    return hmac.compare_digest(esperado, (token or "").strip())
+
+
+def resend_configurado() -> bool:
+    return bool((os.getenv("RESEND_API_KEY") or "").strip())
+
+
+def _from_address() -> str:
+    # Si el usuario verifica radaralertas.com en Resend, puede usar alertas@radaralertas.com.
+    # Por defecto soporta RESEND_FROM o el remitente verificado por defecto de Resend.
+    custom = (os.getenv("RESEND_FROM") or "").strip()
+    if custom:
+        return custom
+    return "RadarAlertas BOE <onboarding@resend.dev>"
+
+
+def enviar_email_resend(destinatario: str, asunto: str, html_body: str) -> Dict:
+    """Envía un correo HTML mediante Resend REST API (0 dependencias extra, urllib estándar)."""
+    api_key = (os.getenv("RESEND_API_KEY") or "").strip()
+    if not api_key:
+        return {"ok": False, "motivo": "RESEND_API_KEY no configurada"}
+    dest = (destinatario or "").strip().lower()
+    if not dest or "@" not in dest or "." not in dest.split("@")[-1]:
+        return {"ok": False, "motivo": "Email inválido"}
+
+    payload = json.dumps({
+        "from": _from_address(),
+        "to": [dest],
+        "subject": asunto,
+        "html": html_body,
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        RESEND_API_URL,
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "RadarAlertas-Mailer/4.1",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            body = json.loads(resp.read().decode("utf-8", errors="ignore") or "{}")
+            return {"ok": True, "id": body.get("id", ""), "status": resp.status}
+    except urllib.error.HTTPError as e:
+        err_txt = e.read().decode("utf-8", errors="ignore")[:300]
+        return {"ok": False, "status": e.code, "motivo": err_txt}
+    except Exception as e:
+        return {"ok": False, "motivo": str(e)}
+
+
+def filtrar_coincidencias_catalogo(
+    catalogo: List[Dict],
+    provincia: str = "todas",
+    tipo: str = "all",
+    presupuesto_max: int = 0,
+    max_items: int = 8,
+) -> List[Dict]:
+    prov = (provincia or "todas").strip().lower()
+    tip = (tipo or "all").strip().lower()
+    pmax = int(presupuesto_max or 0)
+
+    out = []
+    for it in catalogo:
+        ok_p = (prov in ("", "todas", "all")) or (str(it.get("provincia", "")).lower() == prov)
+        ok_t = (tip in ("", "all", "todo")) or (it.get("tipo") == tip)
+        sal = float((it.get("dossier") or {}).get("salidaNum") or 0)
+        ok_pr = (pmax <= 0) or (sal <= pmax)
+        if ok_p and ok_t and ok_pr:
+            out.append(it)
+    out.sort(key=lambda x: (-(x.get("ahorroNum") or 0), float((x.get("dossier") or {}).get("salidaNum") or 9e9)))
+    return out[:max_items]
+
+
+def render_email_alerta_html(
+    alerta_id: int,
+    email: str,
+    provincia: str,
+    tipo: str,
+    presupuesto_max: int,
+    items: List[Dict],
+    es_confirmacion: bool = False,
+) -> str:
+    prov_lbl = "Toda España" if provincia in ("", "todas", "all") else provincia.replace("-", " ").title()
+    pres_lbl = f"hasta {presupuesto_max:,} €".replace(",", ".") if presupuesto_max > 0 else "sin tope"
+    token = generar_token_baja(alerta_id, email)
+    url_baja = f"{BASE_API}/api/alertas/baja?id={alerta_id}&token={token}"
+    url_prov = f"{BASE_WEB}/subastas/{provincia}" if provincia not in ("", "todas", "all") else f"{BASE_WEB}/"
+    url_tg = f"https://t.me/RadarAletasSubastas_bot?start=alerta_{provincia or 'todas'}_{int(presupuesto_max or 0)}"
+
+    titulo_cab = (
+        f"✅ Alerta activada en {prov_lbl}"
+        if es_confirmacion
+        else f"🔔 {len(items)} oportunidades activas hoy en {prov_lbl}"
+    )
+
+    filas_html = ""
+    for it in items:
+        dos = it.get("dossier") or {}
+        exp = it.get("expedienteReal") or ""
+        url_exp = f"{BASE_WEB}/analizar?id={exp}" if exp.startswith("SUB-") else url_prov
+        ahorro = it.get("ahorro") or ""
+        derecho = it.get("derechoBadge") or ""
+        filas_html += f"""
+        <tr>
+          <td style="padding:14px 16px; border-bottom:1px solid #1e293b;">
+            <div style="font-size:12px; color:#38bdf8; font-weight:700; margin-bottom:4px;">📍 {it.get('ubicacion','España')} · {derecho}</div>
+            <div style="font-size:15px; color:#f8fafc; font-weight:800; margin-bottom:6px;">{it.get('titulo','Oportunidad BOE')}</div>
+            <div style="font-size:13px; color:#cbd5e1; margin-bottom:10px;">
+              Salida BOE: <strong style="color:#34d399;">{it.get('precioBoe','-')}</strong>
+              &nbsp;|&nbsp; Valor: <strong>{it.get('precioMercado','-')}</strong>
+              {f'&nbsp;|&nbsp; <span style="color:#fbbf24;font-weight:800;">{ahorro}</span>' if ahorro else ''}
+            </div>
+            <a href="{url_exp}" style="display:inline-block;padding:8px 14px;background:#2563eb;color:#ffffff;text-decoration:none;border-radius:8px;font-size:12.5px;font-weight:700;">
+              🔎 Auditar Ficha + PDF del BOE →
+            </a>
+          </td>
+        </tr>
+        """
+
+    if not filas_html:
+        filas_html = f"""
+        <tr>
+          <td style="padding:18px 16px; color:#cbd5e1; font-size:14px;">
+            Hoy no ha salido ninguna subasta nueva que cumpla exactamente <strong>{prov_lbl} ({pres_lbl})</strong>.
+            En cuanto el BOE abra una que encaje, te avisaremos automáticamente a las 09:30 h.
+          </td>
+        </tr>
+        """
+
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<body style="margin:0;padding:24px 12px;background:#060913;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#f8fafc;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#0f172a;border:1px solid #1e293b;border-radius:16px;overflow:hidden;">
+    <tr>
+      <td style="padding:22px 20px;background:linear-gradient(135deg,#0f172a,#1e293b);border-bottom:1px solid #1e293b;">
+        <div style="font-size:12px;color:#34d399;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;">⚡ RADARALERTAS · MONITOR BOE OFICIAL</div>
+        <h1 style="margin:8px 0 6px;font-size:21px;color:#ffffff;line-height:1.25;">{titulo_cab}</h1>
+        <div style="font-size:13px;color:#94a3b8;">Filtro guardado: <strong style="color:#e2e8f0;">{prov_lbl}</strong> · Presupuesto: <strong style="color:#e2e8f0;">{pres_lbl}</strong></div>
+      </td>
+    </tr>
+    {filas_html}
+    <tr>
+      <td style="padding:18px 20px;text-align:center;background:#0b1222;">
+        <a href="{url_prov}" style="display:inline-block;padding:11px 20px;background:#10b981;color:#052e16;text-decoration:none;border-radius:10px;font-weight:800;font-size:13.5px;margin:4px;">
+          ⚡ Ver todas en {prov_lbl}
+        </a>
+        <a href="{url_tg}" style="display:inline-block;padding:11px 18px;background:#1e293b;color:#38bdf8;text-decoration:none;border-radius:10px;font-weight:700;font-size:13px;margin:4px;border:1px solid #334155;">
+          ✈️ Activar también en Telegram
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:14px 20px;font-size:11.5px;color:#64748b;text-align:center;border-top:1px solid #1e293b;">
+        Recibes este aviso gratuito porque creaste una alerta en <a href="{BASE_WEB}" style="color:#94a3b8;">radaralertas.com</a>.<br>
+        <a href="{url_baja}" style="color:#94a3b8;text-decoration:underline;">Darse de baja de esta alerta en 1 clic (RGPD)</a>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>"""
+
+
+def cargar_catalogo_local() -> List[Dict]:
+    cat_path = Path(__file__).resolve().parent.parent.parent / "docs" / "data" / "oportunidades.json"
+    if not cat_path.exists():
+        return []
+    try:
+        return json.loads(cat_path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
