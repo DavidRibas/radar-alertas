@@ -1,5 +1,5 @@
 // Service Worker para RadarAlertas PWA
-const CACHE_NAME = 'radaralertas-v2.6';
+const CACHE_NAME = 'radaralertas-v2.7';
 const STATIC_ASSETS = [
   '/',
   '/analizar',

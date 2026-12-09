@@ -550,6 +550,76 @@
         body.theme-light .modal-box p { color: var(--text-secondary); }
         /* Dossier Engine v2.6: editorial claro nativo + modo oscuro adaptable */
         .dossier-panel { background: transparent; color: var(--ink); border-radius: 12px; padding: 0; }
+        /* Confianza checkout + Mini-FAQ compra + Modales Editorial Light */
+        .trust-strip {
+            margin-top: 20px; padding: 16px 20px; border-radius: 10px;
+            background: var(--surface); border: 1px solid var(--border);
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+        }
+        .trust-item { display: flex; flex-direction: column; gap: 3px; }
+        .trust-item strong { font-size: 13px; font-weight: 700; color: var(--ink); }
+        .trust-item span { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+        .trust-support-bar {
+            margin-top: 12px; padding: 12px 16px; border-radius: 10px;
+            background: var(--surface-subtle); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            font-size: 13px; color: var(--text-secondary);
+        }
+        .trust-support-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .trust-support-link {
+            padding: 7px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600;
+            text-decoration: none; border: 1px solid var(--border-strong);
+            background: var(--surface); color: var(--ink); cursor: pointer;
+        }
+        .trust-support-link:hover { border-color: var(--primary); color: var(--primary); }
+        .buy-faq-wrap { margin-top: 24px; }
+        .buy-faq-title { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+        .buy-faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .buy-faq-item {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+            padding: 13px 15px;
+        }
+        .buy-faq-item summary {
+            font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; list-style: none;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        }
+        .buy-faq-item summary::after { content: '+'; font-weight: 700; color: var(--primary); }
+        .buy-faq-item[open] summary::after { content: '−'; }
+        .buy-faq-item p { font-size: 13px; color: var(--text-secondary); margin-top: 8px; line-height: 1.5; }
+        .modal-guarantee-box {
+            background: var(--success-bg); border: 1px solid #A7F3D0; border-radius: 10px;
+            padding: 11px 13px; margin-bottom: 14px; font-size: 12.5px; color: var(--success-ink);
+            text-align: left; line-height: 1.45;
+        }
+        .modal-guarantee-box strong { color: var(--success-ink) !important; }
+        .modal-pay-methods {
+            display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;
+            margin: 10px 0 14px; font-size: 11.5px; color: var(--text-muted); font-weight: 500;
+        }
+        .modal-upsell-pro {
+            background: var(--info-bg); border: 1px solid #BFDBFE; border-radius: 10px;
+            padding: 12px 14px; text-align: center; font-size: 12.5px; color: var(--text-secondary);
+        }
+        .modal-upsell-pro a {
+            display: block; margin-top: 4px; color: var(--primary); font-weight: 700;
+            cursor: pointer; text-decoration: none;
+        }
+        .modal-upsell-pro a:hover { text-decoration: underline; }
+        .modal-pro-price-card {
+            background: var(--info-bg); border: 1px solid #BFDBFE; border-radius: 12px;
+            padding: 16px; margin-bottom: 16px; text-align: center;
+        }
+        .modal-benefits {
+            list-style: none; display: flex; flex-direction: column; gap: 8px;
+            margin-bottom: 18px; font-size: 13.5px; color: var(--text-secondary); text-align: left;
+        }
+        @media (max-width: 820px) {
+            .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .buy-faq-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .trust-strip { grid-template-columns: 1fr; }
+        }
         /* Filtros numéricos de precio máx. y descuento mín. dentro del drawer */
         .numeric-filters-row {
             display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
@@ -974,10 +1044,10 @@
                         <div class="plan-head-row"><span class="plan-title">Gratuito</span></div>
                         <div class="plan-price"><span class="amount">0 €</span><span class="period">para siempre</span></div>
                         <ul class="plan-features">
-                            <li><span class="check">✓</span><span>Catálogo de 268+ subastas en 51 provincias y mapa municipal</span></li>
-                            <li><span class="check">✓</span><span>Analizador gratis de cualquier enlace del BOE (PDF y Juzgado)</span></li>
+                            <li><span class="check">✓</span><span>Catálogo de 330+ oportunidades en 52 provincias y mapa municipal</span></li>
+                            <li><span class="check">✓</span><span>Analizador gratis de cualquier enlace del BOE (Cargas PDF y Juzgado)</span></li>
                             <li><span class="check">✓</span><span>Alertas diarias por Email (09:30 h), Telegram y WhatsApp</span></li>
-                            <li><span class="check">✓</span><span>Expedientes sueltos por 1,00 € (promo)</span></li>
+                            <li><span class="check">✓</span><span>Expedientes sueltos por 1,00 € (pago único, sin suscripción)</span></li>
                         </ul>
                     </div>
                     <a href="#catalogo" class="plan-btn plan-btn-outline">Explorar catálogo</a>
@@ -1009,6 +1079,58 @@
                         </ul>
                     </div>
                     <a href="https://buy.stripe.com/dRm14oe6WcbN90HejbcQU06" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="plan-btn plan-btn-outline">Activar Plan Anual</a>
+                </div>
+            </div>
+
+            <!-- Barra de Confianza, Seguridad de Pago y Soporte Directo -->
+            <div class="trust-strip" id="trustStrip">
+                <div class="trust-item">
+                    <strong>Pago cifrado por Stripe</strong>
+                    <span>Visa, Mastercard, Apple Pay y Google Pay. Nunca vemos ni guardamos tu tarjeta.</span>
+                </div>
+                <div class="trust-item">
+                    <strong>1,00 € = Pago único real</strong>
+                    <span>Sin suscripciones ocultas ni renovaciones automáticas al comprar un expediente suelto.</span>
+                </div>
+                <div class="trust-item">
+                    <strong>0% comisiones al pujar</strong>
+                    <span>No somos intermediarios. Pujas tú directamente en la sede oficial subastas.boe.es.</span>
+                </div>
+                <div class="trust-item">
+                    <strong>Sin permanencia en PRO</strong>
+                    <span>Cancela en 1 clic desde tu recibo de Stripe o escribiéndonos en cualquier momento.</span>
+                </div>
+            </div>
+
+            <div class="trust-support-bar">
+                <span><strong>¿Quieres comprobarlo antes de pagar?</strong> Abre un expediente real completo gratis o escríbenos cualquier duda.</span>
+                <div class="trust-support-actions">
+                    <button type="button" class="trust-support-link" onclick="abrirMuestraGratisDestacada()">Ver dossier real gratis</button>
+                    <a href="https://wa.me/34611082328?text=Hola,%20tengo%20una%20duda%20antes%20de%20activar%20RadarAlertas" target="_blank" rel="noopener noreferrer" class="trust-support-link">WhatsApp soporte ↗</a>
+                    <a href="mailto:contacto@radaralertas.com" class="trust-support-link">contacto@radaralertas.com</a>
+                </div>
+            </div>
+
+            <!-- Mini-FAQ de Compra (4 objeciones frecuentes) -->
+            <div class="buy-faq-wrap">
+                <div class="buy-faq-title">Preguntas rápidas antes de activar</div>
+                <div class="buy-faq-grid">
+                    <details class="buy-faq-item">
+                        <summary>¿Si pago 1,00 € por un expediente me suscribo a algo?</summary>
+                        <p>No. Es un pago único puntual de 1,00 € gestionado por Stripe. Nunca se te volverá a cobrar nada más salvo que tú decidas activar el Plan PRO.</p>
+                    </details>
+                    <details class="buy-faq-item">
+                        <summary>¿Qué ocurre justo después de pagar?</summary>
+                        <p>Accedes al instante al dossier desbloqueado con dirección exacta, Catastro, ITP, puja máxima, PDF descargable y enlace directo al BOE. Si activas PRO, entras en cualquier móvil u ordenador desde el botón «Entrar» con tu email de Stripe.</p>
+                    </details>
+                    <details class="buy-faq-item">
+                        <summary>¿Cómo cancelo el Plan PRO si solo lo necesito un mes?</summary>
+                        <p>Sin permanencia ni llamadas. Puedes cancelar en un clic desde el enlace de gestión de tu recibo de Stripe o enviando un email a contacto@radaralertas.com y lo tramitamos al momento.</p>
+                    </details>
+                    <details class="buy-faq-item">
+                        <summary>¿Cobráis comisión si acabo ganando una subasta?</summary>
+                        <p>0 €. RadarAlertas es una herramienta de análisis e información sobre datos públicos oficiales. Todas las pujas y fianzas se hacen directamente en subastas.boe.es.</p>
+                    </details>
                 </div>
             </div>
         </section>
@@ -1187,49 +1309,49 @@
         <div class="modal-box modal-box-dossier" style="max-width: 520px !important;">
             <button class="modal-close" onclick="cerrarModales()">✕</button>
             <div class="modal-header" style="margin-bottom: 14px;">
-                <div class="modal-icon" style="margin-bottom: 6px;">🛡️</div>
                 <h3 class="modal-title">Dossier Pericial Completo del Expediente</h3>
-                <p class="modal-sub">Ahorra 2 horas de búsqueda en el BOE y puja con todos los números verificados</p>
+                <p class="modal-sub" style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Dirección exacta, Catastro, ITP calculado, puja máxima rentable y PDF descargable al instante</p>
             </div>
 
             <div class="modal-item-info" style="margin-bottom: 12px;">
                 <div class="modal-item-thumb" id="modalItemImg"></div>
                 <div class="modal-item-details">
-                    <div class="modal-item-name" id="modalItemTitle">Cargando expediente...</div>
-                    <div class="modal-item-meta" id="modalItemMeta">—</div>
+                    <div class="modal-item-name" id="modalItemTitle" style="font-weight:700; color:var(--ink);">Cargando expediente...</div>
+                    <div class="modal-item-meta" id="modalItemMeta" style="font-size:12.5px; color:var(--text-secondary);">—</div>
                 </div>
             </div>
 
             <!-- Vista previa personalizada de los datos reales bloqueados de ESTE expediente -->
-            <div id="modalUnlockPreview"></div>
+            <div id="modalUnlockPreview" style="margin-bottom: 12px;"></div>
 
-            <!-- Sello de Garantía 100% -->
-            <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 11.5px; color: #34d399; text-align: left; display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 16px;">🛡️</span>
-                <span><strong>Garantía 100%:</strong> Recibes al instante el Dossier web + PDF personalizado + Guía Cl@ve + enlace exacto BOE. Si no está activo, te reembolsamos 1,00 €.</span>
+            <!-- Sello de Garantía 100% (Editorial Light legible) -->
+            <div class="modal-guarantee-box">
+                <strong>Pago único de 1,00 € · Sin suscripción ni cargos futuros.</strong><br>
+                Acceso inmediato al dossier web + PDF personalizado + Guía Cl@ve + enlace oficial BOE. Si el expediente ya no estuviera activo, te devolvemos 1,00 €.
             </div>
 
             <a href="https://buy.stripe.com/14A28sfb0cbNb8P6QJcQU07" onclick="try{localStorage.setItem('radar_tipo_compra','SINGLE')}catch(e){}" target="_blank" class="btn-pay-single" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px;">
-                <span>🔓 Desbloquear Este Dossier + PDF • 1,00 €</span>
-                <span>➔</span>
+                <span>Desbloquear dossier + PDF · 1,00 € (pago único)</span>
+                <span>→</span>
             </a>
 
-            <!-- Métodos de Pago Apple Pay / Google Pay / Tarjeta -->
-            <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 8px; margin-bottom: 12px; font-size: 11px; color: #94a3b8;">
-                <span>💳 Tarjeta</span>
-                <span>🍎 Apple Pay</span>
-                <span>⚡ Google Pay</span>
-                <span style="color:#10b981;">🔒 Stripe SSL 256-bit</span>
+            <div class="modal-pay-methods">
+                <span>Stripe SSL 256-bit</span>
+                <span>·</span>
+                <span>Visa / Mastercard</span>
+                <span>·</span>
+                <span>Apple Pay</span>
+                <span>·</span>
+                <span>Google Pay</span>
             </div>
 
             <div class="modal-upsell-pro">
-                <span>¿Analizas varias subastas o convocatorias al mes?</span>
-                <a onclick="cerrarModales(); abrirModalPro();">⭐ Activa el Plan PRO Inversor por 9,90 €/mes (Dossiers ilimitados)</a>
+                <span>¿Vas a revisar varias subastas o necesitas la Guía LEC completa (32 FAQs + plantillas)?</span>
+                <a onclick="cerrarModales(); abrirModalPro();">Activar Plan PRO Ilimitado (9,90 €/mes · sin permanencia) →</a>
             </div>
 
-            <div class="modal-ref-free">
-                <div>🎁 <strong>¿Prefieres no pagar hoy?</strong> Invita a 3 amigos por WhatsApp/Telegram</div>
-                <a href="https://t.me/RadarAletasSubastas_bot?start=invitar" target="_blank" rel="noopener noreferrer">Desbloquear 1 Mes PRO Gratis invitando amigos →</a>
+            <div style="text-align:center; margin-top:12px; font-size:12px; color:var(--text-muted);">
+                ¿Alguna duda antes de pagar? <a href="https://wa.me/34611082328?text=Hola,%20tengo%20una%20duda%20sobre%20un%20expediente%20en%20RadarAlertas" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:none;">WhatsApp directo</a> · <a href="mailto:contacto@radaralertas.com" style="color:var(--primary); font-weight:600; text-decoration:none;">contacto@radaralertas.com</a>
             </div>
         </div>
     </div>
@@ -1305,8 +1427,8 @@
         <div class="modal-box modal-box-dossier" style="border-color: rgba(16, 185, 129, 0.55);">
             <button class="modal-close" onclick="cerrarModales()">✕</button>
             <div class="modal-header" style="margin-bottom: 14px;">
-                <h3 class="modal-title" id="freeModalHeadline" style="color:#34d399; font-size: 20px;">🔓 Dossier Pericial Desbloqueado (0 €)</h3>
-                <p class="modal-sub" id="freeModalSub" style="font-size: 12.5px;">Datos reales cruzados con BOE, Catastro, Google Maps y cálculo de puja rentable</p>
+                <h3 class="modal-title" id="freeModalHeadline" style="color:var(--success-ink); font-size: 20px;">Dossier Pericial Desbloqueado (0 €)</h3>
+                <p class="modal-sub" id="freeModalSub" style="font-size: 12.5px; color:var(--text-secondary);">Datos reales cruzados con BOE, Catastro, Google Maps y cálculo de puja rentable</p>
             </div>
             <div class="modal-item-preview">
                 <div class="modal-item-img" id="freeItemImg"></div>
@@ -1320,37 +1442,45 @@
     </div>
 
     <!-- Modal del Plan PRO Inversor -->
-    <div class="modal-overlay" id="modalPro">
-        <div class="modal-box" style="border-color: rgba(251, 191, 36, 0.4);">
+    <div class="modal-overlay" id="modalPro" onclick="if(event.target===this)cerrarModales()">
+        <div class="modal-box">
             <button class="modal-close" onclick="cerrarModales()">✕</button>
             <div class="modal-header">
-                <div class="modal-icon">⭐</div>
-                <h3 class="modal-title">Suscripción PRO Inversor</h3>
-                <p class="modal-sub">Todas las oportunidades del Estado en tu bolsillo al instante</p>
+                <h3 class="modal-title">Plan PRO RadarAlertas</h3>
+                <p class="modal-sub" style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Todos los expedientes, PDFs y la Guía LEC completa sin comisiones</p>
             </div>
 
-            <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 14px; padding: 16px; margin-bottom: 20px; text-align: center;">
-                <div style="font-size: 13px; color: #fbbf24; font-weight: 700; text-transform: uppercase;">Acceso Ilimitado Total</div>
-                <div style="font-size: 36px; font-weight: 900; color: #ffffff; font-family: 'Space Grotesk', sans-serif; margin: 4px 0;">9,90 € <span style="font-size: 16px; color: #94a3b8; font-weight: 600;">/ mes</span></div>
-                <div style="font-size: 12px; color: #cbd5e1;">Sin permanencia. Cancela con 1 clic en cualquier momento.</div>
+            <div class="modal-pro-price-card">
+                <div style="font-size: 11.5px; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;">Acceso Ilimitado · Sin Permanencia</div>
+                <div style="font-size: 34px; font-weight: 800; color: var(--ink); margin: 4px 0; font-variant-numeric: tabular-nums;">9,90 € <span style="font-size: 15px; color: var(--text-muted); font-weight: 500;">/ mes</span></div>
+                <div style="font-size: 12.5px; color: var(--text-secondary);">Cancela en 1 clic desde Stripe cuando quieras. 0% comisiones en subastas.</div>
             </div>
 
             <ul class="modal-benefits">
-                <li><span style="color:#10b981;">✓</span> Desbloqueo de <strong>todos los expedientes</strong> sin pagar cada vez</li>
-                <li><span style="color:#10b981;">✓</span> Alertas en tiempo real por <strong>WhatsApp y Telegram</strong></li>
-                <li><span style="color:#10b981;">✓</span> Filtros por provincia y cálculo de cargas previo</li>
-                <li><span style="color:#10b981;">✓</span> Soporte para dudas de procedimientos judiciales</li>
+                <li><span style="color:var(--success-ink); font-weight:700;">✓</span> Desbloqueo ilimitado de <strong>330+ expedientes y PDFs</strong> sin pagar cada vez</li>
+                <li><span style="color:var(--success-ink); font-weight:700;">✓</span> <strong>Guía LEC completa</strong> (6 fases, 32 FAQs técnicas y Plantillas Art. 674/675)</li>
+                <li><span style="color:var(--success-ink); font-weight:700;">✓</span> Acceso en <strong>móvil y ordenador</strong> con tu email de Stripe + favoritos en la nube</li>
+                <li><span style="color:var(--success-ink); font-weight:700;">✓</span> Alertas diarias por Email y acceso a los canales privados de Telegram</li>
             </ul>
 
-            <a href="https://buy.stripe.com/14A4gAaUKcbNdgXfnfcQU05" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="btn-pay-single" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4); text-decoration:none; display:flex; align-items:center; justify-content:center; margin-bottom: 10px;">
-                Plan Mensual (9,90 € / mes) ➔
+            <a href="https://buy.stripe.com/14A4gAaUKcbNdgXfnfcQU05" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="btn-pay-single" style="margin-bottom: 8px;">
+                Activar Plan Mensual (9,90 € / mes) →
             </a>
-            <a href="https://buy.stripe.com/dRm14oe6WcbN90HejbcQU06" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="btn-pay-single" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4); text-decoration:none; display:flex; align-items:center; justify-content:center;">
-                ⭐ Plan Anual (69 € / año • Ahorra 50 €) ➔
+            <a href="https://buy.stripe.com/dRm14oe6WcbN90HejbcQU06" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="btn-pay-pro-alt">
+                Plan Anual (69 € / año · ahorra 42%) →
             </a>
 
-            <div style="text-align: center; font-size: 12px; color: #64748b; margin-top: 10px;">
-                🔒 Pago 100% seguro con cifrado SSL bancario (Stripe / Bizum / Google Pay)
+            <div class="modal-pay-methods" style="margin-bottom: 6px;">
+                <span>Stripe SSL 256-bit</span>
+                <span>·</span>
+                <span>Visa / Mastercard</span>
+                <span>·</span>
+                <span>Apple Pay</span>
+                <span>·</span>
+                <span>Google Pay</span>
+            </div>
+            <div style="text-align: center; font-size: 12px; color: var(--text-muted);">
+                ¿Dudas antes de activar? <a href="https://wa.me/34611082328?text=Hola,%20tengo%20una%20duda%20sobre%20el%20Plan%20PRO%20de%20RadarAlertas" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:none;">WhatsApp soporte</a> · <a href="mailto:contacto@radaralertas.com" style="color:var(--primary); font-weight:600; text-decoration:none;">contacto@radaralertas.com</a>
             </div>
         </div>
     </div>
@@ -4718,6 +4848,13 @@
                 `).join('');
                 sec.style.display = 'block';
             } catch (e) {}
+        }
+
+        function abrirMuestraGratisDestacada() {
+            const muestra = OPORTUNIDADES.find(o => o.tipo === 'inmueble' && (o.esGratis || o.desbloqueado)) || OPORTUNIDADES.find(o => o.esGratis) || OPORTUNIDADES[0];
+            if (muestra && typeof abrirModalGratis === 'function') {
+                abrirModalGratis(muestra.id);
+            }
         }
 
         // Inicialización
