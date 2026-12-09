@@ -4,505 +4,551 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Subastas Judiciales BOE por Provincia en España (52 Provincias) | RadarAlertas</title>
-  <meta name="description" content="Directorio oficial actualizado el 09/12/2026 con 268 subastas judiciales del BOE activas en 51 provincias de España. Elige tu provincia y audita gratis.">
+  <meta name="description" content="Directorio oficial actualizado el 09/12/2026 con 280 subastas judiciales del BOE activas en 49 provincias de España. Elige tu provincia y audita gratis.">
   <link rel="canonical" href="https://radaralertas.com/subastas">
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <style>
-:root { --bg:#060913; --card:rgba(17,25,45,0.88); --border:rgba(255,255,255,0.1); --text:#f8fafc; --muted:#94a3b8; }
+:root {
+  --bg:#F8FAFC; --surface:#FFFFFF; --surface-subtle:#F1F5F9;
+  --border:#E2E8F0; --border-strong:#CBD5E1;
+  --ink:#0F172A; --text-secondary:#475569; --text-muted:#64748B;
+  --primary:#1D4ED8; --primary-hover:#1E40AF;
+  --success-bg:#ECFDF5; --success-ink:#047857;
+  --warning-bg:#FFFBEB; --warning-ink:#92400E;
+  --info-bg:#EFF6FF; --info-ink:#1D4ED8;
+}
+body.theme-dark {
+  --bg:#0B1120; --surface:#111827; --surface-subtle:#1E293B;
+  --border:#1F2937; --border-strong:#334155;
+  --ink:#F8FAFC; --text-secondary:#CBD5E1; --text-muted:#94A3B8;
+  --primary:#3B82F6; --primary-hover:#2563EB;
+  --success-bg:rgba(16,185,129,0.14); --success-ink:#34D399;
+  --warning-bg:rgba(245,158,11,0.14); --warning-ink:#FBBF24;
+  --info-bg:rgba(59,130,246,0.14); --info-ink:#60A5FA;
+}
 * { box-sizing:border-box; margin:0; padding:0; }
 html, body { max-width:100%; overflow-x:clip; }
-body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); background-image:radial-gradient(circle at 18% 0%,rgba(56,189,248,0.13),transparent 45%),radial-gradient(circle at 82% 8%,rgba(16,185,129,0.11),transparent 45%); color:var(--text); min-height:100vh; line-height:1.55; }
-header { position:sticky; top:0; z-index:40; background:rgba(6,9,19,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:12px 16px; }
-.nav { max-width:1120px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-.brand { display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:#fff; font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:17px; }
-.brand-ico { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#2563eb,#10b981); display:inline-flex; align-items:center; justify-content:center; font-size:14px; }
-.nav-r { display:flex; gap:8px; flex-wrap:wrap; }
-.nbtn { text-decoration:none; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid var(--border); color:#e2e8f0; background:rgba(255,255,255,0.05); }
-.nbtn.green { border-color:rgba(16,185,129,0.45); color:#34d399; background:rgba(16,185,129,0.12); }
-.wrap { max-width:1120px; margin:0 auto; padding:26px 16px 56px; }
-.crumb { font-size:12.5px; color:var(--muted); margin-bottom:14px; }
-.crumb a { color:#38bdf8; text-decoration:none; }
-h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(26px,4.5vw,40px); font-weight:900; line-height:1.12; margin-bottom:10px; }
-.lead { color:#cbd5e1; font-size:15px; max-width:780px; margin-bottom:18px; }
+body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; line-height:1.55; -webkit-font-smoothing:antialiased; }
+header { position:sticky; top:0; z-index:50; height:64px; background:var(--surface); border-bottom:1px solid var(--border); display:flex; align-items:center; }
+.nav { width:100%; max-width:1180px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.brand { display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); font-weight:800; font-size:16.5px; letter-spacing:-0.02em; }
+.brand-ico { width:30px; height:30px; border-radius:8px; background:var(--primary); color:#fff; display:inline-flex; align-items:center; justify-content:center; }
+.nav-links { display:flex; align-items:center; gap:20px; }
+.nav-link { text-decoration:none; font-size:14px; font-weight:500; color:var(--text-secondary); }
+.nav-link:hover, .nav-link.active { color:var(--primary); font-weight:600; }
+.nav-r { display:flex; gap:8px; align-items:center; }
+.icon-btn { width:34px; height:34px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text-secondary); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+.nbtn-primary { text-decoration:none; font-size:13px; font-weight:600; padding:8px 14px; border-radius:8px; background:var(--primary); color:#fff; white-space:nowrap; }
+.nbtn-primary:hover { background:var(--primary-hover); }
+.wrap { max-width:1180px; margin:0 auto; padding:28px 20px 60px; }
+.crumb { font-size:13px; color:var(--text-muted); margin-bottom:14px; }
+.crumb a { color:var(--primary); text-decoration:none; font-weight:500; }
+h1 { font-size:clamp(26px,4vw,38px); font-weight:800; line-height:1.15; letter-spacing:-0.025em; margin-bottom:10px; }
+.lead { color:var(--text-secondary); font-size:15px; max-width:780px; margin-bottom:20px; }
 .kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:18px 0 26px; }
-.kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
-.kpi-l { font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:700; }
-.kpi-v { font-size:21px; font-weight:900; color:#34d399; margin-top:4px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
-.card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
-.card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:11.5px; }
-.pill { padding:3px 9px; border-radius:999px; font-weight:800; font-size:11px; }
-.pill-blue { background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.35); }
-.pill-green { background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.35); }
-.pill-amber { background:rgba(245,158,11,0.15); color:#fbbf24; border:1px solid rgba(245,158,11,0.35); }
-.card h2 { font-size:16px; font-weight:800; line-height:1.3; color:#fff; }
-.loc { font-size:12.5px; color:var(--muted); }
-.prices { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:rgba(6,9,19,0.55); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:10px 12px; }
-.plbl { font-size:10.5px; color:var(--muted); text-transform:uppercase; font-weight:700; }
-.pval { font-size:17px; font-weight:900; color:#34d399; }
-.pval.m { color:#e2e8f0; font-size:15px; }
-.meta { font-size:12px; color:#cbd5e1; display:flex; flex-direction:column; gap:4px; }
-.cta { display:block; text-align:center; padding:10px 14px; border-radius:10px; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; text-decoration:none; font-weight:800; font-size:13px; }
-.alert-box { margin:30px 0; background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(37,99,235,0.12)); border:1px solid rgba(56,189,248,0.35); border-radius:18px; padding:22px; }
-.alert-form { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
-.alert-form input { flex:1; min-width:190px; padding:11px 14px; border-radius:10px; border:1px solid var(--border); background:rgba(6,9,19,0.8); color:#fff; font-size:14px; }
-.alert-form button { padding:11px 18px; border-radius:10px; border:none; background:#10b981; color:#052e16; font-weight:900; font-size:13.5px; cursor:pointer; }
-.seo-sec { margin-top:34px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; }
-.seo-sec h2 { font-family:'Space Grotesk',sans-serif; font-size:20px; margin-bottom:10px; }
-.seo-sec p, .seo-sec li { color:#cbd5e1; font-size:14px; margin-bottom:8px; }
+.kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:15px 16px; }
+.kpi-l { font-size:11.5px; color:var(--text-muted); text-transform:uppercase; font-weight:600; letter-spacing:0.03em; }
+.kpi-v { font-size:22px; font-weight:800; color:var(--ink); margin-top:4px; font-variant-numeric:tabular-nums; }
+.kpi-v.green { color:var(--success-ink); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:16px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; transition:border-color 0.15s, box-shadow 0.15s; }
+.card:hover { border-color:var(--border-strong); box-shadow:0 4px 12px rgba(15,23,42,0.06); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+.pill { padding:3px 9px; border-radius:6px; font-weight:600; font-size:11.5px; }
+.pill-blue { background:var(--info-bg); color:var(--info-ink); border:1px solid #BFDBFE; }
+.pill-green { background:var(--success-bg); color:var(--success-ink); border:1px solid #A7F3D0; }
+.pill-amber { background:var(--warning-bg); color:var(--warning-ink); border:1px solid #FDE68A; }
+.card h2 { font-size:15.5px; font-weight:700; line-height:1.35; color:var(--ink); margin-top:8px; }
+.loc { font-size:13px; color:var(--text-muted); margin-top:2px; }
+.prices { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-variant-numeric:tabular-nums; }
+.plbl { font-size:10.5px; color:var(--text-muted); text-transform:uppercase; font-weight:600; letter-spacing:0.03em; }
+.pval { font-size:17px; font-weight:800; color:var(--ink); margin-top:2px; }
+.pval.m { color:var(--text-secondary); font-size:14.5px; font-weight:600; }
+.meta { font-size:12.5px; color:var(--text-secondary); display:flex; flex-direction:column; gap:4px; }
+.cta { display:block; text-align:center; padding:10px 14px; border-radius:8px; background:var(--primary); color:#fff; text-decoration:none; font-weight:600; font-size:13.5px; }
+.cta:hover { background:var(--primary-hover); }
+.alert-box { margin:30px 0; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; }
+.alert-form { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.alert-form input { flex:1; min-width:190px; padding:10px 14px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg); color:var(--ink); font-size:14px; outline:none; }
+.alert-form input:focus { border-color:var(--primary); background:var(--surface); }
+.alert-form button { padding:10px 18px; border-radius:8px; border:none; background:var(--primary); color:#fff; font-weight:600; font-size:13.5px; cursor:pointer; }
+.alert-form button:hover { background:var(--primary-hover); }
+.seo-sec { margin-top:30px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; }
+.seo-sec h2 { font-size:19px; font-weight:700; margin-bottom:10px; }
+.seo-sec p, .seo-sec li { color:var(--text-secondary); font-size:14px; margin-bottom:8px; }
 .seo-sec ul { padding-left:18px; }
 .prov-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-.prov-chip { text-decoration:none; padding:6px 11px; border-radius:999px; background:rgba(255,255,255,0.05); border:1px solid var(--border); color:#cbd5e1; font-size:12.5px; font-weight:700; }
-.prov-chip:hover { border-color:#38bdf8; color:#38bdf8; }
-.prov-chip strong { color:#34d399; }
-footer { border-top:1px solid var(--border); text-align:center; padding:24px 16px; color:var(--muted); font-size:12.5px; margin-top:36px; }
-footer a { color:#94a3b8; text-decoration:none; margin:0 8px; }
+.prov-chip { text-decoration:none; padding:6px 11px; border-radius:999px; background:var(--surface-subtle); border:1px solid var(--border); color:var(--text-secondary); font-size:12.5px; font-weight:600; }
+.prov-chip:hover { border-color:var(--primary); color:var(--primary); background:var(--info-bg); }
+.prov-chip strong { color:var(--ink); }
+.pfilter { width:100%; max-width:460px; padding:10px 14px; border-radius:8px; border:1px solid var(--border-strong); background:var(--surface); color:var(--ink); font-size:14px; margin-bottom:20px; outline:none; }
+.pfilter:focus { border-color:var(--primary); }
+footer { border-top:1px solid var(--border); background:var(--surface); padding:28px 20px; color:var(--text-muted); font-size:13px; margin-top:40px; }
+.ft-wrap { max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center; }
+footer a { color:var(--text-secondary); text-decoration:none; margin-right:14px; font-weight:500; }
+footer a:hover { color:var(--primary); }
+@media (max-width:820px) { .nav-links { display:none; } }
 @media (max-width:600px) { .grid { grid-template-columns:1fr; } .kpi-row { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
   <header>
     <div class="nav">
-      <a href="/" class="brand"><span class="brand-ico">⚡</span> RadarAlertas</a>
+      <a href="/" class="brand"><span class="brand-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="2"/></svg></span> RadarAlertas</a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Subastas</a>
+        <a href="/analizar" class="nav-link">Analizar BOE</a>
+        <a href="/guia" class="nav-link">Guía LEC</a>
+        <a href="/subastas" class="nav-link active">52 Provincias</a>
+        <a href="/#planes" class="nav-link">Precios</a>
+      </nav>
       <div class="nav-r">
-        <a href="/" class="nbtn">← Catálogo España</a>
-        <a href="/analizar" class="nbtn green">🔎 Analizar BOE</a>
-        <a href="/guia" class="nbtn">📘 Guía LEC</a>
+        <button onclick="alternarTema()" class="icon-btn" type="button" title="Cambiar tema" aria-label="Cambiar tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <a href="/#planes" class="nbtn-primary">Plan PRO</a>
       </div>
     </div>
   </header>
   <main class="wrap">
     <nav class="crumb"><a href="/">Inicio</a> › <strong>Subastas por Provincia (52 Provincias)</strong></nav>
     <h1>Subastas Judiciales del BOE en las 52 Provincias de España</h1>
-    <p class="lead">Actualizado el <strong>09/12/2026</strong> · <strong>268 inmuebles activos</strong> repartidos en <strong>51 provincias</strong> con ITP autonómico, geocodificación municipal y alertas por Email gratis.</p>
-    <input type="search" id="provFilter" placeholder="🔎 Filtrar provincia o comunidad (ej. Madrid, Valencia, Andalucía...)" oninput="filtrarProvs()" style="width:100%;max-width:460px;padding:11px 15px;border-radius:12px;border:1px solid var(--border);background:rgba(15,23,42,0.9);color:#fff;font-size:14px;margin-bottom:20px;">
+    <p class="lead">Actualizado el <strong>09/12/2026</strong> · <strong>280 inmuebles activos</strong> repartidos en <strong>49 provincias</strong> con ITP autonómico, geocodificación municipal y alertas por email gratis.</p>
+    <input type="search" id="provFilter" class="pfilter" placeholder="Filtrar provincia o comunidad (ej. Madrid, Valencia, Andalucía…)" oninput="filtrarProvs()">
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
         <a href="/subastas/barcelona" class="card pcard" data-name="barcelona cataluña (10%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Barcelona</strong>
-            <span class="pill pill-green">33 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Barcelona</strong>
+            <span class="pill pill-green">35 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Cataluña (10%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Cataluña (10%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/alicante" class="card pcard" data-name="alicante comunidad valenciana (10%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Alicante</strong>
+            <strong style="font-size:15px;color:var(--ink);">Alicante</strong>
             <span class="pill pill-green">32 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Comunidad Valenciana (10%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Comunidad Valenciana (10%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/madrid" class="card pcard" data-name="madrid comunidad de madrid (6%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Madrid</strong>
-            <span class="pill pill-green">19 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Madrid</strong>
+            <span class="pill pill-green">20 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Comunidad de Madrid (6%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Comunidad de Madrid (6%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/murcia" class="card pcard" data-name="murcia región de murcia (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Murcia</strong>
-            <span class="pill pill-green">16 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Murcia</strong>
+            <span class="pill pill-green">15 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Región de Murcia (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Región de Murcia (8%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/malaga" class="card pcard" data-name="málaga andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Málaga</strong>
+            <strong style="font-size:15px;color:var(--ink);">Málaga</strong>
             <span class="pill pill-green">13 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Andalucía (7%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Andalucía (7%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/baleares" class="card pcard" data-name="islas baleares islas baleares (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Islas Baleares</strong>
-            <span class="pill pill-green">10 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Islas Baleares</strong>
+            <span class="pill pill-green">12 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Islas Baleares (8%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/cordoba" class="card pcard" data-name="córdoba andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Córdoba</strong>
-            <span class="pill pill-green">9 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Andalucía (7%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/sevilla" class="card pcard" data-name="sevilla andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Sevilla</strong>
-            <span class="pill pill-green">9 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Andalucía (7%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Islas Baleares (8%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/asturias" class="card pcard" data-name="asturias asturias (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Asturias</strong>
-            <span class="pill pill-green">8 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Asturias</strong>
+            <span class="pill pill-green">9 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Asturias (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Asturias (8%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/lleida" class="card pcard" data-name="lleida cataluña (10%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/sevilla" class="card pcard" data-name="sevilla andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Lleida</strong>
-            <span class="pill pill-green">7 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Sevilla</strong>
+            <span class="pill pill-green">9 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Cataluña (10%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/zaragoza" class="card pcard" data-name="zaragoza aragón (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Zaragoza</strong>
-            <span class="pill pill-green">7 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Aragón (8%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/girona" class="card pcard" data-name="girona cataluña (10%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Girona</strong>
-            <span class="pill pill-green">6 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Cataluña (10%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/huelva" class="card pcard" data-name="huelva andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Huelva</strong>
-            <span class="pill pill-green">6 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Andalucía (7%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Andalucía (7%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/tarragona" class="card pcard" data-name="tarragona cataluña (10%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Tarragona</strong>
-            <span class="pill pill-green">6 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Tarragona</strong>
+            <span class="pill pill-green">9 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Cataluña (10%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Cataluña (10%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/valencia" class="card pcard" data-name="valencia comunidad valenciana (10%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/cordoba" class="card pcard" data-name="córdoba andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Valencia</strong>
-            <span class="pill pill-green">6 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Córdoba</strong>
+            <span class="pill pill-green">8 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Comunidad Valenciana (10%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/badajoz" class="card pcard" data-name="badajoz extremadura (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Badajoz</strong>
-            <span class="pill pill-green">5 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Extremadura (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Andalucía (7%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/jaen" class="card pcard" data-name="jaén andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Jaén</strong>
-            <span class="pill pill-green">5 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Jaén</strong>
+            <span class="pill pill-green">8 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Andalucía (7%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Andalucía (7%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/a-coruna" class="card pcard" data-name="a coruña galicia (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/lleida" class="card pcard" data-name="lleida cataluña (10%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">A Coruña</strong>
-            <span class="pill pill-green">4 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Lleida</strong>
+            <span class="pill pill-green">8 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Galicia (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Cataluña (10%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/almeria" class="card pcard" data-name="almería andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/huelva" class="card pcard" data-name="huelva andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Almería</strong>
-            <span class="pill pill-green">4 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Huelva</strong>
+            <span class="pill pill-green">7 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Andalucía (7%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Andalucía (7%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/cadiz" class="card pcard" data-name="cádiz andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/valencia" class="card pcard" data-name="valencia comunidad valenciana (10%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Cádiz</strong>
-            <span class="pill pill-green">4 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Valencia</strong>
+            <span class="pill pill-green">7 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Andalucía (7%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Comunidad Valenciana (10%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/guipuzcoa" class="card pcard" data-name="guipúzcoa país vasco (4%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/badajoz" class="card pcard" data-name="badajoz extremadura (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Guipúzcoa</strong>
-            <span class="pill pill-green">4 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Badajoz</strong>
+            <span class="pill pill-green">6 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP País Vasco (4%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Extremadura (8%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/navarra" class="card pcard" data-name="navarra navarra (6%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/girona" class="card pcard" data-name="girona cataluña (10%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Navarra</strong>
-            <span class="pill pill-green">4 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Girona</strong>
+            <span class="pill pill-green">6 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Navarra (6%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Cataluña (10%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/granada" class="card pcard" data-name="granada andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/zaragoza" class="card pcard" data-name="zaragoza aragón (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Granada</strong>
-            <span class="pill pill-green">3 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Zaragoza</strong>
+            <span class="pill pill-green">6 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Andalucía (7%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/valladolid" class="card pcard" data-name="valladolid castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Valladolid</strong>
-            <span class="pill pill-green">3 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla y León (8%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/vizcaya" class="card pcard" data-name="vizcaya país vasco (4%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Vizcaya</strong>
-            <span class="pill pill-green">3 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP País Vasco (4%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/albacete" class="card pcard" data-name="albacete castilla-la mancha (9%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Albacete</strong>
-            <span class="pill pill-green">2 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla-La Mancha (9%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/burgos" class="card pcard" data-name="burgos castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Burgos</strong>
-            <span class="pill pill-green">2 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla y León (8%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/cantabria" class="card pcard" data-name="cantabria cantabria (9%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Cantabria</strong>
-            <span class="pill pill-green">2 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Cantabria (9%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Aragón (8%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/castellon" class="card pcard" data-name="castellón comunidad valenciana (10%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Castellón</strong>
-            <span class="pill pill-green">2 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Castellón</strong>
+            <span class="pill pill-green">5 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Comunidad Valenciana (10%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Comunidad Valenciana (10%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/ciudad-real" class="card pcard" data-name="ciudad real castilla-la mancha (9%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/cadiz" class="card pcard" data-name="cádiz andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Ciudad Real</strong>
-            <span class="pill pill-green">2 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Cádiz</strong>
+            <span class="pill pill-green">5 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla-La Mancha (9%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Andalucía (7%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/guadalajara" class="card pcard" data-name="guadalajara castilla-la mancha (9%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/a-coruna" class="card pcard" data-name="a coruña galicia (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Guadalajara</strong>
-            <span class="pill pill-green">2 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">A Coruña</strong>
+            <span class="pill pill-green">4 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla-La Mancha (9%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Galicia (8%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/huesca" class="card pcard" data-name="huesca aragón (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/almeria" class="card pcard" data-name="almería andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Huesca</strong>
-            <span class="pill pill-green">2 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Almería</strong>
+            <span class="pill pill-green">4 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Aragón (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Andalucía (7%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/la-rioja" class="card pcard" data-name="la rioja la rioja (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/guipuzcoa" class="card pcard" data-name="guipúzcoa país vasco (4%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">La Rioja</strong>
-            <span class="pill pill-green">2 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Guipúzcoa</strong>
+            <span class="pill pill-green">4 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP La Rioja (7%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP País Vasco (4%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/las-palmas" class="card pcard" data-name="las palmas canarias (6,5%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/navarra" class="card pcard" data-name="navarra navarra (6%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Las Palmas</strong>
-            <span class="pill pill-green">2 activas</span>
+            <strong style="font-size:15px;color:var(--ink);">Navarra</strong>
+            <span class="pill pill-green">4 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Canarias (6,5%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/leon" class="card pcard" data-name="león castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">León</strong>
-            <span class="pill pill-green">2 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla y León (8%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/pontevedra" class="card pcard" data-name="pontevedra galicia (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Pontevedra</strong>
-            <span class="pill pill-green">2 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Galicia (8%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/tenerife" class="card pcard" data-name="s.c. tenerife canarias (6,5%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">S.C. Tenerife</strong>
-            <span class="pill pill-green">2 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Canarias (6,5%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/salamanca" class="card pcard" data-name="salamanca castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Salamanca</strong>
-            <span class="pill pill-green">2 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla y León (8%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/segovia" class="card pcard" data-name="segovia castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Segovia</strong>
-            <span class="pill pill-green">2 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla y León (8%) · Ver subastas BOE →</div>
-        </a>
-        
-        <a href="/subastas/toledo" class="card pcard" data-name="toledo castilla-la mancha (9%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Toledo</strong>
-            <span class="pill pill-green">2 activas</span>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla-La Mancha (9%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Navarra (6%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/zamora" class="card pcard" data-name="zamora castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Zamora</strong>
+            <strong style="font-size:15px;color:var(--ink);">Zamora</strong>
+            <span class="pill pill-green">4 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla y León (8%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/las-palmas" class="card pcard" data-name="las palmas canarias (6,5%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Las Palmas</strong>
+            <span class="pill pill-green">3 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Canarias (6,5%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/pontevedra" class="card pcard" data-name="pontevedra galicia (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Pontevedra</strong>
+            <span class="pill pill-green">3 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Galicia (8%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/valladolid" class="card pcard" data-name="valladolid castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Valladolid</strong>
+            <span class="pill pill-green">3 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla y León (8%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/albacete" class="card pcard" data-name="albacete castilla-la mancha (9%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Albacete</strong>
             <span class="pill pill-green">2 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla y León (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla-La Mancha (9%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/burgos" class="card pcard" data-name="burgos castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Burgos</strong>
+            <span class="pill pill-green">2 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla y León (8%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/ciudad-real" class="card pcard" data-name="ciudad real castilla-la mancha (9%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Ciudad Real</strong>
+            <span class="pill pill-green">2 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla-La Mancha (9%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/granada" class="card pcard" data-name="granada andalucía (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Granada</strong>
+            <span class="pill pill-green">2 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Andalucía (7%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/huesca" class="card pcard" data-name="huesca aragón (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Huesca</strong>
+            <span class="pill pill-green">2 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Aragón (8%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/la-rioja" class="card pcard" data-name="la rioja la rioja (7%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">La Rioja</strong>
+            <span class="pill pill-green">2 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP La Rioja (7%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/leon" class="card pcard" data-name="león castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">León</strong>
+            <span class="pill pill-green">2 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla y León (8%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/salamanca" class="card pcard" data-name="salamanca castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Salamanca</strong>
+            <span class="pill pill-green">2 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla y León (8%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/vizcaya" class="card pcard" data-name="vizcaya país vasco (4%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Vizcaya</strong>
+            <span class="pill pill-green">2 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP País Vasco (4%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/cantabria" class="card pcard" data-name="cantabria cantabria (9%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Cantabria</strong>
+            <span class="pill pill-green">1 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Cantabria (9%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/ceuta" class="card pcard" data-name="ceuta ceuta (6%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Ceuta</strong>
+            <strong style="font-size:15px;color:var(--ink);">Ceuta</strong>
             <span class="pill pill-green">1 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Ceuta (6%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Ceuta (6%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/caceres" class="card pcard" data-name="cáceres extremadura (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Cáceres</strong>
+            <strong style="font-size:15px;color:var(--ink);">Cáceres</strong>
             <span class="pill pill-green">1 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Extremadura (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Extremadura (8%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/lugo" class="card pcard" data-name="lugo galicia (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/guadalajara" class="card pcard" data-name="guadalajara castilla-la mancha (9%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Lugo</strong>
+            <strong style="font-size:15px;color:var(--ink);">Guadalajara</strong>
             <span class="pill pill-green">1 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Galicia (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla-La Mancha (9%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/melilla" class="card pcard" data-name="melilla melilla (6%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Melilla</strong>
+            <strong style="font-size:15px;color:var(--ink);">Melilla</strong>
             <span class="pill pill-green">1 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Melilla (6%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Melilla (6%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/ourense" class="card pcard" data-name="ourense galicia (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Ourense</strong>
+            <strong style="font-size:15px;color:var(--ink);">Ourense</strong>
             <span class="pill pill-green">1 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Galicia (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Galicia (8%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/palencia" class="card pcard" data-name="palencia castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Palencia</strong>
+            <strong style="font-size:15px;color:var(--ink);">Palencia</strong>
             <span class="pill pill-green">1 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla y León (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla y León (8%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/tenerife" class="card pcard" data-name="s.c. tenerife canarias (6,5%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">S.C. Tenerife</strong>
+            <span class="pill pill-green">1 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Canarias (6,5%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/segovia" class="card pcard" data-name="segovia castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Segovia</strong>
+            <span class="pill pill-green">1 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla y León (8%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/soria" class="card pcard" data-name="soria castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Soria</strong>
+            <strong style="font-size:15px;color:var(--ink);">Soria</strong>
             <span class="pill pill-green">1 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla y León (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla y León (8%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/teruel" class="card pcard" data-name="teruel aragón (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Teruel</strong>
+            <strong style="font-size:15px;color:var(--ink);">Teruel</strong>
             <span class="pill pill-green">1 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Aragón (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Aragón (8%) · Ver subastas BOE →</div>
         </a>
         
-        <a href="/subastas/alava" class="card pcard" data-name="álava país vasco (4%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+        <a href="/subastas/toledo" class="card pcard" data-name="toledo castilla-la mancha (9%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Álava</strong>
+            <strong style="font-size:15px;color:var(--ink);">Toledo</strong>
             <span class="pill pill-green">1 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP País Vasco (4%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla-La Mancha (9%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/avila" class="card pcard" data-name="ávila castilla y león (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Ávila</strong>
+            <strong style="font-size:15px;color:var(--ink);">Ávila</strong>
             <span class="pill pill-green">1 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla y León (8%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla y León (8%) · Ver subastas BOE →</div>
         </a>
         
         <a href="/subastas/cuenca" class="card pcard" data-name="cuenca castilla-la mancha (9%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:15.5px;color:#fff;">Cuenca</strong>
+            <strong style="font-size:15px;color:var(--ink);">Cuenca</strong>
             <span class="pill pill-blue">0 activas</span>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">ITP Castilla-La Mancha (9%) · Ver subastas BOE →</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Castilla-La Mancha (9%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/lugo" class="card pcard" data-name="lugo galicia (8%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Lugo</strong>
+            <span class="pill pill-blue">0 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP Galicia (8%) · Ver subastas BOE →</div>
+        </a>
+        
+        <a href="/subastas/alava" class="card pcard" data-name="álava país vasco (4%)" style="text-decoration:none;color:inherit;gap:6px;padding:15px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:15px;color:var(--ink);">Álava</strong>
+            <span class="pill pill-blue">0 activas</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">ITP País Vasco (4%) · Ver subastas BOE →</div>
         </a>
         </div>
   </main>
   <footer>
-    <p>© 2026 RadarAlertas • Radar oficial de subastas del BOE en las 52 provincias de España.</p>
-    <p style="margin-top:8px;"><a href="/">Catálogo</a> · <a href="/analizar">Analizar BOE</a> · <a href="/guia">Guía LEC</a> · <a href="/legal">Aviso Legal</a></p>
+    <div class="ft-wrap">
+      <div>© 2026 RadarAlertas · Radar oficial de subastas del BOE en las 52 provincias de España.</div>
+      <div><a href="/">Catálogo</a><a href="/analizar">Analizar BOE</a><a href="/guia">Guía LEC</a><a href="/legal">Aviso Legal</a></div>
+    </div>
   </footer>
+  <script>
+try { if (localStorage.getItem('radar_theme') === 'dark') document.body.classList.add('theme-dark'); } catch (e) {}
+function alternarTema() {
+  const isDark = document.body.classList.toggle('theme-dark');
+  try { localStorage.setItem('radar_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+}
+</script>
   <script>
     function filtrarProvs() {
       const q = (document.getElementById('provFilter').value || '').toLowerCase().trim();

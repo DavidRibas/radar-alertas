@@ -5,35 +5,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aviso Legal, Términos de Servicio y Privacidad (RGPD) | RadarAlertas</title>
     <meta name="description" content="Aviso Legal, Condiciones de Uso, Política de Privacidad RGPD y transparencia de datos abiertos oficiales de RadarAlertas.">
+    <link rel="canonical" href="https://radaralertas.com/legal">
     <link rel="icon" type="image/png" href="/assets/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/_vercel/insights/script.js"></script>
     <style>
+        :root {
+            --bg: #F8FAFC; --surface: #FFFFFF; --surface-subtle: #F1F5F9;
+            --border: #E2E8F0; --ink: #0F172A; --text-secondary: #475569; --text-muted: #64748B;
+            --primary: #1D4ED8;
+        }
+        body.theme-dark {
+            --bg: #0B1120; --surface: #111827; --surface-subtle: #1E293B;
+            --border: #1F2937; --ink: #F8FAFC; --text-secondary: #CBD5E1; --text-muted: #94A3B8;
+            --primary: #3B82F6;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', -apple-system, sans-serif; background: #060913; color: #e2e8f0; line-height: 1.65; }
-        header { background: rgba(6,9,19,0.92); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 14px 20px; }
-        .nav { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .brand { color: #fff; text-decoration: none; font-weight: 900; font-size: 18px; }
-        .back { color: #38bdf8; text-decoration: none; font-weight: 700; font-size: 13px; }
-        main { max-width: 860px; margin: 34px auto 60px; padding: 0 20px; }
-        .card { background: rgba(17,25,45,0.88); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 28px; margin-bottom: 22px; }
-        h1 { font-size: 30px; color: #fff; margin-bottom: 10px; }
-        h2 { font-size: 19px; color: #38bdf8; margin-bottom: 10px; }
-        p, li { font-size: 14px; color: #cbd5e1; margin-bottom: 10px; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+        header {
+            position: sticky; top: 0; z-index: 60; height: 64px;
+            background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center;
+        }
+        .nav-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 16.5px; }
+        .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+        .nav-links { display: flex; gap: 22px; }
+        .nav-link { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; }
+        .nav-link:hover { color: var(--primary); }
+        main { max-width: 840px; margin: 36px auto 64px; padding: 0 20px; }
+        h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
+        .lead { color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+        h2 { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+        p, li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 10px; }
         ul { padding-left: 20px; }
-        footer { text-align: center; padding: 24px; color: #64748b; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+        code { background: var(--surface-subtle); padding: 2px 6px; border-radius: 5px; font-size: 13px; color: var(--ink); }
+        footer { border-top: 1px solid var(--border); background: var(--surface); padding: 28px 20px; color: var(--text-muted); font-size: 13px; }
+        .ft-wrap { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+        footer a { color: var(--text-secondary); text-decoration: none; margin-right: 14px; font-weight: 500; }
+        @media (max-width: 760px) { .nav-links { display: none; } }
     </style>
 </head>
 <body>
     <header>
-        <div class="nav">
-            <a href="/" class="brand">⚡ RadarAlertas</a>
-            <a href="/" class="back">← Volver al Catálogo</a>
+        <div class="nav-wrap">
+            <a href="/" class="brand">
+                <span class="brand-mark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="2"/></svg>
+                </span>
+                RadarAlertas
+            </a>
+            <nav class="nav-links">
+                <a href="/" class="nav-link">Subastas</a>
+                <a href="/analizar" class="nav-link">Analizar BOE</a>
+                <a href="/guia" class="nav-link">Guía LEC</a>
+                <a href="/subastas" class="nav-link">52 Provincias</a>
+            </nav>
+            <a href="/" style="color:var(--primary);text-decoration:none;font-size:13.5px;font-weight:600;">← Volver al catálogo</a>
         </div>
     </header>
     <main>
         <h1>Aviso Legal, Términos y Privacidad</h1>
-        <p style="color:#94a3b8; margin-bottom:24px;">Última actualización: diciembre de 2026 · Plataforma independiente de agregación y análisis de datos abiertos públicos de España.</p>
+        <p class="lead">Última actualización: diciembre de 2026 · Plataforma independiente de agregación y análisis de datos abiertos públicos de España.</p>
 
         <section class="card">
             <h2>1. Naturaleza del Servicio e Independencia</h2>
@@ -43,7 +79,7 @@
 
         <section class="card">
             <h2>2. Carácter Informativo y Responsabilidad</h2>
-            <p>Los cálculos de impuestos (ITP), estimaciones de puja máxima, rentabilidades de alquiler, lectura documental de edictos y plazos en días hábiles tienen <strong>carácter estrictamente orientativo e informativo</strong> y no sustituyen el asesoramiento jurídico, registral o fiscal individualizado.</p>
+            <p>Los cálculos de impuestos (ITP), estimaciones de puja máxima, rentabilidades de alquiler, lectura documental de edictos PDF y plazos en días hábiles tienen <strong>carácter estrictamente orientativo e informativo</strong> y no sustituyen el asesoramiento jurídico, registral o fiscal individualizado.</p>
             <p>Antes de realizar cualquier depósito o puja en <code>subastas.boe.es</code>, el usuario debe verificar siempre los documentos oficiales vigentes del expediente, la Certificación de Cargas y solicitar una Nota Simple actualizada en el Registro de la Propiedad.</p>
         </section>
 
@@ -59,12 +95,23 @@
         <section class="card">
             <h2>4. Privacidad (RGPD) y Cookies</h2>
             <ul>
-                <li><strong>Datos mínimos:</strong> únicamente tratamos el email facilitado en Stripe (para activar tu acceso PRO multi-dispositivo y soporte) o los criterios de alerta que tú introduzcas voluntariamente.</li>
+                <li><strong>Datos mínimos:</strong> únicamente tratamos el email facilitado voluntariamente para alertas diarias o en Stripe (para activar tu acceso PRO multi-dispositivo y soporte). Cada correo de alerta incluye un enlace de baja inmediata en 1 clic.</li>
                 <li><strong>Analítica respetuosa sin cookies publicitarias:</strong> utilizamos Vercel Web Analytics (métricas agregadas anónimas sin seguimiento publicitario de terceros) y almacenamiento local del navegador (<code>localStorage</code>) para recordar tu tema claro/oscuro, tus favoritos y tu sesión PRO.</li>
                 <li><strong>Tus derechos (ARSOPOL):</strong> puedes solicitar acceso, rectificación o supresión de tus datos en cualquier momento escribiendo a <code>contacto@radaralertas.com</code>.</li>
             </ul>
         </section>
     </main>
-    <footer>© 2026 RadarAlertas • Todos los derechos reservados.</footer>
+    <footer>
+        <div class="ft-wrap">
+            <div>© 2026 RadarAlertas · Todos los derechos reservados.</div>
+            <div>
+                <a href="/">Subastas</a>
+                <a href="/subastas">52 Provincias</a>
+                <a href="/analizar">Analizar BOE</a>
+                <a href="/guia">Guía LEC</a>
+            </div>
+        </div>
+    </footer>
+    <script>try { if (localStorage.getItem('radar_theme') === 'dark') document.body.classList.add('theme-dark'); } catch (e) {}</script>
 </body>
 </html>

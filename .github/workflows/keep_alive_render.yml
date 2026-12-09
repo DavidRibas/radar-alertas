@@ -12,5 +12,5 @@ jobs:
     steps:
       - name: Ping al servidor Render
         run: |
-          curl -fsS --max-time 30 https://radar-alertas-bot-du2p.onrender.com/ping
+          curl -fsS --max-time 30 https://radar-alertas-bot.onrender.com/ping
           echo ""

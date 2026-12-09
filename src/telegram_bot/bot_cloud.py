@@ -83,7 +83,7 @@ async def handle_ping(request):
     return web.json_response({
         "status": "online",
         "service": "RadarAlertas Telegram Bot 24/7",
-        "version": "v4.1-pro-seo-email",
+        "version": "v4.2-cargas-pdf-pro",
         "bot": "@RadarAletasSubastas_bot",
         "polling_active": polling_ok,
         "email_resend_ready": resend_configurado()
@@ -209,7 +209,15 @@ def _auditar_expediente_web_sync(id_sub: str) -> dict:
                     copia["esGratis"] = True
                     copia["desbloqueado"] = True
                     try:
-                        copia["dossier"]["auditoriaPdf"] = auditar_documentos_boe(id_sub, copia["dossier"])
+                        aud_pdf = auditar_documentos_boe(id_sub, copia["dossier"])
+                        copia["dossier"]["auditoriaPdf"] = aud_pdf
+                        if aud_pdf.get("idufir") and aud_pdf["idufir"] != "No consta" and (not copia["dossier"].get("idufir") or copia["dossier"].get("idufir") == "No consta"):
+                            copia["dossier"]["idufir"] = aud_pdf["idufir"]
+                        if aud_pdf.get("superficieM2") and not str(aud_pdf["superficieM2"]).lower().startswith("no consta") and str(copia["dossier"].get("superficieM2") or "").lower().startswith(("no consta", "")):
+                            copia["dossier"]["superficieM2"] = aud_pdf["superficieM2"]
+                        if aud_pdf.get("derechoTipo") and aud_pdf["derechoTipo"] != "verificar_edicto" and copia["dossier"].get("derechoTipo") in (None, "", "verificar_edicto"):
+                            copia["dossier"]["derechoTipo"] = aud_pdf["derechoTipo"]
+                            copia["dossier"]["derechoBadge"] = aud_pdf.get("derechoBadge", copia["dossier"].get("derechoBadge", ""))
                     except Exception:
                         pass
                     return {"ok": True, "source": "catalogo", "item": copia}
@@ -317,6 +325,19 @@ def _auditar_expediente_web_sync(id_sub: str) -> dict:
             puja_max = round(sal_num)
         url_boe = det_inm.get("url_oficial") or f"https://subastas.boe.es/detalleSubasta.php?idSub={id_sub}&ver=1"
 
+        aud_pdf_live = auditar_documentos_boe(id_sub, det_inm)
+        idufir_final = det_inm.get("idufir", "No consta")
+        if (not idufir_final or idufir_final == "No consta") and aud_pdf_live.get("idufir") and aud_pdf_live["idufir"] != "No consta":
+            idufir_final = aud_pdf_live["idufir"]
+        sup_final = det_inm.get("superficie_m2", "No consta en resumen")
+        if (not sup_final or sup_final.lower().startswith("no consta")) and aud_pdf_live.get("superficieM2") and not aud_pdf_live["superficieM2"].lower().startswith("no consta"):
+            sup_final = aud_pdf_live["superficieM2"]
+        der_tipo_final = det_inm.get("derecho_tipo", "verificar_edicto")
+        der_badge_final = det_inm.get("derecho_badge", "Verificar Derecho en Edicto")
+        if der_tipo_final == "verificar_edicto" and aud_pdf_live.get("derechoTipo") and aud_pdf_live["derechoTipo"] != "verificar_edicto":
+            der_tipo_final = aud_pdf_live["derechoTipo"]
+            der_badge_final = aud_pdf_live.get("derechoBadge", der_badge_final)
+
         return {
             "ok": True,
             "source": "boe_live",
@@ -337,13 +358,13 @@ def _auditar_expediente_web_sync(id_sub: str) -> dict:
                 "desbloqueado": True,
                 "dossier": {
                     "score": det_inm.get("score_oportunidad", 7.8),
-                    "scoreBadge": det_inm.get("score_badge", "⭐ Auditado en Vivo BOE"),
+                    "scoreBadge": det_inm.get("score_badge", "Auditado en Vivo BOE"),
                     "direccion": dir_txt,
                     "localidad": loc,
                     "codigoPostal": cp,
                     "referenciaCatastral": det_inm.get("referencia_catastral", "No consta en edicto"),
                     "descripcion": det_inm.get("descripcion", ""),
-                    "situacionPosesoria": det_inm.get("situacion_posesoria", "⚪ No especificada en edicto (consultar juzgado)"),
+                    "situacionPosesoria": det_inm.get("situacion_posesoria", "No especificada en edicto (consultar juzgado)"),
                     "visitable": det_inm.get("visitable", "No consta"),
                     "tasacionNum": round(tas_num),
                     "tasacionFmt": det_inm.get("valor_referencia_formato") or _fmt_eur_api(tas_num),
@@ -370,14 +391,14 @@ def _auditar_expediente_web_sync(id_sub: str) -> dict:
                     "urlIdealista": det_inm.get("url_idealista", ""),
                     "urlCalendar": det_inm.get("url_calendar", ""),
                     "urlBoe": url_boe,
-                    "derechoTipo": det_inm.get("derecho_tipo", "verificar_edicto"),
-                    "derechoBadge": det_inm.get("derecho_badge", "📋 Verificar Derecho en Edicto"),
+                    "derechoTipo": der_tipo_final,
+                    "derechoBadge": der_badge_final,
                     "subtipo": det_inm.get("subtipo", "vivienda"),
-                    "subtipoLabel": det_inm.get("subtipo_label", "🏠 Vivienda"),
+                    "subtipoLabel": det_inm.get("subtipo_label", "Vivienda"),
                     "viviendaHabitual": det_inm.get("vivienda_habitual", "No consta"),
-                    "idufir": det_inm.get("idufir", "No consta"),
-                    "superficieM2": det_inm.get("superficie_m2", "No consta en resumen"),
-                    "auditoriaPdf": auditar_documentos_boe(id_sub, det_inm)
+                    "idufir": idufir_final,
+                    "superficieM2": sup_final,
+                    "auditoriaPdf": aud_pdf_live
                 }
             }
         }

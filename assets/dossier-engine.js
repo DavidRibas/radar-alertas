@@ -1,9 +1,167 @@
 /**
- * RadarAlertas — Motor Compartido de Dossier Pericial y Generación PDF Personalizada
- * Usado por index.html (muestras gratis + Plan PRO) y descarga-kit.html (post-compra 1,00 € / PRO).
+ * RadarAlertas — Motor Compartido de Dossier Pericial y Generación PDF Personalizada (v2.6 Editorial Light)
+ * Usado por index.html (muestras gratis + Plan PRO), analizar.html y descarga-kit.html.
  */
 (function (global) {
     'use strict';
+
+    function ensureDossierStyles() {
+        if (typeof document === 'undefined' || document.getElementById('radar-dossier-editorial-styles')) return;
+        const st = document.createElement('style');
+        st.id = 'radar-dossier-editorial-styles';
+        st.textContent = `
+            .dossier-root { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink, #0F172A); }
+            .dossier-badges-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+            .dossier-score-pill, .dossier-deadline-pill {
+                display: inline-flex; align-items: center; gap: 5px;
+                padding: 5px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;
+                border: 1px solid var(--border, #E2E8F0);
+                background: var(--surface-subtle, #F1F5F9); color: var(--ink, #0F172A);
+            }
+            .dossier-score-pill { background: var(--info-bg, #EFF6FF); border-color: #BFDBFE; color: var(--primary, #1D4ED8); }
+            .dossier-code-bar {
+                display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+                padding: 12px 14px; border-radius: 8px; margin-bottom: 14px;
+                background: var(--surface-subtle, #F8FAFC); border: 1px solid var(--border, #E2E8F0);
+            }
+            .dossier-code-lbl { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted, #64748B); margin-bottom: 2px; }
+            .dossier-code-main { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.96rem; font-weight: 700; color: var(--ink, #0F172A); }
+            .dossier-copy-btn, .dossier-mini-copy {
+                padding: 6px 11px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+                background: var(--surface, #FFFFFF); color: var(--ink, #0F172A);
+                border: 1px solid var(--border-strong, #CBD5E1); transition: background 0.15s ease;
+            }
+            .dossier-copy-btn:hover, .dossier-mini-copy:hover { background: var(--surface-subtle, #F1F5F9); }
+            .dossier-section {
+                background: var(--surface, #FFFFFF); border: 1px solid var(--border, #E2E8F0);
+                border-radius: 10px; padding: 16px; margin-bottom: 14px;
+            }
+            .dossier-section-audit {
+                border-color: #BFDBFE; background: var(--surface, #FFFFFF);
+                box-shadow: inset 3px 0 0 var(--primary, #1D4ED8);
+            }
+            .dossier-sec-title {
+                font-size: 0.84rem; font-weight: 700; letter-spacing: -0.01em;
+                color: var(--ink, #0F172A); margin-bottom: 10px;
+                display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+            }
+            .dossier-sec-meta {
+                font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+                background: var(--info-bg, #EFF6FF); color: var(--primary, #1D4ED8);
+            }
+            .dossier-address { font-size: 0.95rem; font-weight: 600; color: var(--ink, #0F172A); margin-bottom: 10px; line-height: 1.45; }
+            .dossier-kv-row {
+                display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+                font-size: 0.84rem; color: var(--text-secondary, #475569); padding: 6px 0;
+                border-top: 1px solid var(--border, #E2E8F0);
+            }
+            .dossier-code-sm {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; font-weight: 600;
+                padding: 3px 7px; border-radius: 5px; background: var(--surface-subtle, #F1F5F9); color: var(--ink, #0F172A);
+            }
+            .dossier-sit-badge {
+                padding: 9px 12px; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+                margin-bottom: 10px; border: 1px solid transparent; line-height: 1.4;
+            }
+            .dossier-sit-badge.sit-ok { background: var(--success-bg, #ECFDF5); color: var(--success-ink, #047857); border-color: #A7F3D0; }
+            .dossier-sit-badge.sit-warn { background: var(--warning-bg, #FFFBEB); color: var(--warning-ink, #92400E); border-color: #FDE68A; }
+            .dossier-sit-badge.sit-danger { background: var(--danger-bg, #FEF2F2); color: var(--danger-ink, #B91C1C); border-color: #FECACA; }
+            .dossier-sit-badge.sit-neutral { background: var(--surface-subtle, #F1F5F9); color: var(--text-secondary, #475569); border-color: var(--border, #E2E8F0); }
+            .dossier-kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+            .dossier-kv-chip {
+                background: var(--surface-subtle, #F8FAFC); border: 1px solid var(--border, #E2E8F0);
+                border-radius: 7px; padding: 8px 10px; font-size: 0.81rem; color: var(--text-secondary, #475569);
+                display: flex; flex-direction: column; gap: 2px;
+            }
+            .dossier-kv-chip strong { color: var(--ink, #0F172A); font-weight: 600; word-break: break-word; }
+            .dossier-kv-chip strong a { color: var(--primary, #1D4ED8); text-decoration: none; }
+            .dossier-metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+            .dossier-metric {
+                background: var(--surface-subtle, #F8FAFC); border: 1px solid var(--border, #E2E8F0);
+                border-radius: 8px; padding: 11px 12px; display: flex; flex-direction: column; gap: 3px;
+                font-variant-numeric: tabular-nums;
+            }
+            .dossier-metric.dm-highlight { background: var(--info-bg, #EFF6FF); border-color: #BFDBFE; }
+            .dm-lbl { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted, #64748B); }
+            .dm-val { font-size: 1.05rem; font-weight: 700; color: var(--ink, #0F172A); }
+            .dm-val.dm-green { color: var(--success-ink, #047857); }
+            .dm-val.dm-blue { color: var(--primary, #1D4ED8); }
+            .dm-val.dm-gold { color: var(--primary, #1D4ED8); }
+            .dm-sub { font-size: 0.74rem; color: var(--text-muted, #64748B); }
+            .dossier-desc-text { font-size: 0.86rem; color: var(--text-secondary, #475569); line-height: 1.6; margin: 0; }
+            .dossier-checklist { display: flex; flex-direction: column; gap: 7px; font-size: 0.84rem; color: var(--text-secondary, #475569); line-height: 1.5; }
+            .dossier-checklist > div { padding: 8px 10px; border-radius: 7px; background: var(--surface-subtle, #F8FAFC); border: 1px solid var(--border, #E2E8F0); }
+            .dossier-hallazgos-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 12px; }
+            .dossier-hallazgo-card {
+                padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border, #E2E8F0);
+                background: var(--surface-subtle, #F8FAFC); border-left: 3px solid var(--primary, #1D4ED8);
+            }
+            .dossier-hallazgo-card.hl-ok { background: var(--success-bg, #ECFDF5); border-color: #A7F3D0; border-left-color: #047857; }
+            .dossier-hallazgo-card.hl-warn { background: var(--warning-bg, #FFFBEB); border-color: #FDE68A; border-left-color: #B45309; }
+            .dossier-hallazgo-card.hl-danger { background: var(--danger-bg, #FEF2F2); border-color: #FECACA; border-left-color: #B91C1C; }
+            .dossier-hallazgo-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+            .dossier-hallazgo-title { font-size: 0.82rem; font-weight: 700; color: var(--ink, #0F172A); }
+            .dossier-hallazgo-src { font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: rgba(15,23,42,0.06); color: var(--text-secondary, #475569); }
+            .dossier-hallazgo-quote { font-size: 0.8rem; color: var(--text-secondary, #334155); line-height: 1.48; font-style: italic; margin: 0; }
+            .dossier-docs-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+            .dossier-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 14px; }
+            .dossier-tool-btn {
+                display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+                padding: 9px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; text-decoration: none;
+                background: var(--surface, #FFFFFF); color: var(--ink, #0F172A);
+                border: 1px solid var(--border-strong, #CBD5E1); cursor: pointer; transition: all 0.15s ease;
+                text-align: center;
+            }
+            .dossier-tool-btn:hover { background: var(--surface-subtle, #F1F5F9); border-color: var(--primary, #1D4ED8); color: var(--primary, #1D4ED8); }
+            .dossier-tool-btn.dossier-doc-cargas { background: var(--info-bg, #EFF6FF); border-color: #93C5FD; color: var(--primary, #1D4ED8); }
+            .dossier-tool-btn.dossier-tool-calc { background: var(--info-bg, #EFF6FF); border-color: #93C5FD; color: var(--primary, #1D4ED8); }
+            .dossier-cta-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+            .dossier-btn-primary {
+                display: flex; align-items: center; justify-content: center; gap: 8px;
+                padding: 12px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; text-decoration: none;
+                background: var(--primary, #1D4ED8); color: #FFFFFF !important; border: 1px solid var(--primary, #1D4ED8);
+            }
+            .dossier-btn-primary:hover { background: var(--primary-hover, #1E40AF); }
+            .dossier-btn-pdf, .dossier-btn-guide {
+                display: flex; align-items: center; justify-content: center; gap: 8px;
+                padding: 10px 14px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; text-decoration: none;
+                background: var(--surface, #FFFFFF); color: var(--ink, #0F172A);
+                border: 1px solid var(--border-strong, #CBD5E1); cursor: pointer;
+            }
+            .dossier-btn-pdf:hover, .dossier-btn-guide:hover { background: var(--surface-subtle, #F1F5F9); }
+            .fee-checker-intro { font-size: 0.84rem; color: var(--text-secondary, #475569); margin-bottom: 10px; }
+            .fee-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-bottom: 10px; }
+            .fee-opt-btn {
+                padding: 8px 10px; border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+                background: var(--surface-subtle, #F8FAFC); color: var(--ink, #0F172A); border: 1px solid var(--border-strong, #CBD5E1);
+            }
+            .fee-opt-btn.active { background: var(--info-bg, #EFF6FF); border-color: var(--primary, #1D4ED8); color: var(--primary, #1D4ED8); }
+            .fee-result-box { padding: 10px 12px; border-radius: 8px; font-size: 0.83rem; line-height: 1.5; border: 1px solid var(--border, #E2E8F0); background: var(--surface-subtle, #F8FAFC); color: var(--ink, #0F172A); }
+            .fee-result-box.fee-res-free { background: var(--success-bg, #ECFDF5); border-color: #A7F3D0; color: var(--success-ink, #047857); }
+            .fee-result-box.fee-res-half { background: var(--warning-bg, #FFFBEB); border-color: #FDE68A; color: var(--warning-ink, #92400E); }
+            .pw-dossier-box { background: var(--surface-subtle, #F8FAFC); border: 1px solid var(--border, #E2E8F0); border-radius: 10px; padding: 14px; }
+            .pw-dossier-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.83rem; font-weight: 700; color: var(--ink, #0F172A); margin-bottom: 10px; }
+            .pw-score-pill { font-size: 0.74rem; padding: 3px 8px; border-radius: 999px; background: var(--info-bg, #EFF6FF); color: var(--primary, #1D4ED8); font-weight: 600; }
+            .pw-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border, #E2E8F0); }
+            .pw-text { display: flex; flex-direction: column; gap: 2px; font-size: 0.83rem; color: var(--ink, #0F172A); }
+            .pw-masked { font-size: 0.76rem; color: var(--text-muted, #64748B); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+            body.theme-dark .dossier-section { background: #131B2E; border-color: #26324A; }
+            body.theme-dark .dossier-code-bar,
+            body.theme-dark .dossier-kv-chip,
+            body.theme-dark .dossier-metric,
+            body.theme-dark .dossier-checklist > div,
+            body.theme-dark .dossier-hallazgo-card,
+            body.theme-dark .pw-dossier-box { background: #0B1120; border-color: #26324A; }
+            body.theme-dark .dossier-tool-btn,
+            body.theme-dark .dossier-btn-pdf,
+            body.theme-dark .dossier-btn-guide,
+            body.theme-dark .dossier-copy-btn,
+            body.theme-dark .dossier-mini-copy { background: #131B2E; border-color: #334155; color: #F1F5F9; }
+            body.theme-dark .dossier-hallazgo-quote { color: #CBD5E1; }
+            body.theme-dark .dossier-hallazgo-src { background: rgba(255,255,255,0.08); color: #CBD5E1; }
+        `;
+        document.head.appendChild(st);
+    }
 
     function escapeHtml(val) {
         if (val === null || val === undefined) return '';
@@ -69,6 +227,7 @@
     }
 
     function renderDossierHTML(item, opts) {
+        ensureDossierStyles();
         opts = opts || {};
         const d = item.dossier || {};
         const tipo = item.tipo || 'inmueble';
@@ -119,25 +278,55 @@
             const idufirTxt = d.idufir && d.idufir !== 'No consta' ? d.idufir : '';
             const aud = d.auditoriaPdf || null;
             const audSemClass = aud ? (aud.semaforo === 'rojo' ? 'sit-danger' : (aud.semaforo === 'verde' ? 'sit-ok' : 'sit-warn')) : '';
+            const audDocs = (aud && Array.isArray(aud.documentos)) ? aud.documentos : [];
+            const audHallazgos = (aud && Array.isArray(aud.hallazgosPdf)) ? aud.hallazgosPdf : [];
+            const audMetaTxt = aud && aud.pdfsAnalizados > 0
+                ? `${aud.pdfsAnalizados} PDF${aud.pdfsAnalizados > 1 ? 's' : ''} leídos${aud.paginasAnalizadas ? ` · ${aud.paginasAnalizadas} págs.` : ''}`
+                : 'Lectura BOE en vivo';
 
             const audHtml = aud ? `
-                <div class="dossier-section" style="border: 1px solid rgba(56,189,248,0.35); background: rgba(15,23,42,0.55);">
-                    <div class="dossier-sec-title" style="color:#38bdf8;">📄 Auditoría Documental del Edicto PDF y Juzgado ${aud.pdfsAnalizados > 0 ? `(${aud.pdfsAnalizados} PDF oficial leído)` : ''}</div>
-                    <div class="dossier-sit-badge ${audSemClass}" style="margin-bottom:10px;">${escapeHtml(aud.semaforoLabel || '')}</div>
+                <div class="dossier-section dossier-section-audit">
+                    <div class="dossier-sec-title">
+                        <span>Auditoría de Edictos y Certificación de Cargas (PDF)</span>
+                        <span class="dossier-sec-meta">${escapeHtml(audMetaTxt)}</span>
+                    </div>
+                    <div class="dossier-sit-badge ${audSemClass}">${escapeHtml(aud.semaforoLabel || '')}</div>
+                    ${aud.cargasResumen ? `<p class="dossier-desc-text" style="margin-bottom:10px; font-weight:500;">${escapeHtml(aud.cargasResumen)}</p>` : ''}
+                    ${audHallazgos.length ? `
+                    <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-muted,#64748B); margin-top:6px;">Extractos literales detectados en los PDFs del Juzgado</div>
+                    <div class="dossier-hallazgos-list">
+                        ${audHallazgos.map(h => {
+                            const hCls = h.nivel === 'ok' ? 'hl-ok' : (h.nivel === 'danger' ? 'hl-danger' : (h.nivel === 'warn' ? 'hl-warn' : ''));
+                            return `
+                                <div class="dossier-hallazgo-card ${hCls}">
+                                    <div class="dossier-hallazgo-top">
+                                        <span class="dossier-hallazgo-title">${escapeHtml(h.titulo || 'Hallazgo documental')}</span>
+                                        <span class="dossier-hallazgo-src">${escapeHtml(h.fuente || 'PDF Oficial')}</span>
+                                    </div>
+                                    <p class="dossier-hallazgo-quote">«${escapeHtml(h.extracto || '')}»</p>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>` : ''}
                     ${Array.isArray(aud.alertas) && aud.alertas.length ? `
                     <div class="dossier-checklist" style="margin-bottom:12px;">
                         ${aud.alertas.map(al => `<div>${escapeHtml(al)}</div>`).join('')}
                     </div>` : ''}
                     ${aud.juzgado && aud.juzgado.nombre ? `
-                    <div class="dossier-kv-grid" style="margin-bottom:10px;">
-                        <div class="dossier-kv-chip"><span>🏛️ Juzgado / Órgano:</span> <strong>${escapeHtml(aud.juzgado.nombre)}</strong></div>
-                        ${aud.juzgado.telefono ? `<div class="dossier-kv-chip"><span>📞 Teléfono oficial:</span> <strong><a href="tel:${escapeHtml(aud.juzgado.telefono)}" style="color:#38bdf8; text-decoration:none;">${escapeHtml(aud.juzgado.telefono)}</a></strong></div>` : ''}
-                        ${aud.juzgado.email ? `<div class="dossier-kv-chip"><span>📧 Email Juzgado:</span> <strong>${escapeHtml(aud.juzgado.email)}</strong></div>` : ''}
-                        ${aud.juzgado.direccion ? `<div class="dossier-kv-chip"><span>📍 Sede:</span> <strong>${escapeHtml(aud.juzgado.direccion)}</strong></div>` : ''}
+                    <div class="dossier-kv-grid" style="margin-bottom:12px;">
+                        <div class="dossier-kv-chip"><span>Juzgado / Autoridad Gestora</span> <strong>${escapeHtml(aud.juzgado.nombre)}</strong></div>
+                        ${aud.juzgado.telefono ? `<div class="dossier-kv-chip"><span>Teléfono oficial</span> <strong><a href="tel:${escapeHtml(aud.juzgado.telefono)}">${escapeHtml(aud.juzgado.telefono)}</a></strong></div>` : ''}
+                        ${aud.juzgado.email ? `<div class="dossier-kv-chip"><span>Email Juzgado</span> <strong>${escapeHtml(aud.juzgado.email)}</strong></div>` : ''}
+                        ${aud.juzgado.direccion ? `<div class="dossier-kv-chip"><span>Sede</span> <strong>${escapeHtml(aud.juzgado.direccion)}</strong></div>` : ''}
                     </div>` : ''}
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        ${aud.urlPdfAnuncio ? `<a href="${escapeHtml(aud.urlPdfAnuncio)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn" style="flex:1; min-width:170px; justify-content:center; border-color:rgba(16,185,129,0.45); color:#34d399;">📑 Abrir PDF Oficial Edicto BOE (${escapeHtml(aud.anuncioBoe || 'PDF')}) ↗</a>` : ''}
-                        <a href="${escapeHtml(aud.urlRegistradores || 'https://sede.registradores.org/site/invitado/propiedad/busqueda')}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn" style="flex:1; min-width:170px; justify-content:center;">🏛️ Pedir Nota Simple Oficial (~9 €) ↗</a>
+                    <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-muted,#64748B); margin-bottom:6px;">Documentos oficiales adjuntos y Registro</div>
+                    <div class="dossier-docs-list">
+                        ${audDocs.length ? audDocs.map(doc => {
+                            const isCargas = doc.tipo === 'cargas';
+                            const pagStr = doc.paginas > 0 ? ` (${doc.paginas} págs.)` : '';
+                            return `<a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn ${isCargas ? 'dossier-doc-cargas' : ''}" style="flex:1 1 200px;">${escapeHtml(doc.titulo || 'Documento PDF')}${pagStr} ↗</a>`;
+                        }).join('') : (aud.urlPdfAnuncio ? `<a href="${escapeHtml(aud.urlPdfAnuncio)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn dossier-doc-cargas" style="flex:1 1 200px;">Abrir PDF Oficial Edicto BOE (${escapeHtml(aud.anuncioBoe || 'PDF')}) ↗</a>` : '')}
+                        <a href="${escapeHtml(aud.urlRegistradores || 'https://sede.registradores.org/site/invitado/propiedad/busqueda')}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn" style="flex:1 1 200px;">Pedir Nota Simple Oficial (~9 €) ↗</a>
                     </div>
                 </div>` : '';
 
@@ -172,7 +361,7 @@
                         <div class="dossier-kv-chip"><span>Tramos puja:</span> <strong>${escapeHtml(d.tramosPujas || 'Consultar BOE')}</strong></div>
                         <div class="dossier-kv-chip"><span>Reclamado:</span> <strong>${escapeHtml(d.cantidadReclamada || 'Consultar BOE')}</strong></div>
                         <div class="dossier-kv-chip"><span>Superficie:</span> <strong>${escapeHtml(d.superficieM2 || 'Ver edicto')}</strong></div>
-                        <div class="dossier-kv-chip"><span>Cargas post.:</span> <strong style="color:#34d399;">0 € (Art. 674 LEC)</strong></div>
+                        <div class="dossier-kv-chip"><span>Cargas post.:</span> <strong style="color:var(--success-ink,#047857);">0 € (Art. 674 LEC)</strong></div>
                     </div>
                 </div>
 
@@ -243,7 +432,7 @@
                     </div>
                     <div class="dossier-kv-row">
                         <span>Cargas / Precintos:</span>
-                        <strong style="color:#34d399;">${escapeHtml(d.cargas || 'Cancelación por Mandamiento Judicial')}</strong>
+                        <strong style="color:var(--success-ink,#047857);">${escapeHtml(d.cargas || 'Cancelación por Mandamiento Judicial')}</strong>
                     </div>
                 </div>
 
@@ -344,12 +533,12 @@
                     </div>
                 </div>
 
-                <div class="dossier-section" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);">
-                    <div class="dossier-sec-title" style="color: #34d399; margin-bottom: 6px;">🔔 ¿Quieres avisos gratis cuando salgan nuevas plazas de tu nivel?</div>
+                <div class="dossier-section" style="background: var(--success-bg, #ECFDF5); border: 1px solid #A7F3D0;">
+                    <div class="dossier-sec-title" style="color: var(--success-ink, #047857); margin-bottom: 6px;">Avisos gratis cuando salgan nuevas plazas de tu nivel</div>
                     <p class="dossier-desc-text" style="margin-bottom: 10px;">Te avisamos al móvil en cuanto se abran nuevas plazas de Acceso Libre (ESO, FP, Bachiller o Grado) antes de que cierre el plazo.</p>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <a href="https://t.me/+JoX17328N-VkMWVk" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn" style="flex: 1; min-width: 150px; justify-content: center; border-color: rgba(56,189,248,0.45); color: #38bdf8;">✈️ Canal Telegram Gratis ↗</a>
-                        <a href="https://whatsapp.com/channel/0029Vb99ohpB4hdUuVdOHt2Q" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn" style="flex: 1; min-width: 150px; justify-content: center; border-color: rgba(16,185,129,0.45); color: #34d399;">💬 Canal WhatsApp Gratis ↗</a>
+                        <a href="https://t.me/+JoX17328N-VkMWVk" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn" style="flex: 1; min-width: 150px;">Canal Telegram Gratis ↗</a>
+                        <a href="https://whatsapp.com/channel/0029Vb99ohpB4hdUuVdOHt2Q" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn" style="flex: 1; min-width: 150px;">Canal WhatsApp Gratis ↗</a>
                     </div>
                 </div>
 
@@ -463,6 +652,7 @@
     }
 
     function renderPaywallPreviewHTML(item) {
+        ensureDossierStyles();
         const d = item.dossier || {};
         const tipo = item.tipo || 'inmueble';
         const scoreLine = d.scoreBadge ? `<div class="pw-score-pill">${escapeHtml(d.scoreBadge)}</div>` : '';
@@ -645,8 +835,48 @@
                     ['Alquiler Est. / ROI Bruto', d.alquilerEstimadoMes > 0 ? (fmtNumES(d.alquilerEstimadoMes) + ' EUR/mes (' + (d.roiAlquiler || 0) + '% anual bruto)') : 'Segun mercado local', true, [5, 150, 105]]
                 ]);
 
+                if (d.auditoriaPdf) {
+                    const aud = d.auditoriaPdf;
+                    drawSectionHeader('3. AUDITORIA DE EDICTOS, CERTIFICACION DE CARGAS Y JUZGADO');
+                    const audRows = [
+                        ['Semaforo Documental', aud.semaforoLabel || 'Revisar', true],
+                        ['Resumen de Cargas PDF', aud.cargasResumen || 'Verificar Nota Simple'],
+                        ['PDFs Analizados', (aud.pdfsAnalizados || 0) + ' documento(s) oficial(es) (' + (aud.paginasAnalizadas || 0) + ' pags.)']
+                    ];
+                    if (aud.juzgado && aud.juzgado.nombre) {
+                        audRows.push(['Juzgado / Organo', aud.juzgado.nombre, true]);
+                    }
+                    if (aud.juzgado && aud.juzgado.telefono) {
+                        audRows.push(['Telefono Juzgado', aud.juzgado.telefono]);
+                    }
+                    drawKVRows(audRows);
+
+                    if (Array.isArray(aud.hallazgosPdf) && aud.hallazgosPdf.length) {
+                        doc.setFont('helvetica', 'bold');
+                        doc.setFontSize(8.4);
+                        doc.setTextColor(15, 23, 42);
+                        doc.text('Extractos literales extraidos de los PDFs oficiales:', 16, y);
+                        y += 5;
+                        aud.hallazgosPdf.forEach(function (h) {
+                            if (y > 266) { doc.addPage(); y = 20; }
+                            doc.setFont('helvetica', 'bold');
+                            doc.setFontSize(8.2);
+                            doc.setTextColor(30, 41, 59);
+                            doc.text(cleanPdfText('- [' + (h.fuente || 'PDF') + '] ' + (h.titulo || '')), 16, y);
+                            y += 4.3;
+                            doc.setFont('helvetica', 'normal');
+                            doc.setFontSize(8.0);
+                            doc.setTextColor(71, 85, 105);
+                            const qLines = doc.splitTextToSize(cleanPdfText('"' + (h.extracto || '') + '"'), 176);
+                            doc.text(qLines, 18, y);
+                            y += qLines.length * 4.1 + 2.5;
+                        });
+                        y += 2;
+                    }
+                }
+
                 if (d.descripcion) {
-                    drawSectionHeader('3. DESCRIPCION OFICIAL DEL EDICTO');
+                    drawSectionHeader((d.auditoriaPdf ? '4.' : '3.') + ' DESCRIPCION OFICIAL DEL EDICTO');
                     doc.setFont('helvetica', 'normal');
                     doc.setFontSize(8.5);
                     doc.setTextColor(51, 65, 85);

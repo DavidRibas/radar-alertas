@@ -219,9 +219,20 @@ def compilar_catalogo_web():
         ids_vistos = set()
         conteo_prov = {}
 
-        # Fase 0: Caché incremental — conservar subastas ya analizadas que siguen ABIERTAS hoy (ahorra tiempo y evita bloqueos BOE)
+        # Fase 0: Caché incremental — conservar subastas ya analizadas que siguen ABIERTAS hoy
+        # y archivar las recién finalizadas en cerradas_recientes.json (prueba social con datos públicos reales del BOE)
         ahora_iso = (datetime.now() + timedelta(hours=2)).isoformat(timespec="seconds")
         cache_path = BASE_DIR / "docs" / "data" / "oportunidades.json"
+        cerradas_path = BASE_DIR / "docs" / "data" / "cerradas_recientes.json"
+        cerradas_map = {}
+        if cerradas_path.exists():
+            try:
+                for ce in json.loads(cerradas_path.read_text(encoding="utf-8")):
+                    if ce.get("expedienteReal"):
+                        cerradas_map[str(ce["expedienteReal"])] = ce
+            except Exception:
+                pass
+
         reutilizados = 0
         if cache_path.exists():
             try:
@@ -239,9 +250,25 @@ def compilar_catalogo_web():
                         conteo_prov[pslug] = conteo_prov.get(pslug, 0) + 1
                         oportunidades_finales.append(it)
                         reutilizados += 1
+                    elif cierre <= ahora_iso and cierre != "2099-12-31T23:59:59" and int(it.get("ahorroNum") or 0) >= 25:
+                        dos = it.get("dossier") or {}
+                        cerradas_map[exp_id] = {
+                            "expedienteReal": exp_id,
+                            "titulo": it.get("titulo", "Inmueble BOE"),
+                            "ubicacion": it.get("ubicacion", "España"),
+                            "provincia": it.get("provincia", ""),
+                            "subtipoLabel": re.sub(r"^[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F\s]+", "", str(it.get("subtipoLabel") or "Inmueble")).strip(),
+                            "precioMercado": it.get("precioMercado", ""),
+                            "precioBoe": it.get("precioBoe", ""),
+                            "ahorro": it.get("ahorro", ""),
+                            "ahorroNum": int(it.get("ahorroNum") or 0),
+                            "cierreIso": cierre,
+                            "fechaFin": dos.get("fechaFin") or cierre[:10],
+                            "enlaceBoeReal": it.get("enlaceBoeReal") or f"https://subastas.boe.es/detalleSubasta.php?idSub={exp_id}&ver=1",
+                        }
             except Exception as err_cache:
                 print(f"⚠️ No se pudo leer caché incremental previa: {err_cache}")
-        print(f"♻️ Fase 0 (Incremental): {reutilizados} inmuebles abiertos reutilizados de caché en {len(conteo_prov)} provincias.")
+        print(f"♻️ Fase 0 (Incremental): {reutilizados} inmuebles abiertos reutilizados en {len(conteo_prov)} provincias | {len(cerradas_map)} cerradas archivadas.")
 
         def _agregar_inmueble_al_catalogo(item: dict, fallback_cod: str = ""):
             id_sub = item.get("id_subasta", "BOE-INM")
@@ -369,8 +396,8 @@ def compilar_catalogo_web():
             return True
 
         # Fase A: Barrido nacional amplio (500 IDs en 1 sola consulta, saltando las ya cacheadas)
-        cap_total_inm = int(os.getenv("BOE_CAP_INMUEBLES", "460"))
-        max_nuevas_fase_a = int(os.getenv("BOE_MAX_NUEVAS", "95"))
+        cap_total_inm = int(os.getenv("BOE_CAP_INMUEBLES", "650"))
+        max_nuevas_fase_a = int(os.getenv("BOE_MAX_NUEVAS", "120"))
         max_seg_fase_a = int(os.getenv("BOE_MAX_SEGUNDOS", "180"))
         faltan_hasta_cap = max(0, cap_total_inm - len(ids_vistos))
         objetivo_a = min(max_nuevas_fase_a, faltan_hasta_cap)
@@ -911,13 +938,23 @@ def compilar_catalogo_web():
     except Exception:
         pass
 
-    # Guardar en docs/data/oportunidades.json y data/oportunidades.json
+    # Guardar en docs/data/oportunidades.json, data/oportunidades.json y cerradas_recientes.json
+    cerradas_ordenadas = sorted(
+        list(locals().get("cerradas_map", {}).values()),
+        key=lambda x: (str(x.get("cierreIso") or ""), int(x.get("ahorroNum") or 0)),
+        reverse=True,
+    )[:12]
     for out_dir in [BASE_DIR / "docs" / "data", BASE_DIR / "data"]:
         out_dir.mkdir(parents=True, exist_ok=True)
         out_file = out_dir / "oportunidades.json"
         with open(out_file, "w", encoding="utf-8") as f:
             json.dump(oportunidades_finales, f, ensure_ascii=False, indent=2)
         print(f"📁 Catálogo generado con éxito en: {out_file}")
+        if cerradas_ordenadas:
+            cerr_file = out_dir / "cerradas_recientes.json"
+            with open(cerr_file, "w", encoding="utf-8") as fc:
+                json.dump(cerradas_ordenadas, fc, ensure_ascii=False, indent=2)
+            print(f"🏛️ Histórico de {len(cerradas_ordenadas)} subastas cerradas guardado en: {cerr_file}")
 
     # Sincronizar solo las primeras 20 fichas inline en index.html (arranque ultra-ligero; el resto carga en <80ms vía oportunidades.json)
     inline_json_str = json.dumps(oportunidades_finales[:20], ensure_ascii=False, indent=8)
