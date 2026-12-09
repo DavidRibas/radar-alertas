@@ -371,7 +371,7 @@
             document.getElementById('resKicker').textContent = origenLabel || '✅ ANÁLISIS EN DIRECTO COMPLETADO (0 €)';
             document.getElementById('resTitle').textContent = item.titulo || item.expedienteReal;
             document.getElementById('resMeta').textContent = `${item.ubicacion || 'España'} • Salida: ${item.precioBoe || ''} (${item.ahorro || 'BOE'})`;
-            const imgUrl = item.img ? (item.img.startsWith('/') || item.img.startsWith('http') ? item.img : '/' + item.img) : '/assets/templates/inmueble_piso_madrid.jpg';
+            const imgUrl = item.img ? (item.img.startsWith('/') || item.img.startsWith('http') ? item.img : '/' + item.img) : '/assets/templates/fachada_edificio.jpg';
             document.getElementById('resThumb').style.backgroundImage = `url('${imgUrl}')`;
 
             const cont = document.getElementById('resultDossier');
