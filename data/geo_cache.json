@@ -47,6 +47,10 @@
     40.37364,
     -0.71957
   ],
+  "alcala de xivert|castellón": [
+    40.30379,
+    0.22586
+  ],
   "alcalá de guadaíra|sevilla": [
     37.34298,
     -5.84032
@@ -87,13 +91,25 @@
     40.32481,
     -4.2036
   ],
+  "alfaz del pi|alicante": [
+    38.57228,
+    -0.06921
+  ],
   "algeciras|cádiz": [
     36.11747,
     -5.4463
   ],
+  "algete|madrid": [
+    40.59884,
+    -3.51747
+  ],
   "algorfa|alicante": [
     38.0871,
     -0.796
+  ],
+  "alhendin|granada": [
+    37.10759,
+    -3.64574
   ],
   "alicante|alicante": [
     38.34364,
@@ -142,6 +158,10 @@
   "argamasilla de calatrava|ciudad real": [
     38.72833,
     -4.07537
+  ],
+  "arganda del rey|madrid": [
+    40.30648,
+    -3.45243
   ],
   "arguineguín, mogán|las palmas": [
     27.75908,
@@ -379,6 +399,10 @@
     42.12576,
     -1.13639
   ],
+  "el gastor|cádiz": [
+    36.85481,
+    -5.32313
+  ],
   "el molar|madrid": [
     40.73009,
     -3.58125
@@ -487,6 +511,10 @@
     41.53889,
     -1.6283
   ],
+  "inca|islas baleares": [
+    39.71946,
+    2.91467
+  ],
   "iznalloz|granada": [
     37.41051,
     -3.5413
@@ -498,6 +526,10 @@
   "javea|alicante": [
     38.78255,
     0.1761
+  ],
+  "jaén|jaén": [
+    37.76799,
+    -3.78669
   ],
   "jerez de la frontera|cádiz": [
     36.68107,
@@ -683,6 +715,10 @@
     38.44069,
     -0.84608
   ],
+  "monserrat|valencia": [
+    39.35422,
+    -0.59846
+  ],
   "montbrio del camp|tarragona": [
     41.12251,
     1.00571
@@ -746,6 +782,10 @@
   "olot|girona": [
     42.1803,
     2.47929
+  ],
+  "ontinyent|valencia": [
+    38.82102,
+    -0.6068
   ],
   "oropesa del mar|castellón": [
     40.09656,
@@ -827,6 +867,10 @@
     37.39421,
     -4.7647
   ],
+  "puentes viejas|madrid": [
+    40.96269,
+    -3.58078
+  ],
   "quintanar de la orden|toledo": [
     39.59145,
     -3.0413
@@ -838,6 +882,10 @@
   "reus|tarragona": [
     41.14527,
     1.11213
+  ],
+  "riaño - langreo|asturias": [
+    43.32746,
+    -5.72005
   ],
   "ribeira|a coruña": [
     42.56803,
@@ -867,6 +915,10 @@
     36.77377,
     -2.60909
   ],
+  "roselló|lleida": [
+    43.34147,
+    -5.65243
+  ],
   "rota|cádiz": [
     36.65578,
     -6.38534
@@ -886,6 +938,10 @@
   "salou|tarragona": [
     41.07076,
     1.14648
+  ],
+  "salt|girona": [
+    41.9728,
+    2.78951
   ],
   "san fulgencio|alicante": [
     38.13153,
@@ -915,6 +971,10 @@
     38.97796,
     1.31199
   ],
+  "sant boi de llobregat|barcelona": [
+    41.3241,
+    2.05113
+  ],
   "sant feliu de llobregat|barcelona": [
     41.38301,
     2.04665
@@ -922,6 +982,10 @@
   "sant jaume d'enveja|tarragona": [
     40.70596,
     0.72024
+  ],
+  "sant quintí de mediona|barcelona": [
+    41.46269,
+    1.66431
   ],
   "santa coloma de gramenet|barcelona": [
     41.44514,
@@ -971,6 +1035,10 @@
     39.21724,
     -0.29659
   ],
+  "suria|barcelona": [
+    41.83099,
+    1.75161
+  ],
   "tarragona|tarragona": [
     41.12074,
     1.21498
@@ -1018,6 +1086,10 @@
   "tudela|navarra": [
     42.05918,
     -1.60601
+  ],
+  "tuineje|las palmas": [
+    28.32561,
+    -14.04602
   ],
   "valdeaveruelo|guadalajara": [
     40.6364,
@@ -1074,6 +1146,10 @@
   "villamantilla|madrid": [
     40.33784,
     -4.13046
+  ],
+  "villanueva de duero|valladolid": [
+    41.51791,
+    -4.86734
   ],
   "villanueva de la serena|badajoz": [
     38.97855,
