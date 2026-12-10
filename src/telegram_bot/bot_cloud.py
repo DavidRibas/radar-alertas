@@ -1377,7 +1377,6 @@ async def main():
     app.add_handler(CommandHandler("calculadora", comando_web))
     app.add_handler(CommandHandler("stats", comando_stats))
     app.add_handler(CommandHandler("salud", comando_salud))
-    app.add_handler(CommandHandler("guion", comando_guion_diario))
     app.add_handler(CommandHandler("embudo", comando_embudo_admin))
     app.add_handler(CommandHandler("admin", comando_embudo_admin))
     app.add_handler(CommandHandler("emitir_ahora", comando_emitir_ahora))
@@ -1430,7 +1429,6 @@ async def main():
     asyncio.create_task(tarea_publicar_chollo_diario(app))
     asyncio.create_task(tarea_enviar_emails_diarios(app))
     asyncio.create_task(tarea_vigilancia_salud(app))
-    asyncio.create_task(tarea_guion_diario_admin(app))
     asyncio.create_task(tarea_resumen_embudo_nocturno(app))
 
     try:
