@@ -259,6 +259,10 @@
     39.42278,
     -0.79588
   ],
+  "cabrera de mar|barcelona": [
+    41.5217,
+    2.40501
+  ],
   "calamonte|badajoz": [
     38.88839,
     -6.38653
@@ -691,9 +695,17 @@
     39.93946,
     -3.91943
   ],
+  "moclin|granada": [
+    37.32458,
+    -3.77832
+  ],
   "mojacar|almería": [
     37.12895,
     -1.83773
+  ],
+  "mojácar|almería": [
+    37.10916,
+    -1.84683
   ],
   "molina de segura|murcia": [
     38.05723,
@@ -946,6 +958,10 @@
   "san fulgencio|alicante": [
     38.13153,
     -0.68066
+  ],
+  "san ildefonso o la granja|segovia": [
+    40.89867,
+    -4.00715
   ],
   "san juan del puerto|huelva": [
     37.31623,
