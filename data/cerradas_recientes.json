@@ -1,5 +1,19 @@
 [
   {
+    "expedienteReal": "SUB-JA-2026-267575",
+    "titulo": "Inmueble en Barcelona (08038)",
+    "ubicacion": "Barcelona • Barcelona",
+    "provincia": "barcelona",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "167.871 €",
+    "precioBoe": "50.361 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-10T23:04:03",
+    "fechaFin": "10-12-2026 23:04:03 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267575&ver=1"
+  },
+  {
     "expedienteReal": "SUB-JA-2026-268606",
     "titulo": "Inmueble en MADRID (28005)",
     "ubicacion": "Madrid • MADRID",
@@ -152,19 +166,5 @@
     "cierreIso": "2026-12-10T18:00:00",
     "fechaFin": "10-12-2026 18:00:00 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2022-188564&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JA-2023-210985",
-    "titulo": "Inmueble en Seva (08553)",
-    "ubicacion": "Barcelona • Seva",
-    "provincia": "barcelona",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "504.670 €",
-    "precioBoe": "151.401 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-10T18:00:00",
-    "fechaFin": "10-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2023-210985&ver=1"
   }
 ]
