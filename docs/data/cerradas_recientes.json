@@ -1,5 +1,19 @@
 [
   {
+    "expedienteReal": "SUB-NN-2026-1656075",
+    "titulo": "Inmueble en Ametlla del Vallès, L' (08480)",
+    "ubicacion": "Barcelona • Ametlla del Vallès, L'",
+    "provincia": "barcelona",
+    "subtipoLabel": "Suelo / Finca",
+    "precioMercado": "51.136 €",
+    "precioBoe": "35.795 €",
+    "ahorro": "-30% DESCUENTO",
+    "ahorroNum": 30,
+    "cierreIso": "2026-12-12T15:32:14",
+    "fechaFin": "12-12-2026 15:32:14 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-NN-2026-1656075&ver=1"
+  },
+  {
     "expedienteReal": "SUB-JC-2026-264644",
     "titulo": "Inmueble en ZARATAN (47610)",
     "ubicacion": "Valladolid • ZARATAN",
@@ -152,19 +166,5 @@
     "cierreIso": "2026-12-10T18:00:00",
     "fechaFin": "10-12-2026 18:00:00 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-258945&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JA-2026-262917",
-    "titulo": "Inmueble en Telde (35220)",
-    "ubicacion": "Las Palmas • Telde",
-    "provincia": "las-palmas",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "196.459 €",
-    "precioBoe": "58.938 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-10T18:00:00",
-    "fechaFin": "10-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-262917&ver=1"
   }
 ]
