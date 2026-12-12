@@ -213,8 +213,8 @@
     "expedienteReal": "BOE-B-2026-40506",
     "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40506.pdf",
     "desbloqueado": true,
-    "lat": 40.4113,
-    "lng": -3.6964,
+    "lat": 40.4166,
+    "lng": -3.6857,
     "dossier": {
       "organismo": "MINISTERIO DE DEFENSA",
       "descripcionCompleta": "Anuncio de licitación de: Junta de Contratación del Ministerio de Defensa. Objeto: Acuerdo marco de servicios de seguridad privada para el Ministerio de Defensa y sus organismos autónomos. Expediente: 2026/JCMDEF/00000141E.",
@@ -222,7 +222,7 @@
       "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40506",
       "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40506.pdf",
       "urlPlataformaContratacion": "https://contrataciondelestado.es/wps/portal/licitaciones",
-      "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Licitaci%C3%B3n+BOE+BOE-B-2026-40506&dates=20261218T090000Z/20261218T100000Z&details=%C3%93rgano+de+contrataci%C3%B3n%3A+MINISTERIO+DE+DEFENSA%0AExpediente%3A+BOE-B-2026-40506%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-40506"
+      "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Licitaci%C3%B3n+BOE+BOE-B-2026-40506&dates=20261219T090000Z/20261219T100000Z&details=%C3%93rgano+de+contrataci%C3%B3n%3A+MINISTERIO+DE+DEFENSA%0AExpediente%3A+BOE-B-2026-40506%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-40506"
     },
     "esGratis": true
   },
@@ -27885,6 +27885,58 @@
     "esGratis": false
   },
   {
+    "id": "EMP-BOE-A-2026-26123",
+    "tipo": "empleo",
+    "provincia": "nacional",
+    "titulo": "46 Plazas Fijas Acceso Libre · Grupo A1",
+    "ubicacion": "Nacional • Ministerio del Interior",
+    "specs": [
+      "Grupo A1 · Grado Univ.",
+      "Límite exacto: 13/01/2027",
+      "Tasa 31,10 € (0 € paro)",
+      "Oposición"
+    ],
+    "precioMercado": "SMI 1.184 €",
+    "precioBoe": "+2.800 €/mes",
+    "ahorro": "46 PLAZAS",
+    "ahorroNum": 0,
+    "legal": "Resolución Oficial BOE-A-2026-26123 • Acceso Libre BOE • Cierre 13/01/2027",
+    "img": "assets/templates/empleo_oficial_estado.jpg",
+    "badgeVisual": "💼 ACCESO LIBRE BOE",
+    "tag": "ACCESO LIBRE BOE",
+    "tagClass": "tag-empleo",
+    "expedienteReal": "BOE-A-2026-26123",
+    "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/12/pdfs/BOE-A-2026-26123.pdf",
+    "desbloqueado": false,
+    "lat": 40.4049,
+    "lng": -3.7252,
+    "dossier": {
+      "organismo": "Ministerio del Interior",
+      "descripcionCompleta": "Resolución de 8 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo Superior de Técnicos de Instituciones Penitenciarias, especialidad de Juristas y Psicólogos/Psicólogas.",
+      "fechaPublicacion": "12/12/2026",
+      "numPlazas": 46,
+      "plazasResumen": "46 plazas fijas de Acceso Libre",
+      "perfilesResumen": "",
+      "grupoOficial": "Grupo A1",
+      "titulacionRequerida": "Grado Universitario, Licenciatura o Máster",
+      "salarioDetalle": "2.800 – 3.400 €/mes brutos orientativos (14 pagas)",
+      "sistemaSelectivo": "Oposición (Acceso Libre)",
+      "tasaGeneralNum": 31.1,
+      "tasaGeneralFmt": "31,10 €",
+      "tasaReducidaFmt": "15,55 €",
+      "plazoDiasHabiles": 20,
+      "fechaLimiteExacta": "13/01/2027",
+      "fechaLimiteIso": "2027-01-13",
+      "exencionTasa": "0,00 € (EXENTO) para demandantes de empleo > 1 mes, discapacidad ≥ 33% o familia numerosa especial.",
+      "plazoInfo": "Fecha límite exacta calculada: 13/01/2027 (20 días hábiles desde 12/12/2026, excluyendo fines de semana y festivos nacionales).",
+      "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26123",
+      "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/12/pdfs/BOE-A-2026-26123.pdf",
+      "urlSedeInscripcion": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+      "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+46+plazas+fijas+de+Acceso+Libre+%28MIN&dates=20270111T090000Z/20270111T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28MINISTERIO+DEL+INTERIOR%29.%0AExpediente%3A+BOE-A-2026-26123%0AFecha+l%C3%ADmite+estimada%3A+2027-01-13%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-26123"
+    },
+    "esGratis": false
+  },
+  {
     "id": "LIC-BOE-B-2026-40507",
     "tipo": "licitacion",
     "provincia": "nacional",
@@ -27908,8 +27960,8 @@
     "expedienteReal": "BOE-B-2026-40507",
     "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40507.pdf",
     "desbloqueado": false,
-    "lat": 40.4418,
-    "lng": -3.7294,
+    "lat": 40.3844,
+    "lng": -3.7344,
     "dossier": {
       "organismo": "MINISTERIO DE DEFENSA",
       "descripcionCompleta": "Anuncio de licitación de: Subdirección General de Contratación de Tecnologías de la Información y de las Comunicaciones (TIC). Objeto: Adquisición de repuestos para mantenimiento de equipos de Radio y Multiplex en estaciones de anclaje y red terrena de la I3D. Expediente: 2026/SP03032007/00001023E.",
@@ -27917,7 +27969,7 @@
       "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40507",
       "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40507.pdf",
       "urlPlataformaContratacion": "https://contrataciondelestado.es/wps/portal/licitaciones",
-      "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Licitaci%C3%B3n+BOE+BOE-B-2026-40507&dates=20261218T090000Z/20261218T100000Z&details=%C3%93rgano+de+contrataci%C3%B3n%3A+MINISTERIO+DE+DEFENSA%0AExpediente%3A+BOE-B-2026-40507%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-40507"
+      "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Licitaci%C3%B3n+BOE+BOE-B-2026-40507&dates=20261219T090000Z/20261219T100000Z&details=%C3%93rgano+de+contrataci%C3%B3n%3A+MINISTERIO+DE+DEFENSA%0AExpediente%3A+BOE-B-2026-40507%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-40507"
     },
     "esGratis": false
   },
@@ -27945,8 +27997,8 @@
     "expedienteReal": "BOE-B-2026-40514",
     "enlaceBoeReal": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40514.pdf",
     "desbloqueado": false,
-    "lat": 40.4166,
-    "lng": -3.6924,
+    "lat": 40.4466,
+    "lng": -3.6977,
     "dossier": {
       "organismo": "MINISTERIO DE DEFENSA",
       "descripcionCompleta": "Anuncio de licitación de: Jefatura de la Sección Económico Administrativa 12 - Agrupación del Acuartelamiento Aéreo Tablada. Objeto: Acuerdo Marco: Cursos de prácticas de simulador CN-235 (T-19), para tripulaciones del GRUEMA, ALA 48, ALA 49, CECAF, 802 escuadrón y alumnos del GRUEMA. Expediente: 2026/EA12/00001824E.",
@@ -27954,7 +28006,7 @@
       "urlHtmlBoe": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40514",
       "urlPdfOficial": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40514.pdf",
       "urlPlataformaContratacion": "https://contrataciondelestado.es/wps/portal/licitaciones",
-      "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Licitaci%C3%B3n+BOE+BOE-B-2026-40514&dates=20261218T090000Z/20261218T100000Z&details=%C3%93rgano+de+contrataci%C3%B3n%3A+MINISTERIO+DE+DEFENSA%0AExpediente%3A+BOE-B-2026-40514%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-40514"
+      "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Revisar+plazo+BOE%3A+Licitaci%C3%B3n+BOE+BOE-B-2026-40514&dates=20261219T090000Z/20261219T100000Z&details=%C3%93rgano+de+contrataci%C3%B3n%3A+MINISTERIO+DE+DEFENSA%0AExpediente%3A+BOE-B-2026-40514%0ATexto+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-B-2026-40514"
     },
     "esGratis": false
   },
