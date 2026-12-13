@@ -1,5 +1,47 @@
 [
   {
+    "expedienteReal": "SUB-JA-2026-268056",
+    "titulo": "Inmueble en Parets del Valles (08150)",
+    "ubicacion": "Barcelona • Parets del Valles",
+    "provincia": "barcelona",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "265.012 €",
+    "precioBoe": "79.503 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-13T18:55:42",
+    "fechaFin": "13-12-2026 18:55:42 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268056&ver=1"
+  },
+  {
+    "expedienteReal": "SUB-JA-2025-245396",
+    "titulo": "Inmueble en ZARAGOZA (50007)",
+    "ubicacion": "Zaragoza • ZARAGOZA",
+    "provincia": "zaragoza",
+    "subtipoLabel": "Inmueble Urbano",
+    "precioMercado": "62.855 €",
+    "precioBoe": "18.857 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-13T18:08:24",
+    "fechaFin": "13-12-2026 18:08:24 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2025-245396&ver=1"
+  },
+  {
+    "expedienteReal": "SUB-JV-2026-262372",
+    "titulo": "Inmueble en TUDELA (31500)",
+    "ubicacion": "Navarra • TUDELA",
+    "provincia": "navarra",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "128.158 €",
+    "precioBoe": "38.447 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-13T17:51:55",
+    "fechaFin": "13-12-2026 17:51:55 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JV-2026-262372&ver=1"
+  },
+  {
     "expedienteReal": "SUB-JA-2025-246146",
     "titulo": "Inmueble en MADRID (28004)",
     "ubicacion": "Madrid • MADRID",
@@ -9,8 +51,8 @@
     "precioBoe": "97.529 €",
     "ahorro": "-70% DESCUENTO",
     "ahorroNum": 70,
-    "cierreIso": "2026-12-13T04:14:35",
-    "fechaFin": "13-12-2026 04:14:35 CET",
+    "cierreIso": "2026-12-13T07:07:21",
+    "fechaFin": "13-12-2026 07:07:21 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2025-246146&ver=1"
   },
   {
@@ -124,47 +166,5 @@
     "cierreIso": "2026-12-10T18:00:00",
     "fechaFin": "10-12-2026 18:00:00 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-RC-2026-0008350&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-RC-2026-0008355",
-    "titulo": "Inmueble en GOZÓN (33449)",
-    "ubicacion": "Asturias • GOZÓN",
-    "provincia": "asturias",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "553.839 €",
-    "precioBoe": "55.384 €",
-    "ahorro": "-89% DESCUENTO",
-    "ahorroNum": 89,
-    "cierreIso": "2026-12-10T18:00:00",
-    "fechaFin": "10-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-RC-2026-0008355&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JA-2025-245077",
-    "titulo": "Inmueble en TORRE DE SANTA MARIA (10186)",
-    "ubicacion": "Cáceres • TORRE DE SANTA MARIA",
-    "provincia": "caceres",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "69.600 €",
-    "precioBoe": "20.880 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-10T18:00:00",
-    "fechaFin": "10-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2025-245077&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JA-2026-257343",
-    "titulo": "Inmueble en SANLUCAR DE BARRAMEDA (11540)",
-    "ubicacion": "Cádiz • SANLUCAR DE BARRAMEDA",
-    "provincia": "cadiz",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "99.600 €",
-    "precioBoe": "29.880 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-10T18:00:00",
-    "fechaFin": "10-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-257343&ver=1"
   }
 ]
