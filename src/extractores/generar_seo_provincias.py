@@ -486,6 +486,8 @@ def generar_paginas_seo_provincias(oportunidades: List[Dict] = None) -> int:
 
     urls = [
         (f"{SITE_URL}/", "daily", "1.0"),
+        (f"{SITE_URL}/curso", "weekly", "0.9"),
+        (f"{SITE_URL}/curso/como-funciona-subasta-boe", "monthly", "0.9"),
         (f"{SITE_URL}/subastas", "daily", "0.9"),
         (f"{SITE_URL}/analizar", "weekly", "0.9"),
         (f"{SITE_URL}/guia", "weekly", "0.8"),
