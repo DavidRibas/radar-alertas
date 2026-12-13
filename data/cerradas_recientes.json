@@ -1,5 +1,19 @@
 [
   {
+    "expedienteReal": "SUB-JA-2025-246146",
+    "titulo": "Inmueble en MADRID (28004)",
+    "ubicacion": "Madrid • MADRID",
+    "provincia": "madrid",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "325.095 €",
+    "precioBoe": "97.529 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-13T04:14:35",
+    "fechaFin": "13-12-2026 04:14:35 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2025-246146&ver=1"
+  },
+  {
     "expedienteReal": "SUB-NN-2026-1656075",
     "titulo": "Inmueble en Ametlla del Vallès, L' (08480)",
     "ubicacion": "Barcelona • Ametlla del Vallès, L'",
@@ -152,19 +166,5 @@
     "cierreIso": "2026-12-10T18:00:00",
     "fechaFin": "10-12-2026 18:00:00 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-257343&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JA-2026-258945",
-    "titulo": "Inmueble en olite (31390)",
-    "ubicacion": "Navarra • olite",
-    "provincia": "navarra",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "216.894 €",
-    "precioBoe": "65.068 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-10T18:00:00",
-    "fechaFin": "10-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-258945&ver=1"
   }
 ]
