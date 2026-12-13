@@ -172,11 +172,12 @@
         }
 
         function getKey() {
-            return sessionStorage.getItem('radar_admin_key') || '';
+            return sessionStorage.getItem('radar_admin_key') || localStorage.getItem('radar_admin_key') || '';
         }
 
         function cerrarSesionAdmin() {
             sessionStorage.removeItem('radar_admin_key');
+            localStorage.removeItem('radar_admin_key');
             document.getElementById('dashView').style.display = 'none';
             document.getElementById('loginView').style.display = 'block';
             ['btnRefresh','btnCsv','btnLogout'].forEach(id => document.getElementById(id).style.display = 'none');
@@ -187,6 +188,7 @@
             const k = document.getElementById('adminKeyInput').value.trim();
             if (!k) return;
             sessionStorage.setItem('radar_admin_key', k);
+            localStorage.setItem('radar_admin_key', k);
             await cargarEmbudo();
         }
 
@@ -210,19 +212,42 @@
             }).join('');
         }
 
+        async function fetchConReintento(url) {
+            for (let intento = 1; intento <= 2; intento++) {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 32000);
+                try {
+                    const resp = await fetch(url, { mode: 'cors', signal: ctrl.signal });
+                    clearTimeout(timer);
+                    return resp;
+                } catch (err) {
+                    clearTimeout(timer);
+                    if (intento === 2) throw err;
+                    await new Promise(r => setTimeout(r, 2500));
+                }
+            }
+        }
+
         async function cargarEmbudo() {
             const key = getKey();
             const errEl = document.getElementById('loginErr');
+            const loginBtn = document.querySelector('#loginView button[type="submit"]');
             if (!key) return;
             errEl.style.display = 'none';
+            if (loginBtn) { loginBtn.disabled = true; loginBtn.textContent = 'Conectando con servidor…'; }
             try {
-                const resp = await fetch(API_URL + '?dias=7&key=' + encodeURIComponent(key), { mode: 'cors' });
+                const resp = await fetchConReintento(API_URL + '?dias=7&key=' + encodeURIComponent(key));
                 const payload = await resp.json();
                 if (!resp.ok || !payload.ok) {
                     sessionStorage.removeItem('radar_admin_key');
+                    localStorage.removeItem('radar_admin_key');
                     errEl.textContent = payload.error || 'Clave no válida.';
                     errEl.style.display = 'block';
                     return;
+                }
+                localStorage.setItem('radar_admin_key', key);
+                if (window.location.search.includes('key=')) {
+                    try { history.replaceState({}, '', '/admin'); } catch (e) {}
                 }
                 lastData = payload;
                 document.getElementById('loginView').style.display = 'none';
@@ -284,8 +309,10 @@
                     </tr>
                 `).join('') : '<tr><td colspan="8" style="color:var(--text-muted);">Aún no hay alertas registradas.</td></tr>';
             } catch (err) {
-                errEl.textContent = 'No se pudo conectar con el servidor de Render. Reintenta en unos segundos.';
+                errEl.textContent = 'El servidor estaba en reposo y tardó en responder. Pulsa "Entrar al panel" de nuevo en 5 segundos.';
                 errEl.style.display = 'block';
+            } finally {
+                if (loginBtn) { loginBtn.disabled = false; loginBtn.textContent = 'Entrar al panel'; }
             }
         }
 
@@ -308,7 +335,7 @@
             const urlKey = params.get('key');
             if (urlKey) {
                 sessionStorage.setItem('radar_admin_key', urlKey.trim());
-                try { history.replaceState({}, '', '/admin'); } catch (e) {}
+                localStorage.setItem('radar_admin_key', urlKey.trim());
             }
             if (getKey()) cargarEmbudo();
         })();
