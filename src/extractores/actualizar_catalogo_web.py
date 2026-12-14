@@ -977,21 +977,43 @@ def compilar_catalogo_web():
             if c["expedienteReal"] not in ids_existentes:
                 oportunidades_finales.append(c)
 
-    # Ordenar colocando las 5 muestras GRATIS (1 de cada vertical) arriba del todo
-    tipos_vistos = set()
-    gratis_top = []
-    resto_cat = []
+    # Rotación diaria automática (Opción A): cada día elige 1 muestra GRATIS distinta por vertical
+    # y rota la cabecera del catálogo para que la portada se vea siempre fresca y viva.
+    import random as _rnd
+    dia_seed = datetime.now().date().toordinal()
+    orden_verticales = ("inmueble", "vehiculo", "empleo", "licitacion", "ayuda")
+    por_tipo = {t: [] for t in orden_verticales}
+    otros = []
     for it in oportunidades_finales:
+        it["esGratis"] = False
+        it["desbloqueado"] = False
         t = it.get("tipo", "")
-        if t in ("inmueble", "vehiculo", "empleo", "licitacion", "ayuda") and t not in tipos_vistos:
-            tipos_vistos.add(t)
-            it["esGratis"] = True
-            it["desbloqueado"] = True
-            gratis_top.append(it)
+        if t in por_tipo:
+            por_tipo[t].append(it)
         else:
-            it["esGratis"] = False
-            it["desbloqueado"] = False
-            resto_cat.append(it)
+            otros.append(it)
+
+    gratis_top = []
+    elegidos_ids = set()
+    for idx_v, t in enumerate(orden_verticales):
+        lista_t = por_tipo[t]
+        if not lista_t:
+            continue
+        # Elegir entre los mejores candidatos del vertical rotando por día
+        pool = lista_t[: min(25, len(lista_t))]
+        elegido = pool[(dia_seed + idx_v * 3) % len(pool)]
+        elegido["esGratis"] = True
+        elegido["desbloqueado"] = True
+        gratis_top.append(elegido)
+        elegidos_ids.add(id(elegido))
+
+    resto_cat = [it for it in oportunidades_finales if id(it) not in elegidos_ids]
+    # Rotación diaria determinista en el bloque visible superior para variar tarjetas #6-#60 cada día
+    rng_dia = _rnd.Random(dia_seed)
+    top_n = min(60, len(resto_cat))
+    bloque_top = resto_cat[:top_n]
+    rng_dia.shuffle(bloque_top)
+    resto_cat = bloque_top + resto_cat[top_n:]
     oportunidades_finales = gratis_top + resto_cat
 
     print(f"✅ Total de oportunidades listas para la web: {len(oportunidades_finales)} ({len(gratis_top)} muestras gratis arriba)")
