@@ -150,47 +150,58 @@ def formatear_fecha_boe(fecha_yyyymmdd: str) -> str:
 
 
 def asignar_foto_y_badge_vehiculo(titulo: str, marca: str = "", modelo: str = "") -> tuple[str, str]:
-    """Asigna la foto específica según la marca y tipo de vehículo, junto con su badge visual distintivo."""
+    """Asigna la foto específica según carrocería (furgoneta, SUV, berlina) y marca real del vehículo."""
     texto = f"{titulo} {marca} {modelo}".lower()
-    if "mazda" in texto:
-        return "assets/templates/coche_mazda_cx5.jpg", "🚘 MAZDA CX-5"
+    if any(k in texto for k in ["furgon", "furgón", "transit", "berlingo", "kangoo", "partner", "caddy", "doblo", "jumper", "ducato", "sprinter", "vito", "van", "camion", "camión", "mixto"]):
+        return "assets/templates/coche_furgoneta_comercial.jpg", "🚐 COMERCIAL / VAN"
+    elif any(k in texto for k in ["x5", "x3", "x1", "q5", "q7", "q3", "tiguan", "touareg", "tucson", "sportage", "cayenne", "macan", "cx-5", "cx5", "qashqai", "rav4", "kuga", "suv", "4x4", "todoterreno", "xdrive"]):
+        return "assets/templates/coche_mazda_cx5.jpg", "🚙 SUV / 4X4"
     elif "mercedes" in texto:
         return "assets/templates/coche_mercedes_b200.jpg", "⭐ MERCEDES-BENZ"
     elif "bmw" in texto:
-        return "assets/templates/coche_bmw_serie3.jpg", "🏎️ BMW SPORT"
-    elif "citroen" in texto or "aircross" in texto:
-        return "assets/templates/coche_citroen_c5.jpg", "⚡ CITROËN HYBRID"
-    elif "hyundai" in texto or "atos" in texto or "i30" in texto or "i20" in texto:
-        return "assets/templates/coche_hyundai_atos.jpg", "🚗 HYUNDAI URBANO"
+        return "assets/templates/coche_bmw_serie3.jpg", "🚗 BMW"
     elif "audi" in texto:
-        return "assets/templates/coche_audi_sport.jpg", "🏎️ AUDI SPORT"
-    elif any(k in texto for k in ["furgon", "transit", "berlingo", "kangoo", "van", "camion"]):
-        return "assets/templates/coche_furgoneta_comercial.jpg", "🚐 COMERCIAL / VAN"
+        return "assets/templates/coche_audi_sport.jpg", "🚗 AUDI"
+    elif "citroen" in texto or "citroën" in texto or "aircross" in texto:
+        return "assets/templates/coche_citroen_c5.jpg", "🚗 CITROËN"
+    elif "hyundai" in texto or "atos" in texto or "i30" in texto or "i20" in texto:
+        return "assets/templates/coche_hyundai_atos.jpg", "🚗 HYUNDAI"
     else:
-        return "assets/templates/vehiculo_coche_oficial.jpg", "🚗 VEHÍCULO JUDICIAL"
+        return "assets/templates/vehiculo_coche_oficial.jpg", "🚗 VEHÍCULO BOE"
 
 
-def asignar_foto_y_badge_inmueble(titulo: str, localidad: str = "", provincia: str = "") -> tuple[str, str]:
-    """Asigna la foto específica según el tipo de vivienda, entorno y localidad."""
-    texto = f"{titulo} {localidad} {provincia}".lower()
-    if re.search(r"\b(nave|industrial|almacen|almacén|logistica|logística)\b", texto):
+def asignar_foto_y_badge_inmueble(titulo: str, localidad: str = "", provincia: str = "", subtipo: str = "") -> tuple[str, str]:
+    """Asigna la foto específica priorizando SIEMPRE el subtipo real del bien antes que localidad o palabras sueltas."""
+    sub = (subtipo or "").lower().strip()
+    desc_txt = (titulo or "").lower()
+    loc_txt = f"{localidad} {provincia}".lower()
+
+    # 1. Prioridad absoluta al subtipo real del bien (evita garajes/solares con foto de chalet o edificio)
+    if sub in ("garaje", "aparcamiento") or re.search(r"\b(garaje|aparcamiento|plaza de parking|cochera)\b", desc_txt):
+        return "assets/templates/inmueble_garaje.jpg", "🅿️ PLAZA DE GARAJE"
+    if sub == "trastero" or re.search(r"\b(trastero|cuarto trastero)\b", desc_txt):
+        return "assets/templates/inmueble_trastero.jpg", "📦 TRASTERO"
+    if sub in ("nave", "industrial") or re.search(r"\b(nave industrial|nave|almacén industrial|logística)\b", desc_txt):
         return "assets/templates/inmueble_nave_industrial.jpg", "🏭 NAVE INDUSTRIAL"
-    elif re.search(r"\b(atico|ático|terraza|solarium|solárium|triana)\b", texto):
-        return "assets/templates/inmueble_atico_terraza.jpg", "🌇 ÁTICO CON TERRAZA"
-    elif re.search(r"\b(chalet|piscina|villa|adosado|unifamiliar)\b", texto):
+    if sub in ("local", "oficina") or re.search(r"\b(local comercial|oficina|despacho|planta baja comercial)\b", desc_txt):
+        return "assets/templates/inmueble_local_comercial.jpg", "🏪 LOCAL COMERCIAL"
+    if sub in ("terreno", "solar", "rustico", "finca") or re.search(r"\b(finca rústica|finca rustica|solar|terreno|parcela rústica|parcela rustica|tierra de secano|olivar|regadío)\b", desc_txt):
+        return "assets/templates/inmueble_terreno_rustico.jpg", "🌾 SOLAR / FINCA"
+
+    # 2. Viviendas: solo chalet/ático si aparece en la descripción del inmueble (nunca en el nombre del pueblo)
+    if re.search(r"\b(ático|atico|solárium|solarium)\b", desc_txt):
+        return "assets/templates/inmueble_atico_terraza.jpg", "🌇 ÁTICO"
+    if re.search(r"\b(chalet|vivienda unifamiliar|adosado|pareado)\b", desc_txt):
         return "assets/templates/inmueble_chalet_piscina.jpg", "🏡 VIVIENDA UNIFAMILIAR"
-    elif "eixample" in texto:
-        return "assets/templates/inmueble_eixample_bcn.jpg", "🏛️ DISTRITO EIXAMPLE"
-    elif "barcelona" in texto:
+    if "eixample" in loc_txt or "barcelona" in loc_txt:
         return "assets/templates/inmueble_eixample_bcn.jpg", "🏢 RESIDENCIAL BARCELONA"
-    elif "valencia" in texto or "torrent" in texto or "riba-roja" in texto:
+    if "valencia" in loc_txt or "torrent" in loc_txt:
         return "assets/templates/inmueble_valencia_edificio.jpg", "🏢 RESIDENCIAL MEDITERRÁNEO"
-    elif "sevilla" in texto or "camas" in texto:
+    if "sevilla" in loc_txt:
         return "assets/templates/inmueble_sevilla_casco.jpg", "🏘️ VIVIENDA ANDALUCÍA"
-    elif "madrid" in texto or "tielmes" in texto or "rozas" in texto:
+    if "madrid" in loc_txt:
         return "assets/templates/inmueble_madrid_residencial.jpg", "🏢 RESIDENCIAL MADRID"
-    else:
-        return "assets/templates/fachada_edificio.jpg", "🏢 EDIFICIO RESIDENCIAL"
+    return "assets/templates/fachada_edificio.jpg", "🏢 VIVIENDA / EDIFICIO"
 
 
 def limpiar_fecha_fin(fecha_raw: str) -> str:
@@ -323,12 +334,12 @@ def compilar_catalogo_web():
                 localidad=loc, provincia=prov_bonito, cp=cp_item,
                 fallback_lat=base_lat, fallback_lng=base_lng, permitir_red=True
             )
-            foto_especifica, badge_visual = asignar_foto_y_badge_inmueble(f"{tit} {desc_inm}", loc, prov_bonito)
+            subtipo_slug = item.get("subtipo", "vivienda")
+            subtipo_label = item.get("subtipo_label", "🏠 Vivienda")
+            foto_especifica, badge_visual = asignar_foto_y_badge_inmueble(f"{tit} {desc_inm}", loc, prov_bonito, subtipo_slug)
 
             derecho_tipo = item.get("derecho_tipo", "verificar_edicto")
             derecho_badge = item.get("derecho_badge", "📋 Verificar Derecho en Edicto")
-            subtipo_slug = item.get("subtipo", "vivienda")
-            subtipo_label = item.get("subtipo_label", "🏠 Vivienda")
             cierre_iso = item.get("cierre_iso", "2099-12-31T23:59:59")
 
             oportunidades_finales.append({
