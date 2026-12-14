@@ -1068,6 +1068,13 @@ def compilar_catalogo_web():
                 html_path.write_text(txt, encoding="utf-8")
                 print(f"🔄 Sincronizado array inline OPORTUNIDADES en: {html_path.name}")
 
+    # Regenerar automáticamente el Portal de Empleo Público /empleo + subpáginas SEO
+    try:
+        from src.extractores.generar_portal_empleo import generar_portal_empleo_completo
+        generar_portal_empleo_completo(dias_atras=20, max_items=90)
+    except Exception as e_emp:
+        print(f"⚠️ Aviso generando portal de empleo público: {e_emp}")
+
     # Regenerar automáticamente las 52 páginas SEO estáticas /subastas/<provincia> + /subastas + sitemap.xml
     try:
         from src.extractores.generar_seo_provincias import generar_paginas_seo_provincias

@@ -501,6 +501,16 @@ def generar_paginas_seo_provincias(oportunidades: List[Dict] = None) -> int:
         prio = "0.8" if cnt > 0 else "0.6"
         urls.append((f"{SITE_URL}/subastas/{slug}", "daily", prio))
 
+    # Incluir portal de Empleo Público y sus páginas SEO activas
+    empleo_dir = DOCS_DIR / "empleo"
+    if empleo_dir.exists():
+        urls.append((f"{SITE_URL}/empleo", "daily", "0.95"))
+        for f_emp in sorted(empleo_dir.glob("*.html")):
+            if f_emp.name == "index.html":
+                continue
+            prio_e = "0.9" if f_emp.stem == "sin-carrera" else "0.75"
+            urls.append((f"{SITE_URL}/empleo/{f_emp.stem}", "daily", prio_e))
+
     sm_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, freq, prio in urls:
         sm_lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod_iso}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
