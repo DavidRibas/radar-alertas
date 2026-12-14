@@ -168,6 +168,7 @@
             </a>
             <nav class="nav-links">
                 <a href="/" class="nav-link">Subastas</a>
+                <a href="/curso" class="nav-link">Curso Gratis</a>
                 <a href="/analizar" class="nav-link">Analizar BOE</a>
                 <a href="/guia" class="nav-link active">Guía LEC</a>
                 <a href="/subastas" class="nav-link">52 Provincias</a>
@@ -187,9 +188,9 @@
             <div class="pill">Manual práctico · LEC & Ley de Eficiencia 2026</div>
             <h1>Cómo comprar en subastas del BOE sin cometer errores</h1>
             <p>Sin tecnicismos innecesarios. Las 6 fases reales del proceso, 32 preguntas técnicas resueltas y las plantillas de escrito al Juzgado (Art. 674 y 675 LEC).</p>
-            <div id="proStatusBanner" class="pro-banner">
-                <span>Fases 1–2 y primeras 8 FAQs en abierto · Fases 3–6, 24 FAQs técnicas y Plantillas Judiciales incluidas en Plan PRO</span>
-                <a href="/#planes">Desbloquear PRO (9,90 €/mes) →</a>
+            <div id="proStatusBanner" class="pro-banner unlocked">
+                <span><strong>100% En Abierto y Gratis:</strong> Las 6 fases, las 32 FAQs técnicas y las plantillas judiciales están desbloqueadas para todos. ¿Empiezas desde cero?</span>
+                <a href="/curso">Ver Curso Visual con dibujos (5 lecciones) →</a>
             </div>
         </section>
 
@@ -231,15 +232,7 @@
             try { localStorage.setItem('radar_theme', isDark ? 'dark' : 'light'); } catch (e) {}
         }
 
-        const ES_PRO = (function(){ try { return localStorage.getItem('radar_pro_activo') === 'true'; } catch(e){ return false; } })();
-
-        if (ES_PRO) {
-            const b = document.getElementById('proStatusBanner');
-            if (b) {
-                b.className = 'pro-banner unlocked';
-                b.innerHTML = '<span><strong>Plan PRO Activo:</strong> Tienes desbloqueadas las 6 fases completas, las 32 FAQs técnicas y las plantillas judiciales.</span>';
-            }
-        }
+        const ES_PRO = true;
 
         const PHASES = [
             {
@@ -357,7 +350,7 @@
             <article class="phase-card">
                 <div class="phase-top">
                     <span class="phase-num">${ph.n}</span>
-                    ${ph.pro ? '<span class="badge-pro">Protocolo PRO</span>' : '<span class="badge-free">En abierto</span>'}
+                    <span class="badge-free">En abierto</span>
                 </div>
                 <h3>${ph.title}</h3>
                 <p>${ph.desc}</p>
@@ -384,7 +377,7 @@
                 <div class="faq-item ${idx === 0 && !locked ? 'open' : ''}">
                     <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
                         <span>${f.q}</span>
-                        <span class="${f.pro ? 'badge-pro' : 'badge-free'}" style="flex-shrink:0;">${f.pro ? (ES_PRO ? 'PRO ✓' : 'PRO') : 'Gratis'}</span>
+                        <span class="badge-free" style="flex-shrink:0;">Gratis</span>
                     </button>
                     <div class="faq-a">
                         ${locked
@@ -401,7 +394,7 @@
             <article class="tpl-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
                     <h3 style="font-size:15.5px; font-weight:700;">${t.title}</h3>
-                    <span class="badge-pro">${ES_PRO ? 'PRO ✓' : 'PRO'}</span>
+                    <span class="badge-free">Gratis</span>
                 </div>
                 <p style="font-size:13.5px; color:var(--text-secondary);">${t.desc}</p>
                 <div class="tpl-pre ${ES_PRO ? '' : 'locked-blur'}" id="tplTxt${i}">${t.text}</div>
