@@ -685,8 +685,10 @@ def _render_portal_index(items: List[Dict], prov_pages: List[Tuple[str, str, int
                 RadarAlertas
             </a>
             <div class="portal-switch" aria-label="Cambiar portal">
-                <a href="/" class="portal-tab">Subastas BOE</a>
-                <a href="/empleo" class="portal-tab active">Empleo Público</a>
+                <a href="/" class="portal-tab"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#1D4ED8;margin-right:6px;"></span>Subastas</a>
+                <a href="/empleo" class="portal-tab active"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#059669;margin-right:6px;"></span>Empleo</a>
+                <a href="/licitaciones" class="portal-tab"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#D97706;margin-right:6px;"></span>Concursos</a>
+                <a href="/ayudas" class="portal-tab"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7C3AED;margin-right:6px;"></span>Ayudas</a>
             </div>
             <nav class="nav-links">
                 <a href="/empleo/sin-carrera" class="nav-link">Sin carrera</a>

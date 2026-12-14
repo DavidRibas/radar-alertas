@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayudas y Subvenciones Públicas Abiertas Hoy (20) | RadarAlertas</title>
+    <meta name="description" content="Buscador diario de subvenciones y ayudas a fondo perdido abiertas en España (BDNS): autónomos, pymes, alquiler jóvenes, familias, agro y becas.">
+    <link rel="canonical" href="https://radaralertas.com/ayudas">
+    <link rel="icon" type="image/png" href="/assets/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <style>
+        :root {
+            --bg: #F8FAFC; --surface: #FFFFFF; --surface-subtle: #F1F5F9;
+            --border: #E2E8F0; --border-strong: #CBD5E1;
+            --ink: #0F172A; --text-secondary: #475569; --text-muted: #64748B;
+            --accent: #7C3AED; --accent-bg: #F5F3FF; --accent-ink: #5B21B6;
+            --primary: #1D4ED8;
+        }
+        body.theme-dark {
+            --bg: #0B1120; --surface: #111827; --surface-subtle: #1E293B;
+            --border: #1F2937; --border-strong: #334155;
+            --ink: #F8FAFC; --text-secondary: #CBD5E1; --text-muted: #94A3B8;
+            --accent-bg: rgba(255,255,255,0.08); --accent-ink: #F8FAFC;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg); color: var(--ink); min-height: 100vh; line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        header {
+            position: sticky; top: 0; z-index: 60; height: 64px;
+            background: var(--surface); border-bottom: 1px solid var(--border);
+            display: flex; align-items: center;
+        }
+        .nav-wrap {
+            width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .brand {
+            display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+            color: var(--ink); font-weight: 800; font-size: 16px; letter-spacing: -0.02em;
+        }
+        .brand-mark {
+            width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .portal-switch {
+            display: inline-flex; background: var(--surface-subtle); border: 1px solid var(--border);
+            border-radius: 10px; padding: 3px; gap: 3px; overflow-x: auto;
+        }
+        .portal-tab {
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 7px;
+            font-size: 13px; font-weight: 600; text-decoration: none; color: var(--text-secondary); white-space: nowrap;
+        }
+        .portal-tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .pdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .nav-actions { display: flex; align-items: center; gap: 8px; }
+        .icon-btn {
+            width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+            background: var(--surface); color: var(--text-secondary); cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .btn-accent-nav {
+            padding: 8px 13px; border-radius: 8px; background: var(--accent); color: #fff;
+            text-decoration: none; font-size: 13px; font-weight: 700; white-space: nowrap;
+        }
+
+        .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 72px; }
+        .hero {
+            background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent);
+            border-radius: 20px; padding: 30px; margin-bottom: 24px;
+        }
+        .pill-top {
+            display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+            background: var(--accent-bg); color: var(--accent-ink); font-size: 12px; font-weight: 700; margin-bottom: 12px;
+        }
+        h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 10px; }
+        .hero-sub { color: var(--text-secondary); font-size: 15.5px; max-width: 780px; margin-bottom: 20px; }
+        .kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .kpi-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+        .kpi-val { font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+        .kpi-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+
+        .controls-box {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+            padding: 18px; margin-bottom: 20px; display: grid; gap: 14px;
+        }
+        .search-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 10px; }
+        .ctrl-input, .ctrl-select {
+            width: 100%; height: 42px; padding: 0 12px; border-radius: 10px;
+            border: 1px solid var(--border-strong); background: var(--bg); color: var(--ink);
+            font-size: 14px; font-family: inherit;
+        }
+        .chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip {
+            padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
+            background: var(--surface-subtle); color: var(--text-secondary);
+            font-size: 13px; font-weight: 600; cursor: pointer;
+        }
+        .chip.active, .chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .item-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+            padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+            transition: border-color 140ms, transform 140ms;
+        }
+        .item-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+        .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+        .b { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+        .b-acc { background: var(--accent-bg); color: var(--accent-ink); }
+        .b-muted { background: var(--surface-subtle); color: var(--text-secondary); }
+        .org { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+        .title { font-size: 16px; font-weight: 800; line-height: 1.32; margin-bottom: 10px; }
+        .facts {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+            background: var(--surface-subtle); border-radius: 12px; padding: 11px 12px; font-size: 12.5px;
+        }
+        .flbl { color: var(--text-muted); display: block; font-size: 11px; font-weight: 600; }
+        .fval { color: var(--ink); font-weight: 700; }
+        .checklist { border-top: 1px dashed var(--border); padding-top: 10px; font-size: 12.5px; color: var(--text-secondary); }
+        .checklist summary { cursor: pointer; font-weight: 700; color: var(--accent); list-style: none; }
+        .checklist ol { margin: 8px 0 0 18px; display: grid; gap: 4px; }
+        .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .btn-main {
+            flex: 1; text-align: center; padding: 10px 12px; border-radius: 9px;
+            background: var(--accent); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700;
+        }
+        .btn-sec {
+            padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong);
+            background: var(--surface); color: var(--ink); text-decoration: none; font-size: 12.5px; font-weight: 600;
+        }
+
+        .alert-box {
+            margin-top: 32px; background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: #F8FAFC; border-radius: 20px; padding: 28px;
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: center;
+        }
+        .alert-box h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+        .alert-box p { color: #CBD5E1; font-size: 14.5px; }
+        .alert-form { display: grid; gap: 10px; }
+        .alert-form input {
+            height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08); color: #fff; font-size: 14px;
+        }
+        .alert-form button {
+            height: 44px; border: none; border-radius: 10px; background: var(--accent); color: #fff;
+            font-weight: 800; font-size: 14.5px; cursor: pointer;
+        }
+        .alert-msg { font-size: 13px; font-weight: 600; min-height: 18px; color: #34D399; }
+
+        footer { border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; color: var(--text-muted); font-size: 13px; }
+        footer a { color: var(--text-secondary); text-decoration: none; margin: 0 10px; }
+
+        @media (max-width: 900px) {
+            .kpi-row, .search-grid, .cards-grid, .alert-box { grid-template-columns: 1fr; }
+            .btn-accent-nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-wrap">
+            <a href="/ayudas" class="brand">
+                <span class="brand-mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a3.5 3.5 0 0 0-5.5 2.5 3.5 3.5 0 0 0 5.5 2.5"/><line x1="7" y1="10.5" x2="13" y2="10.5"/><line x1="7" y1="13.5" x2="13" y2="13.5"/></svg></span>
+                RadarAyudas
+            </a>
+            <div class="portal-switch" aria-label="Cambiar portal"><a href="/" class="portal-tab"><span class="pdot" style="background:#1D4ED8;"></span>Subastas</a><a href="/empleo" class="portal-tab"><span class="pdot" style="background:#059669;"></span>Empleo</a><a href="/licitaciones" class="portal-tab"><span class="pdot" style="background:#D97706;"></span>Concursos</a><a href="/ayudas" class="portal-tab active"><span class="pdot" style="background:#7C3AED;"></span>Ayudas</a></div>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" title="Cambiar tema">🌓</button>
+                <a href="#alerta-ayuda" class="btn-accent-nav">Alerta gratis</a>
+            </div>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <span class="pill-top">Actualizado hoy (14/12/2026) · Base de Datos Nacional de Subvenciones (BDNS)</span>
+            <h1>Subvenciones y Ayudas Públicas Abiertas Hoy en España</h1>
+            <p class="hero-sub">Ayudas a fondo perdido con plazo abierto filtradas por beneficiario (autónomos, vivienda, familias, agro y becas), con presupuesto total y enlace directo al expediente oficial de Hacienda (BDNS).</p>
+            <div class="kpi-row">
+                <div class="kpi-card"><div class="kpi-val">20</div><div class="kpi-lbl">Subvenciones abiertas hoy</div></div>
+                <div class="kpi-card"><div class="kpi-val">1</div><div class="kpi-lbl">Autónomos y Pymes</div></div>
+                <div class="kpi-card"><div class="kpi-val">2</div><div class="kpi-lbl">Vivienda y Jóvenes</div></div>
+            </div>
+        </section>
+
+        <section class="controls-box">
+            <div class="search-grid">
+                <input type="search" id="qSearch" class="ctrl-input" placeholder="Buscar ayuda, comunidad o tema (ej. alquiler, autónomo, solar, beca)..." oninput="render()">
+                <select id="perfilSel" class="ctrl-select" onchange="render()">
+                    <option value="todos">Todos los perfiles</option>
+                    <option value="autonomos">Autónomos y Pymes</option>
+                    <option value="vivienda">Vivienda y Jóvenes</option>
+                    <option value="familias">Familias y Ciudadanos</option>
+                    <option value="agro">Agro y Medio Rural</option>
+                    <option value="becas">Becas, Cultura e I+D</option>
+                </select>
+                <select id="sortSel" class="ctrl-select" onchange="render()">
+                    <option value="pres_desc">Ordenar: Mayor dotación</option>
+                    <option value="fecha_asc">Cierre más próximo</option>
+                </select>
+            </div>
+            <div class="chips-row">
+                <button type="button" class="chip active" onclick="setChip('todos',this)">Todas (20)</button>
+                <button type="button" class="chip" onclick="setChip('autonomos',this)">Autónomos y Pymes (1)</button>
+                <button type="button" class="chip" onclick="setChip('vivienda',this)">Vivienda y Jóvenes (2)</button>
+                <button type="button" class="chip" onclick="setChip('familias',this)">Familias</button>
+                <button type="button" class="chip" onclick="setChip('becas',this)">Becas e I+D</button>
+            </div>
+        </section>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px;">Mostrando <strong id="cnt">20</strong> ayudas y subvenciones con plazo abierto</p>
+        <section class="cards-grid" id="grid"></section>
+
+        <section class="alert-box" id="alerta-ayuda">
+            <div>
+                <h2>Muchas ayudas se agotan por orden de llegada</h2>
+                <p>Activa la alerta gratuita por email y recibe cada mañana las nuevas subvenciones abiertas antes de que se acabe el fondo.</p>
+            </div>
+            <form class="alert-form" id="alertForm">
+                <input type="email" id="alEmail" required placeholder="tu@email.com (baja en 1 clic)">
+                <button type="submit" id="alBtn">Activar alerta de ayudas gratis →</button>
+                <div class="alert-msg" id="alMsg"></div>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 RadarAlertas · <a href="/">Subastas BOE</a> · <a href="/empleo">Empleo Público</a> · <a href="/licitaciones">Concursos</a> · <a href="/ayudas">Ayudas</a> · <a href="/legal">Aviso Legal</a></p>
+    </footer>
+    <script>
+        if (localStorage.getItem('radar_theme') === 'dark') document.body.classList.add('theme-dark');
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.body.classList.toggle('theme-dark');
+            localStorage.setItem('radar_theme', document.body.classList.contains('theme-dark') ? 'dark' : 'light');
+        });
+        const DATA = [{"id_ayuda": "BDNS-948540", "num_conv": "948540", "titulo_limpio": "RECURSOS ESTIMADOS AYUDAS FOMENTO R.S. Y CONCILIACIÓN LABORAL CONV 2024", "organismo": "COMUNIDAD DE MADRID", "ambito": "AUTONOMICA", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 2000000.0, "presupuesto_fmt": "2,00 M€", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948540"}, {"id_ayuda": "BDNS-948504", "num_conv": "948504", "titulo_limpio": "CONVOCATORIA AL AMPARO DE LA LEY 38/2003 DE 17 DE NOVIEMBRE DE SUBVENCIONES A LA ASOCIACION ALBAYYASA", "organismo": "BAEZA", "ambito": "LOCAL", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 11000.0, "presupuesto_fmt": "11.000 €", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948504"}, {"id_ayuda": "BDNS-947907", "num_conv": "BDNS-947907", "titulo_limpio": "Bono Alquiler Jóven. RD 42/2022. Anualidad 2025", "organismo": "COMUNIDAD DE MADRID", "ambito": "España", "perfil_slug": "vivienda", "perfil_label": "Vivienda y Jóvenes", "presupuesto_num": 0, "presupuesto_fmt": "31.800.000 €", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/947907"}, {"id_ayuda": "BOE-A-2026-25728", "num_conv": "BOE-A-2026-25728", "titulo_limpio": "Orden CNU/1345/2026, de 27 de noviembre, por la que se aprueban las bases reguladoras p...", "organismo": "MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25728"}, {"id_ayuda": "BOE-B-2026-40206", "num_conv": "BOE-B-2026-40206", "titulo_limpio": "Extracto de la Orden de 3 de diciembre de 2026, por la que se aprueba la convocatoria d...", "organismo": "MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40206"}, {"id_ayuda": "BOE-B-2026-40256", "num_conv": "BOE-B-2026-40256", "titulo_limpio": "Anuncio de la Dirección General de Transporte por Carretera y Ferrocarril sobre el otor...", "organismo": "MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40256"}, {"id_ayuda": "BOE-B-2026-40110", "num_conv": "BOE-B-2026-40110", "titulo_limpio": "Anuncio de Servicio de Títulos, Becas y Ayudas al Estudiante de la Universidad Rey Juan...", "organismo": "UNIVERSIDADES", "ambito": "España", "perfil_slug": "becas", "perfil_label": "Becas, Cultura e I+D", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40110"}, {"id_ayuda": "BOE-A-2026-25450", "num_conv": "BOE-A-2026-25450", "titulo_limpio": "Orden TED/1304/2026, de 30 de noviembre, por la que se modifica la Orden TED/544/2026, ...", "organismo": "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25450"}, {"id_ayuda": "BOE-A-2026-25451", "num_conv": "BOE-A-2026-25451", "titulo_limpio": "Orden TED/1305/2026, de 27 de noviembre, por la que se establecen las bases reguladoras...", "organismo": "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25451"}, {"id_ayuda": "BOE-B-2026-39855", "num_conv": "BOE-B-2026-39855", "titulo_limpio": "Anuncio de la Subdirección General de Gestión del Transporte por Carretera y Ferrocarri...", "organismo": "MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39855"}, {"id_ayuda": "BOE-B-2026-39876", "num_conv": "BOE-B-2026-39876", "titulo_limpio": "Extracto de la Resolución de 30 de noviembre de 2026, de la Dirección del Instituto de ...", "organismo": "MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39876"}, {"id_ayuda": "BOE-B-2026-39753", "num_conv": "BOE-B-2026-39753", "titulo_limpio": "Extracto de la Orden de 4 de septiembre de 2026 por la que se convocan subvenciones des...", "organismo": "MINISTERIO DEL INTERIOR", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39753"}, {"id_ayuda": "BOE-B-2026-39778", "num_conv": "BOE-B-2026-39778", "titulo_limpio": "Extracto de la Resolución de 27 de noviembre de 2026 de la Secretaría de Estado de Cult...", "organismo": "MINISTERIO DE CULTURA", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39778"}, {"id_ayuda": "BOE-B-2026-39779", "num_conv": "BOE-B-2026-39779", "titulo_limpio": "Extracto de la Resolución de 26 de noviembre de 2026 de ICEX España Exportación e Inver...", "organismo": "MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA", "ambito": "España", "perfil_slug": "autonomos", "perfil_label": "Autónomos y Pymes", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39779"}, {"id_ayuda": "BOE-A-2026-25274", "num_conv": "BOE-A-2026-25274", "titulo_limpio": "Orden ITU/1291/2026, de 27 de noviembre, por la que se establecen las bases reguladoras...", "organismo": "MINISTERIO DE INDUSTRIA Y TURISMO", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25274"}, {"id_ayuda": "BDNS-947886", "num_conv": "BDNS-947886", "titulo_limpio": "PRÁCTICAS PROFESIONALES NO LABORALES DE JÓVENES TITULADOS. CONCESIÓN 2º/2026", "organismo": "PRINCIPADO DE ASTURIAS", "ambito": "España", "perfil_slug": "vivienda", "perfil_label": "Vivienda y Jóvenes", "presupuesto_num": 0, "presupuesto_fmt": "37.519 €", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/947886"}, {"id_ayuda": "BOE-A-2026-25996", "num_conv": "BOE-A-2026-25996", "titulo_limpio": "Resolución de 30 de noviembre de 2026, de la Secretaría de Estado de Derechos Sociales,...", "organismo": "MINISTERIO DE DERECHOS SOCIALES, CONSUMO Y AGENDA 2030", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25996"}, {"id_ayuda": "BDNS-947906", "num_conv": "BDNS-947906", "titulo_limpio": "AYUDAS EXTRAORDINARIAS PÉRDIDAS ECONÓMICAS INCREMENTO COSTE COMBUSTIBLE", "organismo": "COMUNIDAD DE MADRID", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "1.947.961 €", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/947906"}, {"id_ayuda": "BOE-B-2026-40592", "num_conv": "BOE-B-2026-40592", "titulo_limpio": "Resolución de 2 de diciembre de 2026 del Museo Nacional Centro de Arte Reina Sofía, por...", "organismo": "MINISTERIO DE CULTURA", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40592"}, {"id_ayuda": "BOE-A-2026-26097", "num_conv": "BOE-A-2026-26097", "titulo_limpio": "Resolución de 3 de diciembre de 2026, de la Secretaría General de Coordinación Territor...", "organismo": "MINISTERIO DE POLÍTICA TERRITORIAL Y MEMORIA DEMOCRÁTICA", "ambito": "España", "perfil_slug": "familias", "perfil_label": "Familias y Ciudadanos", "presupuesto_num": 0, "presupuesto_fmt": "Fondo Perdido BOE", "fecha_fin": "Ver convocatoria", "url_oficial": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26097"}];
+        let chip = 'todos';
+        const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        function setChip(v, b) { chip = v; document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); render(); }
+        function render() {
+            const q = (document.getElementById('qSearch').value||'').toLowerCase().trim();
+            const pf = document.getElementById('perfilSel').value;
+            const sort = document.getElementById('sortSel').value;
+            let list = DATA.filter(x => {
+                if (pf !== 'todos' && x.perfil_slug !== pf) return false;
+                if (chip !== 'todos' && x.perfil_slug !== chip) return false;
+                if (q && !`${x.titulo_limpio} ${x.organismo} ${x.ambito} ${x.perfil_label}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+            if (sort === 'fecha_asc') list.sort((a,b)=>String(a.fecha_fin||'2099').localeCompare(String(b.fecha_fin||'2099')));
+            if (sort === 'pres_desc') list.sort((a,b)=>(b.presupuesto_num||0)-(a.presupuesto_num||0));
+            document.getElementById('cnt').textContent = list.length;
+            document.getElementById('grid').innerHTML = list.map(x => `
+                <article class="item-card">
+                    <div>
+                        <div class="badges">
+                            <span class="b b-acc">${esc(x.perfil_label)}</span>
+                            <span class="b b-muted">${esc(x.ambito)}</span>
+                            <span class="b b-muted">${esc(x.id_ayuda)}</span>
+                        </div>
+                        <div class="org">${esc(x.organismo)}</div>
+                        <h2 class="title">${esc(x.titulo_limpio)}</h2>
+                        <div class="facts">
+                            <div><span class="flbl">Dotación total</span><span class="fval">${esc(x.presupuesto_fmt)}</span></div>
+                            <div><span class="flbl">Fin de plazo</span><span class="fval">${esc(x.fecha_fin)}</span></div>
+                        </div>
+                    </div>
+                    <div>
+                        <details class="checklist">
+                            <summary>▸ Cómo solicitarla en 3 pasos</summary>
+                            <ol>
+                                <li>Abre la ficha oficial de la BDNS y verifica que cumples los requisitos de beneficiario.</li>
+                                <li>Ten al día tu certificado digital / Cl@ve y estar al corriente con Hacienda y Seguridad Social.</li>
+                                <li>Presenta la solicitud telemática en la sede electrónica antes del <strong>${esc(x.fecha_fin)}</strong>.</li>
+                            </ol>
+                        </details>
+                        <div class="actions">
+                            <a href="${esc(x.url_oficial)}" target="_blank" rel="noopener noreferrer" class="btn-main">Ver ficha oficial BDNS →</a>
+                        </div>
+                    </div>
+                </article>`).join('') || '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-secondary);">No hay subvenciones con ese filtro hoy.</div>';
+        }
+        document.getElementById('alertForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const email = document.getElementById('alEmail').value.trim();
+            const msg = document.getElementById('alMsg');
+            msg.textContent = 'Activando alerta...';
+            try {
+                const r = await fetch('https://radar-alertas-bot.onrender.com/api/alerta-web', {
+                    method:'POST', headers:{'Content-Type':'application/json'},
+                    body: JSON.stringify({email, provincia:'nacional', categoria:'ayuda', presupuesto:0})
+                });
+                msg.textContent = r.ok ? '✓ ¡Alerta de subvenciones activada!' : '⚠️ Inténtalo en unos segundos.';
+            } catch(_) { msg.textContent = '⚠️ Servidor despertando, reintenta en 5s.'; }
+        });
+        render();
+    </script>
+</body>
+</html>

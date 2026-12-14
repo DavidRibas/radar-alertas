@@ -990,9 +990,12 @@ def compilar_catalogo_web():
 
     # Rotación diaria automática (Opción A): cada día elige 1 muestra GRATIS distinta por vertical
     # y rota la cabecera del catálogo para que la portada se vea siempre fresca y viva.
+    # Filtrar portada principal para que sea 100% Subastas BOE (Inmuebles + Vehículos);
+    # Empleo, Licitaciones y Ayudas tienen sus propios portales independientes (/empleo, /licitaciones, /ayudas).
+    oportunidades_finales = [it for it in oportunidades_finales if it.get("tipo") in ("inmueble", "vehiculo")]
     import random as _rnd
     dia_seed = datetime.now().date().toordinal()
-    orden_verticales = ("inmueble", "vehiculo", "licitacion", "ayuda")
+    orden_verticales = ("inmueble", "vehiculo")
     por_tipo = {t: [] for t in orden_verticales}
     otros = []
     for it in oportunidades_finales:
@@ -1074,6 +1077,13 @@ def compilar_catalogo_web():
         generar_portal_empleo_completo(dias_atras=20, max_items=90)
     except Exception as e_emp:
         print(f"⚠️ Aviso generando portal de empleo público: {e_emp}")
+
+    # Regenerar automáticamente los Portales Especializados /licitaciones y /ayudas
+    try:
+        from src.extractores.generar_portales_especiales import generar_portales_licitaciones_y_ayudas
+        generar_portales_licitaciones_y_ayudas()
+    except Exception as e_esp:
+        print(f"⚠️ Aviso generando portales licitaciones/ayudas: {e_esp}")
 
     # Regenerar automáticamente las 52 páginas SEO estáticas /subastas/<provincia> + /subastas + sitemap.xml
     try:

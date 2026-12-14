@@ -501,6 +501,12 @@ def generar_paginas_seo_provincias(oportunidades: List[Dict] = None) -> int:
         prio = "0.8" if cnt > 0 else "0.6"
         urls.append((f"{SITE_URL}/subastas/{slug}", "daily", prio))
 
+    # Incluir portales especializados (/licitaciones y /ayudas)
+    if (DOCS_DIR / "licitaciones" / "index.html").exists():
+        urls.append((f"{SITE_URL}/licitaciones", "daily", "0.9"))
+    if (DOCS_DIR / "ayudas" / "index.html").exists():
+        urls.append((f"{SITE_URL}/ayudas", "daily", "0.9"))
+
     # Incluir portal de Empleo Público y sus páginas SEO activas
     empleo_dir = DOCS_DIR / "empleo"
     if empleo_dir.exists():
