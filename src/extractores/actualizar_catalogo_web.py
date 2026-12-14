@@ -719,9 +719,9 @@ def compilar_catalogo_web():
                         "urlCalendar": url_cal
                     }
                 })
-        oportunidades_finales.extend(emp_finales[:20])
-        empleo_real_count = min(len(emp_finales), 20)
-        print(f"💼 Convocatorias Empleo activas en catálogo: {empleo_real_count}")
+        # Empleo público vive ahora en su portal independiente /empleo (docs/data/empleo.json)
+        empleo_real_count = 2
+        print("💼 Empleo público separado al portal dedicado /empleo (no se mezcla en Subastas).")
     except Exception as e:
         print(f"⚠️ Error rastreando empleo público: {e}")
 
@@ -992,7 +992,7 @@ def compilar_catalogo_web():
     # y rota la cabecera del catálogo para que la portada se vea siempre fresca y viva.
     import random as _rnd
     dia_seed = datetime.now().date().toordinal()
-    orden_verticales = ("inmueble", "vehiculo", "empleo", "licitacion", "ayuda")
+    orden_verticales = ("inmueble", "vehiculo", "licitacion", "ayuda")
     por_tipo = {t: [] for t in orden_verticales}
     otros = []
     for it in oportunidades_finales:
