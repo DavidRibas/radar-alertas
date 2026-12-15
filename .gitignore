@@ -20,6 +20,8 @@ temp/
 # Secretos y credenciales
 .env
 .env.local
+.neon
+node_modules/
 tokens/
 cookies.json
 credentials.json
@@ -36,3 +38,5 @@ data/*.sqlite
 # Logs
 *.log
 logs_diario.txt
+.neon
+node_modules/

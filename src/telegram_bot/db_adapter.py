@@ -20,6 +20,33 @@ MIGRATIONS_DIR = BASE_DIR / "migrations"
 _PG_POOL = None
 
 
+def _cargar_dotenv_si_existe():
+    """Carga variables de .env / .env.local en os.environ sin sobrescribir las ya definidas."""
+    for nombre in (".env", ".env.local"):
+        p = BASE_DIR / nombre
+        if not p.exists():
+            continue
+        try:
+            for linea in p.read_text(encoding="utf-8").splitlines():
+                s = linea.strip()
+                if not s or s.startswith("#") or "=" not in s:
+                    continue
+                if s.startswith("export "):
+                    s = s[7:].strip()
+                k, _, v = s.partition("=")
+                k = k.strip()
+                v = v.strip()
+                if len(v) >= 2 and v[0] == v[-1] and v[0] in ("'", '"'):
+                    v = v[1:-1]
+                if k and k not in os.environ:
+                    os.environ[k] = v
+        except Exception:
+            pass
+
+
+_cargar_dotenv_si_existe()
+
+
 def es_postgres(dsn: Optional[str] = None) -> bool:
     url = (dsn if dsn is not None else os.getenv("DATABASE_URL", "")).strip()
     return url.startswith("postgres://") or url.startswith("postgresql://")
@@ -148,6 +175,12 @@ class PgConnectionWrapper:
     def close(self):
         if not self._closed:
             self._closed = True
+            try:
+                # Cerrar limpiamente transacciones de solo lectura antes de devolver al pool (evita warning INTRANS)
+                if getattr(self._conn.info, "transaction_status", 0) != 0:
+                    self._conn.rollback()
+            except Exception:
+                pass
             if self._pool is not None:
                 self._pool.putconn(self._conn)
             else:
@@ -206,12 +239,18 @@ def obtener_conexion_dual(sqlite_path: Optional[Path] = None):
 
 def ejecutar_migraciones_postgres(dsn_direct: Optional[str] = None) -> int:
     """
-    Ejecuta todos los archivos migrations/*.sql contra DATABASE_URL_DIRECT (sin -pooler)
-    siguiendo las buenas prácticas de Neon para migraciones DDL.
+    Ejecuta todos los archivos migrations/*.sql contra DATABASE_URL_DIRECT / DATABASE_URL_UNPOOLED
+    (sin -pooler) siguiendo las buenas prácticas de Neon para migraciones DDL.
     """
-    dsn = (dsn_direct or os.getenv("DATABASE_URL_DIRECT") or os.getenv("DATABASE_URL") or "").strip()
+    dsn = (
+        dsn_direct
+        or os.getenv("DATABASE_URL_DIRECT")
+        or os.getenv("DATABASE_URL_UNPOOLED")
+        or os.getenv("DATABASE_URL")
+        or ""
+    ).strip()
     if not es_postgres(dsn):
-        raise ValueError("Se requiere DATABASE_URL_DIRECT (o DATABASE_URL) apuntando a PostgreSQL.")
+        raise ValueError("Se requiere DATABASE_URL_DIRECT, DATABASE_URL_UNPOOLED o DATABASE_URL apuntando a PostgreSQL.")
 
     if "-pooler" in dsn:
         print("⚠️ Aviso Neon: se recomienda usar DATABASE_URL_DIRECT (sin '-pooler') para migraciones DDL.")
@@ -235,7 +274,7 @@ if __name__ == "__main__":
     import sys
 
     if "--migrate" in sys.argv:
-        if es_postgres(os.getenv("DATABASE_URL_DIRECT") or os.getenv("DATABASE_URL")):
+        if es_postgres(os.getenv("DATABASE_URL_DIRECT") or os.getenv("DATABASE_URL_UNPOOLED") or os.getenv("DATABASE_URL")):
             n = ejecutar_migraciones_postgres()
             print(f"🚀 {n} migración(es) aplicadas en Neon PostgreSQL.")
         else:
