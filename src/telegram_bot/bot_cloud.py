@@ -988,12 +988,22 @@ async def handle_cesiones_api(request):
 
 
 async def handle_api_v1_observatorio(request):
-    """GET /api/v1/observatorio — API JSON pública B2B Data-as-a-Service desde Neon PostgreSQL."""
+    """GET /api/v1/observatorio — API JSON privada B2B Data-as-a-Service protegida por X-API-Key."""
     from src.telegram_bot.database import calcular_benchmarks_cierre
 
-    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "*"}
+    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "X-API-Key, Content-Type"}
     if request.method == "OPTIONS":
         return web.Response(status=204, headers=cors)
+
+    claves_validas = {k.strip() for k in (os.getenv("B2B_API_KEYS") or "").split(",") if k.strip()}
+    api_key = (request.headers.get("X-API-Key") or request.query.get("api_key") or "").strip()
+    if not claves_validas or api_key not in claves_validas:
+        return web.json_response(
+            {"ok": False, "error": "API B2B bajo licencia comercial. Solicita tu clave de acceso en https://radaralertas.com/cesiones"},
+            status=401,
+            headers=cors,
+        )
+
     bench = await asyncio.to_thread(calcular_benchmarks_cierre)
     prov = (request.query.get("provincia") or "").strip().lower()
     if prov:
