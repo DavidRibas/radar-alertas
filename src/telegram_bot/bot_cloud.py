@@ -826,6 +826,101 @@ async def handle_trial_verificar_api(request):
     return web.json_response(res, status=200 if res.get("ok") else 400, headers=cors)
 
 
+async def handle_watchlist_api(request):
+    """POST /api/watchlist — Guarda un expediente en vigilancia (aviso por email 24h antes del cierre)."""
+    from src.telegram_bot.database import registrar_watchlist_subasta
+
+    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type"}
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    email = str(body.get("email") or "").strip().lower()
+    id_sub = str(body.get("id_subasta") or "").strip().upper()
+    titulo = str(body.get("titulo") or "")[:180]
+    cierre_iso = str(body.get("cierre_iso") or "")[:32]
+    res = await asyncio.to_thread(registrar_watchlist_subasta, email, id_sub, titulo, cierre_iso)
+    return web.json_response(res, status=200 if res.get("ok") else 400, headers=cors)
+
+
+async def handle_lead_b2b_api(request):
+    """POST /api/lead-b2b — Capta leads cualificados (abogado, financiación, posesión) y avisa por Telegram al admin."""
+    global app_instance
+    from src.telegram_bot.database import registrar_lead_b2b
+
+    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type"}
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    email = str(body.get("email") or "").strip().lower()
+    servicio = str(body.get("servicio") or "abogado").strip().lower()
+    telefono = str(body.get("telefono") or "").strip()
+    nombre = str(body.get("nombre") or "").strip()
+    id_sub = str(body.get("id_subasta") or "").strip().upper()
+    provincia = str(body.get("provincia") or "").strip()
+    valor = float(body.get("valor_subasta") or 0)
+    notas = str(body.get("notas") or "").strip()
+
+    if not email or "@" not in email:
+        return web.json_response({"ok": False, "error": "Introduce un email válido."}, status=400, headers=cors)
+
+    lead_id = await asyncio.to_thread(
+        registrar_lead_b2b, email, servicio, telefono, nombre, id_sub, provincia, valor, notas
+    )
+    if ADMIN_ID and app_instance and lead_id:
+        etiquetas = {"abogado": "⚖️ Abogado Subastas", "financiacion": "🏦 Financiación / Broker", "posesion": "🔑 Gestión Posesión / Ocupación"}
+        aviso = (
+            "🤝 *¡NUEVO LEAD B2B CUALIFICADO!* 🤝\n"
+            "━━━━━━━━━━━━━━━━━━━━\n"
+            f"📌 *Servicio:* {etiquetas.get(servicio, servicio)}\n"
+            f"🏛️ *Expediente:* `{id_sub or 'General'}` ({provincia or 'España'})\n"
+            f"💶 *Valor subasta:* {valor:,.0f} €\n"
+            f"📧 *Email:* {email}\n"
+            f"📱 *Tel:* {telefono or 'No indicado'}\n"
+            f"📝 *Notas:* {notas or '—'}\n"
+            f"🆔 *Lead ID:* `#{lead_id}`"
+        )
+        try:
+            await app_instance.bot.send_message(chat_id=int(ADMIN_ID), text=aviso, parse_mode="Markdown")
+        except Exception:
+            pass
+    return web.json_response({"ok": True, "lead_id": lead_id, "mensaje": "Solicitud recibida. Un especialista te contactará en menos de 24h laborables."}, headers=cors)
+
+
+async def tarea_watchlist_24h():
+    """Comprueba cada hora los expedientes en watchlist que cierran en <28h y envía recordatorio por email."""
+    from src.telegram_bot.database import obtener_watchlist_pendientes_24h, marcar_watchlist_notificado
+
+    while True:
+        try:
+            if resend_configurado():
+                pendientes = await asyncio.to_thread(obtener_watchlist_pendientes_24h)
+                for w in pendientes:
+                    sid = w["id_subasta"]
+                    cuerpo = (
+                        f"<h2>⏰ Tu subasta vigilada cierra en menos de 24 horas</h2>"
+                        f"<p><strong>Expediente:</strong> {sid} — {w.get('titulo') or ''}</p>"
+                        f"<p><strong>Fecha de cierre:</strong> {str(w.get('cierre_iso') or '')[:16].replace('T', ' ')}</p>"
+                        f"<p><a href='https://radaralertas.com/analizar?id={sid}' style='display:inline-block;padding:11px 18px;background:#1D4ED8;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;'>Revisar Dossier y Puja Máxima →</a></p>"
+                    )
+                    ok = await asyncio.to_thread(
+                        enviar_email_resend,
+                        w["email"],
+                        f"⏰ Aviso 24h: cierra la subasta {sid} en el BOE",
+                        cuerpo,
+                    )
+                    if ok:
+                        await asyncio.to_thread(marcar_watchlist_notificado, w["id"])
+        except Exception as e:
+            print(f"⚠️ Error en tarea_watchlist_24h: {e}")
+        await asyncio.sleep(3600)
+
+
 async def handle_creditos_api(request):
     """GET /api/creditos?email=... — Consulta créditos Pack 5 y estado PRO del usuario."""
     from src.telegram_bot.database import obtener_saldo_creditos
@@ -1741,6 +1836,10 @@ async def main():
     server.router.add_route("OPTIONS", "/api/trial/solicitar", handle_trial_solicitar_api)
     server.router.add_post("/api/trial/verificar", handle_trial_verificar_api)
     server.router.add_route("OPTIONS", "/api/trial/verificar", handle_trial_verificar_api)
+    server.router.add_post("/api/watchlist", handle_watchlist_api)
+    server.router.add_route("OPTIONS", "/api/watchlist", handle_watchlist_api)
+    server.router.add_post("/api/lead-b2b", handle_lead_b2b_api)
+    server.router.add_route("OPTIONS", "/api/lead-b2b", handle_lead_b2b_api)
     server.router.add_get("/api/creditos", handle_creditos_api)
     server.router.add_route("OPTIONS", "/api/creditos", handle_creditos_api)
     server.router.add_post("/api/auditar/canjear-credito", handle_canjear_credito_api)
@@ -1774,6 +1873,7 @@ async def main():
     asyncio.create_task(tarea_enviar_emails_diarios(app))
     asyncio.create_task(tarea_vigilancia_salud(app))
     asyncio.create_task(tarea_resumen_embudo_nocturno(app))
+    asyncio.create_task(tarea_watchlist_24h())
 
     try:
         # Mantener en ejecución indefinida

@@ -201,3 +201,32 @@ CREATE TABLE IF NOT EXISTS trial_verificaciones (
     expires_at TIMESTAMPTZ
 );
 CREATE INDEX IF NOT EXISTS idx_trial_ip ON trial_verificaciones (ip_hash, verificado);
+
+-- 2.7 Watchlist de expedientes (recordatorio automático 24h antes del cierre)
+CREATE TABLE IF NOT EXISTS watchlist_subastas (
+    id BIGSERIAL PRIMARY KEY,
+    email TEXT NOT NULL,
+    id_subasta TEXT NOT NULL,
+    titulo TEXT DEFAULT '',
+    cierre_iso TEXT DEFAULT '',
+    notificado_24h INTEGER NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    UNIQUE (email, id_subasta)
+);
+CREATE INDEX IF NOT EXISTS idx_watchlist_pendientes ON watchlist_subastas (notificado_24h, cierre_iso);
+
+-- 2.8 Captación de leads B2B cualificados (Abogado subastas, Broker hipotecario, Posesión)
+CREATE TABLE IF NOT EXISTS leads_b2b (
+    id BIGSERIAL PRIMARY KEY,
+    email TEXT NOT NULL,
+    telefono TEXT DEFAULT '',
+    nombre TEXT DEFAULT '',
+    servicio TEXT NOT NULL,
+    id_subasta TEXT DEFAULT '',
+    provincia TEXT DEFAULT '',
+    valor_subasta DOUBLE PRECISION DEFAULT 0,
+    notas TEXT DEFAULT '',
+    estado TEXT NOT NULL DEFAULT 'nuevo',
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_leads_b2b_estado ON leads_b2b (estado, servicio);

@@ -283,6 +283,33 @@ def inicializar_bd():
         expires_at TEXT
     );
     """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS watchlist_subastas (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email TEXT NOT NULL,
+        id_subasta TEXT NOT NULL,
+        titulo TEXT DEFAULT '',
+        cierre_iso TEXT DEFAULT '',
+        notificado_24h INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT,
+        UNIQUE (email, id_subasta)
+    );
+    """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS leads_b2b (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email TEXT NOT NULL,
+        telefono TEXT DEFAULT '',
+        nombre TEXT DEFAULT '',
+        servicio TEXT NOT NULL,
+        id_subasta TEXT DEFAULT '',
+        provincia TEXT DEFAULT '',
+        valor_subasta REAL DEFAULT 0,
+        notas TEXT DEFAULT '',
+        estado TEXT NOT NULL DEFAULT 'nuevo',
+        created_at TEXT
+    );
+    """)
 
     conn.commit()
     conn.close()
@@ -1948,6 +1975,101 @@ def confirmar_trial_verificacion(email: str, codigo_otp: str, creditos_gratis: i
 
     saldo = obtener_saldo_creditos(email)
     return {"ok": True, "ya_verificado": True, "creditos_disponibles": saldo["creditos_disponibles"]}
+
+
+# ============================================================================
+# REPOSITORIO P1/P2: WATCHLIST (AVISO 24H) + LEADS B2B CUALIFICADOS
+# ============================================================================
+
+def registrar_watchlist_subasta(email: str, id_subasta: str, titulo: str = "", cierre_iso: str = "") -> Dict:
+    """Guarda un expediente en seguimiento para avisar 24h antes de su cierre."""
+    email_norm = (email or "").strip().lower()
+    sid = str(id_subasta or "").strip().upper()
+    if not email_norm or "@" not in email_norm or not sid:
+        return {"ok": False, "error": "Indica un email válido y un expediente."}
+    ahora = datetime.now().isoformat()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        INSERT INTO watchlist_subastas (email, id_subasta, titulo, cierre_iso, notificado_24h, created_at)
+        VALUES (?, ?, ?, ?, 0, ?)
+        ON CONFLICT (email, id_subasta) DO UPDATE SET
+            titulo=CASE WHEN excluded.titulo != '' THEN excluded.titulo ELSE watchlist_subastas.titulo END,
+            cierre_iso=CASE WHEN excluded.cierre_iso != '' THEN excluded.cierre_iso ELSE watchlist_subastas.cierre_iso END
+    """, (email_norm[:120], sid[:40], str(titulo or "")[:180], str(cierre_iso or "")[:32], ahora))
+    conn.commit()
+    conn.close()
+    return {"ok": True, "email": email_norm, "id_subasta": sid}
+
+
+def obtener_watchlist_pendientes_24h() -> List[Dict]:
+    """Devuelve seguimientos cuyo cierre ocurre en las próximas 28 horas y aún no han sido avisados."""
+    ahora = datetime.now()
+    limite = (ahora + timedelta(hours=28)).strftime("%Y-%m-%dT%H:%M:%S")
+    ahora_iso = ahora.strftime("%Y-%m-%dT%H:%M:%S")
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT id, email, id_subasta, titulo, cierre_iso
+        FROM watchlist_subastas
+        WHERE notificado_24h = 0
+          AND cierre_iso != ''
+          AND cierre_iso <= ?
+          AND cierre_iso >= ?
+        ORDER BY cierre_iso ASC
+        LIMIT 50
+    """, (limite, ahora_iso))
+    rows = [dict(r) for r in cursor.fetchall()]
+    conn.close()
+    return rows
+
+
+def marcar_watchlist_notificado(watch_id: int):
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("UPDATE watchlist_subastas SET notificado_24h = 1 WHERE id = ?", (int(watch_id),))
+    conn.commit()
+    conn.close()
+
+
+def registrar_lead_b2b(
+    email: str,
+    servicio: str,
+    telefono: str = "",
+    nombre: str = "",
+    id_subasta: str = "",
+    provincia: str = "",
+    valor_subasta: float = 0.0,
+    notas: str = "",
+) -> int:
+    """Registra un lead cualificado B2B (abogado / financiacion / posesion) en Neon/SQLite."""
+    email_norm = (email or "").strip().lower()
+    if not email_norm or "@" not in email_norm:
+        return 0
+    serv_norm = str(servicio or "abogado").strip().lower()[:40]
+    ahora = datetime.now().isoformat()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        INSERT INTO leads_b2b (email, telefono, nombre, servicio, id_subasta, provincia, valor_subasta, notas, estado, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'nuevo', ?)
+        RETURNING id
+    """, (
+        email_norm[:120],
+        str(telefono or "")[:30],
+        str(nombre or "")[:80],
+        serv_norm,
+        str(id_subasta or "").strip().upper()[:40],
+        str(provincia or "")[:40],
+        float(valor_subasta or 0),
+        str(notas or "")[:400],
+        ahora,
+    ))
+    row = cursor.fetchone()
+    lead_id = int(row[0]) if row else int(cursor.lastrowid or 0)
+    conn.commit()
+    conn.close()
+    return lead_id
 
 
 if __name__ == "__main__":

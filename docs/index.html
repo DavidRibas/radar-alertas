@@ -37,7 +37,7 @@
 
     <!-- Motor Dossier Pericial + Generador PDF + Telegram MiniApp -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="assets/dossier-engine.js?v=2.9"></script>
+    <script src="assets/dossier-engine.js?v=3.0"></script>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
     <!-- Vercel Web Analytics -->
@@ -827,6 +827,13 @@
                         Filtros
                         <span id="filtrosActiveBadge" class="filtros-badge">0</span>
                     </button>
+                    <select id="regimenSelect" class="sort-select" onchange="filtrarOportunidades()" aria-label="Filtrar por régimen legal">
+                        <option value="all">Régimen: Todos</option>
+                        <option value="LO_1_2025">🔒 LO 1/2025 (20% Secreta)</option>
+                        <option value="PRE_2025">🔓 Pre-2025 (5% Pública)</option>
+                        <option value="ADMINISTRATIVA_AEAT">🏛️ AEAT (Hacienda)</option>
+                        <option value="NOTARIAL">📜 Notarial</option>
+                    </select>
                     <select id="sortSelect" class="sort-select" onchange="filtrarOportunidades()" aria-label="Ordenar oportunidades">
                         <option value="destacados">Ordenar: Destacados de hoy</option>
                         <option value="precio_asc">Menor precio de salida</option>
@@ -4613,7 +4620,12 @@
             const favsSet = new Set(obtenerFavoritos());
             const precioMaxFiltro = parseInt(document.getElementById('filterPrecioMax')?.value || '0', 10) || 0;
             const descMinFiltro = parseInt(document.getElementById('filterDescMin')?.value || '0', 10) || 0;
+            const regFiltro = document.getElementById('regimenSelect')?.value || 'all';
             const filtradas = OPORTUNIDADES.filter(item => {
+                if (regFiltro !== 'all') {
+                    const rCod = (item.regimenLegal && item.regimenLegal.codigo) || (item.dossier && item.dossier.regimenLegal && item.dossier.regimenLegal.codigo) || '';
+                    if (rCod !== regFiltro) return false;
+                }
                 let matchRapido = true;
                 if (filtroRapidoActual === 'solo_gratis') {
                     matchRapido = item.esGratis === true || item.desbloqueado === true;

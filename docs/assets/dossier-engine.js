@@ -615,6 +615,36 @@
                     <p class="dossier-desc-text">${escapeHtml(d.descripcion)}</p>
                 </div>` : ''}
 
+                <div class="dossier-section" data-watch-box data-sid="${escapeHtml(code)}" data-tit="${escapeHtml(item.titulo || '')}" data-cierre="${escapeHtml(item.cierreIso || d.cierreIso || '')}">
+                    <div class="dossier-sec-title">
+                        <span>🔔 Vigilar cierre de esta subasta (aviso 24h antes)</span>
+                        <span class="dossier-sec-meta">Gratis · Email</span>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <input type="email" data-watch-email placeholder="tu@email.com" style="flex:1 1 180px; padding:8px 10px; border-radius:7px; border:1px solid var(--border-strong,#CBD5E1); font-size:0.83rem; background:var(--surface,#fff); color:var(--ink,#0F172A);" />
+                        <button type="button" data-watch-btn class="dossier-tool-btn" style="background:var(--primary,#1D4ED8); color:#fff; border-color:var(--primary,#1D4ED8);">Activar aviso 24h →</button>
+                    </div>
+                    <div data-watch-msg style="font-size:0.78rem; margin-top:6px; font-weight:600;"></div>
+                </div>
+
+                <div class="dossier-section" data-b2b-box data-sid="${escapeHtml(code)}" data-prov="${escapeHtml(item.provincia || '')}" data-val="${Number(d.tasacionNum || 0)}">
+                    <div class="dossier-sec-title">
+                        <span>🤝 ¿Necesitas apoyo profesional antes de pujar?</span>
+                        <span class="dossier-sec-meta">Sin compromiso</span>
+                    </div>
+                    <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:8px;">
+                        <button type="button" class="dossier-inv-tab active" data-b2b-serv="abogado">⚖️ Abogado Subastas</button>
+                        <button type="button" class="dossier-inv-tab" data-b2b-serv="financiacion">🏦 Financiación / Broker</button>
+                        <button type="button" class="dossier-inv-tab" data-b2b-serv="posesion">🔑 Gestión Posesión</button>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <input type="email" data-b2b-email placeholder="tu@email.com" style="flex:1 1 160px; padding:8px 10px; border-radius:7px; border:1px solid var(--border-strong,#CBD5E1); font-size:0.82rem; background:var(--surface,#fff); color:var(--ink,#0F172A);" />
+                        <input type="tel" data-b2b-tel placeholder="Teléfono (opcional)" style="flex:1 1 120px; padding:8px 10px; border-radius:7px; border:1px solid var(--border-strong,#CBD5E1); font-size:0.82rem; background:var(--surface,#fff); color:var(--ink,#0F172A);" />
+                        <button type="button" data-b2b-btn class="dossier-tool-btn">Solicitar presupuesto →</button>
+                    </div>
+                    <div data-b2b-msg style="font-size:0.78rem; margin-top:6px; font-weight:600;"></div>
+                </div>
+
                 <div class="dossier-tools-grid">
                     ${d.urlMaps ? `<a href="${escapeHtml(d.urlMaps)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">🗺️ Ver Calle en Street View / Maps ↗</a>` : ''}
                     ${tieneCatastro ? `<a href="${escapeHtml(d.urlCatastro)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📐 Ficha Oficial en Catastro ↗</a>` : ''}
@@ -1522,6 +1552,99 @@
                     <div style="font-size:0.75rem; color:var(--text-muted,#64748B);">Datos públicos verificados en <code>subastas.boe.es</code> al cierre de cada expediente. Muestra en crecimiento continuo diario.</div>
                 `;
             });
+        }
+
+        // Watchlist: aviso 24h antes del cierre
+        const watchBox = containerEl.querySelector('[data-watch-box]');
+        if (watchBox) {
+            const wInp = watchBox.querySelector('[data-watch-email]');
+            const wBtn = watchBox.querySelector('[data-watch-btn]');
+            const wMsg = watchBox.querySelector('[data-watch-msg]');
+            try {
+                const em = localStorage.getItem('radar_user_email') || localStorage.getItem('radar_pro_email') || '';
+                if (wInp && em && !wInp.value) wInp.value = em;
+            } catch (e) {}
+            if (wBtn) {
+                wBtn.addEventListener('click', function () {
+                    const email = (wInp && wInp.value || '').trim().toLowerCase();
+                    if (!email || email.indexOf('@') === -1) {
+                        if (wMsg) { wMsg.style.color = '#B91C1C'; wMsg.textContent = 'Introduce un email válido.'; }
+                        return;
+                    }
+                    wBtn.disabled = true;
+                    fetch('https://radar-alertas-bot.onrender.com/api/watchlist', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            email: email,
+                            id_subasta: watchBox.getAttribute('data-sid') || '',
+                            titulo: watchBox.getAttribute('data-tit') || '',
+                            cierre_iso: watchBox.getAttribute('data-cierre') || ''
+                        })
+                    }).then(function (r) { return r.json(); }).then(function (d) {
+                        if (d && d.ok) {
+                            try { localStorage.setItem('radar_user_email', email); } catch (e) {}
+                            if (wMsg) { wMsg.style.color = '#047857'; wMsg.textContent = '✅ Expediente en vigilancia. Te avisaremos por email 24h antes del cierre.'; }
+                        } else if (wMsg) {
+                            wMsg.style.color = '#B91C1C'; wMsg.textContent = (d && d.error) || 'No se pudo activar el aviso.';
+                        }
+                    }).catch(function () {
+                        if (wMsg) { wMsg.style.color = '#B91C1C'; wMsg.textContent = 'Error de conexión.'; }
+                    }).finally(function () { wBtn.disabled = false; });
+                });
+            }
+        }
+
+        // Captación B2B contextual (Abogado / Financiación / Posesión)
+        const b2bBox = containerEl.querySelector('[data-b2b-box]');
+        if (b2bBox) {
+            let servSel = 'abogado';
+            const sBtns = b2bBox.querySelectorAll('[data-b2b-serv]');
+            const bEmail = b2bBox.querySelector('[data-b2b-email]');
+            const bTel = b2bBox.querySelector('[data-b2b-tel]');
+            const bBtn = b2bBox.querySelector('[data-b2b-btn]');
+            const bMsg = b2bBox.querySelector('[data-b2b-msg]');
+            try {
+                const em = localStorage.getItem('radar_user_email') || localStorage.getItem('radar_pro_email') || '';
+                if (bEmail && em && !bEmail.value) bEmail.value = em;
+            } catch (e) {}
+            sBtns.forEach(function (sb) {
+                sb.addEventListener('click', function () {
+                    servSel = sb.getAttribute('data-b2b-serv') || 'abogado';
+                    sBtns.forEach(function (x) { x.classList.remove('active'); });
+                    sb.classList.add('active');
+                });
+            });
+            if (bBtn) {
+                bBtn.addEventListener('click', function () {
+                    const email = (bEmail && bEmail.value || '').trim().toLowerCase();
+                    if (!email || email.indexOf('@') === -1) {
+                        if (bMsg) { bMsg.style.color = '#B91C1C'; bMsg.textContent = 'Introduce un email válido.'; }
+                        return;
+                    }
+                    bBtn.disabled = true;
+                    fetch('https://radar-alertas-bot.onrender.com/api/lead-b2b', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            email: email,
+                            telefono: (bTel && bTel.value || '').trim(),
+                            servicio: servSel,
+                            id_subasta: b2bBox.getAttribute('data-sid') || '',
+                            provincia: b2bBox.getAttribute('data-prov') || '',
+                            valor_subasta: Number(b2bBox.getAttribute('data-val') || 0)
+                        })
+                    }).then(function (r) { return r.json(); }).then(function (d) {
+                        if (d && d.ok) {
+                            if (bMsg) { bMsg.style.color = '#047857'; bMsg.textContent = '✅ Solicitud recibida. Un especialista revisará el expediente y te contactará.'; }
+                        } else if (bMsg) {
+                            bMsg.style.color = '#B91C1C'; bMsg.textContent = (d && d.error) || 'No se pudo enviar.';
+                        }
+                    }).catch(function () {
+                        if (bMsg) { bMsg.style.color = '#B91C1C'; bMsg.textContent = 'Error de conexión.'; }
+                    }).finally(function () { bBtn.disabled = false; });
+                });
+            }
         }
 
         // Comprobador interactivo de Tasa Modelo 790 (Empleo Público)
