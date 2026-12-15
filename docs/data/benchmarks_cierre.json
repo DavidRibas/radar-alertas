@@ -1,0 +1,490 @@
+{
+  "generado_en": "2026-12-15T08:50:53",
+  "total_cierres_registrados": 12,
+  "global": {
+    "vivienda": {
+      "n": 10,
+      "n_con_puja": 9,
+      "pct_desiertas": 10.0,
+      "mediana_pct_adjudicacion": 94.9,
+      "min_pct": 31.7,
+      "max_pct": 276.2
+    },
+    "terreno": {
+      "n": 1,
+      "n_con_puja": 0,
+      "pct_desiertas": 100.0,
+      "mediana_pct_adjudicacion": null,
+      "min_pct": null,
+      "max_pct": null
+    },
+    "garaje": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 246.4,
+      "min_pct": 246.4,
+      "max_pct": 246.4
+    }
+  },
+  "por_regimen": {
+    "PRE_2025": {
+      "n": 5,
+      "n_con_puja": 4,
+      "pct_desiertas": 20.0,
+      "mediana_pct_adjudicacion": 206.2,
+      "min_pct": 64.1,
+      "max_pct": 276.2
+    },
+    "AEAT_5PCT": {
+      "n": 6,
+      "n_con_puja": 5,
+      "pct_desiertas": 16.7,
+      "mediana_pct_adjudicacion": 94.9,
+      "min_pct": 31.7,
+      "max_pct": 136.6
+    },
+    "LO_1_2025": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 50.1,
+      "min_pct": 50.1,
+      "max_pct": 50.1
+    }
+  },
+  "por_provincia": {
+    "leon|vivienda": {
+      "n": 1,
+      "n_con_puja": 0,
+      "pct_desiertas": 100.0,
+      "mediana_pct_adjudicacion": null,
+      "min_pct": null,
+      "max_pct": null
+    },
+    "leon|all": {
+      "n": 1,
+      "n_con_puja": 0,
+      "pct_desiertas": 100.0,
+      "mediana_pct_adjudicacion": null,
+      "min_pct": null,
+      "max_pct": null
+    },
+    "cadiz|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 276.2,
+      "min_pct": 276.2,
+      "max_pct": 276.2
+    },
+    "cadiz|all": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 276.2,
+      "min_pct": 276.2,
+      "max_pct": 276.2
+    },
+    "madrid|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 166.0,
+      "min_pct": 166.0,
+      "max_pct": 166.0
+    },
+    "madrid|all": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 166.0,
+      "min_pct": 166.0,
+      "max_pct": 166.0
+    },
+    "badajoz|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 96.0,
+      "min_pct": 96.0,
+      "max_pct": 96.0
+    },
+    "badajoz|all": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 96.0,
+      "min_pct": 96.0,
+      "max_pct": 96.0
+    },
+    "cordoba|vivienda": {
+      "n": 2,
+      "n_con_puja": 2,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 46.9,
+      "min_pct": 31.7,
+      "max_pct": 62.1
+    },
+    "cordoba|all": {
+      "n": 2,
+      "n_con_puja": 2,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 46.9,
+      "min_pct": 31.7,
+      "max_pct": 62.1
+    },
+    "sevilla|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 136.6,
+      "min_pct": 136.6,
+      "max_pct": 136.6
+    },
+    "sevilla|all": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 136.6,
+      "min_pct": 136.6,
+      "max_pct": 136.6
+    },
+    "guipuzcoa|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 64.1,
+      "min_pct": 64.1,
+      "max_pct": 64.1
+    },
+    "guipuzcoa|all": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 64.1,
+      "min_pct": 64.1,
+      "max_pct": 64.1
+    },
+    "alicante|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 94.9,
+      "min_pct": 94.9,
+      "max_pct": 94.9
+    },
+    "alicante|all": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 94.9,
+      "min_pct": 94.9,
+      "max_pct": 94.9
+    },
+    "tarragona|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 50.1,
+      "min_pct": 50.1,
+      "max_pct": 50.1
+    },
+    "tarragona|all": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 50.1,
+      "min_pct": 50.1,
+      "max_pct": 50.1
+    },
+    "granada|terreno": {
+      "n": 1,
+      "n_con_puja": 0,
+      "pct_desiertas": 100.0,
+      "mediana_pct_adjudicacion": null,
+      "min_pct": null,
+      "max_pct": null
+    },
+    "granada|all": {
+      "n": 1,
+      "n_con_puja": 0,
+      "pct_desiertas": 100.0,
+      "mediana_pct_adjudicacion": null,
+      "min_pct": null,
+      "max_pct": null
+    },
+    "zamora|garaje": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 246.4,
+      "min_pct": 246.4,
+      "max_pct": 246.4
+    },
+    "zamora|all": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 246.4,
+      "min_pct": 246.4,
+      "max_pct": 246.4
+    }
+  },
+  "por_cp3": {
+    "247|vivienda": {
+      "n": 1,
+      "n_con_puja": 0,
+      "pct_desiertas": 100.0,
+      "mediana_pct_adjudicacion": null,
+      "min_pct": null,
+      "max_pct": null
+    },
+    "115|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 276.2,
+      "min_pct": 276.2,
+      "max_pct": 276.2
+    },
+    "280|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 166.0,
+      "min_pct": 166.0,
+      "max_pct": 166.0
+    },
+    "060|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 96.0,
+      "min_pct": 96.0,
+      "max_pct": 96.0
+    },
+    "141|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 62.1,
+      "min_pct": 62.1,
+      "max_pct": 62.1
+    },
+    "410|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 136.6,
+      "min_pct": 136.6,
+      "max_pct": 136.6
+    },
+    "206|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 64.1,
+      "min_pct": 64.1,
+      "max_pct": 64.1
+    },
+    "031|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 94.9,
+      "min_pct": 94.9,
+      "max_pct": 94.9
+    },
+    "433|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 50.1,
+      "min_pct": 50.1,
+      "max_pct": 50.1
+    },
+    "182|terreno": {
+      "n": 1,
+      "n_con_puja": 0,
+      "pct_desiertas": 100.0,
+      "mediana_pct_adjudicacion": null,
+      "min_pct": null,
+      "max_pct": null
+    },
+    "490|garaje": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 246.4,
+      "min_pct": 246.4,
+      "max_pct": 246.4
+    },
+    "145|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 31.7,
+      "min_pct": 31.7,
+      "max_pct": 31.7
+    }
+  },
+  "ultimos_cierres": [
+    {
+      "id_subasta": "SUB-JA-2026-258858",
+      "provincia": "leon",
+      "codigo_postal": "24750",
+      "localidad": "León • LA BAÑEZA",
+      "subtipo": "vivienda",
+      "regimen_legal": "PRE_2025",
+      "valor_subasta": 40887.0,
+      "mejor_postura_final": 0.0,
+      "pct_adjudicacion": 0.0,
+      "quedo_desierta": true,
+      "fecha_conclusion": "2026-12-15T04:08:24"
+    },
+    {
+      "id_subasta": "SUB-RC-2026-41001001SE002",
+      "provincia": "cadiz",
+      "codigo_postal": "11520",
+      "localidad": "Cádiz • ROTA",
+      "subtipo": "vivienda",
+      "regimen_legal": "PRE_2025",
+      "valor_subasta": 51408.96,
+      "mejor_postura_final": 142000.0,
+      "pct_adjudicacion": 276.2,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-15T01:35:21"
+    },
+    {
+      "id_subasta": "SUB-JA-2026-268716",
+      "provincia": "madrid",
+      "codigo_postal": "28053",
+      "localidad": "Madrid • MADRID",
+      "subtipo": "vivienda",
+      "regimen_legal": "PRE_2025",
+      "valor_subasta": 83090.76,
+      "mejor_postura_final": 137900.0,
+      "pct_adjudicacion": 166.0,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-15T01:01:05"
+    },
+    {
+      "id_subasta": "SUB-AT-2026-26R0686001049",
+      "provincia": "badajoz",
+      "codigo_postal": "06007",
+      "localidad": "Badajoz • BADAJOZ",
+      "subtipo": "vivienda",
+      "regimen_legal": "AEAT_5PCT",
+      "valor_subasta": 33704.79,
+      "mejor_postura_final": 32370.47,
+      "pct_adjudicacion": 96.0,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-15T00:41:38"
+    },
+    {
+      "id_subasta": "SUB-AT-2026-26R4186001282",
+      "provincia": "cordoba",
+      "codigo_postal": "14129",
+      "localidad": "Córdoba • FUENTE PALMERA",
+      "subtipo": "vivienda",
+      "regimen_legal": "AEAT_5PCT",
+      "valor_subasta": 47957.05,
+      "mejor_postura_final": 29795.7,
+      "pct_adjudicacion": 62.1,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-14T23:44:37"
+    },
+    {
+      "id_subasta": "SUB-AT-2026-26R4186001563",
+      "provincia": "sevilla",
+      "codigo_postal": "41010",
+      "localidad": "Sevilla • SEVILLA",
+      "subtipo": "vivienda",
+      "regimen_legal": "AEAT_5PCT",
+      "valor_subasta": 75806.74,
+      "mejor_postura_final": 103580.67,
+      "pct_adjudicacion": 136.6,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-14T23:12:18"
+    },
+    {
+      "id_subasta": "SUB-JA-2026-268354",
+      "provincia": "guipuzcoa",
+      "codigo_postal": "20600",
+      "localidad": "Guipúzcoa • EIBAR",
+      "subtipo": "vivienda",
+      "regimen_legal": "PRE_2025",
+      "valor_subasta": 164304.0,
+      "mejor_postura_final": 105296.32,
+      "pct_adjudicacion": 64.1,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-14T20:41:56"
+    },
+    {
+      "id_subasta": "SUB-AT-2026-26R0886001436",
+      "provincia": "alicante",
+      "codigo_postal": "03190",
+      "localidad": "Alicante • PILAR DE LA HORADADA",
+      "subtipo": "vivienda",
+      "regimen_legal": "AEAT_5PCT",
+      "valor_subasta": 70690.64,
+      "mejor_postura_final": 67069.06,
+      "pct_adjudicacion": 94.9,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-14T19:57:53"
+    },
+    {
+      "id_subasta": "SUB-JA-2026-267614",
+      "provincia": "tarragona",
+      "codigo_postal": "43340",
+      "localidad": "Tarragona • MONTBRIO DEL CAMP",
+      "subtipo": "vivienda",
+      "regimen_legal": "LO_1_2025",
+      "valor_subasta": 151775.26,
+      "mejor_postura_final": 76050.0,
+      "pct_adjudicacion": 50.1,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-14T19:35:13"
+    },
+    {
+      "id_subasta": "SUB-AT-2026-26R4186001577",
+      "provincia": "granada",
+      "codigo_postal": "18230",
+      "localidad": "Granada • ATARFE",
+      "subtipo": "terreno",
+      "regimen_legal": "AEAT_5PCT",
+      "valor_subasta": 125127.32,
+      "mejor_postura_final": 0.0,
+      "pct_adjudicacion": 0.0,
+      "quedo_desierta": true,
+      "fecha_conclusion": "2026-12-14T18:00:00"
+    },
+    {
+      "id_subasta": "SUB-JA-2026-268892",
+      "provincia": "zamora",
+      "codigo_postal": "49008",
+      "localidad": "Zamora • ZAMORA",
+      "subtipo": "garaje",
+      "regimen_legal": "PRE_2025",
+      "valor_subasta": 15745.0,
+      "mejor_postura_final": 38788.0,
+      "pct_adjudicacion": 246.4,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-14T18:00:00"
+    },
+    {
+      "id_subasta": "SUB-AT-2026-26R4186001504",
+      "provincia": "cordoba",
+      "codigo_postal": "14520",
+      "localidad": "Córdoba • FERNAN NUÑEZ",
+      "subtipo": "vivienda",
+      "regimen_legal": "AEAT_5PCT",
+      "valor_subasta": 128914.99,
+      "mejor_postura_final": 40891.5,
+      "pct_adjudicacion": 31.7,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-14T18:00:00"
+    }
+  ]
+}

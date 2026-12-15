@@ -1085,6 +1085,13 @@ def compilar_catalogo_web():
     except Exception as e_esp:
         print(f"⚠️ Aviso generando portales licitaciones/ayudas: {e_esp}")
 
+    # Capturar cierres históricos del BOE (Observatorio de Adjudicaciones v2) y compilar benchmarks_cierre.json
+    try:
+        from src.extractores.capturar_cierres_boe import ejecutar_captura_cierres
+        ejecutar_captura_cierres(oportunidades_activas=oportunidades_finales, max_lote=25, max_segundos=45)
+    except Exception as e_cie:
+        print(f"⚠️ Aviso capturando cierres históricos BOE: {e_cie}")
+
     # Regenerar automáticamente las 52 páginas SEO estáticas /subastas/<provincia> + /subastas + sitemap.xml
     try:
         from src.extractores.generar_seo_provincias import generar_paginas_seo_provincias

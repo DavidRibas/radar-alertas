@@ -1,24 +1,38 @@
 """
-Base de datos SQLite local para gestión de usuarios, membresías y alertas enviadas.
-Coste 0 € y cero dependencias de servidores externos.
+Capa de persistencia dual (Neon PostgreSQL en producción + SQLite local en desarrollo/tests).
+Gestiona usuarios, membresías, alertas, inventario vivo y el Observatorio Histórico de Cierres.
 """
 import os
 import json
 import sqlite3
+import statistics
 from pathlib import Path
 from datetime import datetime, timedelta
 from typing import Optional, List, Dict
 
+from src.telegram_bot.db_adapter import (
+    es_postgres,
+    obtener_conexion_dual,
+    ejecutar_migraciones_postgres,
+)
+
 DB_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "radar_usuarios.db"
 DB_PATH.parent.mkdir(exist_ok=True)
 
-def obtener_conexion() -> sqlite3.Connection:
-    conn = sqlite3.connect(str(DB_PATH))
-    conn.row_factory = sqlite3.Row
-    return conn
+def obtener_conexion():
+    return obtener_conexion_dual(DB_PATH)
 
 def inicializar_bd():
-    """Crea las tablas necesarias si no existen."""
+    """Crea las tablas necesarias (v1 + v2) en Neon PostgreSQL o SQLite local."""
+    if es_postgres():
+        try:
+            ejecutar_migraciones_postgres()
+            print("✅ Esquema v2 inicializado/verificado en Neon PostgreSQL.")
+            return
+        except Exception as e:
+            print(f"⚠️ Error ejecutando migraciones en Neon PostgreSQL: {e}")
+            raise
+
     conn = obtener_conexion()
     cursor = conn.cursor()
 
@@ -150,9 +164,105 @@ def inicializar_bd():
         except Exception:
             pass
 
+    # --- TABLAS V2 (Paridad completa SQLite <-> Neon PostgreSQL) ---
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS subastas_catalogo (
+        id_subasta TEXT PRIMARY KEY,
+        origen TEXT NOT NULL DEFAULT 'BOE',
+        tipo TEXT NOT NULL DEFAULT 'inmueble',
+        subtipo TEXT DEFAULT 'vivienda',
+        estado TEXT NOT NULL DEFAULT 'EJ',
+        regimen_legal TEXT DEFAULT 'DESCONOCIDO',
+        provincia TEXT,
+        codigo_postal TEXT,
+        localidad TEXT,
+        referencia_catastral TEXT,
+        valor_subasta REAL DEFAULT 0,
+        cantidad_reclamada REAL DEFAULT 0,
+        deposito_num REAL DEFAULT 0,
+        vivienda_habitual TEXT,
+        situacion_posesoria TEXT,
+        cierre_iso TEXT,
+        first_seen_at TEXT,
+        last_seen_at TEXT
+    );
+    """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS historico_cierres (
+        id_subasta TEXT PRIMARY KEY,
+        origen TEXT NOT NULL DEFAULT 'BOE',
+        tipo TEXT NOT NULL DEFAULT 'inmueble',
+        subtipo TEXT DEFAULT 'vivienda',
+        provincia TEXT NOT NULL,
+        codigo_postal TEXT,
+        localidad TEXT,
+        regimen_legal TEXT NOT NULL DEFAULT 'PRE_2025',
+        estado_final TEXT NOT NULL DEFAULT 'CL',
+        valor_subasta REAL DEFAULT 0,
+        cantidad_reclamada REAL DEFAULT 0,
+        mejor_postura_final REAL DEFAULT 0,
+        pct_adjudicacion REAL,
+        quedo_desierta INTEGER NOT NULL DEFAULT 0,
+        situacion_posesoria TEXT,
+        url_certificado_cierre TEXT,
+        fecha_conclusion TEXT,
+        capturado_en TEXT
+    );
+    """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS catastro_cache (
+        referencia_catastral TEXT PRIMARY KEY,
+        superficie_m2 REAL,
+        anio_construccion INTEGER,
+        uso_principal TEXT,
+        clase TEXT,
+        coeficiente_participacion REAL,
+        direccion_catastral TEXT,
+        raw_ok INTEGER DEFAULT 1,
+        fetched_at TEXT,
+        expires_at TEXT
+    );
+    """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS auditorias_ia_cache (
+        id_subasta TEXT PRIMARY KEY,
+        schema_version TEXT NOT NULL DEFAULT 'v2.0',
+        regimen_json TEXT NOT NULL,
+        cargas_timeline_json TEXT NOT NULL,
+        riesgo_global TEXT NOT NULL,
+        carga_heredada_est REAL DEFAULT 0,
+        resumen_ejecutivo TEXT,
+        pdfs_leidos_json TEXT DEFAULT '[]',
+        modelo_ia TEXT DEFAULT 'gemini-2.5-flash',
+        coste_est_eur REAL DEFAULT 0,
+        created_at TEXT,
+        expires_at TEXT
+    );
+    """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS creditos_auditoria (
+        email TEXT PRIMARY KEY,
+        creditos_disponibles INTEGER NOT NULL DEFAULT 0,
+        creditos_consumidos INTEGER NOT NULL DEFAULT 0,
+        updated_at TEXT
+    );
+    """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS entitlements_auditoria (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        stripe_session_id TEXT UNIQUE NOT NULL,
+        email TEXT NOT NULL,
+        id_subasta TEXT NOT NULL,
+        access_token_hash TEXT NOT NULL,
+        tipo_compra TEXT NOT NULL DEFAULT 'audit_single',
+        importe_eur REAL NOT NULL DEFAULT 3.90,
+        created_at TEXT
+    );
+    """)
+
     conn.commit()
     conn.close()
-    print("✅ Base de datos SQLite inicializada en data/radar_usuarios.db")
+    print("✅ Base de datos SQLite (esquema v2 completo) inicializada en data/radar_usuarios.db")
 
 def registrar_o_actualizar_usuario(user_id: int, username: Optional[str], first_name: str):
     """Guarda al usuario al hacer /start si no existía."""
@@ -213,8 +323,9 @@ def registrar_alerta_enviada(id_subasta: str, titulo: str, precio_salida: str):
     cursor = conn.cursor()
     ahora = datetime.now().isoformat()
     cursor.execute("""
-    INSERT OR IGNORE INTO alertas_enviadas (id_subasta, titulo, precio_salida, fecha_envio)
-    VALUES (?, ?, ?, ?);
+    INSERT INTO alertas_enviadas (id_subasta, titulo, precio_salida, fecha_envio)
+    VALUES (?, ?, ?, ?)
+    ON CONFLICT (id_subasta) DO NOTHING;
     """, (id_subasta, titulo, precio_salida, ahora))
     conn.commit()
     conn.close()
@@ -236,14 +347,16 @@ def obtener_usuarios_para_retargeting() -> List[Dict]:
     """Busca usuarios que descargaron la guía hace más de 20h, no son VIP y no recibieron retargeting."""
     conn = obtener_conexion()
     cursor = conn.cursor()
+    limite_iso = (datetime.now() - timedelta(hours=20)).isoformat()
     cursor.execute("""
     SELECT user_id, username, first_name 
     FROM usuarios 
     WHERE descargo_guia = 1 
       AND suscripcion_activa = 0 
       AND retargeting_enviado = 0
-      AND datetime(fecha_guia, '+20 hours') <= datetime('now');
-    """)
+      AND fecha_guia IS NOT NULL
+      AND fecha_guia <= ?;
+    """, (limite_iso,))
     filas = [dict(r) for r in cursor.fetchall()]
     conn.close()
     return filas
@@ -266,8 +379,16 @@ def registrar_pago_stripe(session_id: str, user_id: Optional[int], email: str, a
     cursor = conn.cursor()
     ahora = datetime.now().isoformat()
     cursor.execute("""
-    INSERT OR REPLACE INTO pagos_stripe (session_id, user_id, customer_email, amount_total, currency, plan, fecha_pago, estado)
-    VALUES (?, ?, ?, ?, ?, ?, ?, 'completado');
+    INSERT INTO pagos_stripe (session_id, user_id, customer_email, amount_total, currency, plan, fecha_pago, estado)
+    VALUES (?, ?, ?, ?, ?, ?, ?, 'completado')
+    ON CONFLICT (session_id) DO UPDATE SET
+        user_id=excluded.user_id,
+        customer_email=excluded.customer_email,
+        amount_total=excluded.amount_total,
+        currency=excluded.currency,
+        plan=excluded.plan,
+        fecha_pago=excluded.fecha_pago,
+        estado='completado';
     """, (session_id, user_id, email, amount, currency, plan, ahora))
     conn.commit()
     conn.close()
@@ -460,10 +581,11 @@ def obtener_metricas_globales() -> Dict:
     conn = obtener_conexion()
     cursor = conn.cursor()
 
+    hoy_str = datetime.now().strftime("%Y-%m-%d")
     cursor.execute("SELECT COUNT(*) FROM usuarios;")
     total_usuarios = cursor.fetchone()[0]
 
-    cursor.execute("SELECT COUNT(*) FROM usuarios WHERE DATE(fecha_alta) = DATE('now');")
+    cursor.execute("SELECT COUNT(*) FROM usuarios WHERE SUBSTR(COALESCE(fecha_alta, ''), 1, 10) = ?;", (hoy_str,))
     usuarios_hoy = cursor.fetchone()[0]
 
     cursor.execute("SELECT COUNT(*) FROM usuarios WHERE suscripcion_activa = 1;")
@@ -472,7 +594,7 @@ def obtener_metricas_globales() -> Dict:
     cursor.execute("SELECT COUNT(*) FROM alertas_enviadas;")
     total_alertas = cursor.fetchone()[0]
 
-    cursor.execute("SELECT COUNT(*) FROM alertas_enviadas WHERE DATE(fecha_envio) = DATE('now');")
+    cursor.execute("SELECT COUNT(*) FROM alertas_enviadas WHERE SUBSTR(COALESCE(fecha_envio, ''), 1, 10) = ?;", (hoy_str,))
     alertas_hoy = cursor.fetchone()[0]
 
     cursor.execute("SELECT plan, COUNT(*) FROM usuarios WHERE suscripcion_activa = 1 GROUP BY plan;")
@@ -667,8 +789,14 @@ def crear_o_renovar_cuenta_pro(email: str, plan: str = "Plan PRO Mensual", dias:
     row = cursor.fetchone()
     favs = row["favoritos_json"] if row else "[]"
     cursor.execute("""
-        INSERT OR REPLACE INTO cuentas_pro (email, access_code, plan, fecha_inicio, fecha_fin, favoritos_json)
+        INSERT INTO cuentas_pro (email, access_code, plan, fecha_inicio, fecha_fin, favoritos_json)
         VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT (email) DO UPDATE SET
+            access_code=excluded.access_code,
+            plan=excluded.plan,
+            fecha_inicio=excluded.fecha_inicio,
+            fecha_fin=excluded.fecha_fin,
+            favoritos_json=excluded.favoritos_json
     """, (email_norm, code, plan, ahora.isoformat(), fin.isoformat(), favs))
     conn.commit()
     conn.close()
@@ -779,8 +907,10 @@ def registrar_alerta_web(destino: str, canal: str, provincia: str, tipo: str, pr
     cursor.execute("""
         INSERT INTO alertas_web (destino, canal, provincia, tipo, presupuesto_max, fecha_creacion, activa, ultimo_envio_dia)
         VALUES (?, ?, ?, ?, ?, ?, 1, '')
+        RETURNING id
     """, (destino[:120], canal[:30], provincia[:40], tipo[:30], int(presupuesto_max or 0), datetime.now().isoformat()))
-    alerta_id = cursor.lastrowid
+    row_id = cursor.fetchone()
+    alerta_id = int(row_id[0]) if row_id else int(cursor.lastrowid or 0)
     conn.commit()
     conn.close()
     return alerta_id
@@ -1000,6 +1130,267 @@ def obtener_metricas_embudo_admin(dias: int = 7) -> Dict:
         "dispositivos_7d": dispositivos_7d,
         "alertas_por_provincia": alertas_por_provincia,
         "ultimas_alertas": ultimas_alertas,
+    }
+
+
+# ============================================================================
+# REPOSITORIO V2: INVENTARIO VIVO + OBSERVATORIO HISTÓRICO DE CIERRES (MOAT)
+# ============================================================================
+
+def _parsear_eur_float(val) -> float:
+    if val is None or isinstance(val, bool):
+        return 0.0
+    if isinstance(val, (int, float)):
+        return float(val)
+    s = str(val).strip()
+    if not s or "no consta" in s.lower() or "consultar" in s.lower():
+        return 0.0
+    import re as _re
+    s_clean = _re.sub(r"[^\d,\.]", "", s)
+    if not s_clean:
+        return 0.0
+    if "," in s_clean:
+        s_clean = s_clean.replace(".", "").replace(",", ".")
+    elif s_clean.count(".") > 1 or (s_clean.count(".") == 1 and len(s_clean.split(".")[1]) == 3):
+        s_clean = s_clean.replace(".", "")
+    try:
+        return float(s_clean)
+    except ValueError:
+        return 0.0
+
+
+def upsert_subastas_catalogo(items: List[Dict]) -> int:
+    """Registra o actualiza las subastas activas (estado='EJ') para vigilar su cierre posterior."""
+    if not items:
+        return 0
+    ahora = datetime.now().isoformat()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    count = 0
+    for it in items:
+        id_sub = str(it.get("expedienteReal") or it.get("id_subasta") or "").strip()
+        if not id_sub or not id_sub.startswith("SUB-"):
+            continue
+        dos = it.get("dossier") or {}
+        val_sub = _parsear_eur_float(dos.get("tasacionNum") or it.get("valor_referencia") or it.get("precioMercado"))
+        dep_num = _parsear_eur_float(dos.get("depositoNum") or it.get("deposito_num") or dos.get("depositoFmt"))
+        cant_rec = _parsear_eur_float(dos.get("cantidadReclamadaNum") or dos.get("cantidadReclamada") or it.get("cantidad_reclamada"))
+        reg = (it.get("regimenLegal") or {}).get("codigo") or it.get("regimen_legal") or "DESCONOCIDO"
+        cp = str(dos.get("codigoPostal") or it.get("codigo_postal") or "").strip()
+        if not cp:
+            import re as _re
+            m_cp = _re.search(r"\b(\d{5})\b", f"{it.get('titulo', '')} {dos.get('direccion', '')} {dos.get('ubicacionExacta', '')}")
+            cp = m_cp.group(1) if m_cp else ""
+        ref_cat = str(dos.get("referenciaCatastral") or dos.get("refCatastral") or it.get("referencia_catastral") or "").strip()
+        if "no consta" in ref_cat.lower():
+            ref_cat = ""
+        cursor.execute("""
+            INSERT INTO subastas_catalogo (
+                id_subasta, origen, tipo, subtipo, estado, regimen_legal,
+                provincia, codigo_postal, localidad, referencia_catastral,
+                valor_subasta, cantidad_reclamada, deposito_num,
+                vivienda_habitual, situacion_posesoria, cierre_iso,
+                first_seen_at, last_seen_at
+            )
+            VALUES (?, 'BOE', ?, ?, 'EJ', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT (id_subasta) DO UPDATE SET
+                subtipo=excluded.subtipo,
+                regimen_legal=CASE WHEN excluded.regimen_legal != 'DESCONOCIDO' THEN excluded.regimen_legal ELSE subastas_catalogo.regimen_legal END,
+                codigo_postal=CASE WHEN excluded.codigo_postal != '' THEN excluded.codigo_postal ELSE subastas_catalogo.codigo_postal END,
+                referencia_catastral=CASE WHEN excluded.referencia_catastral != '' THEN excluded.referencia_catastral ELSE subastas_catalogo.referencia_catastral END,
+                valor_subasta=CASE WHEN excluded.valor_subasta > 0 THEN excluded.valor_subasta ELSE subastas_catalogo.valor_subasta END,
+                cantidad_reclamada=CASE WHEN excluded.cantidad_reclamada > 0 THEN excluded.cantidad_reclamada ELSE subastas_catalogo.cantidad_reclamada END,
+                deposito_num=CASE WHEN excluded.deposito_num > 0 THEN excluded.deposito_num ELSE subastas_catalogo.deposito_num END,
+                cierre_iso=excluded.cierre_iso,
+                last_seen_at=excluded.last_seen_at
+        """, (
+            id_sub,
+            str(it.get("tipo") or "inmueble"),
+            str(it.get("subtipo") or "vivienda"),
+            str(reg),
+            str(it.get("provincia") or "espana").lower(),
+            cp,
+            str(it.get("ubicacion") or "")[:120],
+            ref_cat[:40],
+            val_sub,
+            cant_rec,
+            dep_num,
+            str(dos.get("viviendaHabitual") or it.get("vivienda_habitual") or "")[:40],
+            str(dos.get("situacionPosesoria") or it.get("situacion_posesoria") or "")[:140],
+            str(it.get("cierreIso") or it.get("cierre_iso") or "2099-12-31T23:59:59"),
+            ahora,
+            ahora,
+        ))
+        count += 1
+    conn.commit()
+    conn.close()
+    return count
+
+
+def obtener_ids_cierres_existentes() -> set:
+    """Devuelve el conjunto de id_subasta ya capturados en historico_cierres para evitar re-consultas."""
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("SELECT id_subasta FROM historico_cierres")
+    ids = {str(r[0]) for r in cursor.fetchall()}
+    conn.close()
+    return ids
+
+
+def obtener_subastas_pendientes_cierre(limite: int = 35, horas_margen: int = 2) -> List[Dict]:
+    """Devuelve subastas en estado 'EJ' cuya fecha de cierre ya venció hace al menos horas_margen."""
+    corte_iso = (datetime.now() - timedelta(hours=horas_margen)).strftime("%Y-%m-%dT%H:%M:%S")
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT id_subasta, origen, tipo, subtipo, provincia, codigo_postal, localidad,
+               regimen_legal, valor_subasta, cantidad_reclamada, deposito_num,
+               situacion_posesoria, cierre_iso
+        FROM subastas_catalogo
+        WHERE estado = 'EJ'
+          AND cierre_iso IS NOT NULL
+          AND cierre_iso != ''
+          AND cierre_iso <= ?
+        ORDER BY cierre_iso ASC
+        LIMIT ?
+    """, (corte_iso, int(limite)))
+    filas = [dict(r) for r in cursor.fetchall()]
+    conn.close()
+    return filas
+
+
+def guardar_cierre_historico(reg: Dict):
+    """Guarda idempotentemente el resultado oficial de una subasta cerrada en historico_cierres."""
+    ahora = datetime.now().isoformat()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        INSERT INTO historico_cierres (
+            id_subasta, origen, tipo, subtipo, provincia, codigo_postal, localidad,
+            regimen_legal, estado_final, valor_subasta, cantidad_reclamada,
+            mejor_postura_final, pct_adjudicacion, quedo_desierta,
+            situacion_posesoria, url_certificado_cierre, fecha_conclusion, capturado_en
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT (id_subasta) DO UPDATE SET
+            estado_final=excluded.estado_final,
+            mejor_postura_final=excluded.mejor_postura_final,
+            pct_adjudicacion=excluded.pct_adjudicacion,
+            quedo_desierta=excluded.quedo_desierta,
+            url_certificado_cierre=excluded.url_certificado_cierre,
+            fecha_conclusion=excluded.fecha_conclusion,
+            capturado_en=excluded.capturado_en
+    """, (
+        str(reg["id_subasta"]),
+        str(reg.get("origen") or "BOE"),
+        str(reg.get("tipo") or "inmueble"),
+        str(reg.get("subtipo") or "vivienda"),
+        str(reg.get("provincia") or "espana").lower(),
+        str(reg.get("codigo_postal") or ""),
+        str(reg.get("localidad") or "")[:120],
+        str(reg.get("regimen_legal") or "PRE_2025"),
+        str(reg.get("estado_final") or "CL"),
+        float(reg.get("valor_subasta") or 0),
+        float(reg.get("cantidad_reclamada") or 0),
+        float(reg.get("mejor_postura_final") or 0),
+        float(reg["pct_adjudicacion"]) if reg.get("pct_adjudicacion") is not None else None,
+        1 if reg.get("quedo_desierta") else 0,
+        str(reg.get("situacion_posesoria") or "")[:140],
+        str(reg.get("url_certificado_cierre") or ""),
+        str(reg.get("fecha_conclusion") or ahora),
+        ahora,
+    ))
+    cursor.execute(
+        "UPDATE subastas_catalogo SET estado = ?, last_seen_at = ? WHERE id_subasta = ?",
+        (str(reg.get("estado_final") or "CL"), ahora, str(reg["id_subasta"])),
+    )
+    conn.commit()
+    conn.close()
+
+
+def calcular_benchmarks_cierre() -> Dict:
+    """
+    Compila agregados estadísticos (mediana % adjudicación, % desiertas, n muestras)
+    agrupados por (provincia, subtipo), (cp3, subtipo) y régimen legal (LO_1_2025 vs PRE_2025)
+    para exportar a docs/data/benchmarks_cierre.json (servido por Vercel CDN a 0 €).
+    """
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT id_subasta, provincia, codigo_postal, localidad, subtipo, estado_final,
+               valor_subasta, mejor_postura_final, pct_adjudicacion, quedo_desierta,
+               regimen_legal, fecha_conclusion
+        FROM historico_cierres
+        WHERE estado_final = 'CL'
+        ORDER BY fecha_conclusion DESC
+    """)
+    rows = [dict(r) for r in cursor.fetchall()]
+    conn.close()
+
+    def _agg(grupos: Dict[str, List[Dict]]) -> Dict[str, Dict]:
+        res = {}
+        for k, lst in grupos.items():
+            n = len(lst)
+            desiertas = sum(1 for x in lst if int(x.get("quedo_desierta") or 0) == 1)
+            pcts = [
+                float(x["pct_adjudicacion"])
+                for x in lst
+                if x.get("pct_adjudicacion") is not None
+                and int(x.get("quedo_desierta") or 0) == 0
+                and float(x["pct_adjudicacion"]) > 0
+            ]
+            res[k] = {
+                "n": n,
+                "n_con_puja": len(pcts),
+                "pct_desiertas": round((desiertas / n) * 100, 1) if n else 0.0,
+                "mediana_pct_adjudicacion": round(statistics.median(pcts), 1) if pcts else None,
+                "min_pct": round(min(pcts), 1) if pcts else None,
+                "max_pct": round(max(pcts), 1) if pcts else None,
+            }
+        return res
+
+    por_prov: Dict[str, List[Dict]] = {}
+    por_cp3: Dict[str, List[Dict]] = {}
+    por_global: Dict[str, List[Dict]] = {}
+    por_regimen: Dict[str, List[Dict]] = {}
+
+    for r in rows:
+        prov = str(r.get("provincia") or "espana").lower()
+        sub = str(r.get("subtipo") or "vivienda").lower()
+        cp = str(r.get("codigo_postal") or "").strip()
+        reg = str(r.get("regimen_legal") or "DESCONOCIDO").upper()
+        por_prov.setdefault(f"{prov}|{sub}", []).append(r)
+        por_prov.setdefault(f"{prov}|all", []).append(r)
+        por_global.setdefault(sub, []).append(r)
+        por_regimen.setdefault(reg, []).append(r)
+        if len(cp) >= 3 and cp[:3].isdigit():
+            por_cp3.setdefault(f"{cp[:3]}|{sub}", []).append(r)
+
+    ultimos_cierres = [
+        {
+            "id_subasta": r.get("id_subasta"),
+            "provincia": r.get("provincia"),
+            "codigo_postal": r.get("codigo_postal") or "",
+            "localidad": r.get("localidad") or "",
+            "subtipo": r.get("subtipo") or "inmueble",
+            "regimen_legal": r.get("regimen_legal") or "DESCONOCIDO",
+            "valor_subasta": round(float(r.get("valor_subasta") or 0), 2),
+            "mejor_postura_final": round(float(r.get("mejor_postura_final") or 0), 2),
+            "pct_adjudicacion": float(r["pct_adjudicacion"]) if r.get("pct_adjudicacion") is not None else None,
+            "quedo_desierta": bool(int(r.get("quedo_desierta") or 0)),
+            "fecha_conclusion": str(r.get("fecha_conclusion") or "")[:19],
+        }
+        for r in rows[:15]
+    ]
+
+    return {
+        "generado_en": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "total_cierres_registrados": len(rows),
+        "global": _agg(por_global),
+        "por_regimen": _agg(por_regimen),
+        "por_provincia": _agg(por_prov),
+        "por_cp3": _agg(por_cp3),
+        "ultimos_cierres": ultimos_cierres,
     }
 
 
