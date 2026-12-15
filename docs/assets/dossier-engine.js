@@ -860,11 +860,68 @@
         `;
     }
 
+    function construirSemaforoGratuitoJS(item) {
+        const d = (item && item.dossier) || {};
+        const reg = (item && item.regimenLegal) || d.regimenLegal || inferirRegimenFallback(item, d);
+        const sit = String(d.situacionPosesoria || '').toLowerCase();
+        const der = String(d.derechoTipo || (item && item.derechoTipo) || '').toLowerCase();
+        const alertas = [];
+        let nivel = 'BAJO';
+
+        if (der === 'indiviso' || der === 'nuda_propiedad' || der === 'usufructo') {
+            alertas.push('Derecho limitado (' + der.replace('_', ' ') + ')');
+            nivel = 'ALTO';
+        }
+        if (sit.indexOf('arrendad') !== -1 || sit.indexOf('inquilino') !== -1 || sit.indexOf('okupa') !== -1) {
+            alertas.push('Riesgo posesorio alto (inquilino/ocupación)');
+            nivel = 'ALTO';
+        } else if (sit.indexOf('ocupad') !== -1 && sit.indexOf('libre') === -1 && sit.indexOf('desocupad') === -1) {
+            alertas.push('Inmueble ocupado (Art. 675 LEC)');
+            if (nivel !== 'ALTO') nivel = 'MEDIO';
+        } else if (sit.indexOf('no especificad') !== -1 || sit.indexOf('no consta') !== -1) {
+            alertas.push('Situación posesoria sin detallar en ficha');
+            if (nivel === 'BAJO') nivel = 'MEDIO';
+        }
+        if (reg && reg.codigo === 'LO_1_2025') {
+            alertas.push('LO 1/2025: depósito ' + (reg.depositoPct || 20) + '% y puja secreta');
+            if (nivel === 'BAJO') nivel = 'MEDIO';
+        }
+        if (!alertas.length) {
+            alertas.push('Sin alertas críticas preliminares (verificar Nota Simple)');
+        }
+
+        const cls = nivel === 'ALTO' ? 'sit-danger' : (nivel === 'MEDIO' ? 'sit-warn' : 'sit-ok');
+        const titulo = nivel === 'ALTO'
+            ? ('🔴 Semáforo Riesgo ALTO (' + alertas.length + ' alertas detectadas)')
+            : (nivel === 'MEDIO'
+                ? ('🟡 Semáforo Riesgo MEDIO (' + alertas.length + ' punto' + (alertas.length > 1 ? 's' : '') + ' a auditar)')
+                : '🟢 Semáforo Riesgo Preliminar BAJO');
+        return { nivel: nivel, cls: cls, titulo: titulo, alertas: alertas, reg: reg };
+    }
+
     function renderPaywallPreviewHTML(item) {
         ensureDossierStyles();
         const d = item.dossier || {};
         const tipo = item.tipo || 'inmueble';
         const scoreLine = d.scoreBadge ? `<div class="pw-score-pill">${escapeHtml(d.scoreBadge)}</div>` : '';
+        const sem = (tipo === 'inmueble' || tipo === 'vehiculo') ? construirSemaforoGratuitoJS(item) : null;
+        const cat = d.catastro || null;
+        const oc = d.costesOcultosEst || null;
+
+        let semHtml = '';
+        if (sem) {
+            const pills = [];
+            if (sem.reg && sem.reg.etiquetaCorta) pills.push((sem.reg.codigo === 'LO_1_2025' ? '🔒 ' : '⚖️ ') + sem.reg.etiquetaCorta);
+            if (cat && cat.superficieM2) pills.push('📐 ' + Math.round(cat.superficieM2) + ' m²' + (cat.anioConstruccion ? ' · Año ' + cat.anioConstruccion : ''));
+            if (oc && oc.totalAfeccionesEst) pills.push('💶 Afecciones est. ~' + fmtNumES(oc.totalAfeccionesEst) + ' €');
+            semHtml = `
+                <div class="dossier-sit-badge ${sem.cls}" style="margin-bottom:10px;">
+                    <div style="font-weight:700; margin-bottom:4px;">${escapeHtml(sem.titulo)}</div>
+                    <div style="font-size:0.78rem; font-weight:500;">${sem.alertas.map(escapeHtml).join(' · ')}</div>
+                    ${pills.length ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;">${pills.map(p => `<span style="font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(255,255,255,0.72); color:#0F172A; border:1px solid rgba(15,23,42,0.12);">${escapeHtml(p)}</span>`).join('')}</div>` : ''}
+                </div>
+            `;
+        }
 
         let rows = [];
         if (tipo === 'inmueble') {
@@ -905,6 +962,7 @@
         }
 
         return `
+            ${semHtml}
             <div class="pw-dossier-box">
                 <div class="pw-dossier-hdr">
                     <span>🔍 Qué desbloqueas en el Dossier de ESTE expediente:</span>

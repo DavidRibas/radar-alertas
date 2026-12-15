@@ -37,7 +37,7 @@
 
     <!-- Motor Dossier Pericial + Generador PDF + Telegram MiniApp -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="assets/dossier-engine.js?v=2.8"></script>
+    <script src="assets/dossier-engine.js?v=2.9"></script>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
     <!-- Vercel Web Analytics -->
@@ -1321,19 +1321,35 @@
                 </div>
             </div>
 
-            <!-- Vista previa personalizada de los datos reales bloqueados de ESTE expediente -->
+            <!-- Vista previa personalizada + Semáforo de Riesgo Gratuito -->
             <div id="modalUnlockPreview" style="margin-bottom: 12px;"></div>
 
-            <!-- Sello de Garantía 100% (Editorial Light legible) -->
-            <div class="modal-guarantee-box">
-                <strong>Pago único de 1,00 € · Sin suscripción ni cargos futuros.</strong><br>
-                Acceso inmediato al dossier web + PDF personalizado + Guía Cl@ve + enlace oficial BOE. Si el expediente ya no estuviera activo, te devolvemos 1,00 €.
+            <!-- Email opcional para créditos Pack 5 / entrega permanente por correo -->
+            <div style="margin-bottom: 10px;">
+                <input id="unlockEmailInput" type="email" placeholder="Tu email (opcional · para recibir el PDF o usar créditos Pack 5)" oninput="comprobarCreditosModalDebounced()" style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; border:1px solid var(--border-strong,#CBD5E1); font-size:13px; background:var(--surface,#fff); color:var(--ink,#0F172A);" />
+                <div id="unlockCreditBanner" style="display:none; margin-top:8px;"></div>
             </div>
 
-            <a href="https://buy.stripe.com/14A28sfb0cbNb8P6QJcQU07" onclick="try{localStorage.setItem('radar_tipo_compra','SINGLE')}catch(e){}" target="_blank" class="btn-pay-single" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px;">
-                <span>Desbloquear dossier + PDF · 1,00 € (pago único)</span>
-                <span>→</span>
-            </a>
+            <!-- Escalera de 3 opciones sin fricción: 3,90 € / Pack 5 12,90 € / PRO 14,90 €/mes -->
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+                <button type="button" onclick="iniciarCheckoutAuditoriaV2('audit_single', this)" class="btn-pay-single" style="width:100%; border:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:12px 15px; border-radius:10px; font-weight:700; font-size:14px;">
+                    <span>⚡ Desbloquear esta auditoría + PDF</span>
+                    <span>3,90 € · pago único →</span>
+                </button>
+                <button type="button" onclick="iniciarCheckoutAuditoriaV2('audit_pack5', this)" style="width:100%; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:11px 15px; border-radius:10px; background:var(--surface-subtle,#F8FAFC); color:var(--ink,#0F172A); border:1.5px solid var(--border-strong,#CBD5E1); font-weight:700; font-size:13.5px;">
+                    <span>🎟️ Pack 5 auditorías (sin caducidad)</span>
+                    <span style="color:var(--primary,#1D4ED8);">12,90 € (2,58 €/ud.) →</span>
+                </button>
+                <button type="button" onclick="iniciarCheckoutAuditoriaV2('pro_mensual', this)" style="width:100%; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:12px 15px; border-radius:10px; background:linear-gradient(135deg,#0F172A,#1E3A8A); color:#FFFFFF; border:1.5px solid #3B82F6; font-weight:700; font-size:13.5px;">
+                    <span>⭐ Plan PRO Ilimitado + Alertas Instantáneas</span>
+                    <span style="color:#93C5FD;">14,90 €/mes →</span>
+                </button>
+            </div>
+
+            <div class="modal-guarantee-box" style="font-size:12px;">
+                <strong>Sin permanencia · Entrega inmediata web + email.</strong><br>
+                Con 4 expedientes al mes el Plan PRO ya sale más barato que pagar sueltos. Si el expediente ya no estuviera activo, te devolvemos el importe.
+            </div>
 
             <div class="modal-pay-methods">
                 <span>Stripe SSL 256-bit</span>
@@ -1343,11 +1359,6 @@
                 <span>Apple Pay</span>
                 <span>·</span>
                 <span>Google Pay</span>
-            </div>
-
-            <div class="modal-upsell-pro">
-                <span>¿Vas a revisar varias subastas o necesitas la Guía LEC completa (32 FAQs + plantillas)?</span>
-                <a onclick="cerrarModales(); abrirModalPro();">Activar Plan PRO Ilimitado (9,90 €/mes · sin permanencia) →</a>
             </div>
 
             <div style="text-align:center; margin-top:12px; font-size:12px; color:var(--text-muted);">
@@ -4795,7 +4806,7 @@
                             </button>
                             ` : `
                             <button class="btn-clean-action btn-clean-action-paid" onclick="abrirModalDesbloqueo('${item.id}')">
-                                Desbloquear dossier y PDF · 1,00 €
+                                Ver semáforo y desbloquear · 3,90 €
                             </button>
                             `}
                         </div>
@@ -4865,9 +4876,100 @@
             }
             const mBox = document.querySelector('#modalUnlock .modal-box');
             if (mBox) mBox.scrollTop = 0;
+            try {
+                const emSaved = localStorage.getItem('radar_pro_email') || localStorage.getItem('radar_user_email') || '';
+                const emInp = document.getElementById('unlockEmailInput');
+                if (emInp && emSaved && !emInp.value) emInp.value = emSaved;
+                if (emSaved) comprobarCreditosModalV2(emSaved);
+            } catch(e) {}
             document.getElementById('modalUnlock').classList.add('active');
         }
         window.abrirModal = abrirModalDesbloqueo;
+
+        let _credTimerV2 = null;
+        function comprobarCreditosModalDebounced() {
+            clearTimeout(_credTimerV2);
+            const inp = document.getElementById('unlockEmailInput');
+            const em = (inp && inp.value || '').trim().toLowerCase();
+            if (!em || em.indexOf('@') === -1) {
+                const b = document.getElementById('unlockCreditBanner');
+                if (b) b.style.display = 'none';
+                return;
+            }
+            _credTimerV2 = setTimeout(() => comprobarCreditosModalV2(em), 450);
+        }
+        async function comprobarCreditosModalV2(email) {
+            const b = document.getElementById('unlockCreditBanner');
+            if (!b || !email) return;
+            try {
+                const r = await fetch('https://radar-alertas-bot.onrender.com/api/creditos?email=' + encodeURIComponent(email));
+                const d = await r.json();
+                if (d && d.ok && (d.es_pro || d.creditos_disponibles > 0)) {
+                    const lbl = d.es_pro
+                        ? '⭐ Plan PRO detectado: desbloquear este expediente gratis →'
+                        : ('🎟️ Usar 1 crédito Pack 5 (te quedan ' + d.creditos_disponibles + ') →');
+                    b.style.display = 'block';
+                    b.innerHTML = `<button type="button" onclick="canjearCreditoModalV2()" style="width:100%; padding:10px 14px; border-radius:8px; background:#059669; color:#fff; border:none; font-weight:700; font-size:13px; cursor:pointer;">${lbl}</button>`;
+                } else {
+                    b.style.display = 'none';
+                }
+            } catch(e) {}
+        }
+        async function canjearCreditoModalV2() {
+            if (!itemSeleccionado) return;
+            const inp = document.getElementById('unlockEmailInput');
+            const em = (inp && inp.value || '').trim().toLowerCase();
+            if (!em) return;
+            try { localStorage.setItem('radar_user_email', em); } catch(e) {}
+            const b = document.getElementById('unlockCreditBanner');
+            if (b) b.innerHTML = '<div style="font-size:12.5px;color:#047857;font-weight:600;">⏳ Desbloqueando expediente...</div>';
+            try {
+                const r = await fetch('https://radar-alertas-bot.onrender.com/api/auditar/canjear-credito', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: em, id_subasta: itemSeleccionado.expedienteReal || itemSeleccionado.id })
+                });
+                const d = await r.json();
+                if (d && d.ok) {
+                    try {
+                        const prev = JSON.parse(localStorage.getItem('radar_ids_comprados') || '[]');
+                        if (!prev.includes(itemSeleccionado.id)) {
+                            prev.push(itemSeleccionado.id);
+                            localStorage.setItem('radar_ids_comprados', JSON.stringify(prev));
+                        }
+                    } catch(e) {}
+                    cerrarModales();
+                    abrirModalGratis(itemSeleccionado.id);
+                } else if (b) {
+                    b.innerHTML = `<div style="font-size:12px;color:#b91c1c;">${(d && d.error) || 'No se pudo canjear el crédito.'}</div>`;
+                }
+            } catch(e) {
+                if (b) b.innerHTML = '<div style="font-size:12px;color:#b91c1c;">Error de conexión. Inténtalo de nuevo.</div>';
+            }
+        }
+        async function iniciarCheckoutAuditoriaV2(producto, btnEl) {
+            const origHtml = btnEl ? btnEl.innerHTML : '';
+            if (btnEl) { btnEl.disabled = true; btnEl.style.opacity = '0.75'; }
+            const inp = document.getElementById('unlockEmailInput');
+            const email = (inp && inp.value || '').trim().toLowerCase();
+            if (email) { try { localStorage.setItem('radar_user_email', email); } catch(e) {} }
+            try { localStorage.setItem('radar_tipo_compra', producto === 'pro_mensual' ? 'PRO' : 'SINGLE'); } catch(e) {}
+            const idSub = itemSeleccionado ? (itemSeleccionado.expedienteReal || itemSeleccionado.id || '') : '';
+            try {
+                const r = await fetch('https://radar-alertas-bot.onrender.com/api/checkout/auditoria', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ producto: producto, id_subasta: idSub, email: email })
+                });
+                const d = await r.json();
+                const targetUrl = (d && (d.url || d.fallback_url)) || 'https://buy.stripe.com/14A28sfb0cbNb8P6QJcQU07';
+                window.open(targetUrl, '_blank', 'noopener');
+            } catch(e) {
+                window.open('https://buy.stripe.com/14A28sfb0cbNb8P6QJcQU07', '_blank', 'noopener');
+            } finally {
+                if (btnEl) { btnEl.disabled = false; btnEl.style.opacity = '1'; btnEl.innerHTML = origHtml; }
+            }
+        }
 
         function abrirModalGratis(id) {
             const item = OPORTUNIDADES.find(o => o.id === id);

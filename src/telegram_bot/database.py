@@ -137,9 +137,21 @@ def inicializar_bd():
         plan TEXT,
         fecha_inicio TEXT,
         fecha_fin TEXT,
-        favoritos_json TEXT DEFAULT '[]'
+        favoritos_json TEXT DEFAULT '[]',
+        auditorias_ilimitadas INTEGER DEFAULT 1,
+        auditorias_hoy INTEGER DEFAULT 0,
+        ultimo_dia_audit TEXT DEFAULT ''
     );
     """)
+    for col_pro in (
+        "ALTER TABLE cuentas_pro ADD COLUMN auditorias_ilimitadas INTEGER DEFAULT 1;",
+        "ALTER TABLE cuentas_pro ADD COLUMN auditorias_hoy INTEGER DEFAULT 0;",
+        "ALTER TABLE cuentas_pro ADD COLUMN ultimo_dia_audit TEXT DEFAULT '';",
+    ):
+        try:
+            cursor.execute(col_pro)
+        except Exception:
+            pass
 
     # 6. Tabla de alertas personalizadas creadas desde la web
     cursor.execute("""
@@ -1466,6 +1478,322 @@ def guardar_catastro_cache(reg: Dict, ttl_dias: int = 90):
     ))
     conn.commit()
     conn.close()
+
+
+# ============================================================================
+# REPOSITORIO V2 (SPRINT 4): AUDITORÍAS IA CACHE + CRÉDITOS PACK 5 + ENTITLEMENTS
+# ============================================================================
+
+def pago_stripe_ya_procesado(session_id: str) -> bool:
+    """Comprueba idempotencia de un checkout.session.completed por session_id."""
+    if not session_id:
+        return False
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("SELECT 1 FROM pagos_stripe WHERE session_id = ?", (str(session_id),))
+    existe = cursor.fetchone() is not None
+    conn.close()
+    return existe
+
+
+def obtener_auditoria_ia_cache(id_subasta: str) -> Optional[Dict]:
+    """Devuelve la auditoría IA estructurada en caché si no ha caducado (coste marginal 0 €)."""
+    sid = str(id_subasta or "").strip().upper()
+    if not sid:
+        return None
+    ahora_iso = datetime.now().isoformat()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT id_subasta, schema_version, regimen_json, cargas_timeline_json,
+               riesgo_global, carga_heredada_est, resumen_ejecutivo,
+               pdfs_leidos_json, modelo_ia, coste_est_eur, created_at, expires_at
+        FROM auditorias_ia_cache
+        WHERE id_subasta = ?
+    """, (sid,))
+    row = cursor.fetchone()
+    conn.close()
+    if not row:
+        return None
+    d = dict(row)
+    exp = str(d.get("expires_at") or "")
+    if exp and exp[:19] < ahora_iso[:19]:
+        return None
+
+    def _loads(val, default):
+        if isinstance(val, (dict, list)):
+            return val
+        try:
+            return json.loads(val) if val else default
+        except Exception:
+            return default
+
+    return {
+        "id_subasta": d["id_subasta"],
+        "schema_version": d.get("schema_version") or "v2.0",
+        "regimen": _loads(d.get("regimen_json"), {}),
+        "cargas_timeline": _loads(d.get("cargas_timeline_json"), []),
+        "riesgo_global": d.get("riesgo_global") or "MEDIO",
+        "carga_heredada_est": float(d.get("carga_heredada_est") or 0),
+        "resumen_ejecutivo": d.get("resumen_ejecutivo") or "",
+        "pdfs_leidos": _loads(d.get("pdfs_leidos_json"), []),
+        "modelo_ia": d.get("modelo_ia") or "hibrido-pypdf",
+        "coste_est_eur": float(d.get("coste_est_eur") or 0),
+        "from_cache": True,
+    }
+
+
+def guardar_auditoria_ia_cache(reg: Dict, ttl_dias: int = 30):
+    """Persiste una auditoría IA estructurada en auditorias_ia_cache (TTL 30 días)."""
+    sid = str(reg.get("id_subasta") or "").strip().upper()
+    if not sid:
+        return
+    ahora = datetime.now()
+    exp = ahora + timedelta(days=max(1, int(ttl_dias)))
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        INSERT INTO auditorias_ia_cache (
+            id_subasta, schema_version, regimen_json, cargas_timeline_json,
+            riesgo_global, carga_heredada_est, resumen_ejecutivo,
+            pdfs_leidos_json, modelo_ia, coste_est_eur, created_at, expires_at
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT (id_subasta) DO UPDATE SET
+            schema_version=excluded.schema_version,
+            regimen_json=excluded.regimen_json,
+            cargas_timeline_json=excluded.cargas_timeline_json,
+            riesgo_global=excluded.riesgo_global,
+            carga_heredada_est=excluded.carga_heredada_est,
+            resumen_ejecutivo=excluded.resumen_ejecutivo,
+            pdfs_leidos_json=excluded.pdfs_leidos_json,
+            modelo_ia=excluded.modelo_ia,
+            coste_est_eur=excluded.coste_est_eur,
+            created_at=excluded.created_at,
+            expires_at=excluded.expires_at
+    """, (
+        sid,
+        str(reg.get("schema_version") or "v2.0"),
+        json.dumps(reg.get("regimen") or {}, ensure_ascii=False),
+        json.dumps(reg.get("cargas_timeline") or [], ensure_ascii=False),
+        str(reg.get("riesgo_global") or "MEDIO"),
+        float(reg.get("carga_heredada_est") or 0),
+        str(reg.get("resumen_ejecutivo") or ""),
+        json.dumps(reg.get("pdfs_leidos") or [], ensure_ascii=False),
+        str(reg.get("modelo_ia") or "hibrido-pypdf"),
+        float(reg.get("coste_est_eur") or 0),
+        ahora.isoformat(),
+        exp.isoformat(),
+    ))
+    conn.commit()
+    conn.close()
+
+
+def obtener_saldo_creditos(email: str) -> Dict:
+    """Devuelve créditos disponibles del Pack 5 y si el email tiene Plan PRO activo."""
+    email_norm = (email or "").strip().lower()
+    if not email_norm:
+        return {"email": "", "creditos_disponibles": 0, "creditos_consumidos": 0, "es_pro": False}
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT creditos_disponibles, creditos_consumidos FROM creditos_auditoria WHERE email = ?",
+        (email_norm,),
+    )
+    row = cursor.fetchone()
+    conn.close()
+    pro = verificar_cuenta_pro(email=email_norm)
+    return {
+        "email": email_norm,
+        "creditos_disponibles": int(row["creditos_disponibles"]) if row else 0,
+        "creditos_consumidos": int(row["creditos_consumidos"]) if row else 0,
+        "es_pro": pro is not None,
+    }
+
+
+def abonar_creditos_auditoria(email: str, cantidad: int) -> int:
+    """Suma créditos de auditoría (Pack 5) a un email y devuelve el nuevo saldo."""
+    email_norm = (email or "").strip().lower()
+    if not email_norm or int(cantidad) <= 0:
+        return 0
+    ahora = datetime.now().isoformat()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        INSERT INTO creditos_auditoria (email, creditos_disponibles, creditos_consumidos, updated_at)
+        VALUES (?, ?, 0, ?)
+        ON CONFLICT (email) DO UPDATE SET
+            creditos_disponibles = creditos_auditoria.creditos_disponibles + excluded.creditos_disponibles,
+            updated_at = excluded.updated_at
+    """, (email_norm, int(cantidad), ahora))
+    cursor.execute("SELECT creditos_disponibles FROM creditos_auditoria WHERE email = ?", (email_norm,))
+    r = cursor.fetchone()
+    conn.commit()
+    conn.close()
+    return int(r[0]) if r else int(cantidad)
+
+
+def registrar_entitlement_auditoria(
+    stripe_session_id: str,
+    email: str,
+    id_subasta: str,
+    access_token_hash: str,
+    tipo_compra: str = "audit_single",
+    importe_eur: float = 3.90,
+) -> bool:
+    """Registra de forma idempotente el derecho de acceso permanente a una auditoría."""
+    email_norm = (email or "").strip().lower()
+    sid = str(id_subasta or "").strip().upper()
+    if not stripe_session_id or not email_norm or not sid:
+        return False
+    ahora = datetime.now().isoformat()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        INSERT INTO entitlements_auditoria (
+            stripe_session_id, email, id_subasta, access_token_hash,
+            tipo_compra, importe_eur, created_at
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT (stripe_session_id) DO NOTHING
+    """, (
+        str(stripe_session_id),
+        email_norm,
+        sid,
+        str(access_token_hash),
+        str(tipo_compra),
+        float(importe_eur),
+        ahora,
+    ))
+    inserted = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    return inserted
+
+
+def verificar_entitlement_auditoria(
+    id_subasta: str,
+    session_id: str = "",
+    email: str = "",
+    token_hash: str = "",
+) -> Optional[Dict]:
+    """Comprueba si existe acceso legítimo por session_id, token_hash, email+id_subasta o Plan PRO."""
+    sid = str(id_subasta or "").strip().upper()
+    email_norm = (email or "").strip().lower()
+    if not sid:
+        return None
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    row = None
+    if session_id:
+        cursor.execute(
+            "SELECT * FROM entitlements_auditoria WHERE stripe_session_id = ? AND id_subasta = ?",
+            (str(session_id), sid),
+        )
+        row = cursor.fetchone()
+    if not row and token_hash:
+        cursor.execute(
+            "SELECT * FROM entitlements_auditoria WHERE access_token_hash = ? AND id_subasta = ?",
+            (str(token_hash), sid),
+        )
+        row = cursor.fetchone()
+    if not row and email_norm:
+        cursor.execute(
+            "SELECT * FROM entitlements_auditoria WHERE email = ? AND id_subasta = ? ORDER BY id DESC LIMIT 1",
+            (email_norm, sid),
+        )
+        row = cursor.fetchone()
+    conn.close()
+    if row:
+        return dict(row)
+    if email_norm and verificar_cuenta_pro(email=email_norm):
+        return {
+            "email": email_norm,
+            "id_subasta": sid,
+            "tipo_compra": "pro_mensual",
+            "importe_eur": 0.0,
+        }
+    return None
+
+
+def consumir_credito_auditoria(email: str, id_subasta: str, token_hash: str) -> Dict:
+    """
+    Canjea 1 crédito de Pack 5 (o acceso PRO ilimitado con límite fair-use de 20/día)
+    y crea el entitlement permanente para `id_subasta`.
+    """
+    email_norm = (email or "").strip().lower()
+    sid = str(id_subasta or "").strip().upper()
+    if not email_norm or not sid:
+        return {"ok": False, "error": "Faltan email o id_subasta."}
+
+    existente = verificar_entitlement_auditoria(sid, email=email_norm)
+    if existente and existente.get("tipo_compra") != "pro_mensual":
+        saldo = obtener_saldo_creditos(email_norm)
+        return {
+            "ok": True,
+            "motivo": "ya_desbloqueado",
+            "creditos_restantes": saldo["creditos_disponibles"],
+            "es_pro": saldo["es_pro"],
+        }
+
+    pro = verificar_cuenta_pro(email=email_norm)
+    if pro:
+        hoy = datetime.now().strftime("%Y-%m-%d")
+        conn = obtener_conexion()
+        cursor = conn.cursor()
+        cursor.execute(
+            "SELECT auditorias_hoy, ultimo_dia_audit FROM cuentas_pro WHERE email = ?",
+            (email_norm,),
+        )
+        prow = cursor.fetchone()
+        usadas_hoy = int(prow["auditorias_hoy"] or 0) if (prow and prow["ultimo_dia_audit"] == hoy) else 0
+        if usadas_hoy >= 20:
+            conn.close()
+            return {"ok": False, "error": "Has alcanzado el límite diario fair-use de 20 auditorías PRO. Vuelve mañana."}
+        cursor.execute(
+            "UPDATE cuentas_pro SET auditorias_hoy = ?, ultimo_dia_audit = ? WHERE email = ?",
+            (usadas_hoy + 1, hoy, email_norm),
+        )
+        conn.commit()
+        conn.close()
+        registrar_entitlement_auditoria(
+            stripe_session_id=f"pro_{email_norm}_{sid}",
+            email=email_norm,
+            id_subasta=sid,
+            access_token_hash=token_hash,
+            tipo_compra="pro_mensual",
+            importe_eur=0.0,
+        )
+        return {"ok": True, "motivo": "pro_ilimitado", "creditos_restantes": -1, "es_pro": True}
+
+    ahora = datetime.now().isoformat()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        UPDATE creditos_auditoria
+        SET creditos_disponibles = creditos_disponibles - 1,
+            creditos_consumidos = creditos_consumidos + 1,
+            updated_at = ?
+        WHERE email = ? AND creditos_disponibles >= 1
+    """, (ahora, email_norm))
+    if cursor.rowcount <= 0:
+        conn.close()
+        return {"ok": False, "error": "No tienes créditos disponibles en este email."}
+    cursor.execute("SELECT creditos_disponibles FROM creditos_auditoria WHERE email = ?", (email_norm,))
+    r_sal = cursor.fetchone()
+    restantes = int(r_sal[0]) if r_sal else 0
+    conn.commit()
+    conn.close()
+
+    registrar_entitlement_auditoria(
+        stripe_session_id=f"cred_{email_norm}_{sid}_{int(datetime.now().timestamp())}",
+        email=email_norm,
+        id_subasta=sid,
+        access_token_hash=token_hash,
+        tipo_compra="credito_usado",
+        importe_eur=2.58,
+    )
+    return {"ok": True, "motivo": "credito_consumido", "creditos_restantes": restantes, "es_pro": False}
 
 
 if __name__ == "__main__":

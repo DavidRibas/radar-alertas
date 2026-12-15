@@ -655,39 +655,303 @@ async def handle_landing_page(request):
         return web.Response(text=ruta_html.read_text(encoding="utf-8"), content_type="text/html")
     return web.json_response({"status": "online", "service": "RadarAlertas Landing"})
 
-async def handle_stripe_webhook(request):
-    """Procesa las notificaciones automáticas de pago de Stripe en tiempo real."""
-    global app_instance
+_PRECIOS_AUDIT_V2 = {
+    "audit_single": {
+        "nombre": "Auditoría IA Completa de Expediente BOE",
+        "cents": 390,
+        "mode": "payment",
+        "env_price": "STRIPE_PRICE_AUDIT_SINGLE",
+        "fallback_url": "https://buy.stripe.com/14A28sfb0cbNb8P6QJcQU07",
+    },
+    "audit_pack5": {
+        "nombre": "Pack 5 Auditorías IA BOE (2,58 €/ud. · Sin caducidad)",
+        "cents": 1290,
+        "mode": "payment",
+        "env_price": "STRIPE_PRICE_AUDIT_PACK5",
+        "fallback_url": "https://buy.stripe.com/14A4gAaUKcbNdgXfnfcQU05",
+    },
+    "pro_mensual": {
+        "nombre": "Plan PRO Ilimitado RadarAlertas (14,90 €/mes)",
+        "cents": 1490,
+        "mode": "subscription",
+        "env_price": "STRIPE_PRICE_PRO_MONTHLY",
+        "fallback_url": "https://buy.stripe.com/14A4gAaUKcbNdgXfnfcQU05",
+    },
+}
+
+
+def _crear_stripe_checkout_sync(producto: str, id_subasta: str, email: str) -> dict:
+    """Crea una Stripe Checkout Session dinámica vía API REST de Stripe (sin dependencias extra)."""
+    import urllib.parse as _up
+    import urllib.request as _ur
+    import base64 as _b64
+
+    cfg = _PRECIOS_AUDIT_V2.get(producto) or _PRECIOS_AUDIT_V2["audit_single"]
+    sk = (os.getenv("STRIPE_SECRET_KEY") or "").strip()
+    if not sk:
+        return {"ok": False, "fallback_url": cfg["fallback_url"], "motivo": "sin_stripe_secret_key"}
+
+    price_id = (os.getenv(cfg["env_price"]) or "").strip()
+    id_enc = _up.quote_plus(id_subasta or "")
+    success_url = (
+        f"https://radaralertas.com/analizar?id={id_enc}&session_id={{CHECKOUT_SESSION_ID}}"
+        if id_subasta
+        else "https://radaralertas.com/analizar?session_id={CHECKOUT_SESSION_ID}"
+    )
+    cancel_url = f"https://radaralertas.com/analizar?id={id_enc}" if id_subasta else "https://radaralertas.com/"
+
+    form = {
+        "mode": cfg["mode"],
+        "success_url": success_url,
+        "cancel_url": cancel_url,
+        "metadata[tipo]": producto,
+        "metadata[id_subasta]": id_subasta,
+        "metadata[email]": email,
+    }
+    if email and "@" in email:
+        form["customer_email"] = email
+    if price_id:
+        form["line_items[0][price]"] = price_id
+        form["line_items[0][quantity]"] = "1"
+    else:
+        form["line_items[0][price_data][currency]"] = "eur"
+        form["line_items[0][price_data][unit_amount]"] = str(cfg["cents"])
+        form["line_items[0][price_data][product_data][name]"] = (
+            f"{cfg['nombre']} ({id_subasta})" if (producto == "audit_single" and id_subasta) else cfg["nombre"]
+        )
+        if cfg["mode"] == "subscription":
+            form["line_items[0][price_data][recurring][interval]"] = "month"
+        form["line_items[0][quantity]"] = "1"
+
+    auth = _b64.b64encode(f"{sk}:".encode()).decode()
+    req = _ur.Request(
+        "https://api.stripe.com/v1/checkout/sessions",
+        data=_up.urlencode(form).encode("utf-8"),
+        headers={"Authorization": f"Basic {auth}", "Content-Type": "application/x-www-form-urlencoded"},
+        method="POST",
+    )
     try:
-        payload = await request.json()
+        with _ur.urlopen(req, timeout=12) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            if data.get("url"):
+                return {"ok": True, "url": data["url"], "session_id": data.get("id", "")}
+    except Exception as e:
+        print(f"⚠️ Error creando Stripe Checkout Session ({producto}): {e}")
+    return {"ok": False, "fallback_url": cfg["fallback_url"], "motivo": "stripe_api_error"}
+
+
+async def handle_checkout_auditoria_api(request):
+    """POST /api/checkout/auditoria — Crea Checkout Stripe para 3,90 € / Pack 5 12,90 € / PRO 14,90 €."""
+    cors = {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+    }
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    producto = str(body.get("producto") or "audit_single").strip().lower()
+    if producto not in _PRECIOS_AUDIT_V2:
+        producto = "audit_single"
+    id_sub = str(body.get("id_subasta") or "").strip().upper()[:40]
+    email = str(body.get("email") or "").strip().lower()[:120]
+    res = await asyncio.to_thread(_crear_stripe_checkout_sync, producto, id_sub, email)
+    return web.json_response(res, headers=cors)
+
+
+async def handle_creditos_api(request):
+    """GET /api/creditos?email=... — Consulta créditos Pack 5 y estado PRO del usuario."""
+    from src.telegram_bot.database import obtener_saldo_creditos
+
+    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "*"}
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    email = (request.query.get("email") or "").strip().lower()
+    saldo = await asyncio.to_thread(obtener_saldo_creditos, email)
+    return web.json_response({"ok": True, **saldo}, headers=cors)
+
+
+async def handle_canjear_credito_api(request):
+    """POST /api/auditar/canjear-credito — Canjea 1 crédito Pack 5 o acceso PRO sin pasar por Stripe."""
+    from src.telegram_bot.database import consumir_credito_auditoria
+    from src.extractores.auditor_ia_cargas import generar_access_token, hash_access_token, generar_auditoria_ia_estructurada
+
+    cors = {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+    }
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    email = str(body.get("email") or "").strip().lower()
+    id_sub = str(body.get("id_subasta") or "").strip().upper()
+    if not email or "@" not in email or not id_sub:
+        return web.json_response({"ok": False, "error": "Indica un email válido y un expediente SUB-..."}, status=400, headers=cors)
+
+    tok = generar_access_token(email, id_sub, session_id="credito")
+    res_canje = await asyncio.to_thread(consumir_credito_auditoria, email, id_sub, hash_access_token(tok))
+    if not res_canje.get("ok"):
+        return web.json_response(res_canje, status=402, headers=cors)
+
+    aud_ia = await asyncio.to_thread(generar_auditoria_ia_estructurada, id_sub)
+    return web.json_response(
+        {"ok": True, "token": tok, **res_canje, "auditoria": aud_ia},
+        headers=cors,
+    )
+
+
+async def handle_auditoria_desbloqueada_api(request):
+    """GET /api/auditar/desbloqueada?id=SUB-...&session_id=...&token=...&email=..."""
+    from src.telegram_bot.database import verificar_entitlement_auditoria, obtener_saldo_creditos
+    from src.extractores.auditor_ia_cargas import hash_access_token, generar_auditoria_ia_estructurada
+
+    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "*"}
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    id_sub = (request.query.get("id") or "").strip().upper()
+    session_id = (request.query.get("session_id") or "").strip()
+    token = (request.query.get("token") or "").strip()
+    email = (request.query.get("email") or "").strip().lower()
+    tok_h = hash_access_token(token) if token else ""
+
+    ent = await asyncio.to_thread(verificar_entitlement_auditoria, id_sub, session_id, email, tok_h)
+    if not ent:
+        return web.json_response({"ok": False, "desbloqueada": False}, status=403, headers=cors)
+
+    aud_ia = await asyncio.to_thread(generar_auditoria_ia_estructurada, id_sub)
+    saldo = await asyncio.to_thread(obtener_saldo_creditos, ent.get("email") or email)
+    return web.json_response(
+        {
+            "ok": True,
+            "desbloqueada": True,
+            "tipo_compra": ent.get("tipo_compra", "audit_single"),
+            "creditos_restantes": saldo.get("creditos_disponibles", 0),
+            "es_pro": saldo.get("es_pro", False),
+            "auditoria": aud_ia,
+        },
+        headers=cors,
+    )
+
+
+async def handle_stripe_webhook(request):
+    """Procesa las notificaciones automáticas de pago de Stripe con verificación HMAC e idempotencia."""
+    global app_instance
+    from src.extractores.auditor_ia_cargas import (
+        verificar_firma_stripe,
+        generar_access_token,
+        hash_access_token,
+        generar_auditoria_ia_estructurada,
+    )
+    from src.telegram_bot.database import (
+        pago_stripe_ya_procesado,
+        abonar_creditos_auditoria,
+        registrar_entitlement_auditoria,
+    )
+
+    try:
+        raw_body = await request.read()
+        wh_secret = (os.getenv("STRIPE_WEBHOOK_SECRET") or "").strip()
+        if wh_secret:
+            sig_hdr = request.headers.get("Stripe-Signature", "")
+            if not verificar_firma_stripe(raw_body, sig_hdr, wh_secret):
+                print("🚫 Webhook Stripe rechazado: firma Stripe-Signature inválida.")
+                return web.json_response({"status": "error", "message": "Invalid signature"}, status=400)
+
+        payload = json.loads(raw_body.decode("utf-8"))
         event_type = payload.get("type")
 
         if event_type == "checkout.session.completed":
             session = payload.get("data", {}).get("object", {})
+            session_id = session.get("id", "")
+            if session_id and pago_stripe_ya_procesado(session_id):
+                return web.json_response({"status": "already_processed", "session_id": session_id})
+
+            metadata = session.get("metadata") or {}
+            tipo_meta = str(metadata.get("tipo") or "").strip().lower()
+            id_sub_meta = str(metadata.get("id_subasta") or "").strip().upper()
             client_ref = session.get("client_reference_id")
-            customer_email = session.get("customer_details", {}).get("email") or session.get("customer_email", "desconocido")
+            customer_email = (
+                (session.get("customer_details") or {}).get("email")
+                or session.get("customer_email")
+                or metadata.get("email")
+                or "desconocido"
+            ).strip().lower()
             amount_total = session.get("amount_total", 0) / 100.0
             currency = session.get("currency", "eur").upper()
-            session_id = session.get("id", "")
 
-            # Identificar plan según importe real: Anual (69 €), PRO Mensual (9,90 €) o Desbloqueo Puntual (1,00 €)
             es_anual = amount_total >= 50.0
-            es_pack_total = amount_total >= 4.0
+            es_pack5 = (tipo_meta == "audit_pack5")
+            es_audit_single = (tipo_meta == "audit_single")
+            es_pro = (tipo_meta == "pro_mensual") or (not es_pack5 and not es_audit_single and amount_total >= 4.0)
             dias_suscripcion = 365 if es_anual else 30
-            if es_anual:
+
+            if es_pack5:
+                plan_nombre = "Pack 5 Auditorías IA (12,90 €)"
+            elif es_audit_single:
+                plan_nombre = f"Auditoría IA Expediente ({id_sub_meta or 'BOE'} · 3,90 €)"
+            elif es_anual:
                 plan_nombre = "Plan PRO Anual (69 €/año)"
-            elif es_pack_total:
-                plan_nombre = "Plan PRO Mensual (9,90 €/mes)"
+            elif es_pro:
+                plan_nombre = "Plan PRO Mensual (14,90 €/mes)"
             else:
-                plan_nombre = "Desbloqueo Expediente (1,00 €)"
+                plan_nombre = "Desbloqueo Expediente (Pago único)"
 
             uid_int = int(client_ref) if client_ref and str(client_ref).isdigit() else None
 
-            # 1. Registrar en Base de Datos + generar cuenta PRO multi-dispositivo si aplica
+            # 1. Registrar pago idempotente + activar PRO / Pack 5 / Entitlement
             registrar_pago_stripe(session_id, uid_int, customer_email, amount_total, currency, plan_nombre)
             codigo_pro = ""
-            if es_pack_total and customer_email and customer_email != "desconocido":
+            creditos_saldo = 0
+            enlace_permanente = ""
+
+            if es_pro and customer_email and customer_email != "desconocido":
                 codigo_pro = crear_o_renovar_cuenta_pro(customer_email, plan_nombre, dias=dias_suscripcion)
+
+            if customer_email and customer_email != "desconocido":
+                if es_pack5:
+                    abonar_n = 4 if id_sub_meta else 5
+                    creditos_saldo = abonar_creditos_auditoria(customer_email, abonar_n)
+                if id_sub_meta:
+                    tok = generar_access_token(customer_email, id_sub_meta, session_id=session_id)
+                    registrar_entitlement_auditoria(
+                        stripe_session_id=session_id,
+                        email=customer_email,
+                        id_subasta=id_sub_meta,
+                        access_token_hash=hash_access_token(tok),
+                        tipo_compra=tipo_meta or ("pro_mensual" if es_pro else "audit_single"),
+                        importe_eur=amount_total,
+                    )
+                    enlace_permanente = f"https://radaralertas.com/analizar?id={id_sub_meta}&token={tok}"
+                    # Pre-calentar caché de auditoría IA en segundo plano
+                    asyncio.create_task(asyncio.to_thread(generar_auditoria_ia_estructurada, id_sub_meta))
+
+                # Enviar email de entrega permanente vía Resend
+                if resend_configurado() and (es_audit_single or es_pack5 or es_pro):
+                    cuerpo_html = (
+                        f"<h2>¡Gracias por tu compra en RadarAlertas!</h2>"
+                        f"<p><strong>Producto:</strong> {plan_nombre}</p>"
+                        + (f"<p><a href='{enlace_permanente}' style='display:inline-block;padding:12px 18px;background:#1D4ED8;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;'>Abrir Dossier Completo {id_sub_meta} →</a></p>" if enlace_permanente else "")
+                        + (f"<p><strong>Créditos restantes en tu email:</strong> {creditos_saldo} auditorías (sin caducidad).</p>" if es_pack5 else "")
+                        + (f"<p><strong>Tu código de acceso PRO multi-dispositivo:</strong> <code>{codigo_pro}</code></p>" if codigo_pro else "")
+                        + "<p style='font-size:12px;color:#64748B;'>Guarda este correo: tus enlaces y créditos quedan vinculados permanentemente a este email.</p>"
+                    )
+                    asyncio.create_task(
+                        asyncio.to_thread(
+                            enviar_email_resend,
+                            customer_email,
+                            f"✅ Tu acceso en RadarAlertas: {plan_nombre}",
+                            cuerpo_html,
+                        )
+                    )
+
+            es_pack_total = es_pro
 
             # 2. Si tenemos el ID de Telegram del usuario, activar y entregar accesos automáticamente
             if uid_int and app_instance:
@@ -1407,6 +1671,14 @@ async def main():
     server.router.add_route("OPTIONS", "/api/admin/embudo", handle_admin_embudo_api)
     server.router.add_get("/api/auditar", handle_auditar_api)
     server.router.add_route("OPTIONS", "/api/auditar", handle_auditar_api)
+    server.router.add_post("/api/checkout/auditoria", handle_checkout_auditoria_api)
+    server.router.add_route("OPTIONS", "/api/checkout/auditoria", handle_checkout_auditoria_api)
+    server.router.add_get("/api/creditos", handle_creditos_api)
+    server.router.add_route("OPTIONS", "/api/creditos", handle_creditos_api)
+    server.router.add_post("/api/auditar/canjear-credito", handle_canjear_credito_api)
+    server.router.add_route("OPTIONS", "/api/auditar/canjear-credito", handle_canjear_credito_api)
+    server.router.add_get("/api/auditar/desbloqueada", handle_auditoria_desbloqueada_api)
+    server.router.add_route("OPTIONS", "/api/auditar/desbloqueada", handle_auditoria_desbloqueada_api)
     server.router.add_post("/api/auth/verificar", handle_auth_verificar)
     server.router.add_route("OPTIONS", "/api/auth/verificar", handle_auth_verificar)
     server.router.add_post("/api/favoritos", handle_favoritos_api)
