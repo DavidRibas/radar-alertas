@@ -493,6 +493,7 @@ def generar_paginas_seo_provincias(oportunidades: List[Dict] = None) -> int:
         (f"{SITE_URL}/curso/pisos-ocupados-subastas", "monthly", "0.9"),
         (f"{SITE_URL}/curso/coches-embargados-boe", "monthly", "0.9"),
         (f"{SITE_URL}/subastas", "daily", "0.9"),
+        (f"{SITE_URL}/observatorio", "daily", "0.95"),
         (f"{SITE_URL}/analizar", "weekly", "0.9"),
         (f"{SITE_URL}/guia", "weekly", "0.8"),
         (f"{SITE_URL}/legal", "monthly", "0.3"),

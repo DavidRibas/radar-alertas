@@ -472,6 +472,15 @@ def compilar_catalogo_web():
             except Exception as err:
                 print(f"⚠️ Error refuerzo {slug_p}: {err}")
 
+        # Fase C (P1): Refuerzo dedicado de Subastas Agencia Tributaria (AEAT) y Subastas Notariales
+        try:
+            from src.extractores.subastas_aeat_notarial import extraer_subastas_aeat_y_notariales
+            extras_fuentes = extraer_subastas_aeat_y_notariales(ids_vistos, max_aeat=10, max_notarial=6, max_segundos=22)
+            for item in extras_fuentes:
+                _agregar_inmueble_al_catalogo(item)
+        except Exception as err_fuentes:
+            print(f"⚠️ Aviso refuerzo AEAT/Notarial: {err_fuentes}")
+
         print(f"🗺️ Cobertura nacional inmuebles: {len(ids_vistos)} subastas activas en {len(conteo_prov)} provincias de España.")
     except Exception as e:
         print(f"⚠️ Error general en extractor de inmuebles: {e}")
@@ -1112,6 +1121,13 @@ def compilar_catalogo_web():
         ejecutar_captura_cierres(oportunidades_activas=oportunidades_finales, max_lote=25, max_segundos=45)
     except Exception as e_cie:
         print(f"⚠️ Aviso capturando cierres históricos BOE: {e_cie}")
+
+    # Regenerar página pública SEO /observatorio con los cierres acumulados
+    try:
+        from src.extractores.generar_observatorio_seo import generar_pagina_observatorio
+        generar_pagina_observatorio()
+    except Exception as e_obs:
+        print(f"⚠️ Aviso generando página SEO /observatorio: {e_obs}")
 
     # Regenerar automáticamente las 52 páginas SEO estáticas /subastas/<provincia> + /subastas + sitemap.xml
     try:

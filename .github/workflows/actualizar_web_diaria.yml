@@ -41,5 +41,5 @@ jobs:
         run: |
           git config --global user.name "RadarAlertas Bot"
           git config --global user.email "bot@radaralertas.es"
-          git add docs/data/oportunidades.json data/oportunidades.json docs/data/cerradas_recientes.json data/cerradas_recientes.json docs/data/benchmarks_cierre.json data/benchmarks_cierre.json docs/data/empleo.json data/empleo.json docs/data/licitaciones.json data/licitaciones.json docs/data/ayudas.json data/ayudas.json data/geo_cache.json docs/subastas docs/empleo docs/licitaciones docs/ayudas docs/sitemap.xml docs/index.html index.html
+          git add docs/data/oportunidades.json data/oportunidades.json docs/data/cerradas_recientes.json data/cerradas_recientes.json docs/data/benchmarks_cierre.json data/benchmarks_cierre.json docs/observatorio observatorio docs/data/empleo.json data/empleo.json docs/data/licitaciones.json data/licitaciones.json docs/data/ayudas.json data/ayudas.json data/geo_cache.json docs/subastas docs/empleo docs/licitaciones docs/ayudas docs/sitemap.xml docs/index.html index.html
           git diff --staged --quiet || (git commit -m "chore(data): actualización automática catálogo BOE/DGT [skip ci]" && git push)

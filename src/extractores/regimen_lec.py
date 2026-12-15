@@ -94,8 +94,8 @@ def detectar_regimen_legal(
             motivo="prefijo_o_tipo_aeat",
         )
 
-    # 2. Subasta Notarial (SUB-NV-* / SUB-NE-*)
-    if sid.startswith("SUB-NV-") or sid.startswith("SUB-NE-") or "notarial" in tipo_sub_low:
+    # 2. Subasta Notarial (SUB-NV-* / SUB-NE-* / SUB-NH-* / SUB-NN-*)
+    if any(sid.startswith(p) for p in ("SUB-NV-", "SUB-NE-", "SUB-NH-", "SUB-NN-")) or "notarial" in tipo_sub_low:
         return _construir_resultado(
             codigo="NOTARIAL",
             etiqueta="Subasta Notarial · 5% (Ley Notariado)",

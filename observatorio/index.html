@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Observatorio de Subastas BOE 2026: Precios Reales de Adjudicación | RadarAlertas</title>
+  <meta name="description" content="Consulta a qué precio real se adjudican las subastas judiciales del BOE y AEAT en España. Datos verificados de cierres, % sobre valor de subasta, desiertas y comparativa LO 1/2025 vs Pre-2025.">
+  <link rel="canonical" href="https://radaralertas.com/observatorio">
+  <meta property="og:title" content="Observatorio de Precios Reales de Subastas del BOE | RadarAlertas">
+  <meta property="og:description" content="Precios reales de adjudicación, tasa de desiertas y comparativa LO 1/2025 (20% secreta) vs Pre-2025 (5% pública) actualizados cada día.">
+  <meta property="og:url" content="https://radaralertas.com/observatorio">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Observatorio de Precios Reales de Adjudicación de Subastas del BOE en España", "description": "Histórico verificable de precios de cierre, porcentaje sobre valor de subasta y tasa de subastas desiertas en subastas.boe.es, segmentado por provincia y régimen LO 1/2025 vs Pre-2025.", "url": "https://radaralertas.com/observatorio", "creator": {"@type": "Organization", "name": "RadarAlertas", "url": "https://radaralertas.com"}, "temporalCoverage": "2026/..", "spatialCoverage": "ES", "isAccessibleForFree": true}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿A qué porcentaje de la tasación se adjudican realmente las subastas del BOE en España?", "acceptedAnswer": {"@type": "Answer", "text": "Según los cierres reales registrados en el Observatorio de RadarAlertas, la mediana actual en vivienda se sitúa en el 94.9% del valor de subasta, con grandes diferencias entre capitales de alta competencia y subastas bajo el nuevo régimen LO 1/2025 de puja secreta y depósito del 20%."}}, {"@type": "Question", "name": "¿Cómo afecta la LO 1/2025 (puja secreta y depósito del 20%) al precio final de adjudicación?", "acceptedAnswer": {"@type": "Answer", "text": "Al exigir un depósito cuatro veces mayor (20% frente al 5% anterior) y eliminar las pujas públicas y la prórroga de 24 horas, reduce el número de postores especulativos y evita las guerras de pujas en los últimos minutos."}}]}</script>
+  <style>
+    :root { --bg:#F8FAFC; --surface:#FFFFFF; --subtle:#F1F5F9; --ink:#0F172A; --muted:#475569; --border:#E2E8F0; --primary:#1D4ED8; --green:#047857; --green-bg:#ECFDF5; --amber:#92400E; --amber-bg:#FEF3C7; --purple:#6B21A8; --purple-bg:#F3E8FF; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1120px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { font-weight:800; font-size:1.05rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:8px; }
+    .nav-links { display:flex; gap:16px; flex-wrap:wrap; }
+    .nav-links a { text-decoration:none; font-size:0.88rem; font-weight:600; color:var(--muted); }
+    .nav-links a.active, .nav-links a:hover { color:var(--primary); }
+    .wrap { max-width:1120px; margin:0 auto; padding:28px 20px 64px; }
+    .crumb { font-size:0.82rem; color:var(--muted); margin-bottom:12px; }
+    .crumb a { color:var(--muted); text-decoration:none; }
+    h1 { font-size:clamp(1.7rem, 3vw, 2.35rem); line-height:1.18; letter-spacing:-0.025em; margin:0 0 10px; }
+    .lead { font-size:1rem; color:var(--muted); max-width:780px; margin:0 0 24px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:24px; }
+    .kpi { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+    .kpi-l { font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .kpi-v { font-size:1.6rem; font-weight:800; margin-top:4px; font-variant-numeric:tabular-nums; }
+    .kpi-v.blue { color:var(--primary); }
+    .kpi-v.green { color:var(--green); }
+    .reg-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-bottom:28px; }
+    .reg-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; border-top:4px solid var(--primary); }
+    .reg-card.reg-amber { border-top-color:#D97706; }
+    .reg-card.reg-purple { border-top-color:#7C3AED; }
+    .reg-top { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.92rem; }
+    .reg-n { font-size:0.74rem; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--subtle); color:var(--muted); }
+    .reg-sub { font-size:0.8rem; color:var(--muted); margin:4px 0 12px; }
+    .reg-metrics { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .mlbl { display:block; font-size:0.72rem; color:var(--muted); text-transform:uppercase; font-weight:600; }
+    .mval { font-size:1.25rem; font-weight:800; font-variant-numeric:tabular-nums; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:24px; }
+    .panel-hdr { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .panel-hdr h2 { margin:0; font-size:1.15rem; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; }
+    select { padding:7px 10px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.84rem; background:#fff; color:var(--ink); font-weight:600; }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.86rem; }
+    th { text-align:left; font-size:0.73rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); padding:10px 10px; border-bottom:1px solid var(--border); }
+    td { padding:11px 10px; border-bottom:1px solid var(--border); vertical-align:middle; }
+    th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .td-sub { font-size:0.74rem; color:var(--muted); margin-top:2px; }
+    .exp-link { color:var(--primary); font-weight:700; text-decoration:none; }
+    .exp-link:hover { text-decoration:underline; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.74rem; font-weight:700; white-space:nowrap; }
+    .pill-green { background:var(--green-bg); color:var(--green); }
+    .pill-blue { background:#EFF6FF; color:var(--primary); }
+    .pill-amber { background:var(--amber-bg); color:var(--amber); }
+    .pill-purple { background:var(--purple-bg); color:var(--purple); }
+    .pill-slate { background:var(--subtle); color:var(--muted); }
+    .alert-box { background:linear-gradient(135deg,#0F172A,#1E3A8A); color:#fff; border-radius:14px; padding:24px; margin-bottom:24px; }
+    .alert-box h2 { margin:0 0 6px; font-size:1.25rem; }
+    .alert-box p { margin:0 0 14px; color:#CBD5E1; font-size:0.9rem; }
+    .alert-form { display:flex; gap:10px; flex-wrap:wrap; }
+    .alert-form input, .alert-form select { flex:1 1 180px; padding:10px 12px; border-radius:8px; border:none; font-size:0.88rem; }
+    .alert-form button { padding:10px 18px; border-radius:8px; border:none; background:#10B981; color:#fff; font-weight:700; font-size:0.88rem; cursor:pointer; }
+    .cta-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn-primary { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:8px; background:var(--primary); color:#fff; font-weight:700; font-size:0.88rem; text-decoration:none; }
+    .btn-sec { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:8px; background:var(--surface); color:var(--ink); border:1px solid #CBD5E1; font-weight:700; font-size:0.88rem; text-decoration:none; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:24px 16px; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="/" class="brand">🎯 RadarAlertas</a>
+      <nav class="nav-links">
+        <a href="/">Subastas Activas</a>
+        <a href="/observatorio" class="active">Observatorio Cierres</a>
+        <a href="/analizar">Analizar BOE</a>
+        <a href="/subastas">52 Provincias</a>
+        <a href="/curso">Curso Gratis</a>
+        <a href="/guia">Guía LEC</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumb"><a href="/">Inicio</a> › <strong>Observatorio de Adjudicaciones BOE</strong></nav>
+    <h1>Observatorio de Precios Reales de Subastas del BOE</h1>
+    <p class="lead">¿A qué porcentaje del valor de subasta se adjudican realmente los pisos, garajes y fincas en España? Capturamos cada día el resultado oficial al cierre en <code>subastas.boe.es</code> (actualizado el <strong>15/12/2026</strong>) para que pujes con datos reales, no a ciegas.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-l">Cierres Reales Analizados</div><div class="kpi-v blue">12</div></div>
+      <div class="kpi"><div class="kpi-l">Mediana Adjudicación Vivienda</div><div class="kpi-v green">94.9%</div></div>
+      <div class="kpi"><div class="kpi-l">Viviendas Desiertas (0 pujas)</div><div class="kpi-v">10.0%</div></div>
+      <div class="kpi"><div class="kpi-l">Frecuencia de Captura</div><div class="kpi-v">2× / día</div></div>
+    </div>
+
+    <div class="reg-grid">
+      
+        <div class="reg-card reg-amber">
+          <div class="reg-top"><strong>LO 1/2025 (Puja Secreta · 20%)</strong><span class="reg-n">1 cierres</span></div>
+          <div class="reg-sub">Sin prórroga final · 20 días pago remate</div>
+          <div class="reg-metrics">
+            <div><span class="mlbl">Mediana adjudicación</span><strong class="mval">50.1%</strong></div>
+            <div><span class="mlbl">Desiertas</span><strong class="mval">0.0%</strong></div>
+          </div>
+        </div>
+        
+        <div class="reg-card reg-blue">
+          <div class="reg-top"><strong>Régimen Pre-2025 (Puja Pública · 5%)</strong><span class="reg-n">5 cierres</span></div>
+          <div class="reg-sub">Prórroga hasta 24h · 40 días pago remate</div>
+          <div class="reg-metrics">
+            <div><span class="mlbl">Mediana adjudicación</span><strong class="mval">206.2%</strong></div>
+            <div><span class="mlbl">Desiertas</span><strong class="mval">20.0%</strong></div>
+          </div>
+        </div>
+        
+        <div class="reg-card reg-purple">
+          <div class="reg-top"><strong>Agencia Tributaria (AEAT · 5%)</strong><span class="reg-n">6 cierres</span></div>
+          <div class="reg-sub">Subasta administrativa RGR · 15 días</div>
+          <div class="reg-metrics">
+            <div><span class="mlbl">Mediana adjudicación</span><strong class="mval">94.9%</strong></div>
+            <div><span class="mlbl">Desiertas</span><strong class="mval">16.7%</strong></div>
+          </div>
+        </div>
+        
+    </div>
+
+    <div class="panel">
+      <div class="panel-hdr">
+        <h2>Últimos Cierres Oficiales Verificados en el BOE</h2>
+        <div class="filters">
+          <select id="obsProv" onchange="filtrarObs()">
+            <option value="">Todas las provincias</option>
+            <option value="alicante">Alicante</option><option value="badajoz">Badajoz</option><option value="cadiz">Cadiz</option><option value="cordoba">Cordoba</option><option value="granada">Granada</option><option value="guipuzcoa">Guipuzcoa</option><option value="leon">Leon</option><option value="madrid">Madrid</option><option value="sevilla">Sevilla</option><option value="tarragona">Tarragona</option><option value="zamora">Zamora</option>
+          </select>
+          <select id="obsReg" onchange="filtrarObs()">
+            <option value="">Todos los regímenes</option>
+            <option value="LO_1_2025">🔒 LO 1/2025 (20% Secreta)</option>
+            <option value="PRE_2025">🔓 Pre-2025 (5% Pública)</option>
+            <option value="AEAT_5PCT">🏛️ AEAT (5%)</option>
+          </select>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table id="obsTable">
+          <thead>
+            <tr>
+              <th>Expediente BOE</th>
+              <th>Ubicación y Tipo</th>
+              <th>Régimen Legal</th>
+              <th class="num">Valor Subasta</th>
+              <th class="num">Mejor Puja Final</th>
+              <th class="num">% s/ Valor</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr data-prov="leon" data-reg="PRE_2025">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-258858&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-258858 ↗</a><div class="td-sub">2026-12-15</div></td>
+          <td><strong>León • LA BAÑEZA</strong><div class="td-sub">Vivienda · CP 24750</div></td>
+          <td><span class="pill pill-blue">🔓 Pre-2025 · 5% Pública</span></td>
+          <td class="num">40.887 €</td>
+          <td class="num"><strong>Desierta (0 pujas)</strong></td>
+          <td class="num"><span class="pill pill-slate">0% · Desierta</span></td>
+        </tr>
+        
+        <tr data-prov="cadiz" data-reg="PRE_2025">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-RC-2026-41001001SE002&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-RC-2026-41001001SE002 ↗</a><div class="td-sub">2026-12-15</div></td>
+          <td><strong>Cádiz • ROTA</strong><div class="td-sub">Vivienda · CP 11520</div></td>
+          <td><span class="pill pill-blue">🔓 Pre-2025 · 5% Pública</span></td>
+          <td class="num">51.409 €</td>
+          <td class="num"><strong>142.000 €</strong></td>
+          <td class="num"><span class="pill pill-amber">276.2%</span></td>
+        </tr>
+        
+        <tr data-prov="madrid" data-reg="PRE_2025">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268716&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-268716 ↗</a><div class="td-sub">2026-12-15</div></td>
+          <td><strong>Madrid • MADRID</strong><div class="td-sub">Vivienda · CP 28053</div></td>
+          <td><span class="pill pill-blue">🔓 Pre-2025 · 5% Pública</span></td>
+          <td class="num">83.091 €</td>
+          <td class="num"><strong>137.900 €</strong></td>
+          <td class="num"><span class="pill pill-amber">166.0%</span></td>
+        </tr>
+        
+        <tr data-prov="badajoz" data-reg="AEAT_5PCT">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0686001049&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-AT-2026-26R0686001049 ↗</a><div class="td-sub">2026-12-15</div></td>
+          <td><strong>Badajoz • BADAJOZ</strong><div class="td-sub">Vivienda · CP 06007</div></td>
+          <td><span class="pill pill-purple">🏛️ AEAT · 5%</span></td>
+          <td class="num">33.705 €</td>
+          <td class="num"><strong>32.370 €</strong></td>
+          <td class="num"><span class="pill pill-blue">96.0%</span></td>
+        </tr>
+        
+        <tr data-prov="cordoba" data-reg="AEAT_5PCT">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R4186001282&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-AT-2026-26R4186001282 ↗</a><div class="td-sub">2026-12-14</div></td>
+          <td><strong>Córdoba • FUENTE PALMERA</strong><div class="td-sub">Vivienda · CP 14129</div></td>
+          <td><span class="pill pill-purple">🏛️ AEAT · 5%</span></td>
+          <td class="num">47.957 €</td>
+          <td class="num"><strong>29.796 €</strong></td>
+          <td class="num"><span class="pill pill-green">62.1%</span></td>
+        </tr>
+        
+        <tr data-prov="sevilla" data-reg="AEAT_5PCT">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R4186001563&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-AT-2026-26R4186001563 ↗</a><div class="td-sub">2026-12-14</div></td>
+          <td><strong>Sevilla • SEVILLA</strong><div class="td-sub">Vivienda · CP 41010</div></td>
+          <td><span class="pill pill-purple">🏛️ AEAT · 5%</span></td>
+          <td class="num">75.807 €</td>
+          <td class="num"><strong>103.581 €</strong></td>
+          <td class="num"><span class="pill pill-amber">136.6%</span></td>
+        </tr>
+        
+        <tr data-prov="guipuzcoa" data-reg="PRE_2025">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268354&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-268354 ↗</a><div class="td-sub">2026-12-14</div></td>
+          <td><strong>Guipúzcoa • EIBAR</strong><div class="td-sub">Vivienda · CP 20600</div></td>
+          <td><span class="pill pill-blue">🔓 Pre-2025 · 5% Pública</span></td>
+          <td class="num">164.304 €</td>
+          <td class="num"><strong>105.296 €</strong></td>
+          <td class="num"><span class="pill pill-green">64.1%</span></td>
+        </tr>
+        
+        <tr data-prov="alicante" data-reg="AEAT_5PCT">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0886001436&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-AT-2026-26R0886001436 ↗</a><div class="td-sub">2026-12-14</div></td>
+          <td><strong>Alicante • PILAR DE LA HORADADA</strong><div class="td-sub">Vivienda · CP 03190</div></td>
+          <td><span class="pill pill-purple">🏛️ AEAT · 5%</span></td>
+          <td class="num">70.691 €</td>
+          <td class="num"><strong>67.069 €</strong></td>
+          <td class="num"><span class="pill pill-blue">94.9%</span></td>
+        </tr>
+        
+        <tr data-prov="tarragona" data-reg="LO_1_2025">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267614&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-267614 ↗</a><div class="td-sub">2026-12-14</div></td>
+          <td><strong>Tarragona • MONTBRIO DEL CAMP</strong><div class="td-sub">Vivienda · CP 43340</div></td>
+          <td><span class="pill pill-amber">🔒 LO 1/2025 · 20% Secreta</span></td>
+          <td class="num">151.775 €</td>
+          <td class="num"><strong>76.050 €</strong></td>
+          <td class="num"><span class="pill pill-green">50.1%</span></td>
+        </tr>
+        
+        <tr data-prov="cordoba" data-reg="AEAT_5PCT">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R4186001504&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-AT-2026-26R4186001504 ↗</a><div class="td-sub">2026-12-14</div></td>
+          <td><strong>Córdoba • FERNAN NUÑEZ</strong><div class="td-sub">Vivienda · CP 14520</div></td>
+          <td><span class="pill pill-purple">🏛️ AEAT · 5%</span></td>
+          <td class="num">128.915 €</td>
+          <td class="num"><strong>40.892 €</strong></td>
+          <td class="num"><span class="pill pill-green">31.7%</span></td>
+        </tr>
+        
+        <tr data-prov="granada" data-reg="AEAT_5PCT">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R4186001577&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-AT-2026-26R4186001577 ↗</a><div class="td-sub">2026-12-14</div></td>
+          <td><strong>Granada • ATARFE</strong><div class="td-sub">Terreno · CP 18230</div></td>
+          <td><span class="pill pill-purple">🏛️ AEAT · 5%</span></td>
+          <td class="num">125.127 €</td>
+          <td class="num"><strong>Desierta (0 pujas)</strong></td>
+          <td class="num"><span class="pill pill-slate">0% · Desierta</span></td>
+        </tr>
+        
+        <tr data-prov="zamora" data-reg="PRE_2025">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268892&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-268892 ↗</a><div class="td-sub">2026-12-14</div></td>
+          <td><strong>Zamora • ZAMORA</strong><div class="td-sub">Garaje · CP 49008</div></td>
+          <td><span class="pill pill-blue">🔓 Pre-2025 · 5% Pública</span></td>
+          <td class="num">15.745 €</td>
+          <td class="num"><strong>38.788 €</strong></td>
+          <td class="num"><span class="pill pill-amber">246.4%</span></td>
+        </tr>
+        
+          </tbody>
+        </table>
+      </div>
+      <div class="cta-row">
+        <a href="/" class="btn-primary">Ver subastas activas hoy →</a>
+        <a href="/analizar" class="btn-sec">🔎 Auditar un expediente SUB-... gratis</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hdr">
+        <h2>Resumen por Provincia (Cierres Acumulados)</h2>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provincia</th>
+              <th class="num">Cierres (n)</th>
+              <th class="num">Mediana % Adjudicación</th>
+              <th class="num">% Desiertas</th>
+              <th class="num">Rango Observado</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td><a href="/subastas/cordoba" class="exp-link">Cordoba</a></td>
+          <td class="num">2</td>
+          <td class="num"><strong>46.9%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">31.7% – 62.1%</td>
+        </tr>
+        
+        <tr>
+          <td><a href="/subastas/alicante" class="exp-link">Alicante</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>94.9%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">94.9% – 94.9%</td>
+        </tr>
+        
+        <tr>
+          <td><a href="/subastas/badajoz" class="exp-link">Badajoz</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>96.0%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">96.0% – 96.0%</td>
+        </tr>
+        
+        <tr>
+          <td><a href="/subastas/cadiz" class="exp-link">Cadiz</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>276.2%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">276.2% – 276.2%</td>
+        </tr>
+        
+        <tr>
+          <td><a href="/subastas/granada" class="exp-link">Granada</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>Desierta</strong></td>
+          <td class="num">100.0%</td>
+          <td class="num">—</td>
+        </tr>
+        
+        <tr>
+          <td><a href="/subastas/guipuzcoa" class="exp-link">Guipuzcoa</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>64.1%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">64.1% – 64.1%</td>
+        </tr>
+        
+        <tr>
+          <td><a href="/subastas/leon" class="exp-link">Leon</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>Desierta</strong></td>
+          <td class="num">100.0%</td>
+          <td class="num">—</td>
+        </tr>
+        
+        <tr>
+          <td><a href="/subastas/madrid" class="exp-link">Madrid</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>166.0%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">166.0% – 166.0%</td>
+        </tr>
+        
+        <tr>
+          <td><a href="/subastas/sevilla" class="exp-link">Sevilla</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>136.6%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">136.6% – 136.6%</td>
+        </tr>
+        
+        <tr>
+          <td><a href="/subastas/tarragona" class="exp-link">Tarragona</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>50.1%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">50.1% – 50.1%</td>
+        </tr>
+        
+        <tr>
+          <td><a href="/subastas/zamora" class="exp-link">Zamora</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>246.4%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">246.4% – 246.4%</td>
+        </tr>
+        
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <h2>🔔 Recibe alertas gratis de nuevas subastas en tu provincia</h2>
+      <p>Te enviamos un aviso por email cuando detectemos subastas con descuento real o cierres relevantes en tu zona (sin spam, baja en 1 clic).</p>
+      <form class="alert-form" onsubmit="enviarAlertaObs(event)">
+        <input id="obsEmail" type="email" required placeholder="tu@email.com" />
+        <input id="obsProvAlert" type="text" placeholder="Provincia (ej. Madrid, Valencia, todas)" value="todas" />
+        <button type="submit" id="obsBtn">Activar alerta gratis →</button>
+      </form>
+      <div id="obsAlertMsg" style="margin-top:10px;font-size:0.84rem;font-weight:600;"></div>
+    </div>
+  </main>
+
+  <footer>
+    RadarAlertas.com · Datos abiertos verificables del Portal de Subastas del BOE (subastas.boe.es). Herramienta informativa; comprueba siempre el edicto y la certificación de cargas oficial.
+  </footer>
+
+  <script>
+    function filtrarObs() {
+      const p = (document.getElementById('obsProv').value || '').toLowerCase();
+      const r = (document.getElementById('obsReg').value || '').toUpperCase();
+      document.querySelectorAll('#obsTable tbody tr').forEach(function (tr) {
+        const mp = !p || (tr.getAttribute('data-prov') || '') === p;
+        const mr = !r || (tr.getAttribute('data-reg') || '').toUpperCase() === r;
+        tr.style.display = (mp && mr) ? '' : 'none';
+      });
+    }
+    async function enviarAlertaObs(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('obsBtn');
+      const msg = document.getElementById('obsAlertMsg');
+      const email = (document.getElementById('obsEmail').value || '').trim();
+      const prov = (document.getElementById('obsProvAlert').value || 'todas').trim().toLowerCase();
+      btn.disabled = true;
+      btn.textContent = 'Activando...';
+      try {
+        const r = await fetch('https://radar-alertas-bot.onrender.com/api/alertas', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ destino: email, canal: 'email', provincia: prov, tipo: 'inmueble', presupuesto_max: 0 })
+        });
+        const d = await r.json();
+        if (d && d.ok) {
+          msg.style.color = '#6EE7B7';
+          msg.textContent = '✅ Alerta activada correctamente. Revisa tu bandeja de entrada.';
+        } else {
+          msg.style.color = '#FCA5A5';
+          msg.textContent = (d && d.error) || 'No se pudo activar la alerta.';
+        }
+      } catch (e) {
+        msg.style.color = '#FCA5A5';
+        msg.textContent = 'Error de conexión. Inténtalo en unos segundos.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Activar alerta gratis →';
+      }
+    }
+  </script>
+</body>
+</html>
