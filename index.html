@@ -37,7 +37,7 @@
 
     <!-- Motor Dossier Pericial + Generador PDF + Telegram MiniApp -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="assets/dossier-engine.js?v=2.6"></script>
+    <script src="assets/dossier-engine.js?v=2.7"></script>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
     <!-- Vercel Web Analytics -->
@@ -1663,9 +1663,33 @@
                         "urlCatastro": "",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+Bajamar+38250",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+Bajamar+%2838250%29&dates=20261221T160000Z/20261221T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2024-231791%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2024-231791%26ver%3D1&location=Calle+Montalmar+29%2C+4%C2%BA%2C+Pt.+41%2C+Edificio+Felipe%2C+38250+Bajamar",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2024-231791&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2024-231791&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": true
+                "esGratis": true,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "VEH-SUB-AT-2026-26R4586002056",
@@ -1723,9 +1747,33 @@
                         "urlMaps": "https://www.google.com/maps/search/?api=1&query=Dep%C3%B3sito+veh%C3%ADculos+Espa%C3%B1a%2C+Espa%C3%B1a",
                         "urlCochesNet": "https://www.google.com/search?q=site%3Acoches.net+SCANIA+R+500+LA4X2MNA",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE+Coche%3A+SCANIA+R+500+LA4X2MNA&dates=20261221T160000Z/20261221T180000Z&details=Veh%C3%ADculo+en+Subasta+Oficial+del+BOE.%0AExpediente%3A+SUB-AT-2026-26R4586002056%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-AT-2026-26R4586002056%26ver%3D1&location=Dep%C3%B3sito+judicial%2C+Espa%C3%B1a",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R4586002056&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R4586002056&ver=1",
+                        "regimenLegal": {
+                                "codigo": "ADMINISTRATIVA_AEAT",
+                                "etiqueta": "Subasta AEAT · 5% Pública (RGR)",
+                                "etiquetaCorta": "AEAT · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 15,
+                                "prorrogable": false,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
+                                "motivo": "prefijo_o_tipo_aeat"
+                        }
                 },
-                "esGratis": true
+                "esGratis": true,
+                "regimenLegal": {
+                        "codigo": "ADMINISTRATIVA_AEAT",
+                        "etiqueta": "Subasta AEAT · 5% Pública (RGR)",
+                        "etiquetaCorta": "AEAT · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 15,
+                        "prorrogable": false,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
+                        "motivo": "prefijo_o_tipo_aeat"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-267095",
@@ -1802,9 +1850,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=3418010NJ9131N0008GP",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+AS+PONTES+DE+GARC%C3%8DA+RODR%C3%8DGUEZ+15320",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+AS+PONTES+DE+GARC%C3%8DA+RODR%C3%8DGU&dates=20261216T160000Z/20261216T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-267095%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-267095%26ver%3D1&location=CALLE+CABA%C3%91AS+69%2C+2%C2%BA+C%2C+15320+AS+PONTES+DE+GARC%C3%8DA+RODR%C3%8DGUEZ",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267095&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267095&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-AT-2026-26R2886001623",
@@ -1881,9 +1953,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=9671608VN7397S0000QM",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+VALLE+DE+TOBALINA+09210",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+VALLE+DE+TOBALINA+%2809210%29&dates=20261221T160000Z/20261221T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-AT-2026-26R2886001623%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-AT-2026-26R2886001623%26ver%3D1&location=PA+PARQUE+EMPRESARIAL+V.TOB++7+S+UE+LO%2C+09210+VALLE+DE+TOBALINA",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R2886001623&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R2886001623&ver=1",
+                        "regimenLegal": {
+                                "codigo": "ADMINISTRATIVA_AEAT",
+                                "etiqueta": "Subasta AEAT · 5% Pública (RGR)",
+                                "etiquetaCorta": "AEAT · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 15,
+                                "prorrogable": false,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
+                                "motivo": "prefijo_o_tipo_aeat"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "ADMINISTRATIVA_AEAT",
+                        "etiqueta": "Subasta AEAT · 5% Pública (RGR)",
+                        "etiquetaCorta": "AEAT · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 15,
+                        "prorrogable": false,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
+                        "motivo": "prefijo_o_tipo_aeat"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-269180",
@@ -1960,9 +2056,33 @@
                         "urlCatastro": "",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+VIGO+36204",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+VIGO+%2836204%29&dates=20261216T160000Z/20261216T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-269180%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-269180%26ver%3D1&location=VAZQUEZ+VARELA%2C+19%2C+36204+VIGO",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269180&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269180&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-269149",
@@ -2039,9 +2159,33 @@
                         "urlCatastro": "",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+MELILLA+52001",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+MELILLA+%2852001%29&dates=20261221T160000Z/20261221T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-269149%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-269149%26ver%3D1&location=C%2F+ENRIQUE+NIETO+13+LOCAL+7%2C+52001+MELILLA",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269149&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269149&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-AT-2026-26R4586001190",
@@ -2118,9 +2262,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=5408032VL7050N0001TB",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+VALDEAVERUELO+19185",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+VALDEAVERUELO+%2819185%29&dates=20261221T160000Z/20261221T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-AT-2026-26R4586001190%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-AT-2026-26R4586001190%26ver%3D1&location=CL+MONTEAVERUELO+++++++++++++45+G%2C+19185+VALDEAVERUELO",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R4586001190&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R4586001190&ver=1",
+                        "regimenLegal": {
+                                "codigo": "ADMINISTRATIVA_AEAT",
+                                "etiqueta": "Subasta AEAT · 5% Pública (RGR)",
+                                "etiquetaCorta": "AEAT · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 15,
+                                "prorrogable": false,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
+                                "motivo": "prefijo_o_tipo_aeat"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "ADMINISTRATIVA_AEAT",
+                        "etiqueta": "Subasta AEAT · 5% Pública (RGR)",
+                        "etiquetaCorta": "AEAT · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 15,
+                        "prorrogable": false,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
+                        "motivo": "prefijo_o_tipo_aeat"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-264386",
@@ -2197,9 +2365,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=inscritaenelTomo1281%2CLibro153deValledeTr%C3%A1paga%2CFolio66%2CFincaRegistral6.946delRegistrodelaPropiedaddePortugalete%2Cinscripci%C3%B3n4%C2%AA.",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+VALLE+DE+TRAPAGA-TRAPAGARAN+48510",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+VALLE+DE+TRAPAGA-TRAPAGARAN&dates=20261216T160000Z/20261216T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-264386%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-264386%26ver%3D1&location=San+Gabriel+n%C2%BA+6%2C+2%C2%BA+Izd+%2C+bloque+2%2C+48510+VALLE+DE+TRAPAGA-TRAPAGARAN",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-264386&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-264386&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-263215",
@@ -2276,9 +2468,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=2386210XH6028N0001HY",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+Murcia+30100",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+Murcia+%2830100%29&dates=20261217T160000Z/20261217T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-263215%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-263215%26ver%3D1&location=c%2F+Jer%C3%B3nimo+Molina%2C+5.+Espinardo%2C+30100+Murcia",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-263215&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-263215&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JA-2025-244708",
@@ -2355,9 +2571,33 @@
                         "urlCatastro": "",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+LA+NUCIA+03530",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+LA+NUCIA+%2803530%29&dates=20261216T160000Z/20261216T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2025-244708%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2025-244708%26ver%3D1&location=AVENIDA+MARINA+BAIXA+11+Y+13+LETRA+E%2C+ESCALERA+1%2C+PLATA+SEGUNDA%2C+EDIFICIO+ADIMAR+VII%2C+03530+LA+NUCIA",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2025-244708&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2025-244708&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JC-2026-269074",
@@ -2434,9 +2674,33 @@
                         "urlCatastro": "",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+PALENCIA+34002",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+PALENCIA+%2834002%29&dates=20261216T160000Z/20261216T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JC-2026-269074%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JC-2026-269074%26ver%3D1&location=PASEO+DEL+SALON+N%C2%BA+7%2C+34002+PALENCIA",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JC-2026-269074&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JC-2026-269074&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-268929",
@@ -2513,9 +2777,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=8019092BE7781N0001AT",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+PE%C3%91ISCOLA+12598",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+PE%C3%91ISCOLA+%2812598%29&dates=20261216T160000Z/20261216T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-268929%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-268929%26ver%3D1&location=AVENIDA+IRLANDA%2C+N%C2%BA+24%2C+12598+PE%C3%91ISCOLA",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268929&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268929&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-268138",
@@ -2592,9 +2880,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=7601305YK3470B0004JA",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+ALCORA+12110",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+ALCORA+%2812110%29&dates=20261216T160000Z/20261216T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-268138%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-268138%26ver%3D1&location=CALLE+ALCALAT%C3%89N+N%C2%BA15%2C+PLANTA%3A1+%2C+PUERTA%3A+1+ESC%3A1+.%2C+12110+ALCORA",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268138&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268138&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-269089",
@@ -2671,9 +2983,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=7232407YH0973C0002KD",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+BOCAIRENT+46880",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+BOCAIRENT+%2846880%29&dates=20261217T160000Z/20261217T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-269089%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-269089%26ver%3D1&location=Calle+Pio+XII%2C+N%C2%BA+1+-+3%2C+46880+BOCAIRENT",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269089&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269089&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JV-2026-269345",
@@ -2750,9 +3086,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=33030000793686",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+OVIEDO+33002",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+OVIEDO+%2833002%29&dates=20261216T160000Z/20261216T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JV-2026-269345%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JV-2026-269345%26ver%3D1&location=CALLE+COVADONGA+N%C2%BA+15%2C+PLANTA+1%2C+PUERTA+DCH%2C+33002+OVIEDO",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JV-2026-269345&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JV-2026-269345&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-267524",
@@ -2829,9 +3189,33 @@
                         "urlCatastro": "",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+BILBAO+48013",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+BILBAO+%2848013%29&dates=20261217T160000Z/20261217T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-267524%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-267524%26ver%3D1&location=BIDEGAIN+N%C2%BA+7%2C+4%C2%BA+IZDA%2C+48013+BILBAO",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267524&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267524&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JA-2025-246210",
@@ -2908,9 +3292,33 @@
                         "urlCatastro": "",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+CAZORLA+23470",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+CAZORLA+%2823470%29&dates=20261216T160000Z/20261216T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2025-246210%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2025-246210%26ver%3D1&location=SAN+FRANCISCO+NUMERO+18%2C+23470+CAZORLA",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2025-246210&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2025-246210&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-269185",
@@ -2987,9 +3395,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=9574315VK479D0016",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+MADRID+28022",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+MADRID+%2828022%29&dates=20261216T160000Z/20261216T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-269185%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-269185%26ver%3D1&location=C%2F+COLONIA+OCCIDENTE+N%C2%BA+5-3%C2%BA+D%2C+28022+MADRID",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269185&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269185&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-269347",
@@ -3066,9 +3498,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=3788507WF3638N0009RG",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+ROQUETAS+DE+MAR+04740",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+ROQUETAS+DE+MAR+%2804740%29&dates=20261217T160000Z/20261217T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-269347%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-269347%26ver%3D1&location=CALLE+GENERAL+CASTA%C3%91OS+11+4%C2%BAA%2C+04740+ROQUETAS+DE+MAR",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269347&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269347&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         },
         {
                 "id": "INM-SUB-JA-2026-263631",
@@ -3145,9 +3601,33 @@
                         "urlCatastro": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCConCiud.aspx?UrbRus=U&RefC=8241001TM7584S0015QK",
                         "urlIdealista": "https://www.google.com/search?q=site%3Aidealista.com+venta+viviendas+BENAVENTE+49600",
                         "urlCalendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+Cierre+Subasta+BOE%3A+Piso+en+BENAVENTE+%2849600%29&dates=20261216T160000Z/20261216T180000Z&details=Subasta+Judicial+en+el+BOE.%0AExpediente%3A+SUB-JA-2026-263631%0A%F0%9F%91%89+Enlace+para+pujar%3A+https%3A%2F%2Fsubastas.boe.es%2FdetalleSubasta.php%3FidSub%3DSUB-JA-2026-263631%26ver%3D1&location=CALLE+RIO+EBRO+8+3%C2%BA+D%2C+49600+BENAVENTE",
-                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-263631&ver=1"
+                        "urlBoe": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-263631&ver=1",
+                        "regimenLegal": {
+                                "codigo": "PRE_2025",
+                                "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                                "etiquetaCorta": "Pre-2025 · 5% Pública",
+                                "pujaSecreta": false,
+                                "depositoPct": 5,
+                                "diasPagoRemate": 40,
+                                "prorrogable": true,
+                                "confianza": "ALTA",
+                                "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                                "motivo": "texto_o_ratio_5pct_pre_2025"
+                        }
                 },
-                "esGratis": false
+                "esGratis": false,
+                "regimenLegal": {
+                        "codigo": "PRE_2025",
+                        "etiqueta": "Puja Pública · 5% (Pre-2025)",
+                        "etiquetaCorta": "Pre-2025 · 5% Pública",
+                        "pujaSecreta": false,
+                        "depositoPct": 5,
+                        "diasPagoRemate": 40,
+                        "prorrogable": true,
+                        "confianza": "ALTA",
+                        "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
+                        "motivo": "texto_o_ratio_5pct_pre_2025"
+                }
         }
 ];
 
@@ -3960,6 +4440,10 @@
                 }
 
                 const locClean = String(item.ubicacion || 'España').replace(/\s*•\s*/g, ' · ');
+                const regObj = item.regimenLegal || d.regimenLegal || null;
+                const regPillHtml = (regObj && regObj.etiquetaCorta)
+                    ? `<span class="st-meta-tag ${regObj.codigo === 'LO_1_2025' ? 'st-meta-warn' : ''}" title="${String(regObj.resumenReglas || '').replace(/"/g, '&quot;')}">${regObj.codigo === 'LO_1_2025' ? '🔒 ' : ''}${regObj.etiquetaCorta}</span>`
+                    : '';
 
                 return `
                 <article class="card-clean-minimal">
@@ -3984,6 +4468,7 @@
                         <div style="display:flex; flex-direction:column; gap:12px;">
                             <div class="card-clean-specs-compact">
                                 ${meta1 ? `<span class="st-meta-tag">${meta1}</span>` : ''}
+                                ${regPillHtml}
                                 ${meta2Text ? `<span class="${meta2Cls}">${meta2Text}</span>` : ''}
                             </div>
                             ${esGratis ? `

@@ -357,7 +357,9 @@ def _auditar_expediente_web_sync(id_sub: str) -> dict:
                 "enlaceBoeReal": url_boe,
                 "esGratis": True,
                 "desbloqueado": True,
+                "regimenLegal": det_inm.get("regimen_legal"),
                 "dossier": {
+                    "regimenLegal": det_inm.get("regimen_legal"),
                     "score": det_inm.get("score_oportunidad", 7.8),
                     "scoreBadge": det_inm.get("score_badge", "Auditado en Vivo BOE"),
                     "direccion": dir_txt,

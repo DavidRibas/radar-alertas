@@ -150,6 +150,11 @@ def obtener_detalle_vehiculo(id_subasta: str) -> Optional[Dict]:
         th, td = tr.find("th"), tr.find("td")
         if th and td:
             datos_gen[th.text.strip().lower()] = td.text.strip()
+    avisos_regimen = " | ".join(
+        el.get_text(" ", strip=True)
+        for el in soup_gen.select("div.aviso, div.alerta")
+        if el.get_text(" ", strip=True)
+    )[:400]
 
     # 2. Pestaña 3: Bienes (Vehículo)
     url_bien = f"https://subastas.boe.es/detalleSubasta.php?idSub={id_subasta}&ver=3"
@@ -256,8 +261,24 @@ def obtener_detalle_vehiculo(id_subasta: str) -> Optional[Dict]:
     else:
         score_badge = f"⭐ {score}/10 (Oportunidad Interesante)"
 
+    from src.extractores.regimen_lec import detectar_regimen_legal
+    fecha_ini_raw = datos_gen.get("fecha de inicio", "")
+    m_ini_iso = re.search(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", fecha_ini_raw)
+    fecha_ini_iso = m_ini_iso.group(1) if m_ini_iso else ""
+    regimen_legal = detectar_regimen_legal(
+        id_subasta=id_subasta,
+        tipo="vehiculo",
+        valor_subasta=valor_subasta if valor_subasta > 0 else valor_referencia,
+        deposito_num=deposito,
+        tipo_subasta=datos_gen.get("tipo de subasta", ""),
+        texto_condiciones=f"{avisos_regimen} {desc_raw}",
+        fecha_inicio_iso=fecha_ini_iso,
+    )
+
     return {
         "id_subasta": id_subasta,
+        "regimen_legal": regimen_legal,
+        "avisos_regimen": avisos_regimen,
         "titulo": titulo_comercial,
         "marca": marca,
         "modelo": modelo,

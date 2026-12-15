@@ -19,6 +19,34 @@
                 background: var(--surface-subtle, #F1F5F9); color: var(--ink, #0F172A);
             }
             .dossier-score-pill { background: var(--info-bg, #EFF6FF); border-color: #BFDBFE; color: var(--primary, #1D4ED8); }
+            .dossier-regimen-pill {
+                display: inline-flex; align-items: center; gap: 5px;
+                padding: 5px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+                border: 1px solid #CBD5E1; background: #F1F5F9; color: #0F172A;
+            }
+            .dossier-regimen-pill.reg-lo2025 { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+            .dossier-regimen-pill.reg-pre2025 { background: #EFF6FF; border-color: #93C5FD; color: #1E40AF; }
+            .dossier-regimen-pill.reg-aeat { background: #F3E8FF; border-color: #C084FC; color: #6B21A8; }
+            .dossier-inv-tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+            .dossier-inv-tab {
+                flex: 1 1 140px; padding: 8px 10px; border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+                background: var(--surface-subtle, #F8FAFC); color: var(--ink, #0F172A); border: 1px solid var(--border-strong, #CBD5E1);
+            }
+            .dossier-inv-tab.active { background: var(--info-bg, #EFF6FF); border-color: var(--primary, #1D4ED8); color: var(--primary, #1D4ED8); }
+            .dossier-inv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 10px; }
+            .dossier-inv-field { display: flex; flex-direction: column; gap: 3px; font-size: 0.74rem; font-weight: 600; color: var(--text-muted, #64748B); }
+            .dossier-inv-field input {
+                padding: 7px 9px; border-radius: 6px; border: 1px solid var(--border-strong, #CBD5E1);
+                background: var(--surface, #FFFFFF); color: var(--ink, #0F172A); font-size: 0.84rem; font-weight: 600;
+                font-variant-numeric: tabular-nums;
+            }
+            .dossier-inv-out {
+                display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px;
+            }
+            .dossier-bench-box { border-left: 3px solid #0284C7; }
+            body.theme-dark .dossier-inv-field input { background: #0B1120; border-color: #334155; color: #F1F5F9; }
+            body.theme-dark .dossier-inv-tab { background: #0B1120; border-color: #334155; color: #CBD5E1; }
+            body.theme-dark .dossier-inv-tab.active { background: #1E3A8A; border-color: #60A5FA; color: #EFF6FF; }
             .dossier-code-bar {
                 display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
                 padding: 12px 14px; border-radius: 8px; margin-bottom: 14px;
@@ -203,6 +231,89 @@
         return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     }
 
+    function inferirRegimenFallback(item, d) {
+        if (item && item.regimenLegal && item.regimenLegal.codigo) return item.regimenLegal;
+        if (d && d.regimenLegal && d.regimenLegal.codigo) return d.regimenLegal;
+        const sid = String((item && (item.expedienteReal || item.id)) || '').toUpperCase();
+        const tipo = (item && item.tipo) === 'vehiculo' ? 'vehiculo' : 'inmueble';
+        if (sid.indexOf('SUB-AT-') !== -1) {
+            return { codigo: 'ADMINISTRATIVA_AEAT', etiqueta: 'Subasta AEAT · 5% Pública (RGR)', pujaSecreta: false, depositoPct: 5, diasPagoRemate: 15, prorrogable: false, confianza: 'ALTA', resumenReglas: 'Subasta administrativa AEAT: depósito 5% y 15 días hábiles para ingreso del remate.' };
+        }
+        if (sid.indexOf('SUB-NV-') !== -1 || sid.indexOf('SUB-NE-') !== -1) {
+            return { codigo: 'NOTARIAL', etiqueta: 'Subasta Notarial · 5%', pujaSecreta: false, depositoPct: 5, diasPagoRemate: 20, prorrogable: true, confianza: 'ALTA', resumenReglas: 'Venta extrajudicial ante Notario (Ley del Notariado): depósito 5%.' };
+        }
+        const tas = Number((d && d.tasacionNum) || 0);
+        const dep = Number((d && d.depositoNum) || 0);
+        const ratio = (tas > 0 && dep > 0) ? (dep / tas) : 0;
+        if (tipo === 'inmueble' && ratio >= 0.175) {
+            return { codigo: 'LO_1_2025', etiqueta: 'Puja Secreta · 20% (LO 1/2025)', pujaSecreta: true, depositoPct: 20, diasPagoRemate: 20, prorrogable: false, confianza: 'ALTA', resumenReglas: 'Régimen LO 1/2025: pujas secretas (a ciegas), depósito 20%, cierre improrrogable y 20 días hábiles para pagar el remate.' };
+        }
+        if (tipo === 'vehiculo' && ratio >= 0.085) {
+            return { codigo: 'LO_1_2025', etiqueta: 'Puja Secreta · 10% (LO 1/2025)', pujaSecreta: true, depositoPct: 10, diasPagoRemate: 10, prorrogable: false, confianza: 'ALTA', resumenReglas: 'Régimen LO 1/2025 (vehículos): depósito 10%, pujas secretas, cierre improrrogable y 10 días hábiles.' };
+        }
+        if (ratio > 0.01 && ratio <= 0.065) {
+            return { codigo: 'PRE_2025', etiqueta: 'Puja Pública · 5% (Pre-2025)', pujaSecreta: false, depositoPct: 5, diasPagoRemate: tipo === 'vehiculo' ? 10 : 40, prorrogable: true, confianza: 'ALTA', resumenReglas: 'Régimen LEC anterior: depósito 5%, puja más alta visible en directo, prórroga hasta 24h y ' + (tipo === 'vehiculo' ? '10' : '40') + ' días hábiles.' };
+        }
+        return null;
+    }
+
+    function obtenerBenchmarksCierre() {
+        if (!global.__RADAR_BENCHMARKS_PROMISE) {
+            global.__RADAR_BENCHMARKS_PROMISE = fetch('/data/benchmarks_cierre.json', { cache: 'default' })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .catch(function () { return null; });
+        }
+        return global.__RADAR_BENCHMARKS_PROMISE;
+    }
+
+    function calcularPujaInversaJS(params) {
+        const modo = params.modo || 'flip';
+        const t = Math.max(0, Number(params.tasaItp) || 0.08);
+        const vrc = Math.max(0, Number(params.vrc) || 0);
+        const ocultos = Math.max(0, Number(params.costesOcultos) || 0);
+        let presupuesto = 0;
+        if (modo === 'alquiler') {
+            const r = Math.max(0.01, (Number(params.yieldObj) || 7) / 100);
+            const alq = Math.max(0, Number(params.alquilerMes) || 0);
+            presupuesto = (alq * 12 * 0.82) / r;
+        } else {
+            const vm = Math.max(0, Number(params.valorMercado) || 0);
+            const margen = Math.max(0, (Number(params.margenObj) || 20) / 100);
+            const gastosVenta = 0.04;
+            presupuesto = vm * Math.max(0, 1 - margen - gastosVenta);
+        }
+        const pujaA = presupuesto - ocultos - (vrc * t);
+        const pujaB = (presupuesto - ocultos) / (1 + t);
+        const pujaMax = (vrc > 0 && pujaA <= vrc) ? Math.max(0, pujaA) : Math.max(0, pujaB);
+        const baseItp = pujaMax > 0 ? Math.max(pujaMax, vrc) : vrc;
+        const itpReal = baseItp * t;
+        const costeTotal = pujaMax + itpReal + ocultos;
+        return {
+            pujaMax: Math.round(pujaMax),
+            baseItp: Math.round(baseItp),
+            itpReal: Math.round(itpReal),
+            costeTotal: Math.round(costeTotal),
+            alertaVrc: (vrc > 0 && pujaMax > 0 && vrc > pujaMax)
+        };
+    }
+
+    function evaluarSemaforo670JS(puja, valorSubasta, esVivHab) {
+        const val = Number(valorSubasta) || 0;
+        const p = Number(puja) || 0;
+        if (val <= 0 || p <= 0) {
+            return { cls: 'sit-neutral', txt: 'Ajusta el valor de mercado o alquiler para ver tu tramo legal Art. 670 LEC.' };
+        }
+        const pct = Math.round((p / val) * 1000) / 10;
+        if (pct >= 70) {
+            return { cls: 'sit-ok', txt: '🟢 Art. 670.1 LEC (' + pct + '% del valor subasta): Aprobación directa del remate sin margen de mejora del ejecutado.' };
+        }
+        if (pct >= 50) {
+            const extra = esVivHab ? ' (Vivienda habitual: el ejecutante puede adjudicársela al 70% o 60% según deuda).' : '';
+            return { cls: 'sit-warn', txt: '🟡 Art. 670.4 LEC (' + pct + '% del valor subasta): Tramo 50%–70%. El ejecutado dispone de 10 días hábiles para presentar tercero que mejore la postura' + extra };
+        }
+        return { cls: 'sit-danger', txt: '🔴 Art. 670.4 LEC (' + pct + '% del valor subasta): Bajo el 50%. Alto riesgo de no aprobación salvo que cubra deuda + costas o decida el LAJ.' };
+    }
+
     function copiarTextoConFeedback(texto, btnEl) {
         if (!texto) return;
         try {
@@ -251,6 +362,12 @@
         } else {
             if (scoreBadge) {
                 headerBadges += `<span class="dossier-score-pill">${escapeHtml(scoreBadge)}</span>`;
+            }
+            const regTop = (tipo === 'inmueble' || tipo === 'vehiculo') ? inferirRegimenFallback(item, d) : null;
+            if (regTop && regTop.etiqueta) {
+                const regCls = regTop.codigo === 'LO_1_2025' ? 'reg-lo2025' : (regTop.codigo === 'PRE_2025' ? 'reg-pre2025' : (regTop.codigo === 'ADMINISTRATIVA_AEAT' ? 'reg-aeat' : ''));
+                const regIcon = regTop.codigo === 'LO_1_2025' ? '🔒 ' : (regTop.codigo === 'PRE_2025' ? '🔓 ' : '🏛️ ');
+                headerBadges += `<span class="dossier-regimen-pill ${regCls}">${regIcon}${escapeHtml(regTop.etiqueta)}</span>`;
             }
             if (fechaFin) {
                 const lblFecha = tipo === 'licitacion' ? 'Publicado' : 'Cierre / Plazo';
@@ -352,7 +469,18 @@
                 </div>
 
                 <div class="dossier-section">
-                    <div class="dossier-sec-title">🕵️ Auditoría Jurídica: Derecho, Ocupación y Condiciones</div>
+                    <div class="dossier-sec-title">🕵️ Auditoría Jurídica: Régimen Legal, Derecho y Ocupación</div>
+                    ${(function () {
+                        const reg = inferirRegimenFallback(item, d);
+                        if (!reg) return '';
+                        const clsR = reg.codigo === 'LO_1_2025' ? 'sit-warn' : 'sit-neutral';
+                        return `
+                            <div class="dossier-sit-badge ${clsR}" style="margin-bottom:8px;">
+                                <strong>${reg.codigo === 'LO_1_2025' ? '🔒 ' : (reg.codigo === 'PRE_2025' ? '🔓 ' : '🏛️ ')}${escapeHtml(reg.etiqueta)}</strong>
+                                <div style="font-weight:400; font-size:0.79rem; margin-top:3px;">${escapeHtml(reg.resumenReglas || '')}</div>
+                            </div>
+                        `;
+                    })()}
                     <div class="dossier-sit-badge ${derechoEsRiesgo ? 'sit-danger' : 'sit-ok'}" style="margin-bottom:8px;">${escapeHtml(derechoTxt)}</div>
                     <div class="dossier-sit-badge ${sitClass}">${escapeHtml(situacion)}</div>
                     <div class="dossier-kv-grid">
@@ -398,6 +526,70 @@
                             <span class="dm-sub">Margen salida: +${escapeHtml(d.margenNetoSalidaFmt || '—')}</span>
                         </div>
                     </div>
+                </div>
+
+                <div class="dossier-section dossier-inv-calc" data-inv-calc data-tasacion="${Number(d.tasacionNum || 0)}" data-itp="${Number(d.itpPct || 0.08)}" data-vivhab="${String(d.viviendaHabitual || '').toLowerCase() === 'sí' ? '1' : '0'}">
+                    <div class="dossier-sec-title">
+                        <span>🎯 Calculadora Inversa de Puja Máxima + Semáforo Art. 670 LEC</span>
+                        <span class="dossier-sec-meta">${escapeHtml(d.ccaaLabel || 'ITP CCAA')}</span>
+                    </div>
+                    <div class="dossier-inv-tabs">
+                        <button type="button" class="dossier-inv-tab active" data-inv-mode="flip">🔄 Modo Flipping (Reventa)</button>
+                        <button type="button" class="dossier-inv-tab" data-inv-mode="alquiler">🏠 Modo Alquiler (Yield Neto)</button>
+                    </div>
+                    <div class="dossier-inv-grid">
+                        <label class="dossier-inv-field" data-inv-wrap="flip">
+                            <span>Valor venta real (€)</span>
+                            <input type="number" min="0" step="1000" data-inv-in="valorMercado" value="${Math.round(Number(d.tasacionNum || 0))}" />
+                        </label>
+                        <label class="dossier-inv-field" data-inv-wrap="flip">
+                            <span>Margen neto objetivo (%)</span>
+                            <input type="number" min="5" max="60" step="1" data-inv-in="margenObj" value="20" />
+                        </label>
+                        <label class="dossier-inv-field" data-inv-wrap="alquiler" style="display:none;">
+                            <span>Alquiler mensual est. (€)</span>
+                            <input type="number" min="0" step="50" data-inv-in="alquilerMes" value="${Math.round(Number(d.alquilerEstimadoMes || 750))}" />
+                        </label>
+                        <label class="dossier-inv-field" data-inv-wrap="alquiler" style="display:none;">
+                            <span>Rentabilidad neta obj. (%)</span>
+                            <input type="number" min="2" max="20" step="0.5" data-inv-in="yieldObj" value="7" />
+                        </label>
+                        <label class="dossier-inv-field">
+                            <span>Valor Ref. Catastral VRC (€, opc.)</span>
+                            <input type="number" min="0" step="1000" data-inv-in="vrc" value="0" placeholder="0 = sin VRC" />
+                        </label>
+                        <label class="dossier-inv-field">
+                            <span>Reforma + Cargas + Gastos (€)</span>
+                            <input type="number" min="0" step="500" data-inv-in="costesOcultos" value="4500" />
+                        </label>
+                    </div>
+                    <div class="dossier-inv-out">
+                        <div class="dossier-metric dm-highlight">
+                            <span class="dm-lbl">Puja Máxima Rentable</span>
+                            <strong class="dm-val dm-blue" data-inv-out="pujaMax">—</strong>
+                            <span class="dm-sub">Tope para no perder margen</span>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">ITP Real (Ley 11/2021)</span>
+                            <strong class="dm-val" data-inv-out="itpReal">—</strong>
+                            <span class="dm-sub" data-inv-out="baseItp">Base: máx(puja, VRC)</span>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">Desembolso Total Est.</span>
+                            <strong class="dm-val" data-inv-out="costeTotal">—</strong>
+                            <span class="dm-sub">Puja + ITP + Reforma/Gastos</span>
+                        </div>
+                    </div>
+                    <div class="dossier-sit-badge sit-warn" data-inv-vrc-alert style="display:none; margin-bottom:8px;"></div>
+                    <div class="dossier-sit-badge sit-neutral" data-inv-670 style="margin-bottom:0;"></div>
+                </div>
+
+                <div class="dossier-section dossier-bench-box" data-bench-box data-prov="${escapeHtml(item.provincia || '')}" data-cp="${escapeHtml(d.codigoPostal || '')}" data-subtipo="${escapeHtml(d.subtipo || item.subtipo || 'vivienda')}">
+                    <div class="dossier-sec-title">
+                        <span>📊 Observatorio Histórico de Cierres BOE</span>
+                        <span class="dossier-sec-meta" data-bench-scope>Cargando cierres reales...</span>
+                    </div>
+                    <div data-bench-body class="dossier-desc-text">Consultando precios reales de adjudicación...</div>
                 </div>
 
                 ${d.descripcion ? `
@@ -1090,6 +1282,146 @@
             });
         }
 
+        // Calculadora Inversa de Puja Máxima + Semáforo Art. 670 LEC (Sprint 2)
+        const invBox = containerEl.querySelector('[data-inv-calc]');
+        if (invBox) {
+            let modoInv = 'flip';
+            const tasBase = Number(invBox.getAttribute('data-tasacion') || 0);
+            const tasaItp = Number(invBox.getAttribute('data-itp') || 0.08);
+            const esVivHab = invBox.getAttribute('data-vivhab') === '1';
+            const tabsInv = invBox.querySelectorAll('[data-inv-mode]');
+            const inputsInv = invBox.querySelectorAll('[data-inv-in]');
+            const outPuja = invBox.querySelector('[data-inv-out="pujaMax"]');
+            const outItp = invBox.querySelector('[data-inv-out="itpReal"]');
+            const outBaseItp = invBox.querySelector('[data-inv-out="baseItp"]');
+            const outCoste = invBox.querySelector('[data-inv-out="costeTotal"]');
+            const vrcAlertEl = invBox.querySelector('[data-inv-vrc-alert]');
+            const sem670El = invBox.querySelector('[data-inv-670]');
+
+            const getVal = function (k) {
+                const el = invBox.querySelector('[data-inv-in="' + k + '"]');
+                return el ? (Number(el.value) || 0) : 0;
+            };
+
+            const recalcularInv = function () {
+                const res = calcularPujaInversaJS({
+                    modo: modoInv,
+                    valorMercado: getVal('valorMercado'),
+                    margenObj: getVal('margenObj'),
+                    alquilerMes: getVal('alquilerMes'),
+                    yieldObj: getVal('yieldObj'),
+                    vrc: getVal('vrc'),
+                    costesOcultos: getVal('costesOcultos'),
+                    tasaItp: tasaItp
+                });
+                if (outPuja) outPuja.textContent = fmtNumES(res.pujaMax) + ' €';
+                if (outItp) outItp.textContent = fmtNumES(res.itpReal) + ' € (' + (Math.round(tasaItp * 1000) / 10) + '%)';
+                if (outBaseItp) outBaseItp.textContent = 'Base ITP: ' + fmtNumES(res.baseItp) + ' €';
+                if (outCoste) outCoste.textContent = fmtNumES(res.costeTotal) + ' €';
+                if (vrcAlertEl) {
+                    if (res.alertaVrc) {
+                        vrcAlertEl.style.display = 'block';
+                        vrcAlertEl.textContent = '⚠️ Alerta Fiscal Ley 11/2021: el VRC (' + fmtNumES(getVal('vrc')) + ' €) supera tu puja máxima (' + fmtNumES(res.pujaMax) + ' €). Hacienda liquidará el ITP sobre el VRC.';
+                    } else {
+                        vrcAlertEl.style.display = 'none';
+                    }
+                }
+                if (sem670El) {
+                    const sem = evaluarSemaforo670JS(res.pujaMax, tasBase, esVivHab);
+                    sem670El.classList.remove('sit-ok', 'sit-warn', 'sit-danger', 'sit-neutral');
+                    sem670El.classList.add(sem.cls);
+                    sem670El.textContent = sem.txt;
+                }
+            };
+
+            tabsInv.forEach(function (tBtn) {
+                tBtn.addEventListener('click', function () {
+                    modoInv = tBtn.getAttribute('data-inv-mode') || 'flip';
+                    tabsInv.forEach(function (b) { b.classList.remove('active'); });
+                    tBtn.classList.add('active');
+                    invBox.querySelectorAll('[data-inv-wrap]').forEach(function (w) {
+                        w.style.display = (w.getAttribute('data-inv-wrap') === modoInv) ? 'flex' : 'none';
+                    });
+                    recalcularInv();
+                });
+            });
+            inputsInv.forEach(function (inp) {
+                inp.addEventListener('input', recalcularInv);
+            });
+            recalcularInv();
+        }
+
+        // Observatorio Histórico de Cierres BOE (benchmarks_cierre.json en Vercel CDN)
+        const benchBox = containerEl.querySelector('[data-bench-box]');
+        if (benchBox) {
+            const prov = String(benchBox.getAttribute('data-prov') || '').toLowerCase();
+            const cp = String(benchBox.getAttribute('data-cp') || '').replace(/\D/g, '');
+            const sub = String(benchBox.getAttribute('data-subtipo') || 'vivienda').toLowerCase();
+            const scopeEl = benchBox.querySelector('[data-bench-scope]');
+            const bodyEl = benchBox.querySelector('[data-bench-body]');
+
+            obtenerBenchmarksCierre().then(function (data) {
+                if (!data || !bodyEl) {
+                    if (scopeEl) scopeEl.textContent = 'En recopilación';
+                    if (bodyEl) bodyEl.textContent = 'El Observatorio de Cierres BOE se actualiza diariamente con cada subasta concluida.';
+                    return;
+                }
+                const cp3 = cp.length >= 3 ? cp.slice(0, 3) : '';
+                let stat = null;
+                let scopeLbl = '';
+                if (cp3 && data.por_cp3 && data.por_cp3[cp3 + '|' + sub] && data.por_cp3[cp3 + '|' + sub].n >= 3) {
+                    stat = data.por_cp3[cp3 + '|' + sub];
+                    scopeLbl = 'Zona CP ' + cp3 + 'xx · ' + sub;
+                } else if (prov && data.por_provincia && data.por_provincia[prov + '|' + sub] && data.por_provincia[prov + '|' + sub].n >= 2) {
+                    stat = data.por_provincia[prov + '|' + sub];
+                    scopeLbl = prov.toUpperCase() + ' · ' + sub;
+                } else if (prov && data.por_provincia && data.por_provincia[prov + '|all'] && data.por_provincia[prov + '|all'].n >= 1) {
+                    stat = data.por_provincia[prov + '|all'];
+                    scopeLbl = 'Provincia ' + prov.toUpperCase();
+                } else if (data.global && data.global[sub]) {
+                    stat = data.global[sub];
+                    scopeLbl = 'España · ' + sub;
+                } else if (data.global && data.global.vivienda) {
+                    stat = data.global.vivienda;
+                    scopeLbl = 'España · vivienda';
+                }
+
+                if (!stat) {
+                    if (scopeEl) scopeEl.textContent = 'Sin muestra aún';
+                    bodyEl.textContent = 'Aún no hay cierres registrados para esta tipología. Se acumulan automáticamente cada día.';
+                    return;
+                }
+
+                if (scopeEl) scopeEl.textContent = scopeLbl + ' (' + stat.n + ' cierres reales)';
+                const medStr = stat.mediana_pct_adjudicacion !== null && stat.mediana_pct_adjudicacion !== undefined
+                    ? (stat.mediana_pct_adjudicacion + '% valor subasta')
+                    : 'Sin pujas válidas';
+                const rangoStr = (stat.min_pct !== null && stat.max_pct !== null)
+                    ? (stat.min_pct + '% – ' + stat.max_pct + '%')
+                    : '—';
+                bodyEl.innerHTML = `
+                    <div class="dossier-metrics-grid" style="margin-bottom:8px;">
+                        <div class="dossier-metric dm-highlight">
+                            <span class="dm-lbl">Mediana Adjudicación</span>
+                            <strong class="dm-val dm-blue">${escapeHtml(medStr)}</strong>
+                            <span class="dm-sub">Sobre valor de subasta BOE</span>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">Subastas Desiertas</span>
+                            <strong class="dm-val">${escapeHtml(stat.pct_desiertas)}%</strong>
+                            <span class="dm-sub">Sin ningún postor</span>
+                        </div>
+                        <div class="dossier-metric">
+                            <span class="dm-lbl">Rango Real Observado</span>
+                            <strong class="dm-val">${escapeHtml(rangoStr)}</strong>
+                            <span class="dm-sub">Total observatorio: ${escapeHtml(data.total_cierres_registrados || stat.n)} cierres</span>
+                        </div>
+                    </div>
+                    <div style="font-size:0.75rem; color:var(--text-muted,#64748B);">Datos públicos verificados en <code>subastas.boe.es</code> al cierre de cada expediente. Muestra en crecimiento continuo diario.</div>
+                `;
+            });
+        }
+
         // Comprobador interactivo de Tasa Modelo 790 (Empleo Público)
         const feeBtns = containerEl.querySelectorAll('[data-fee-mode]');
         const feeResult = containerEl.querySelector('[data-fee-result]');
@@ -1130,6 +1462,8 @@
         renderPaywallPreviewHTML: renderPaywallPreviewHTML,
         descargarDossierPDF: descargarDossierPDF,
         bindDossierEvents: bindDossierEvents,
-        copiarTextoConFeedback: copiarTextoConFeedback
+        copiarTextoConFeedback: copiarTextoConFeedback,
+        calcularPujaInversaJS: calcularPujaInversaJS,
+        evaluarSemaforo670JS: evaluarSemaforo670JS
     };
 })(window);

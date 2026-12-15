@@ -349,6 +349,7 @@ def compilar_catalogo_web():
                 "subtipoLabel": subtipo_label,
                 "derechoTipo": derecho_tipo,
                 "derechoBadge": derecho_badge,
+                "regimenLegal": item.get("regimen_legal"),
                 "cierreIso": cierre_iso,
                 "provincia": prov_slug,
                 "titulo": tit,
@@ -529,6 +530,7 @@ def compilar_catalogo_web():
                     veh_finales.append({
                         "id": f"VEH-{id_sub}",
                         "tipo": "vehiculo",
+                        "regimenLegal": v.get("regimen_legal"),
                         "cierreIso": cierre_v_iso,
                         "provincia": prov_slug,
                         "titulo": titulo_veh,
@@ -1029,6 +1031,17 @@ def compilar_catalogo_web():
     rng_dia.shuffle(bloque_top)
     resto_cat = bloque_top + resto_cat[top_n:]
     oportunidades_finales = gratis_top + resto_cat
+
+    # Inyectar régimen legal determinista (LO 1/2025 vs Pre-2025 vs AEAT vs Notarial) en todas las fichas
+    try:
+        from src.extractores.regimen_lec import enriquecer_item_catalogo_regimen
+        for it in oportunidades_finales:
+            if not isinstance(it.get("regimenLegal"), dict) or not it["regimenLegal"].get("codigo"):
+                enriquecer_item_catalogo_regimen(it)
+            elif isinstance(it.get("dossier"), dict) and "regimenLegal" not in it["dossier"]:
+                it["dossier"]["regimenLegal"] = it["regimenLegal"]
+    except Exception as e_reg:
+        print(f"⚠️ Aviso inyectando regimenLegal: {e_reg}")
 
     print(f"✅ Total de oportunidades listas para la web: {len(oportunidades_finales)} ({len(gratis_top)} muestras gratis arriba)")
     try:
