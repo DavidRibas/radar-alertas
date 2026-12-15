@@ -271,6 +271,18 @@ def inicializar_bd():
         created_at TEXT
     );
     """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS trial_verificaciones (
+        email_canon TEXT PRIMARY KEY,
+        email_original TEXT NOT NULL,
+        codigo_hash TEXT NOT NULL,
+        ip_hash TEXT DEFAULT '',
+        verificado INTEGER NOT NULL DEFAULT 0,
+        intentos INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT,
+        expires_at TEXT
+    );
+    """)
 
     conn.commit()
     conn.close()
@@ -1794,6 +1806,148 @@ def consumir_credito_auditoria(email: str, id_subasta: str, token_hash: str) -> 
         importe_eur=2.58,
     )
     return {"ok": True, "motivo": "credito_consumido", "creditos_restantes": restantes, "es_pro": False}
+
+
+# ============================================================================
+# SISTEMA SEGURO DE 3 DESBLOQUEOS GRATIS (ANTIFRAUDE EMAIL + IP + OTP 6 DÍGITOS)
+# ============================================================================
+
+_DOMINIOS_DESECHABLES = {
+    "yopmail.com", "yopmail.fr", "mailinator.com", "guerrillamail.com", "guerrillamail.org",
+    "10minutemail.com", "10minutemail.net", "tempmail.com", "temp-mail.org", "sharklasers.com",
+    "trashmail.com", "dispostable.com", "maildrop.cc", "getnada.com", "mohmal.com",
+    "throwawaymail.com", "fakeinbox.com", "mintemail.com", "emailondeck.com", "burnermail.io",
+}
+
+
+def normalizar_email_antifraude(email: str) -> tuple[str, str]:
+    """
+    Devuelve (email_canonico, error_str).
+    Bloquea correos desechables y normaliza alias '+' y puntos en Gmail/Googlemail
+    para impedir que una misma persona reclame múltiples veces los 3 desbloqueos gratis.
+    """
+    raw = (email or "").strip().lower()
+    if not raw or "@" not in raw or "." not in raw.split("@")[-1] or len(raw) > 120:
+        return "", "Introduce un email válido."
+    local, _, dom = raw.partition("@")
+    if not local or not dom:
+        return "", "Introduce un email válido."
+    if dom in _DOMINIOS_DESECHABLES or any(dom.endswith("." + d) for d in _DOMINIOS_DESECHABLES):
+        return "", "No se admiten correos temporales o desechables. Usa tu email habitual."
+    if dom in ("gmail.com", "googlemail.com"):
+        local = local.split("+", 1)[0].replace(".", "")
+        dom = "gmail.com"
+    else:
+        local = local.split("+", 1)[0]
+    return f"{local}@{dom}", ""
+
+
+def iniciar_trial_verificacion(email: str, codigo_otp: str, ip_hash: str = "") -> Dict:
+    """Registra una solicitud de código OTP de 6 dígitos aplicando límites antifraude por email e IP."""
+    import hashlib as _hl
+
+    canon, err = normalizar_email_antifraude(email)
+    if err:
+        return {"ok": False, "error": err}
+
+    ahora = datetime.now()
+    exp = ahora + timedelta(minutes=15)
+    cod_hash = _hl.sha256(f"RADAR_OTP_2026:{canon}:{codigo_otp}".encode("utf-8")).hexdigest()
+
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+
+    # 1. ¿Este email canónico ya reclamó sus 3 desbloqueos gratis?
+    cursor.execute("SELECT verificado FROM trial_verificaciones WHERE email_canon = ?", (canon,))
+    row = cursor.fetchone()
+    if row and int(row["verificado"] or 0) == 1:
+        conn.close()
+        return {"ok": False, "ya_reclamado": True, "error": "Este email ya activó sus 3 desbloqueos gratis. Introduce tu email arriba para usar tus créditos restantes."}
+
+    # 2. Límite anti-abuso por IP: máximo 2 cuentas trial verificadas desde la misma IP
+    if ip_hash:
+        cursor.execute(
+            "SELECT COUNT(*) FROM trial_verificaciones WHERE ip_hash = ? AND verificado = 1",
+            (ip_hash[:64],),
+        )
+        n_ip = int(cursor.fetchone()[0] or 0)
+        if n_ip >= 2:
+            conn.close()
+            return {"ok": False, "error": "Ya se han activado el máximo de cuentas de prueba permitidas desde esta conexión."}
+
+    cursor.execute("""
+        INSERT INTO trial_verificaciones (email_canon, email_original, codigo_hash, ip_hash, verificado, intentos, created_at, expires_at)
+        VALUES (?, ?, ?, ?, 0, 0, ?, ?)
+        ON CONFLICT (email_canon) DO UPDATE SET
+            email_original=excluded.email_original,
+            codigo_hash=excluded.codigo_hash,
+            ip_hash=excluded.ip_hash,
+            intentos=0,
+            created_at=excluded.created_at,
+            expires_at=excluded.expires_at
+    """, (canon, email.strip().lower(), cod_hash, (ip_hash or "")[:64], ahora.isoformat(), exp.isoformat()))
+    conn.commit()
+    conn.close()
+    return {"ok": True, "email_canon": canon}
+
+
+def confirmar_trial_verificacion(email: str, codigo_otp: str, creditos_gratis: int = 3) -> Dict:
+    """Valida el código de 6 dígitos (máx. 5 intentos, 15 min) y abona los 3 desbloqueos gratis una sola vez."""
+    import hashlib as _hl
+    import hmac as _hmac
+
+    canon, err = normalizar_email_antifraude(email)
+    if err:
+        return {"ok": False, "error": err}
+    cod_clean = "".join(ch for ch in str(codigo_otp or "") if ch.isdigit())
+    if len(cod_clean) != 6:
+        return {"ok": False, "error": "El código debe tener exactamente 6 dígitos."}
+
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM trial_verificaciones WHERE email_canon = ?", (canon,))
+    row = cursor.fetchone()
+    if not row:
+        conn.close()
+        return {"ok": False, "error": "No hay ningún código pendiente para este email. Solicita uno primero."}
+
+    d = dict(row)
+    if int(d.get("verificado") or 0) == 1:
+        conn.close()
+        saldo = obtener_saldo_creditos(email)
+        return {"ok": True, "ya_verificado": True, "creditos_disponibles": saldo["creditos_disponibles"]}
+
+    if int(d.get("intentos") or 0) >= 5:
+        conn.close()
+        return {"ok": False, "error": "Demasiados intentos fallidos. Solicita un nuevo código."}
+
+    exp_str = str(d.get("expires_at") or "")
+    if exp_str and exp_str[:19] < datetime.now().isoformat()[:19]:
+        conn.close()
+        return {"ok": False, "error": "El código ha caducado (15 min). Solicita uno nuevo."}
+
+    esperado = _hl.sha256(f"RADAR_OTP_2026:{canon}:{cod_clean}".encode("utf-8")).hexdigest()
+    if not _hmac.compare_digest(esperado, str(d.get("codigo_hash") or "")):
+        cursor.execute("UPDATE trial_verificaciones SET intentos = intentos + 1 WHERE email_canon = ?", (canon,))
+        conn.commit()
+        conn.close()
+        return {"ok": False, "error": "Código incorrecto. Revisa el email e inténtalo de nuevo."}
+
+    # Marcar verificado de forma atómica (evita race condition de doble abono)
+    cursor.execute(
+        "UPDATE trial_verificaciones SET verificado = 1 WHERE email_canon = ? AND verificado = 0",
+        (canon,),
+    )
+    changed = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+
+    if changed:
+        nuevo_saldo = abonar_creditos_auditoria(email.strip().lower(), creditos_gratis)
+        return {"ok": True, "creditos_disponibles": nuevo_saldo, "email": email.strip().lower()}
+
+    saldo = obtener_saldo_creditos(email)
+    return {"ok": True, "ya_verificado": True, "creditos_disponibles": saldo["creditos_disponibles"]}
 
 
 if __name__ == "__main__":

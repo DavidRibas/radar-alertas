@@ -657,25 +657,28 @@ async def handle_landing_page(request):
 
 _PRECIOS_AUDIT_V2 = {
     "audit_single": {
-        "nombre": "Auditoría IA Completa de Expediente BOE",
-        "cents": 390,
+        "nombre": "Desbloqueo Expediente BOE + Dossier PDF",
+        "cents": 100,
         "mode": "payment",
+        "interval": None,
         "env_price": "STRIPE_PRICE_AUDIT_SINGLE",
         "fallback_url": "https://buy.stripe.com/14A28sfb0cbNb8P6QJcQU07",
     },
-    "audit_pack5": {
-        "nombre": "Pack 5 Auditorías IA BOE (2,58 €/ud. · Sin caducidad)",
-        "cents": 1290,
-        "mode": "payment",
-        "env_price": "STRIPE_PRICE_AUDIT_PACK5",
-        "fallback_url": "https://buy.stripe.com/14A4gAaUKcbNdgXfnfcQU05",
-    },
     "pro_mensual": {
-        "nombre": "Plan PRO Ilimitado RadarAlertas (14,90 €/mes)",
-        "cents": 1490,
+        "nombre": "Plan PRO Ilimitado RadarAlertas (9,90 €/mes)",
+        "cents": 990,
         "mode": "subscription",
+        "interval": "month",
         "env_price": "STRIPE_PRICE_PRO_MONTHLY",
         "fallback_url": "https://buy.stripe.com/14A4gAaUKcbNdgXfnfcQU05",
+    },
+    "pro_anual": {
+        "nombre": "Plan PRO Anual RadarAlertas (69 €/año)",
+        "cents": 6900,
+        "mode": "subscription",
+        "interval": "year",
+        "env_price": "STRIPE_PRICE_PRO_ANNUAL",
+        "fallback_url": "https://buy.stripe.com/dRm14oe6WcbN90HejbcQU06",
     },
 }
 
@@ -720,7 +723,7 @@ def _crear_stripe_checkout_sync(producto: str, id_subasta: str, email: str) -> d
             f"{cfg['nombre']} ({id_subasta})" if (producto == "audit_single" and id_subasta) else cfg["nombre"]
         )
         if cfg["mode"] == "subscription":
-            form["line_items[0][price_data][recurring][interval]"] = "month"
+            form["line_items[0][price_data][recurring][interval]"] = cfg.get("interval") or "month"
         form["line_items[0][quantity]"] = "1"
 
     auth = _b64.b64encode(f"{sk}:".encode()).decode()
@@ -760,6 +763,67 @@ async def handle_checkout_auditoria_api(request):
     email = str(body.get("email") or "").strip().lower()[:120]
     res = await asyncio.to_thread(_crear_stripe_checkout_sync, producto, id_sub, email)
     return web.json_response(res, headers=cors)
+
+
+async def handle_trial_solicitar_api(request):
+    """POST /api/trial/solicitar — Envía código OTP de 6 dígitos por email (Resend) para activar 3 desbloqueos gratis."""
+    import secrets as _sec
+    import hashlib as _hl
+    from src.telegram_bot.database import iniciar_trial_verificacion
+
+    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type"}
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    email = str(body.get("email") or "").strip().lower()
+    ip = request.headers.get("X-Forwarded-For", "").split(",")[0].strip() or request.remote or "anon"
+    ip_h = _hl.sha256(f"RADAR_TRIAL_IP:{ip}".encode()).hexdigest()[:32]
+    codigo = f"{_sec.randbelow(900000) + 100000}"
+
+    res = await asyncio.to_thread(iniciar_trial_verificacion, email, codigo, ip_h)
+    if not res.get("ok"):
+        return web.json_response(res, status=400, headers=cors)
+
+    if not resend_configurado():
+        return web.json_response({"ok": False, "error": "Servicio de verificación por correo temporalmente no disponible."}, status=503, headers=cors)
+
+    cuerpo = (
+        "<div style='font-family:Inter,Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;border:1px solid #E2E8F0;border-radius:12px;'>"
+        "<h2 style='margin:0 0 8px;color:#0F172A;'>Tu código de RadarAlertas</h2>"
+        "<p style='color:#475569;font-size:14px;'>Introduce este código en la web para activar tus <strong>3 desbloqueos gratuitos de prueba</strong>:</p>"
+        f"<div style='font-size:32px;font-weight:800;letter-spacing:6px;text-align:center;padding:16px;background:#EFF6FF;color:#1D4ED8;border-radius:10px;margin:16px 0;'>{codigo}</div>"
+        "<p style='font-size:12px;color:#64748B;'>Caduca en 15 minutos. Si no has solicitado este código, puedes ignorar este correo.</p>"
+        "</div>"
+    )
+    ok_envio = await asyncio.to_thread(
+        enviar_email_resend,
+        email,
+        f"🔑 Tu código ({codigo}) para 3 desbloqueos gratis en RadarAlertas",
+        cuerpo,
+    )
+    if not ok_envio:
+        return web.json_response({"ok": False, "error": "No se pudo enviar el correo de verificación. Revisa la dirección."}, status=502, headers=cors)
+    return web.json_response({"ok": True, "mensaje": "Te hemos enviado un código de 6 dígitos a tu correo."}, headers=cors)
+
+
+async def handle_trial_verificar_api(request):
+    """POST /api/trial/verificar — Valida el OTP de 6 dígitos y abona 3 desbloqueos gratis en Neon."""
+    from src.telegram_bot.database import confirmar_trial_verificacion
+
+    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type"}
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    email = str(body.get("email") or "").strip().lower()
+    codigo = str(body.get("codigo") or "").strip()
+    res = await asyncio.to_thread(confirmar_trial_verificacion, email, codigo, 3)
+    return web.json_response(res, status=200 if res.get("ok") else 400, headers=cors)
 
 
 async def handle_creditos_api(request):
@@ -1673,6 +1737,10 @@ async def main():
     server.router.add_route("OPTIONS", "/api/auditar", handle_auditar_api)
     server.router.add_post("/api/checkout/auditoria", handle_checkout_auditoria_api)
     server.router.add_route("OPTIONS", "/api/checkout/auditoria", handle_checkout_auditoria_api)
+    server.router.add_post("/api/trial/solicitar", handle_trial_solicitar_api)
+    server.router.add_route("OPTIONS", "/api/trial/solicitar", handle_trial_solicitar_api)
+    server.router.add_post("/api/trial/verificar", handle_trial_verificar_api)
+    server.router.add_route("OPTIONS", "/api/trial/verificar", handle_trial_verificar_api)
     server.router.add_get("/api/creditos", handle_creditos_api)
     server.router.add_route("OPTIONS", "/api/creditos", handle_creditos_api)
     server.router.add_post("/api/auditar/canjear-credito", handle_canjear_credito_api)

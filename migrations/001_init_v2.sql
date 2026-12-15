@@ -188,3 +188,16 @@ CREATE TABLE IF NOT EXISTS entitlements_auditoria (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_entitlements_lookup ON entitlements_auditoria (id_subasta, email);
+
+-- 2.6 Verificación antifraude de 3 desbloqueos gratis por email (código 6 dígitos)
+CREATE TABLE IF NOT EXISTS trial_verificaciones (
+    email_canon TEXT PRIMARY KEY,
+    email_original TEXT NOT NULL,
+    codigo_hash TEXT NOT NULL,
+    ip_hash TEXT DEFAULT '',
+    verificado INTEGER NOT NULL DEFAULT 0,
+    intentos INTEGER NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    expires_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS idx_trial_ip ON trial_verificaciones (ip_hash, verificado);
