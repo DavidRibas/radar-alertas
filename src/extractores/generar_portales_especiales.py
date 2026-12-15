@@ -227,57 +227,56 @@ def _fetch_bdns_detail(c: Dict):
 
 
 def extraer_ayudas_portal(max_items: int = 50) -> List[Dict]:
-    raw = []
-    for page in range(3):
+    hoy = datetime.date.today()
+    por_id: Dict[str, Dict] = {}
+
+    # 1. Cargar caché previa de ayudas abiertas y no caducadas (evita caer a 3 en días flojos de BDNS)
+    prev_path = DOCS_DIR / "data" / "ayudas.json"
+    if prev_path.exists():
         try:
-            r = requests.get(URL_BDNS_BUSQ, params={"page": page, "size": 25}, headers=HEADERS, timeout=6)
+            for prev in json.loads(prev_path.read_text(encoding="utf-8")):
+                ff = str(prev.get("fecha_fin") or "")[:10]
+                if len(ff) == 10 and ff.count("-") == 2:
+                    try:
+                        if datetime.date.fromisoformat(ff) < hoy:
+                            continue
+                    except ValueError:
+                        pass
+                aid = prev.get("id_ayuda")
+                if aid:
+                    por_id[aid] = prev
+        except Exception:
+            pass
+
+    # 2. Escanear 6 páginas recientes de BDNS (150 convocatorias) en paralelo
+    raw = []
+    for page in range(6):
+        try:
+            r = requests.get(URL_BDNS_BUSQ, params={"page": page, "size": 25}, headers=HEADERS, timeout=7)
             if r.status_code == 200:
                 raw.extend(r.json().get("content", []))
         except Exception as e:
             print(f"⚠️ Error BDNS página {page}: {e}")
             break
 
-    print(f"💶 Analizando {min(len(raw), 60)} convocatorias BDNS en paralelo...", flush=True)
-    abiertas = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-        futs = [ex.submit(_fetch_bdns_detail, c) for c in raw[:60]]
-        try:
-            for f in concurrent.futures.as_completed(futs, timeout=25):
-                try:
-                    res = f.result(timeout=1)
-                    if res:
-                        abiertas.append(res)
-                except Exception:
-                    pass
-        except concurrent.futures.TimeoutError:
-            pass
+    print(f"💶 Analizando {min(len(raw), 80)} convocatorias BDNS en paralelo (caché vigente: {len(por_id)})...", flush=True)
+    ex = concurrent.futures.ThreadPoolExecutor(max_workers=8)
+    try:
+        futs = [ex.submit(_fetch_bdns_detail, c) for c in raw[:80]]
+        for f in concurrent.futures.as_completed(futs, timeout=22):
+            try:
+                res = f.result(timeout=1)
+                if res:
+                    por_id[res["id_ayuda"]] = res
+            except Exception:
+                pass
+    except concurrent.futures.TimeoutError:
+        pass
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
 
-    # Fallback con BOE 5B si BDNS estuvo lento o devolvió pocas abiertas
-    if len(abiertas) < 12:
-        try:
-            op_p = DOCS_DIR / "data" / "oportunidades.json"
-            if op_p.exists():
-                for it in json.loads(op_p.read_text(encoding="utf-8")):
-                    if it.get("tipo") == "ayuda":
-                        desc = it.get("titulo", "")
-                        pf_s, pf_l = _clasificar_perfil_ayuda(desc)
-                        abiertas.append({
-                            "id_ayuda": it.get("expedienteReal", "BDNS"),
-                            "num_conv": it.get("expedienteReal", ""),
-                            "titulo_limpio": desc[:145],
-                            "organismo": (it.get("dossier") or {}).get("organismo", "Administración Pública"),
-                            "ambito": "España",
-                            "perfil_slug": pf_s,
-                            "perfil_label": pf_l,
-                            "presupuesto_num": 0,
-                            "presupuesto_fmt": it.get("precioBoe") or "Consultar bases",
-                            "fecha_fin": "Ver convocatoria",
-                            "url_oficial": it.get("enlaceBoeReal", "https://www.infosubvenciones.es/"),
-                        })
-        except Exception:
-            pass
-
-    abiertas.sort(key=lambda x: -x["presupuesto_num"])
+    abiertas = list(por_id.values())
+    abiertas.sort(key=lambda x: -float(x.get("presupuesto_num") or 0))
     abiertas = abiertas[:max_items]
     print(f"✅ Ayudas y Subvenciones ABIERTAS listas: {len(abiertas)}", flush=True)
     return abiertas
