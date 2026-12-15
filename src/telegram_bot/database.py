@@ -1394,5 +1394,79 @@ def calcular_benchmarks_cierre() -> Dict:
     }
 
 
+# ============================================================================
+# REPOSITORIO V2: CACHÉ PERSISTENTE CATASTRO (TTL 90 DÍAS EN NEON / SQLITE)
+# ============================================================================
+
+def obtener_catastro_cache(referencia_catastral: str) -> Optional[Dict]:
+    """Recupera datos catastrales en caché si aún no han caducado."""
+    rc = (referencia_catastral or "").strip().upper()
+    if not rc:
+        return None
+    ahora_iso = datetime.now().isoformat()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT referencia_catastral, superficie_m2, anio_construccion,
+               uso_principal, clase, coeficiente_participacion,
+               direccion_catastral, raw_ok, fetched_at, expires_at
+        FROM catastro_cache
+        WHERE referencia_catastral = ?
+    """, (rc,))
+    row = cursor.fetchone()
+    conn.close()
+    if not row:
+        return None
+    d = dict(row)
+    exp = str(d.get("expires_at") or "")
+    if exp and exp[:19] < ahora_iso[:19]:
+        return None
+    d["raw_ok"] = bool(int(d.get("raw_ok") or 0))
+    d["from_cache"] = True
+    return d
+
+
+def guardar_catastro_cache(reg: Dict, ttl_dias: int = 90):
+    """Guarda idempotentemente la respuesta del Catastro en catastro_cache."""
+    rc = str(reg.get("referencia_catastral") or "").strip().upper()
+    if not rc:
+        return
+    ahora = datetime.now()
+    exp = ahora + timedelta(days=max(1, int(ttl_dias)))
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        INSERT INTO catastro_cache (
+            referencia_catastral, superficie_m2, anio_construccion,
+            uso_principal, clase, coeficiente_participacion,
+            direccion_catastral, raw_ok, fetched_at, expires_at
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT (referencia_catastral) DO UPDATE SET
+            superficie_m2=excluded.superficie_m2,
+            anio_construccion=excluded.anio_construccion,
+            uso_principal=excluded.uso_principal,
+            clase=excluded.clase,
+            coeficiente_participacion=excluded.coeficiente_participacion,
+            direccion_catastral=excluded.direccion_catastral,
+            raw_ok=excluded.raw_ok,
+            fetched_at=excluded.fetched_at,
+            expires_at=excluded.expires_at
+    """, (
+        rc,
+        float(reg["superficie_m2"]) if reg.get("superficie_m2") is not None else None,
+        int(reg["anio_construccion"]) if reg.get("anio_construccion") is not None else None,
+        str(reg.get("uso_principal") or "")[:80],
+        str(reg.get("clase") or "")[:20],
+        float(reg["coeficiente_participacion"]) if reg.get("coeficiente_participacion") is not None else None,
+        str(reg.get("direccion_catastral") or "")[:220],
+        1 if reg.get("raw_ok", True) else 0,
+        ahora.isoformat(),
+        exp.isoformat(),
+    ))
+    conn.commit()
+    conn.close()
+
+
 if __name__ == "__main__":
     inicializar_bd()

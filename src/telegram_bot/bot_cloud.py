@@ -360,6 +360,8 @@ def _auditar_expediente_web_sync(id_sub: str) -> dict:
                 "regimenLegal": det_inm.get("regimen_legal"),
                 "dossier": {
                     "regimenLegal": det_inm.get("regimen_legal"),
+                    "catastro": det_inm.get("catastro"),
+                    "costesOcultosEst": det_inm.get("costes_ocultos_est"),
                     "score": det_inm.get("score_oportunidad", 7.8),
                     "scoreBadge": det_inm.get("score_badge", "Auditado en Vivo BOE"),
                     "direccion": dir_txt,

@@ -86,6 +86,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 378,
+        "ibi4AniosEst": 1512,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4272,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": true,
@@ -228,7 +240,7 @@
       "idufir": "No consta",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-38482",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "106 m² (Catastro)",
       "cierreIso": "2026-12-16T18:00:00",
       "direccion": "CALLE CABAÑAS 69, 2º C, 15320 AS PONTES DE GARCÍA RODRÍGUEZ",
       "localidad": "AS PONTES DE GARCÍA RODRÍGUEZ",
@@ -273,6 +285,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "3418010NJ9131N0008GP",
+        "superficieM2": 106.0,
+        "anioConstruccion": 1993,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": null,
+        "direccionCatastral": "RU CABAÑAS 69 Es:1 Pl:02 Pt:C 15320 AS PONTES DE GARCIA RODRIGUEZ (A CORUÑA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 210,
+        "ibi4AniosEst": 840,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3600,
+        "eurM2Salida": 205,
+        "eurM2Tasacion": 683,
+        "antiguedadAnios": 33
       }
     },
     "esGratis": false,
@@ -376,6 +410,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "catastro": {
+        "referenciaCatastral": "9671608VN7397S0000QM",
+        "superficieM2": 0.0,
+        "anioConstruccion": null,
+        "usoPrincipal": "Obras de urbanización y jardineria, suelos sin edificar",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 100.0,
+        "direccionCatastral": "PL PARQUE EMPRESARIAL V. TOB 7 Bl:S Es:UE Pl:LO EL MONTE. 09210 VALLE DE TOBALINA (Quintana Martin) (BURGOS)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -479,6 +535,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 174,
+        "ibi4AniosEst": 696,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3456,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -582,6 +650,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 257,
+        "ibi4AniosEst": 1028,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3788,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -640,7 +720,7 @@
       "idufir": "19010000762721",
       "inscripcionRegistral": "BIEN INSCRITO EN REGISTRO NÚM. 1 DE GUADALAJARA TOMO: 2397 , FOLIO: 87 , LIBRO: 54. FINCA: 2703   , INSCRIPCIÓN: 8",
       "anuncioBoe": "BOE-B-2026-39402",
-      "superficieM2": "1039 m²",
+      "superficieM2": "330 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "CL MONTEAVERUELO             45 G, 19185 VALDEAVERUELO",
       "localidad": "VALDEAVERUELO",
@@ -685,6 +765,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "catastro": {
+        "referenciaCatastral": "5408032VL7050N0001TB",
+        "superficieM2": 330.0,
+        "anioConstruccion": 2006,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 100.0,
+        "direccionCatastral": "CL MONTEAVERUELO 45(G) 19185 VALDEAVERUELO (URB SOTOLARGO) (GUADALAJARA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 295,
+        "ibi4AniosEst": 1180,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3940,
+        "eurM2Salida": 25,
+        "eurM2Tasacion": 308,
+        "antiguedadAnios": 20
       }
     },
     "esGratis": false,
@@ -788,6 +890,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 247,
+        "ibi4AniosEst": 988,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3748,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -846,7 +960,7 @@
       "idufir": "30029000477088",
       "inscripcionRegistral": "Finca registral 29106. Registro de la Propiedad nº1 Murcia",
       "anuncioBoe": "BOE-B-2026-38732",
-      "superficieM2": "93,97 m²",
+      "superficieM2": "148 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "c/ Jerónimo Molina, 5. Espinardo, 30100 Murcia",
       "localidad": "Murcia",
@@ -891,6 +1005,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "2386210XH6028N0001HY",
+        "superficieM2": 148.0,
+        "anioConstruccion": 1940,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 51.3513,
+        "direccionCatastral": "CL JERONIMO MOLINA 5 Pl:01 Pt:00 30100 MURCIA (MURCIA) (MURCIA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1100,
+        "ibi4AniosEst": 4400,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 7160,
+        "eurM2Salida": 774,
+        "eurM2Tasacion": 2581,
+        "antiguedadAnios": 86
       }
     },
     "esGratis": false,
@@ -994,6 +1130,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 620,
+        "ibi4AniosEst": 2480,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5240,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -1097,6 +1245,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1100,
+        "ibi4AniosEst": 4400,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 7160,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -1155,7 +1315,7 @@
       "idufir": "No consta",
       "inscripcionRegistral": "FINCA Nº 17825, INSCRITA EN EL REGISTRO DE LA PROPIEDAD DE VINARÒS AL TOMO 1223, LIBRO 322, FOLIO 48, INSCRIPCIÓN 8ª",
       "anuncioBoe": "BOE-B-2026-38478",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "73 m² (Catastro)",
       "cierreIso": "2026-12-16T18:00:00",
       "direccion": "AVENIDA IRLANDA, Nº 24, 12598 PEÑISCOLA",
       "localidad": "PEÑISCOLA",
@@ -1200,6 +1360,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "8019092BE7781N0001AT",
+        "superficieM2": 73.0,
+        "anioConstruccion": 1989,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 25.0,
+        "direccionCatastral": "AV IRLANDA 24 Pl:01 12598 PENISCOLA / PEÑISCOLA (CASTELLÓN)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 325,
+        "ibi4AniosEst": 1300,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4060,
+        "eurM2Salida": 461,
+        "eurM2Tasacion": 1536,
+        "antiguedadAnios": 37
       }
     },
     "esGratis": false,
@@ -1258,7 +1440,7 @@
       "idufir": "No consta",
       "inscripcionRegistral": "Finca 12036 INSCRITA en el Registro de la Propiedad de Lucena del Cid, al Tomo: 334, Libro: 112, Folio 212, . Inscripción 11ª, modificada por la Inscripción 12ª y transmitida por la inscripción 13ª.",
       "anuncioBoe": "BOE-B-2026-38481",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "77 m² (Catastro)",
       "cierreIso": "2026-12-16T18:00:00",
       "direccion": "CALLE ALCALATÉN Nº15, PLANTA:1 , PUERTA: 1 ESC:1 ., 12110 ALCORA",
       "localidad": "ALCORA",
@@ -1303,6 +1485,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "7601305YK3470B0004JA",
+        "superficieM2": 77.0,
+        "anioConstruccion": 1981,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 10.0,
+        "direccionCatastral": "CL ALCALATEN 15 Es:1 Pl:01 Pt:01 12110 L'ALCORA (CASTELLÓN)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 226,
+        "ibi4AniosEst": 904,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3664,
+        "eurM2Salida": 304,
+        "eurM2Tasacion": 1014,
+        "antiguedadAnios": 45
       }
     },
     "esGratis": false,
@@ -1361,7 +1565,7 @@
       "idufir": "46014000174236",
       "inscripcionRegistral": "FINCA N. ª 6.390 DE BOCAIRENT DEL REGISTRO DE LA PROPIEDAD DE ONTINYENT al tomo 472, libro 59, folio 157.",
       "anuncioBoe": "BOE-B-2026-38734",
-      "superficieM2": "70 m²",
+      "superficieM2": "70 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "Calle Pio XII, Nº 1 - 3, 46880 BOCAIRENT",
       "localidad": "BOCAIRENT",
@@ -1406,6 +1610,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "7232407YH0973C0002KD",
+        "superficieM2": 70.0,
+        "anioConstruccion": 1956,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 25.0,
+        "direccionCatastral": "CL PIO XII 1 Es:1 Pl:02 Pt:01 46880 BOCAIRENT (VALENCIA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 175,
+        "ibi4AniosEst": 700,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3460,
+        "eurM2Salida": 259,
+        "eurM2Tasacion": 863,
+        "antiguedadAnios": 70
       }
     },
     "esGratis": false,
@@ -1509,6 +1735,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 324,
+        "ibi4AniosEst": 1296,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4056,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -1612,6 +1850,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 374,
+        "ibi4AniosEst": 1496,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4256,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -1715,6 +1965,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 508,
+        "ibi4AniosEst": 2032,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4792,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -1818,6 +2080,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 468,
+        "ibi4AniosEst": 1872,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4632,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -1876,7 +2150,7 @@
       "idufir": "No consta",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-38703",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "78 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CALLE GENERAL CASTAÑOS 11 4ºA, 04740 ROQUETAS DE MAR",
       "localidad": "ROQUETAS DE MAR",
@@ -1921,6 +2195,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "3788507WF3638N0009RG",
+        "superficieM2": 78.0,
+        "anioConstruccion": 2008,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 11.93,
+        "direccionCatastral": "CL GL CASTAÑOS (R) 11 Es:1 Pl:04 Pt:A 04740 ROQUETAS DE MAR (ALMERÍA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 443,
+        "ibi4AniosEst": 1772,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4532,
+        "eurM2Salida": 587,
+        "eurM2Tasacion": 1958,
+        "antiguedadAnios": 18
       }
     },
     "esGratis": false,
@@ -1979,7 +2275,7 @@
       "idufir": "49002000155826",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-38468",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "70 m² (Catastro)",
       "cierreIso": "2026-12-16T18:00:00",
       "direccion": "CALLE RIO EBRO 8 3º D, 49600 BENAVENTE",
       "localidad": "BENAVENTE",
@@ -2024,6 +2320,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "8241001TM7584S0015QK",
+        "superficieM2": 70.0,
+        "anioConstruccion": 1955,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 12.55,
+        "direccionCatastral": "CL RIO EBRO 8 Es:1 Pl:03 Pt:DR 49600 BENAVENTE (ZAMORA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": 232,
+        "eurM2Tasacion": 772,
+        "antiguedadAnios": 71
       }
     },
     "esGratis": false,
@@ -2082,7 +2400,7 @@
       "idufir": "No consta",
       "inscripcionRegistral": "Registro de la Propiedad nº 1 de Alicante, finca nº 3395 de Alicante. La hipoteca causó la inscripción 10",
       "anuncioBoe": "BOE-B-2026-38707",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "86 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CALLE MAESTRO ALONSO, 29, 1, 03010 ALICANTE",
       "localidad": "ALICANTE",
@@ -2127,6 +2445,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "9988203YH1498H0003SQ",
+        "superficieM2": 86.0,
+        "anioConstruccion": 1966,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 9.0,
+        "direccionCatastral": "CL MAESTRO ALONSO 29 Es:1 Pl:01 Pt:DR 03010 ALICANTE/ALACANT (ALICANTE)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 167,
+        "ibi4AniosEst": 668,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3428,
+        "eurM2Salida": 201,
+        "eurM2Tasacion": 672,
+        "antiguedadAnios": 60
       }
     },
     "esGratis": false,
@@ -2230,6 +2570,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 363,
+        "ibi4AniosEst": 1452,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4212,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -2333,6 +2685,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 246,
+        "ibi4AniosEst": 984,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3744,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -2436,6 +2800,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 277,
+        "ibi4AniosEst": 1108,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3868,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -2494,7 +2870,7 @@
       "idufir": "28130000397865",
       "inscripcionRegistral": "FINCA REGISTRAL Nº 13.519 DEL REGISTRO DE LA PROPIEDAD DE TORRELODONES. FOLIO 178, TOMO 3649, LIBRO 350",
       "anuncioBoe": "BOE-B-2026-38693",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "272 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CALLE MANUEL LOPEZ VILLASEÑOR Nº 2, 28250 TORRELODONES",
       "localidad": "TORRELODONES",
@@ -2539,6 +2915,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "0125030VK2912S0001QH",
+        "superficieM2": 272.0,
+        "anioConstruccion": 2009,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 100.0,
+        "direccionCatastral": "CL MANUEL LOPEZ VILLASEÑOR 2(A) 28250 TORRELODONES (MADRID)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1100,
+        "ibi4AniosEst": 4400,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 7160,
+        "eurM2Salida": 1017,
+        "eurM2Tasacion": 3390,
+        "antiguedadAnios": 17
       }
     },
     "esGratis": false,
@@ -2642,6 +3040,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 detectado por depósito del 20%: pujas secretas (a ciegas), sin prórroga final y 20 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_inmueble_0.200"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -2700,7 +3110,7 @@
       "idufir": "41032000410531",
       "inscripcionRegistral": "FINCA NÚMERO 9552 Inscrita en el Registro de la Propiedad número  9 de Sevilla en el Tomo 190 Libro 2716, Folio 9",
       "anuncioBoe": "BOE-B-2026-38721",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "65 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CALLE TORRETA Nº 8, ESCALERA 1, PLANTA 3ª PUERTA A, 41016 SEVILLA",
       "localidad": "SEVILLA",
@@ -2745,6 +3155,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "2818001TG4421N0005TR",
+        "superficieM2": 65.0,
+        "anioConstruccion": 1979,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 12.42,
+        "direccionCatastral": "CL TORRETA 8 Es:1 Pl:03 Pt:A 41016 SEVILLA (SEVILLA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 365,
+        "ibi4AniosEst": 1460,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4220,
+        "eurM2Salida": 581,
+        "eurM2Tasacion": 1937,
+        "antiguedadAnios": 47
       }
     },
     "esGratis": false,
@@ -2848,6 +3280,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 570,
+        "ibi4AniosEst": 2280,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5040,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -2906,7 +3350,7 @@
       "idufir": "32012000044648",
       "inscripcionRegistral": "BIEN INSCRITO EN REGISTRO NÚM. 3 DE OURENSE TOMO: 1217 , FOLIO: 195 , LIBRO: 474. FINCA: 23892  , INSCRIPCIÓN: 3",
       "anuncioBoe": "BOE-B-2026-39382",
-      "superficieM2": "123,55 m²",
+      "superficieM2": "114 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "RU BEDOYA                    13      06 B, 32004 OURENSE",
       "localidad": "OURENSE",
@@ -2951,6 +3395,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "catastro": {
+        "referenciaCatastral": "4084010NG9838S0015DH",
+        "superficieM2": 114.0,
+        "anioConstruccion": 1974,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": null,
+        "direccionCatastral": "RU BEDOYA 13 Es:1 Pl:06 Pt:B 32004 OURENSE (OURENSE)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 436,
+        "ibi4AniosEst": 1744,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4504,
+        "eurM2Salida": 132,
+        "eurM2Tasacion": 1319,
+        "antiguedadAnios": 52
       }
     },
     "esGratis": false,
@@ -3009,7 +3475,7 @@
       "idufir": "08052000310520",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-38479",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "105 m² (Catastro)",
       "cierreIso": "2026-12-16T18:00:00",
       "direccion": "C. Sevilla 45 1º, 08917 Badalona",
       "localidad": "Badalona",
@@ -3054,6 +3520,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "5191515DF3859A0002QA",
+        "superficieM2": 105.0,
+        "anioConstruccion": 1977,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 20.895,
+        "direccionCatastral": "CL SEVILLA 45 Es:1 Pl:01 Pt:01 08917 BADALONA (BARCELONA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 888,
+        "ibi4AniosEst": 3552,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6312,
+        "eurM2Salida": 875,
+        "eurM2Tasacion": 2916,
+        "antiguedadAnios": 49
       }
     },
     "esGratis": false,
@@ -3157,6 +3645,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 416,
+        "ibi4AniosEst": 1664,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4424,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -3215,7 +3715,7 @@
       "idufir": "No consta",
       "inscripcionRegistral": "Inscrita en el Registro de la Propiedad nº 1 de Igualada, finca 7.721 de Vilanova del\n          Camí, la hipoteca causó la inscripción 4ª, ampliada y modificada por la 7ª, 10ª, 11ª y 12ª",
       "anuncioBoe": "BOE-B-2026-38472",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "134 m² (Catastro)",
       "cierreIso": "2026-12-16T18:00:00",
       "direccion": "C/ Ramon LLull, 41  1º partida \"Els Pujols\", 08788 Vilanova del Camí",
       "localidad": "Vilanova del Camí",
@@ -3260,6 +3760,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "7236505CG8073N0002QP",
+        "superficieM2": 134.0,
+        "anioConstruccion": 2000,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 33.0,
+        "direccionCatastral": "CL RAMON LLULL, DE 43 Pl:01 Pt:01 08788 VILANOVA DEL CAMI (BARCELONA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 789,
+        "ibi4AniosEst": 3156,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5916,
+        "eurM2Salida": 609,
+        "eurM2Tasacion": 2029,
+        "antiguedadAnios": 26
       }
     },
     "esGratis": false,
@@ -3363,6 +3885,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 176,
+        "ibi4AniosEst": 704,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3464,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -3466,6 +4000,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 675,
+        "ibi4AniosEst": 2700,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5460,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -3524,7 +4070,7 @@
       "idufir": "03057000926707",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-38723",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "65 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CALLE GERANEO Nº1 ESCALERA 1, PLANTA BAJA, PUERTA 6, 03187 LOS MONTESINOS",
       "localidad": "LOS MONTESINOS",
@@ -3569,6 +4115,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "7814204YH9171S0007KZ",
+        "superficieM2": 65.0,
+        "anioConstruccion": 2004,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 1.34,
+        "direccionCatastral": "CL GERANEO 1 Es:1 Pl:00 Pt:06 EDIFICIO SAN MATEO 03187 LOS MONTESINOS (ALICANTE)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 271,
+        "ibi4AniosEst": 1084,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3844,
+        "eurM2Salida": 431,
+        "eurM2Tasacion": 1437,
+        "antiguedadAnios": 22
       }
     },
     "esGratis": false,
@@ -3672,6 +4240,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -3775,6 +4355,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 266,
+        "ibi4AniosEst": 1064,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3824,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -3833,7 +4425,7 @@
       "idufir": "07031000122761",
       "inscripcionRegistral": "Inscrita en el Registro de la Propiedad número 9 de Palma de Mallorca, al tomo 6126, libro 488, folio 201, finca número 27027",
       "anuncioBoe": "BOE-B-2026-38720",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "100 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CAMINO PARTICULAR DE SENCELLES Nº 5 2º-2, 07008 PALMA",
       "localidad": "PALMA",
@@ -3878,6 +4470,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "2717501DD7821H0042UK",
+        "superficieM2": 100.0,
+        "anioConstruccion": 1975,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 1.035,
+        "direccionCatastral": "CL SELVA 2 Bl:0E Es:2 Pl:02 Pt:02 07008 PALMA (ILLES BALEARS)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 693,
+        "ibi4AniosEst": 2772,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5532,
+        "eurM2Salida": 717,
+        "eurM2Tasacion": 2389,
+        "antiguedadAnios": 51
       }
     },
     "esGratis": false,
@@ -3981,6 +4595,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -4084,6 +4710,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 492,
+        "ibi4AniosEst": 1968,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4728,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -4187,6 +4825,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 279,
+        "ibi4AniosEst": 1116,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3876,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -4290,6 +4940,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 357,
+        "ibi4AniosEst": 1428,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4188,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -4348,7 +5010,7 @@
       "idufir": "No consta",
       "inscripcionRegistral": "REG5 ALCALA FINCA 1247 TOMO 4024 LIB 532 FOL 207",
       "anuncioBoe": "BOE-B-2026-38689",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "66 m² (Catastro)",
       "cierreIso": "2026-12-16T18:00:00",
       "direccion": "PLAZA JAZMIN NUMERO 6 5ºA,  Alcalá de Henares",
       "localidad": "Alcalá de Henares",
@@ -4393,6 +5055,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Venta extrajudicial ante Notario (Ley del Notariado): depósito 5% y adjudicación conforme a escritura de hipoteca y art. 129 LH.",
         "motivo": "prefijo_o_tipo_notarial"
+      },
+      "catastro": {
+        "referenciaCatastral": "8408705VK6880N0017GS",
+        "superficieM2": 66.0,
+        "anioConstruccion": 1975,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 2.091,
+        "direccionCatastral": "PZ JAZMIN DEL 6 Es:1 Pl:05 Pt:-A 28803 ALCALA DE HENARES (MADRID)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 666,
+        "ibi4AniosEst": 2664,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5424,
+        "eurM2Salida": 1044,
+        "eurM2Tasacion": 3479,
+        "antiguedadAnios": 51
       }
     },
     "esGratis": false,
@@ -4451,7 +5135,7 @@
       "idufir": "30013000305434",
       "inscripcionRegistral": "Finca registral 21982. Registro de la Propiedad nº 4 de Cartagena, Finca de Cartagena, sección 2ª",
       "anuncioBoe": "BOE-B-2026-38733",
-      "superficieM2": "63,50 m²",
+      "superficieM2": "75 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "c/ Adriano, 2. Torreciega, 30203 Cartagena",
       "localidad": "Cartagena",
@@ -4496,6 +5180,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "9553101XG7695S0007AQ",
+        "superficieM2": 75.0,
+        "anioConstruccion": 1968,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 15.25,
+        "direccionCatastral": "CL ADRIANO - TORRECIEGA 2 Es:1 Pl:00 Pt:G e/p/p/ 1/00/G 30203 CARTAGENA (CARTAGENA) (MURCIA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 265,
+        "ibi4AniosEst": 1060,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3820,
+        "eurM2Salida": 365,
+        "eurM2Tasacion": 1218,
+        "antiguedadAnios": 58
       }
     },
     "esGratis": false,
@@ -4599,6 +5305,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 599,
+        "ibi4AniosEst": 2396,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5156,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -4657,7 +5375,7 @@
       "idufir": "50026000380404",
       "inscripcionRegistral": "Local número cero-B en planta baja, situados a derecha e izquierda del portal de entrada a la casa números 56-58 de la calle Terminillo de Zaragoza, referencia catastral nº 4333112XM7143C0002TG, inscrita en el Registro de la Propiedad nº 4 de Zaragoza al tomo ",
       "anuncioBoe": "BOE-B-2026-38724",
-      "superficieM2": "220,13 m²",
+      "superficieM2": "296 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "C/TERMINILLO, Nº 56, PLANTA B, 50017 ZARAGOZA",
       "localidad": "ZARAGOZA",
@@ -4702,6 +5420,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 detectado por depósito del 20%: pujas secretas (a ciegas), sin prórroga final y 20 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_inmueble_0.200"
+      },
+      "catastro": {
+        "referenciaCatastral": "4333112XM7143C0002TG",
+        "superficieM2": 296.0,
+        "anioConstruccion": 1966,
+        "usoPrincipal": "Comercial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 2.79,
+        "direccionCatastral": "CL TERMINILLO 56 Pl:00 Pt: B 50017 ZARAGOZA (ZARAGOZA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1009,
+        "ibi4AniosEst": 4036,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6796,
+        "eurM2Salida": 352,
+        "eurM2Tasacion": 1175,
+        "antiguedadAnios": 60
       }
     },
     "esGratis": false,
@@ -4760,7 +5500,7 @@
       "idufir": "No consta",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-38717",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "137 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CALLE COLEGIO, Nº 29,  3º, 25001 LLEIDA",
       "localidad": "LLEIDA",
@@ -4805,6 +5545,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "3888705CG0038H0005TQ",
+        "superficieM2": 137.0,
+        "anioConstruccion": 1986,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 18.13,
+        "direccionCatastral": "CL COL.LEGI 29 Es:1 Pl:03 Pt:01 25001 LLEIDA (LLEIDA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 710,
+        "ibi4AniosEst": 2840,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5600,
+        "eurM2Salida": 536,
+        "eurM2Tasacion": 1787,
+        "antiguedadAnios": 40
       }
     },
     "esGratis": false,
@@ -4863,7 +5625,7 @@
       "idufir": "No consta",
       "inscripcionRegistral": "FINCA: 20358 RP  nº1 de Roquetas de Mar folio 109, tomo 1.591 libro 222",
       "anuncioBoe": "BOE-B-2026-38704",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "76 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CALLE CASTILLO SANTA ANA  2 1º 5, 04740 ROQUETAS DE MAR",
       "localidad": "ROQUETAS DE MAR",
@@ -4908,6 +5670,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "5277201WF3657N0031ML",
+        "superficieM2": 76.0,
+        "anioConstruccion": 1990,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": null,
+        "direccionCatastral": "CL CASTILLO SANTA ANA(R) 2 Es:E Pl:01 Pt:05 04740 ROQUETAS DE MAR (ALMERÍA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 454,
+        "ibi4AniosEst": 1816,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4576,
+        "eurM2Salida": 618,
+        "eurM2Tasacion": 2060,
+        "antiguedadAnios": 36
       }
     },
     "esGratis": false,
@@ -4966,7 +5750,7 @@
       "idufir": "07037000531404",
       "inscripcionRegistral": "Inscrita en el Registro de la Propiedad nº 2 de Ibiza, al tomo 1333, libro 230 de Sant Antoni, folio 163, finca nº 7271, hipoteca inscripción 10ª.",
       "anuncioBoe": "BOE-B-2026-38715",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "81 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "C/ Vara de rey 17 3º puerta 1, 07820 Sant Antoni de Portmany",
       "localidad": "Sant Antoni de Portmany",
@@ -5011,6 +5795,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "2861403CD5126S0008ZW",
+        "superficieM2": 81.0,
+        "anioConstruccion": 1988,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": null,
+        "direccionCatastral": "CL VARA DE REY 17 Pl:03 Pt:01 07820 SANT ANTONI DE PORTMANY (ILLES BALEARS)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 654,
+        "ibi4AniosEst": 2616,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5376,
+        "eurM2Salida": 836,
+        "eurM2Tasacion": 2785,
+        "antiguedadAnios": 38
       }
     },
     "esGratis": false,
@@ -5114,6 +5920,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 381,
+        "ibi4AniosEst": 1524,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4284,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -5172,7 +5990,7 @@
       "idufir": "09015000048564",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-38710",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "68 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CALLE SAN JUAN DE ORTEGA 24, 1ºC, 09007 BURGOS",
       "localidad": "BURGOS",
@@ -5217,6 +6035,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "5189019VM4859S0007RX",
+        "superficieM2": 68.0,
+        "anioConstruccion": 1970,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": null,
+        "direccionCatastral": "CL SAN JUAN DE ORTEGA 24 Es:E Pl:01 Pt:CI 09007 BURGOS (Burgos) (BURGOS)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 430,
+        "ibi4AniosEst": 1720,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4480,
+        "eurM2Salida": 654,
+        "eurM2Tasacion": 2181,
+        "antiguedadAnios": 56
       }
     },
     "esGratis": false,
@@ -5275,7 +6115,7 @@
       "idufir": "No consta",
       "inscripcionRegistral": "FINCA REGISTRAL NÚMERO 19.581 DEL REGISTRO DE LA PROPIEDAD DE AGUILAR DE LA FRONTERA",
       "anuncioBoe": "BOE-B-2026-38701",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "82 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CALLE ALCOLEA Nº 2, 14500 PUENTE GENIL",
       "localidad": "PUENTE GENIL",
@@ -5320,6 +6160,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "3695404UG4339N0001HP",
+        "superficieM2": 82.0,
+        "anioConstruccion": 1985,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 100.0,
+        "direccionCatastral": "CL ALCOLEA 2 14500 PUENTE GENIL (CÓRDOBA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 395,
+        "ibi4AniosEst": 1580,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4340,
+        "eurM2Salida": 498,
+        "eurM2Tasacion": 1660,
+        "antiguedadAnios": 41
       }
     },
     "esGratis": false,
@@ -5378,7 +6240,7 @@
       "idufir": "36017000540967",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-38498",
-      "superficieM2": "88,87 m²",
+      "superficieM2": "89 m² (Catastro)",
       "cierreIso": "2026-12-16T18:00:00",
       "direccion": "C/TRAVESÍA DE VIGO Nº 213, 5ª PLANTA, PUERTA 113, 36207 VIGO",
       "localidad": "VIGO",
@@ -5423,6 +6285,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "5171801NG2757S0185ZH",
+        "superficieM2": 89.0,
+        "anioConstruccion": 1967,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 0.7762,
+        "direccionCatastral": "RU TRAVESIA DE VIGO 213 Es:5 Pl:01 Pt:13 36207 VIGO (PONTEVEDRA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 668,
+        "ibi4AniosEst": 2672,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5432,
+        "eurM2Salida": 777,
+        "eurM2Tasacion": 2589,
+        "antiguedadAnios": 59
       }
     },
     "esGratis": false,
@@ -5481,7 +6365,7 @@
       "idufir": "17009000240607",
       "inscripcionRegistral": "BIEN INSCRITO EN REGISTRO NÚM. 1 DE GIRONA TOMO: 2553 , FOLIO: 26 , LIBRO: 116. FINCA: 5437   , INSCRIPCIÓN: 1",
       "anuncioBoe": "BOE-B-2026-39419",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "99 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "MN LLAGOSTERA                0, 17240 LLAGOSTERA",
       "localidad": "LLAGOSTERA",
@@ -5526,6 +6410,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "catastro": {
+        "referenciaCatastral": "1404348DG9310S0001HT",
+        "superficieM2": 99.0,
+        "anioConstruccion": 1990,
+        "usoPrincipal": "Almacen-Estacionamiento.Uso Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 100.0,
+        "direccionCatastral": "CL ROSER 17240 LLAGOSTERA (GIRONA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 518,
+        "ibi4AniosEst": 2072,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4832,
+        "eurM2Salida": 108,
+        "eurM2Tasacion": 1804,
+        "antiguedadAnios": 36
       }
     },
     "esGratis": false,
@@ -5584,7 +6490,7 @@
       "idufir": "21009000038757",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-38484",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "87 m² (Catastro)",
       "cierreIso": "2026-12-16T18:00:00",
       "direccion": "Calle Legión Española, nº 5, Planta baja, Letra B, 21005 HUELVA",
       "localidad": "HUELVA",
@@ -5629,6 +6535,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "2382003PB8228S0003MJ",
+        "superficieM2": 87.0,
+        "anioConstruccion": 1972,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 4.21,
+        "direccionCatastral": "AV LEGION ESPAÑOLA 5 Es:1 Pl:00 Pt:B 21005 HUELVA (HUELVA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 333,
+        "ibi4AniosEst": 1332,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4092,
+        "eurM2Salida": 396,
+        "eurM2Tasacion": 1319,
+        "antiguedadAnios": 54
       }
     },
     "esGratis": false,
@@ -5687,7 +6615,7 @@
       "idufir": "03020000148493",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-38728",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "74 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CALLE ALONSO CANO Nº2 ESCALERA 1 3º DERECHA, 03012 ALICANTE",
       "localidad": "ALICANTE",
@@ -5732,6 +6660,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "0392805YH2409A0012LY",
+        "superficieM2": 74.0,
+        "anioConstruccion": 1969,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 1.32,
+        "direccionCatastral": "CL ALONSO CANO 2 Es:1 Pl:03 Pt:DR 03012 ALICANTE/ALACANT (ALICANTE)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 459,
+        "ibi4AniosEst": 1836,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4596,
+        "eurM2Salida": 642,
+        "eurM2Tasacion": 2141,
+        "antiguedadAnios": 57
       }
     },
     "esGratis": false,
@@ -5790,7 +6740,7 @@
       "idufir": "50019000290071",
       "inscripcionRegistral": "Inscrita al Tomo 2.492, Libro 97, Folio 116, Finca núm. 5443 del Registro de la Propiedad nº 4 de Zaragoza",
       "anuncioBoe": "BOE-B-2026-38725",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "198 m² (Catastro)",
       "cierreIso": "2026-12-17T18:00:00",
       "direccion": "CALLE SIERRA VICOR, Nº 10, 50430 MARÍA DE HUERVA",
       "localidad": "MARÍA DE HUERVA",
@@ -5835,6 +6785,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 detectado por depósito del 20%: pujas secretas (a ciegas), sin prórroga final y 20 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_inmueble_0.200"
+      },
+      "catastro": {
+        "referenciaCatastral": "6805338XM6060F0005KI",
+        "superficieM2": 198.0,
+        "anioConstruccion": 2003,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 3.19,
+        "direccionCatastral": "CL SIERRA VICOR 10 Pl:00 50430 MARIA DE HUERVA (ZARAGOZA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 812,
+        "ibi4AniosEst": 3248,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6008,
+        "eurM2Salida": 424,
+        "eurM2Tasacion": 1414,
+        "antiguedadAnios": 23
       }
     },
     "esGratis": false,
@@ -5938,6 +6910,18 @@
         "confianza": "BAJA",
         "resumenReglas": "No constan depósito ni aviso de régimen en la cabecera (frecuente en subastas por lotes). Revisa el anuncio BOE y la pestaña Lotes antes de consignar.",
         "motivo": "datos_insuficientes"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 614,
+        "ibi4AniosEst": 2456,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5216,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -6041,6 +7025,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1100,
+        "ibi4AniosEst": 4400,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 7160,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -6144,6 +7140,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 503,
+        "ibi4AniosEst": 2012,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4772,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -6247,6 +7255,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 310,
+        "ibi4AniosEst": 1240,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4000,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -6350,6 +7370,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 286,
+        "ibi4AniosEst": 1144,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3904,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -6453,6 +7485,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 439,
+        "ibi4AniosEst": 1756,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4516,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -6556,6 +7600,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 987,
+        "ibi4AniosEst": 3948,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6708,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -6659,6 +7715,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 736,
+        "ibi4AniosEst": 2944,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5704,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -6762,6 +7830,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1100,
+        "ibi4AniosEst": 4400,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 7160,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -6865,6 +7945,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 914,
+        "ibi4AniosEst": 3656,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6416,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -6968,6 +8060,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -7071,6 +8175,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1100,
+        "ibi4AniosEst": 4400,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 7160,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -7129,7 +8245,7 @@
       "idufir": "26009000187634",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-39287",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "65 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "CALLE EBRO 16, 5º IZ, 26006 LOGROÑO",
       "localidad": "LOGROÑO",
@@ -7174,6 +8290,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "5725708WN4052S0101QE",
+        "superficieM2": 65.0,
+        "anioConstruccion": 1956,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 0.686,
+        "direccionCatastral": "CL EBRO 16 Es:8 Pl:05 Pt:IZ 26009 LOGROÑO (LA RIOJA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 352,
+        "ibi4AniosEst": 1408,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4168,
+        "eurM2Salida": 561,
+        "eurM2Tasacion": 1869,
+        "antiguedadAnios": 70
       }
     },
     "esGratis": false,
@@ -7232,7 +8370,7 @@
       "idufir": "50005000678247",
       "inscripcionRegistral": "BIEN INSCRITO EN REGISTRO  DE CALATAYUD TOMO: 1685 , FOLIO: 204 , LIBRO: 69. FINCA: 5607A  , INSCRIPCIÓN: 7",
       "anuncioBoe": "BOE-B-2026-39437",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "307 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "CL COSTA                     18, 50250 ILLUECA",
       "localidad": "ILLUECA",
@@ -7277,6 +8415,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "catastro": {
+        "referenciaCatastral": "4496926XL1949N0001UU",
+        "superficieM2": 307.0,
+        "anioConstruccion": 1968,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 100.0,
+        "direccionCatastral": "CL COSTA 18 50250 ILLUECA (ZARAGOZA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": 11,
+        "eurM2Tasacion": 139,
+        "antiguedadAnios": 58
       }
     },
     "esGratis": false,
@@ -7335,7 +8495,7 @@
       "idufir": "12014000005137",
       "inscripcionRegistral": "BIEN INSCRITO EN REGISTRO NÚM. 4 DE CASTELLON DE LA PLANA TOMO: 844 , FOLIO: 3 , LIBRO: 93. FINCA: 7264   , INSCRIPCIÓN: 2",
       "anuncioBoe": "BOE-B-2026-39433",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "72 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "CL ZORITA                    16      03 3, 12006 CASTELLON DE LA PLANA",
       "localidad": "CASTELLON DE LA PLANA",
@@ -7380,6 +8540,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "catastro": {
+        "referenciaCatastral": "1909616YK5310N0012ZR",
+        "superficieM2": 72.0,
+        "anioConstruccion": 1963,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 6.66,
+        "direccionCatastral": "CL ZORITA 16 Pl:03 Pt:03 12006 CASTELLO DE LA PLANA (CASTELLÓN)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": 70,
+        "eurM2Tasacion": 702,
+        "antiguedadAnios": 63
       }
     },
     "esGratis": false,
@@ -7438,7 +8620,7 @@
       "idufir": "15003000605956",
       "inscripcionRegistral": "BIEN INSCRITO EN REGISTRO  DE CARBALLO TOMO: 999 , FOLIO: 999 , LIBRO: 999. FINCA: 19075  , INSCRIPCIÓN: 3",
       "anuncioBoe": "BOE-B-2026-39462",
-      "superficieM2": "87 m²",
+      "superficieM2": "109 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "AV MENDEZ NUÑEZ              0      3  C, 15145 LARACHA A",
       "localidad": "LARACHA A",
@@ -7483,6 +8665,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "catastro": {
+        "referenciaCatastral": "2166107NH3926E0013DL",
+        "superficieM2": 109.0,
+        "anioConstruccion": 2003,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 6.21,
+        "direccionCatastral": "AV MENDEZ NUÑEZ  Es:1 Pl:03 Pt:C 15145 A LARACHA (A CORUÑA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 187,
+        "ibi4AniosEst": 748,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3508,
+        "eurM2Salida": 59,
+        "eurM2Tasacion": 591,
+        "antiguedadAnios": 23
       }
     },
     "esGratis": false,
@@ -7541,7 +8745,7 @@
       "idufir": "45013001298287",
       "inscripcionRegistral": "BIEN INSCRITO EN REGISTRO NÚM. 1 DE ILLESCAS TOMO: 2435 , FOLIO: 112 , LIBRO: 391. FINCA: 25567  , INSCRIPCIÓN: 8",
       "anuncioBoe": "BOE-B-2026-39401",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "120 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "AV CASTILLA LA MANCHA        5   B  3  B, 45200 ILLESCAS",
       "localidad": "ILLESCAS",
@@ -7586,6 +8790,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "catastro": {
+        "referenciaCatastral": "7818107VK2471N0008HB",
+        "superficieM2": 120.0,
+        "anioConstruccion": 2009,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 8.07,
+        "direccionCatastral": "AV CASTILLA-LA MANCHA 5 Es:B Pl:03 Pt:B 45200 ILLESCAS (TOLEDO)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 456,
+        "ibi4AniosEst": 1824,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4584,
+        "eurM2Salida": 393,
+        "eurM2Tasacion": 1311,
+        "antiguedadAnios": 17
       }
     },
     "esGratis": false,
@@ -7644,7 +8870,7 @@
       "idufir": "13004000988881",
       "inscripcionRegistral": "BIEN INSCRITO EN REGISTRO  DE ALMODOVAR DEL CAMPO TOMO: 2020 , FOLIO: 192 , LIBRO: 218. FINCA: 13658  , INSCRIPCIÓN: 5",
       "anuncioBoe": "BOE-B-2026-39412",
-      "superficieM2": "77,35 m²",
+      "superficieM2": "100 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "CL ENCINA                    1, 13440 ARGAMASILLA DE CALATRAVA",
       "localidad": "ARGAMASILLA DE CALATRAVA",
@@ -7689,6 +8915,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "catastro": {
+        "referenciaCatastral": "6463001VH0866S0064RY",
+        "superficieM2": 100.0,
+        "anioConstruccion": 2007,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 3.44,
+        "direccionCatastral": "CL ENCINA 1 Es:3 Pl:01 Pt:C 13440 ARGAMASILLA DE CALATRAVA (CIUDAD REAL)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": 138,
+        "eurM2Tasacion": 459,
+        "antiguedadAnios": 19
       }
     },
     "esGratis": false,
@@ -7747,7 +8995,7 @@
       "idufir": "13006000121473",
       "inscripcionRegistral": "BIEN INSCRITO EN REGISTRO  DE DAIMIEL TOMO: 1149 , FOLIO: 113 , LIBRO: 627. FINCA: 27750  , INSCRIPCIÓN: 8",
       "anuncioBoe": "BOE-B-2026-39416",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "68 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "CL NUEVA                     23      BJ C, 13250 DAIMIEL",
       "localidad": "DAIMIEL",
@@ -7792,6 +9040,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "catastro": {
+        "referenciaCatastral": "7348503VJ4274N0003ZL",
+        "superficieM2": 68.0,
+        "anioConstruccion": 1970,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 2.63,
+        "direccionCatastral": "CL NUEVA 25 Pl:00 Pt:03 13250 DAIMIEL (CIUDAD REAL)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": 108,
+        "eurM2Tasacion": 361,
+        "antiguedadAnios": 56
       }
     },
     "esGratis": false,
@@ -7850,7 +9120,7 @@
       "idufir": "46015000183372",
       "inscripcionRegistral": "BIEN INSCRITO EN REGISTRO  DE REQUENA TOMO: 1460 , FOLIO: 29 , LIBRO: 24. FINCA: 1125   , INSCRIPCIÓN: 5",
       "anuncioBoe": "BOE-B-2026-39425",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "218 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "CL OLIVOS                    23, 46315 CAUDETE DE LAS FUENTES",
       "localidad": "CAUDETE DE LAS FUENTES",
@@ -7895,6 +9165,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "catastro": {
+        "referenciaCatastral": "8006801XJ4880E0001GB",
+        "superficieM2": 218.0,
+        "anioConstruccion": 1976,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 100.0,
+        "direccionCatastral": "CL OLIVOS 23 46315 CAUDETE DE LAS FUENTES (VALENCIA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 170,
+        "ibi4AniosEst": 680,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3440,
+        "eurM2Salida": 81,
+        "eurM2Tasacion": 269,
+        "antiguedadAnios": 50
       }
     },
     "esGratis": false,
@@ -7953,7 +9245,7 @@
       "idufir": "No consta",
       "inscripcionRegistral": "Finca registral 13376. Registro de la Propiedad San Javier numero 2, libro 179, folio 105",
       "anuncioBoe": "BOE-B-2026-39356",
-      "superficieM2": "155,25 m²",
+      "superficieM2": "165 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "CL ANTONIO RAMOS CARRATALA 37 e/p/p/ /-1/01, 30740 SAN PEDRO DEL PINATAR",
       "localidad": "SAN PEDRO DEL PINATAR",
@@ -7998,6 +9290,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "4200701XG9940A0001TA",
+        "superficieM2": 165.0,
+        "anioConstruccion": 1976,
+        "usoPrincipal": "Almacen-Estacionamiento.Uso Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 26.2321,
+        "direccionCatastral": "CL ANTONIO RAMOS CARRATALA 37(A) e/p/p/ /-1/01 30740 SAN PEDRO DEL PINATAR (MURCIA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": 51,
+        "eurM2Tasacion": 170,
+        "antiguedadAnios": 50
       }
     },
     "esGratis": false,
@@ -8056,7 +9370,7 @@
       "idufir": "30019000287473",
       "inscripcionRegistral": "Finca registral 3963. Registro de la Propiedad nº 1 de Molina de Segura, Finca de Las Torres de Cotillas",
       "anuncioBoe": "BOE-B-2026-39355",
-      "superficieM2": "180 m²",
+      "superficieM2": "219 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "c/ Dalias, 6. Barrio de La Florida, 30565 Las Torres de Cotillas",
       "localidad": "Las Torres de Cotillas",
@@ -8101,6 +9415,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "4225204XH5142N0001GB",
+        "superficieM2": 219.0,
+        "anioConstruccion": 1950,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 100.0,
+        "direccionCatastral": "CL DALIAS 6 30565 LAS TORRES DE COTILLAS (MURCIA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 286,
+        "ibi4AniosEst": 1144,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3904,
+        "eurM2Salida": 135,
+        "eurM2Tasacion": 450,
+        "antiguedadAnios": 76
       }
     },
     "esGratis": false,
@@ -8159,7 +9495,7 @@
       "idufir": "21009000285854",
       "inscripcionRegistral": "",
       "anuncioBoe": "BOE-B-2026-39283",
-      "superficieM2": "No consta en resumen",
+      "superficieM2": "70 m² (Catastro)",
       "cierreIso": "2026-12-21T18:00:00",
       "direccion": "AVDA. SANTA MARTA, Nº 22, 21003 HUELVA",
       "localidad": "HUELVA",
@@ -8204,6 +9540,28 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "catastro": {
+        "referenciaCatastral": "2769023PB8226N0001AL",
+        "superficieM2": 70.0,
+        "anioConstruccion": 1963,
+        "usoPrincipal": "Residencial",
+        "clase": "UR",
+        "claseLabel": "Urbano",
+        "coeficiente": 100.0,
+        "direccionCatastral": "AV SANTA MARTA 22 21005 HUELVA (HUELVA)"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 181,
+        "ibi4AniosEst": 724,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3484,
+        "eurM2Salida": 267,
+        "eurM2Tasacion": 890,
+        "antiguedadAnios": 63
       }
     },
     "esGratis": false,
@@ -8307,6 +9665,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 224,
+        "ibi4AniosEst": 896,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3656,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -8410,6 +9780,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 209,
+        "ibi4AniosEst": 836,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3596,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -8513,6 +9895,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -8616,6 +10010,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 445,
+        "ibi4AniosEst": 1780,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4540,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -8719,6 +10125,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 164,
+        "ibi4AniosEst": 656,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3416,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -8822,6 +10240,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 652,
+        "ibi4AniosEst": 2608,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5368,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -8925,6 +10355,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 242,
+        "ibi4AniosEst": 968,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3728,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -9028,6 +10470,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 275,
+        "ibi4AniosEst": 1100,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3860,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -9131,6 +10585,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 197,
+        "ibi4AniosEst": 788,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3548,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -9234,6 +10700,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 235,
+        "ibi4AniosEst": 940,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3700,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -9337,6 +10815,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 427,
+        "ibi4AniosEst": 1708,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4468,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -9440,6 +10930,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 436,
+        "ibi4AniosEst": 1744,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4504,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -9543,6 +11045,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 573,
+        "ibi4AniosEst": 2292,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5052,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -9646,6 +11160,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 415,
+        "ibi4AniosEst": 1660,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4420,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -9749,6 +11275,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 242,
+        "ibi4AniosEst": 968,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3728,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -9852,6 +11390,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -9955,6 +11505,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 495,
+        "ibi4AniosEst": 1980,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4740,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -10058,6 +11620,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 536,
+        "ibi4AniosEst": 2144,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4904,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -10161,6 +11735,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 667,
+        "ibi4AniosEst": 2668,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5428,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -10264,6 +11850,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 481,
+        "ibi4AniosEst": 1924,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4684,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -10367,6 +11965,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 690,
+        "ibi4AniosEst": 2760,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5520,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -10470,6 +12080,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -10573,6 +12195,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 379,
+        "ibi4AniosEst": 1516,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4276,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -10676,6 +12310,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 340,
+        "ibi4AniosEst": 1360,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4120,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -10779,6 +12425,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1100,
+        "ibi4AniosEst": 4400,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 7160,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -10882,6 +12540,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 401,
+        "ibi4AniosEst": 1604,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4364,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -10985,6 +12655,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 335,
+        "ibi4AniosEst": 1340,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4100,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -11088,6 +12770,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 726,
+        "ibi4AniosEst": 2904,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5664,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -11191,6 +12885,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 890,
+        "ibi4AniosEst": 3560,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6320,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -11294,6 +13000,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 345,
+        "ibi4AniosEst": 1380,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4140,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -11397,6 +13115,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 830,
+        "ibi4AniosEst": 3320,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6080,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -11500,6 +13230,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 detectado por depósito del 20%: pujas secretas (a ciegas), sin prórroga final y 20 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_inmueble_0.200"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 465,
+        "ibi4AniosEst": 1860,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4620,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -11603,6 +13345,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 detectado por depósito del 20%: pujas secretas (a ciegas), sin prórroga final y 20 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_inmueble_0.200"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 757,
+        "ibi4AniosEst": 3028,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5788,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -11706,6 +13460,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 410,
+        "ibi4AniosEst": 1640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -11809,6 +13575,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 561,
+        "ibi4AniosEst": 2244,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5004,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -11912,6 +13690,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 584,
+        "ibi4AniosEst": 2336,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5096,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -12015,6 +13805,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 393,
+        "ibi4AniosEst": 1572,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4332,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -12118,6 +13920,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 516,
+        "ibi4AniosEst": 2064,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4824,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -12221,6 +14035,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 447,
+        "ibi4AniosEst": 1788,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4548,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -12324,6 +14150,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 969,
+        "ibi4AniosEst": 3876,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6636,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -12427,6 +14265,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 586,
+        "ibi4AniosEst": 2344,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5104,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -12530,6 +14380,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1009,
+        "ibi4AniosEst": 4036,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6796,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -12633,6 +14495,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 810,
+        "ibi4AniosEst": 3240,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6000,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -12736,6 +14610,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 697,
+        "ibi4AniosEst": 2788,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5548,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -12839,6 +14725,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 729,
+        "ibi4AniosEst": 2916,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5676,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -12942,6 +14840,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1100,
+        "ibi4AniosEst": 4400,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 7160,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -13045,6 +14955,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 483,
+        "ibi4AniosEst": 1932,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4692,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -13148,6 +15070,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 516,
+        "ibi4AniosEst": 2064,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4824,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -13251,6 +15185,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -13354,6 +15300,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 228,
+        "ibi4AniosEst": 912,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3672,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -13457,6 +15415,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 179,
+        "ibi4AniosEst": 716,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3476,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -13560,6 +15530,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -13663,6 +15645,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 273,
+        "ibi4AniosEst": 1092,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3852,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -13766,6 +15760,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 239,
+        "ibi4AniosEst": 956,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3716,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -13869,6 +15875,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 397,
+        "ibi4AniosEst": 1588,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4348,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -13972,6 +15990,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 529,
+        "ibi4AniosEst": 2116,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4876,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -14075,6 +16105,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 519,
+        "ibi4AniosEst": 2076,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4836,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -14178,6 +16220,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 395,
+        "ibi4AniosEst": 1580,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4340,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -14281,6 +16335,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 576,
+        "ibi4AniosEst": 2304,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5064,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -14384,6 +16450,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 335,
+        "ibi4AniosEst": 1340,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4100,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -14487,6 +16565,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 255,
+        "ibi4AniosEst": 1020,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3780,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -14590,6 +16680,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -14693,6 +16795,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 233,
+        "ibi4AniosEst": 932,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3692,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -14796,6 +16910,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 388,
+        "ibi4AniosEst": 1552,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4312,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -14899,6 +17025,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 detectado por depósito del 20%: pujas secretas (a ciegas), sin prórroga final y 20 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_inmueble_0.200"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 798,
+        "ibi4AniosEst": 3192,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5952,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -15002,6 +17140,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1100,
+        "ibi4AniosEst": 4400,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 7160,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -15105,6 +17255,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 419,
+        "ibi4AniosEst": 1676,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4436,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -15208,6 +17370,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 956,
+        "ibi4AniosEst": 3824,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6584,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -15311,6 +17485,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 821,
+        "ibi4AniosEst": 3284,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6044,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -15414,6 +17600,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 349,
+        "ibi4AniosEst": 1396,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4156,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -15517,6 +17715,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 472,
+        "ibi4AniosEst": 1888,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4648,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -15620,6 +17830,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 755,
+        "ibi4AniosEst": 3020,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5780,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -15723,6 +17945,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 523,
+        "ibi4AniosEst": 2092,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4852,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -15826,6 +18060,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 522,
+        "ibi4AniosEst": 2088,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4848,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -15929,6 +18175,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 356,
+        "ibi4AniosEst": 1424,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4184,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -16032,6 +18290,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 563,
+        "ibi4AniosEst": 2252,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5012,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -16135,6 +18405,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1100,
+        "ibi4AniosEst": 4400,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 7160,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -16238,6 +18520,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 807,
+        "ibi4AniosEst": 3228,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5988,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -16341,6 +18635,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 743,
+        "ibi4AniosEst": 2972,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5732,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -16444,6 +18750,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 detectado por depósito del 20%: pujas secretas (a ciegas), sin prórroga final y 20 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_inmueble_0.200"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 287,
+        "ibi4AniosEst": 1148,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3908,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -16547,6 +18865,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 588,
+        "ibi4AniosEst": 2352,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5112,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -16650,6 +18980,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 528,
+        "ibi4AniosEst": 2112,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4872,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -16753,6 +19095,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 618,
+        "ibi4AniosEst": 2472,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5232,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -16856,6 +19210,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 477,
+        "ibi4AniosEst": 1908,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4668,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -16959,6 +19325,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 333,
+        "ibi4AniosEst": 1332,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4092,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -17062,6 +19440,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 368,
+        "ibi4AniosEst": 1472,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4232,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -17165,6 +19555,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 929,
+        "ibi4AniosEst": 3716,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6476,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -17268,6 +19670,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 detectado por depósito del 20%: pujas secretas (a ciegas), sin prórroga final y 20 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_inmueble_0.200"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 957,
+        "ibi4AniosEst": 3828,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6588,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -17371,6 +19785,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1022,
+        "ibi4AniosEst": 4088,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6848,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -17474,6 +19900,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 detectado por depósito del 20%: pujas secretas (a ciegas), sin prórroga final y 20 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_inmueble_0.200"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 211,
+        "ibi4AniosEst": 844,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3604,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -17577,6 +20015,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 352,
+        "ibi4AniosEst": 1408,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4168,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -17680,6 +20130,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 172,
+        "ibi4AniosEst": 688,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3448,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -17783,6 +20245,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -17886,6 +20360,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 225,
+        "ibi4AniosEst": 900,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3660,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -17989,6 +20475,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 218,
+        "ibi4AniosEst": 872,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3632,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -18092,6 +20590,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -18195,6 +20705,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -18298,6 +20820,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 289,
+        "ibi4AniosEst": 1156,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3916,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -18401,6 +20935,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 347,
+        "ibi4AniosEst": 1388,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4148,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -18504,6 +21050,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 626,
+        "ibi4AniosEst": 2504,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 5264,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -18607,6 +21165,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 1100,
+        "ibi4AniosEst": 4400,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 7160,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -18710,6 +21280,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 333,
+        "ibi4AniosEst": 1332,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4092,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -18813,6 +21395,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 160,
+        "ibi4AniosEst": 640,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 3400,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -18916,6 +21510,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 509,
+        "ibi4AniosEst": 2036,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4796,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -19019,6 +21625,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 360,
+        "ibi4AniosEst": 1440,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4200,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -19122,6 +21740,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 347,
+        "ibi4AniosEst": 1388,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 4148,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,
@@ -19225,6 +21855,18 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 40 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "costesOcultosEst": {
+        "ibiAnualEst": 848,
+        "ibi4AniosEst": 3392,
+        "comunidadMesEst": 55,
+        "comunidad42mEst": 2310,
+        "registroCancelacionEst": 450,
+        "plusvaliaNota": "IIVTNU (Plusvalía municipal): en adjudicación judicial la asume el ejecutado (salvo pacto); tenla en cuenta al revender.",
+        "totalAfeccionesEst": 6152,
+        "eurM2Salida": null,
+        "eurM2Tasacion": null,
+        "antiguedadAnios": null
       }
     },
     "esGratis": false,

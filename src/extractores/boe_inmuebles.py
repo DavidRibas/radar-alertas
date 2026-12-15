@@ -260,6 +260,7 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
         score_badge = f"⭐ {score}/10 (Oportunidad Moderada)"
 
     from src.extractores.regimen_lec import detectar_regimen_legal
+    from src.extractores.catastro_client import consultar_catastro_por_rc, estimar_costes_ocultos_inmueble
     fecha_ini_raw = datos_gen.get("fecha de inicio", "")
     m_ini_iso = re.search(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", fecha_ini_raw)
     fecha_ini_iso = m_ini_iso.group(1) if m_ini_iso else ""
@@ -273,9 +274,38 @@ def obtener_detalle_subasta(id_subasta: str) -> Optional[Dict]:
         fecha_inicio_iso=fecha_ini_iso,
     )
 
+    cat_info = None
+    try:
+        cat_raw = consultar_catastro_por_rc(ref_catastral, usar_cache=True, permitir_red=True)
+        if cat_raw:
+            cat_info = {
+                "referenciaCatastral": cat_raw.get("referencia_catastral", ref_catastral),
+                "superficieM2": cat_raw.get("superficie_m2"),
+                "anioConstruccion": cat_raw.get("anio_construccion"),
+                "usoPrincipal": cat_raw.get("uso_principal") or "",
+                "clase": cat_raw.get("clase") or "",
+                "claseLabel": cat_raw.get("clase_label") or "",
+                "coeficiente": cat_raw.get("coeficiente_participacion"),
+                "direccionCatastral": cat_raw.get("direccion_catastral") or "",
+            }
+            if cat_raw.get("superficie_m2"):
+                superficie_m2 = f"{round(float(cat_raw['superficie_m2'])):d} m² (Catastro)"
+    except Exception:
+        cat_info = None
+
+    costes_ocultos_est = estimar_costes_ocultos_inmueble(
+        tasacion_num=valor_referencia,
+        salida_num=precio_salida,
+        subtipo=subtipo_slug,
+        superficie_m2=(cat_info or {}).get("superficieM2"),
+        anio_construccion=(cat_info or {}).get("anioConstruccion"),
+    )
+
     return {
         "id_subasta": id_subasta,
         "regimen_legal": regimen_legal,
+        "catastro": cat_info,
+        "costes_ocultos_est": costes_ocultos_est,
         "avisos_regimen": avisos_regimen,
         "titulo": f"Inmueble en {localidad} ({cp})" if cp else f"Inmueble en {localidad}",
         "direccion": dir_completa,

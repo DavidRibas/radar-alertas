@@ -1043,6 +1043,14 @@ def compilar_catalogo_web():
     except Exception as e_reg:
         print(f"⚠️ Aviso inyectando regimenLegal: {e_reg}")
 
+    # Enriquecer con Catastro oficial (Consulta_DNPRC cacheado en Neon) y Costes Ocultos estimados
+    try:
+        from src.extractores.catastro_client import enriquecer_catalogo_catastro_y_costes
+        res_cat = enriquecer_catalogo_catastro_y_costes(oportunidades_finales, max_red=30, max_segundos=25)
+        print(f"🏛️ Catastro & Costes Ocultos: {res_cat['enriquecidos_catastro']} fichas con Catastro ({res_cat['consultas_red_catastro']} nuevas red) | {res_cat['enriquecidos_costes']} costes ocultos ({res_cat['duracion_seg']}s)")
+    except Exception as e_cat:
+        print(f"⚠️ Aviso enriqueciendo Catastro/Costes Ocultos: {e_cat}")
+
     print(f"✅ Total de oportunidades listas para la web: {len(oportunidades_finales)} ({len(gratis_top)} muestras gratis arriba)")
     try:
         from src.extractores.geocoder_es import guardar_cache_geo

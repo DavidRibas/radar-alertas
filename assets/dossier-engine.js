@@ -449,8 +449,18 @@
 
             bodyHtml = `
                 <div class="dossier-section">
-                    <div class="dossier-sec-title">📍 Ubicación Exacta, Catastro e IDUFIR</div>
-                    <div class="dossier-address">${escapeHtml(d.direccion || item.ubicacion)}</div>
+                    <div class="dossier-sec-title">
+                        <span>📍 Ubicación Exacta, Catastro Oficial e IDUFIR</span>
+                        ${d.catastro && d.catastro.superficieM2 ? `<span class="dossier-sec-meta">Catastro Verificado · ${escapeHtml(Math.round(d.catastro.superficieM2))} m²</span>` : ''}
+                    </div>
+                    <div class="dossier-address">${escapeHtml((d.catastro && d.catastro.direccionCatastral) || d.direccion || item.ubicacion)}</div>
+                    ${d.catastro && (d.catastro.superficieM2 || d.catastro.anioConstruccion || d.catastro.usoPrincipal) ? `
+                    <div class="dossier-kv-grid" style="margin-bottom:10px;">
+                        ${d.catastro.superficieM2 ? `<div class="dossier-kv-chip"><span>Superficie Catastral:</span> <strong>${escapeHtml(Math.round(d.catastro.superficieM2))} m²${d.costesOcultosEst && d.costesOcultosEst.eurM2Salida ? ' (' + fmtNumES(d.costesOcultosEst.eurM2Salida) + ' €/m² salida)' : ''}</strong></div>` : ''}
+                        ${d.catastro.anioConstruccion ? `<div class="dossier-kv-chip"><span>Año Construcción:</span> <strong>${escapeHtml(d.catastro.anioConstruccion)}${d.costesOcultosEst && d.costesOcultosEst.antiguedadAnios ? ' (' + d.costesOcultosEst.antiguedadAnios + ' años)' : ''}</strong></div>` : ''}
+                        ${d.catastro.usoPrincipal ? `<div class="dossier-kv-chip"><span>Uso Catastral:</span> <strong>${escapeHtml(d.catastro.usoPrincipal)}</strong></div>` : ''}
+                        ${d.catastro.claseLabel ? `<div class="dossier-kv-chip"><span>Clase de Suelo:</span> <strong>${escapeHtml(d.catastro.claseLabel)}${d.catastro.coeficiente ? ' · Coef. ' + d.catastro.coeficiente + '%' : ''}</strong></div>` : ''}
+                    </div>` : ''}
                     <div class="dossier-kv-row">
                         <span>Ref. Catastral:</span>
                         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
@@ -559,10 +569,17 @@
                             <input type="number" min="0" step="1000" data-inv-in="vrc" value="0" placeholder="0 = sin VRC" />
                         </label>
                         <label class="dossier-inv-field">
-                            <span>Reforma + Cargas + Gastos (€)</span>
-                            <input type="number" min="0" step="500" data-inv-in="costesOcultos" value="4500" />
+                            <span>Reforma + Cargas + Afecciones (€)</span>
+                            <input type="number" min="0" step="500" data-inv-in="costesOcultos" value="${Math.round(Number((d.costesOcultosEst && d.costesOcultosEst.totalAfeccionesEst) || 4500))}" />
                         </label>
                     </div>
+                    ${d.costesOcultosEst ? `
+                    <div class="dossier-kv-grid" style="margin-bottom:10px;">
+                        <div class="dossier-kv-chip"><span>IBI pendiente (afección 4 años, Art. 78 LGT):</span> <strong>~${fmtNumES(d.costesOcultosEst.ibi4AniosEst)} € (${fmtNumES(d.costesOcultosEst.ibiAnualEst)} €/año)</strong></div>
+                        <div class="dossier-kv-chip"><span>Comunidad (afección 42 meses, Art. 9.1.e LPH):</span> <strong>~${fmtNumES(d.costesOcultosEst.comunidad42mEst)} €${d.costesOcultosEst.comunidadMesEst ? ' (' + fmtNumES(d.costesOcultosEst.comunidadMesEst) + ' €/mes)' : ' (sin comunidad)'}</strong></div>
+                        <div class="dossier-kv-chip"><span>Registro + Cancelación Cargas (Art. 674):</span> <strong>~${fmtNumES(d.costesOcultosEst.registroCancelacionEst)} € · Notaría 0 €</strong></div>
+                        <div class="dossier-kv-chip"><span>Total Afecciones Est. (pre-cargado):</span> <strong>${fmtNumES(d.costesOcultosEst.totalAfeccionesEst)} € · <a href="https://www1.sedecatastro.gob.es/Accesos/SECAccValorReferencia.aspx" target="_blank" rel="noopener noreferrer">Consultar VRC ↗</a></strong></div>
+                    </div>` : ''}
                     <div class="dossier-inv-out">
                         <div class="dossier-metric dm-highlight">
                             <span class="dm-lbl">Puja Máxima Rentable</span>
@@ -1001,11 +1018,27 @@
             }
 
             if (tipo === 'inmueble') {
-                drawSectionHeader('1. IDENTIFICACION, CATASTRO Y AUDITORIA DE OCUPACION');
-                drawKVRows([
+                const regPdf = inferirRegimenFallback(item, d);
+                const catPdf = d.catastro || null;
+                const ocPdf = d.costesOcultosEst || null;
+                drawSectionHeader('1. IDENTIFICACION, REGIMEN LEGAL, CATASTRO Y OCUPACION');
+                const idRows = [
                     ['Expediente Oficial BOE', code, true, [37, 99, 235]],
-                    ['Direccion Completa', d.direccion || item.ubicacion, true],
-                    ['Referencia Catastral', d.referenciaCatastral || 'No consta en edicto', true],
+                    ['Regimen Legal Subasta', regPdf ? (regPdf.etiqueta + ' - ' + (regPdf.resumenReglas || '')) : 'Consultar condiciones BOE', true, regPdf && regPdf.codigo === 'LO_1_2025' ? [180, 83, 9] : [37, 99, 235]],
+                    ['Direccion Completa', (catPdf && catPdf.direccionCatastral) || d.direccion || item.ubicacion, true],
+                    ['Referencia Catastral', d.referenciaCatastral || 'No consta en edicto', true]
+                ];
+                if (catPdf && (catPdf.superficieM2 || catPdf.anioConstruccion || catPdf.usoPrincipal)) {
+                    idRows.push([
+                        'Datos Oficiales Catastro',
+                        (catPdf.superficieM2 ? Math.round(catPdf.superficieM2) + ' m2' : 'm2 N/D') +
+                        (catPdf.anioConstruccion ? ' | Ano ' + catPdf.anioConstruccion : '') +
+                        (catPdf.usoPrincipal ? ' | Uso: ' + catPdf.usoPrincipal : '') +
+                        (catPdf.claseLabel ? ' (' + catPdf.claseLabel + ')' : ''),
+                        true
+                    ]);
+                }
+                idRows.push(
                     ['IDUFIR / CRU Registro', d.idufir || 'No consta'],
                     ['Derecho Subastado', d.derechoBadge || item.derechoBadge || 'Verificar en edicto', true],
                     ['Vivienda Habitual', d.viviendaHabitual || 'No consta'],
@@ -1014,18 +1047,29 @@
                     ['Fecha de Conclusion', d.fechaFin || 'Consultar en sede BOE', true],
                     ['Cantidad Reclamada', d.cantidadReclamada || 'Consultar en BOE'],
                     ['Tramos entre Pujas', d.tramosPujas || 'Consultar en BOE']
-                ]);
+                );
+                drawKVRows(idRows);
 
-                drawSectionHeader('2. RADIOGRAFIA FINANCIERA Y PUJA MAXIMA RENTABLE');
-                drawKVRows([
+                drawSectionHeader('2. RADIOGRAFIA FINANCIERA, COSTE OCULTO TOTAL Y PUJA MAXIMA');
+                const finRows = [
                     ['Valor Oficial / Tasacion', d.tasacionFmt || item.precioMercado, true],
-                    ['Precio de Salida BOE', (d.salidaFmt || item.precioBoe) + ' (' + (item.ahorro || '') + ')', true, [5, 150, 105]],
+                    ['Precio de Salida BOE', (d.salidaFmt || item.precioBoe) + ' (' + (item.ahorro || '') + ')' + (ocPdf && ocPdf.eurM2Salida ? ' [' + fmtNumES(ocPdf.eurM2Salida) + ' EUR/m2]' : ''), true, [5, 150, 105]],
                     [depositoLabel(d, true), d.depositoFmt || 'Consultar en BOE', true, [37, 99, 235]],
-                    ['Impuesto ITP Estimado', (d.itpEstimadoFmt || 'Segun CCAA') + ' - ' + (d.ccaaLabel || '')],
-                    ['Registro y Notaria', 'Registro est. 450 EUR | Notaria: 0 EUR (Decreto Judicial)'],
+                    ['Impuesto ITP (Ley 11/2021)', (d.itpEstimadoFmt || 'Segun CCAA') + ' - ' + (d.ccaaLabel || '') + ' (Base = max(Puja, VRC))'],
+                    ['Registro y Notaria', 'Registro est. 450 EUR | Notaria: 0 EUR (Decreto Judicial)']
+                ];
+                if (ocPdf) {
+                    finRows.push(
+                        ['Afeccion IBI (4 anos LGT)', '~' + fmtNumES(ocPdf.ibi4AniosEst) + ' EUR (' + fmtNumES(ocPdf.ibiAnualEst) + ' EUR/ano est.)'],
+                        ['Afeccion Comunidad (42m LPH)', '~' + fmtNumES(ocPdf.comunidad42mEst) + ' EUR (ano en curso + 3 anteriores)'],
+                        ['Total Afecciones Ocultas Est.', fmtNumES(ocPdf.totalAfeccionesEst) + ' EUR (IBI + Comunidad + Registro)', true, [180, 83, 9]]
+                    );
+                }
+                finRows.push(
                     ['PUJA MAXIMA RENTABLE', (d.pujaMaximaFmt || item.precioBoe) + ' (Tope recomendado con impuestos y margen)', true, [180, 83, 9]],
                     ['Alquiler Est. / ROI Bruto', d.alquilerEstimadoMes > 0 ? (fmtNumES(d.alquilerEstimadoMes) + ' EUR/mes (' + (d.roiAlquiler || 0) + '% anual bruto)') : 'Segun mercado local', true, [5, 150, 105]]
-                ]);
+                );
+                drawKVRows(finRows);
 
                 if (d.auditoriaPdf) {
                     const aud = d.auditoriaPdf;
