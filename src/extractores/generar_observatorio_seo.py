@@ -211,7 +211,8 @@ def render_observatorio_html(bench: Dict, fecha_hoy: str = "") -> str:
     body {{ margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }}
     header {{ background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:40; }}
     .nav {{ max-width:1120px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }}
-    .brand {{ font-weight:800; font-size:1.05rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:8px; }}
+    .brand {{ font-weight:800; font-size:1.05rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:9px; }}
+    .brand-mark {{ width:28px; height:28px; border-radius:7px; background:#0F172A; color:#FFFFFF; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }}
     .nav-links {{ display:flex; gap:16px; flex-wrap:wrap; }}
     .nav-links a {{ text-decoration:none; font-size:0.88rem; font-weight:600; color:var(--muted); }}
     .nav-links a.active, .nav-links a:hover {{ color:var(--primary); }}
@@ -270,7 +271,7 @@ def render_observatorio_html(bench: Dict, fecha_hoy: str = "") -> str:
 <body>
   <header>
     <div class="nav">
-      <a href="/" class="brand">🎯 RadarAlertas</a>
+      <a href="/" class="brand"><span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="2"/></svg></span> RadarAlertas</a>
       <nav class="nav-links">
         <a href="/">Subastas Activas</a>
         <a href="/observatorio" class="active">Observatorio Cierres</a>
