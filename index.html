@@ -1016,7 +1016,7 @@
                         <span>Descargar dictamen financiero en PDF</span>
                         <span style="font-size:11.5px; color:var(--text-muted); font-weight:500;">Desglose fiscal e ITP · Cancelación de cargas Art. 674 LEC</span>
                     </button>
-                    <a href="https://buy.stripe.com/14A4gAaUKcbNdgXfnfcQU05" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="calc-cta-btn">Desbloquear acceso PRO a todas las subastas</a>
+                    <button type="button" onclick="iniciarCheckoutAuditoriaV2('pro_mensual', this)" class="calc-cta-btn" style="width:100%; border:none; cursor:pointer;">Activar Plan PRO Ilimitado · 14,90 €/mes →</button>
                 </div>
             </div>
         </section>
@@ -1042,44 +1042,44 @@
             <div class="pricing-grid">
                 <div class="plan-card">
                     <div>
-                        <div class="plan-head-row"><span class="plan-title">Gratuito</span></div>
-                        <div class="plan-price"><span class="amount">0 €</span><span class="period">para siempre</span></div>
+                        <div class="plan-head-row"><span class="plan-title">Gratuito + Pago por Uso</span></div>
+                        <div class="plan-price"><span class="amount">0 €</span><span class="period">· 3,90 € por auditoría</span></div>
                         <ul class="plan-features">
-                            <li><span class="check">✓</span><span>Catálogo de 330+ oportunidades en 52 provincias y mapa municipal</span></li>
-                            <li><span class="check">✓</span><span>Analizador gratis de cualquier enlace del BOE (Cargas PDF y Juzgado)</span></li>
-                            <li><span class="check">✓</span><span>Alertas diarias por Email (09:30 h), Telegram y WhatsApp</span></li>
-                            <li><span class="check">✓</span><span>Expedientes sueltos por 1,00 € (pago único, sin suscripción)</span></li>
+                            <li><span class="check">✓</span><span>Catálogo vivo (BOE, AEAT y Notariales), mapa y Observatorio de Cierres</span></li>
+                            <li><span class="check">✓</span><span>Semáforo de riesgo gratuito (LO 1/2025, Catastro y ocupación) en cada ficha</span></li>
+                            <li><span class="check">✓</span><span>Curso Visual y Guía LEC 100% gratis + alertas diarias por Email y Telegram</span></li>
+                            <li><span class="check">✓</span><span>Desbloqueo individual por <strong>3,90 €</strong> (pago único, sin suscripción)</span></li>
                         </ul>
                     </div>
-                    <a href="#catalogo" class="plan-btn plan-btn-outline">Explorar catálogo</a>
-                </div>
-
-                <div class="plan-card plan-featured">
-                    <div>
-                        <div class="plan-head-row"><span class="plan-title">Plan PRO</span><span class="plan-tag">Recomendado</span></div>
-                        <div class="plan-price"><span class="amount">9,90 €</span><span class="period">/ mes</span></div>
-                        <ul class="plan-features">
-                            <li><span class="check">✓</span><span>Desbloqueo ilimitado de todos los expedientes y PDFs</span></li>
-                            <li><span class="check">✓</span><span>Guía LEC completa (6 fases, 32 FAQs y plantillas Art. 674/675)</span></li>
-                            <li><span class="check">✓</span><span>Acceso multidispositivo y favoritos sincronizados</span></li>
-                            <li><span class="check">✓</span><span>Sin permanencia, cancelación en un clic</span></li>
-                        </ul>
-                    </div>
-                    <a href="https://buy.stripe.com/14A4gAaUKcbNdgXfnfcQU05" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="plan-btn plan-btn-pro">Activar Plan PRO</a>
+                    <a href="#catalogo" class="plan-btn plan-btn-outline">Explorar catálogo gratis</a>
                 </div>
 
                 <div class="plan-card">
                     <div>
-                        <div class="plan-head-row"><span class="plan-title">PRO Anual</span><span class="plan-tag green">Ahorra 42%</span></div>
-                        <div class="plan-price"><span class="amount">69 €</span><span class="period">/ año</span></div>
+                        <div class="plan-head-row"><span class="plan-title">Pack 5 Auditorías</span><span class="plan-tag green">2,58 €/ud.</span></div>
+                        <div class="plan-price"><span class="amount">12,90 €</span><span class="period">pago único</span></div>
                         <ul class="plan-features">
-                            <li><span class="check">✓</span><span>Todo lo incluido en Plan PRO durante 12 meses</span></li>
-                            <li><span class="check">✓</span><span>Equivale a 5,75 €/mes en un único pago anual</span></li>
-                            <li><span class="check">✓</span><span>Guía LEC, plantillas judiciales y favoritos en la nube</span></li>
-                            <li><span class="check">✓</span><span>Alertas diarias por Email y Telegram</span></li>
+                            <li><span class="check">✓</span><span><strong>5 auditorías completas</strong> de expedientes y PDFs (ahorras 34%)</span></li>
+                            <li><span class="check">✓</span><span>Créditos vinculados a tu email <strong>sin caducidad</strong></span></li>
+                            <li><span class="check">✓</span><span>Catastro oficial, Coste Oculto Total (IBI/Comunidad) y Calculadora Inversa</span></li>
+                            <li><span class="check">✓</span><span>Sin suscripción ni renovaciones automáticas</span></li>
                         </ul>
                     </div>
-                    <a href="https://buy.stripe.com/dRm14oe6WcbN90HejbcQU06" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="plan-btn plan-btn-outline">Activar Plan Anual</a>
+                    <button type="button" onclick="iniciarCheckoutAuditoriaV2('audit_pack5', this)" class="plan-btn plan-btn-outline" style="width:100%; cursor:pointer;">Comprar Pack 5 · 12,90 €</button>
+                </div>
+
+                <div class="plan-card plan-featured">
+                    <div>
+                        <div class="plan-head-row"><span class="plan-title">Plan PRO Ilimitado</span><span class="plan-tag">Más elegido</span></div>
+                        <div class="plan-price"><span class="amount">14,90 €</span><span class="period">/ mes</span></div>
+                        <ul class="plan-features">
+                            <li><span class="check">✓</span><span><strong>Auditorías ilimitadas</strong> de todos los expedientes y PDFs (se amortiza con 4)</span></li>
+                            <li><span class="check">✓</span><span>Detector LO 1/2025, Catastro oficial, VRC y Observatorio histórico</span></li>
+                            <li><span class="check">✓</span><span>Alertas instantáneas, acceso multidispositivo y favoritos en la nube</span></li>
+                            <li><span class="check">✓</span><span>Sin permanencia · cancelación en 1 clic desde Stripe</span></li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="iniciarCheckoutAuditoriaV2('pro_mensual', this)" class="plan-btn plan-btn-pro" style="width:100%; border:none; cursor:pointer;">Activar Plan PRO · 14,90 €/mes</button>
                 </div>
             </div>
 
@@ -1090,8 +1090,8 @@
                     <span>Visa, Mastercard, Apple Pay y Google Pay. Nunca vemos ni guardamos tu tarjeta.</span>
                 </div>
                 <div class="trust-item">
-                    <strong>1,00 € = Pago único real</strong>
-                    <span>Sin suscripciones ocultas ni renovaciones automáticas al comprar un expediente suelto.</span>
+                    <strong>3,90 € / 12,90 € = Pago único real</strong>
+                    <span>Sin suscripciones ocultas ni renovaciones automáticas en auditorías sueltas o Pack 5.</span>
                 </div>
                 <div class="trust-item">
                     <strong>0% comisiones al pujar</strong>
@@ -1117,8 +1117,8 @@
                 <div class="buy-faq-title">Preguntas rápidas antes de activar</div>
                 <div class="buy-faq-grid">
                     <details class="buy-faq-item">
-                        <summary>¿Si pago 1,00 € por un expediente me suscribo a algo?</summary>
-                        <p>No. Es un pago único puntual de 1,00 € gestionado por Stripe. Nunca se te volverá a cobrar nada más salvo que tú decidas activar el Plan PRO.</p>
+                        <summary>¿Si pago 3,90 € (o el Pack 5 de 12,90 €) me suscribo a algo?</summary>
+                        <p>No. Tanto la auditoría individual (3,90 €) como el Pack 5 (12,90 €) son pagos únicos puntuales gestionados por Stripe. Nunca se te volverá a cobrar nada más salvo que tú decidas activar el Plan PRO (14,90 €/mes).</p>
                     </details>
                     <details class="buy-faq-item">
                         <summary>¿Qué ocurre justo después de pagar?</summary>
@@ -1464,23 +1464,23 @@
 
             <div class="modal-pro-price-card">
                 <div style="font-size: 11.5px; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;">Acceso Ilimitado · Sin Permanencia</div>
-                <div style="font-size: 34px; font-weight: 800; color: var(--ink); margin: 4px 0; font-variant-numeric: tabular-nums;">9,90 € <span style="font-size: 15px; color: var(--text-muted); font-weight: 500;">/ mes</span></div>
-                <div style="font-size: 12.5px; color: var(--text-secondary);">Cancela en 1 clic desde Stripe cuando quieras. 0% comisiones en subastas.</div>
+                <div style="font-size: 34px; font-weight: 800; color: var(--ink); margin: 4px 0; font-variant-numeric: tabular-nums;">14,90 € <span style="font-size: 15px; color: var(--text-muted); font-weight: 500;">/ mes</span></div>
+                <div style="font-size: 12.5px; color: var(--text-secondary);">Se amortiza con solo 4 expedientes. Cancela en 1 clic desde Stripe cuando quieras.</div>
             </div>
 
             <ul class="modal-benefits">
-                <li><span style="color:var(--success-ink); font-weight:700;">✓</span> Desbloqueo ilimitado de <strong>330+ expedientes y PDFs</strong> sin pagar cada vez</li>
-                <li><span style="color:var(--success-ink); font-weight:700;">✓</span> <strong>Guía LEC completa</strong> (6 fases, 32 FAQs técnicas y Plantillas Art. 674/675)</li>
+                <li><span style="color:var(--success-ink); font-weight:700;">✓</span> <strong>Auditorías ilimitadas</strong> de todos los expedientes y PDFs sin pagar cada vez</li>
+                <li><span style="color:var(--success-ink); font-weight:700;">✓</span> <strong>Detector LO 1/2025</strong>, Catastro oficial, Coste Oculto Total y Calculadora Inversa</li>
                 <li><span style="color:var(--success-ink); font-weight:700;">✓</span> Acceso en <strong>móvil y ordenador</strong> con tu email de Stripe + favoritos en la nube</li>
-                <li><span style="color:var(--success-ink); font-weight:700;">✓</span> Alertas diarias por Email y acceso a los canales privados de Telegram</li>
+                <li><span style="color:var(--success-ink); font-weight:700;">✓</span> Alertas instantáneas por Email y canales privados de Telegram</li>
             </ul>
 
-            <a href="https://buy.stripe.com/14A4gAaUKcbNdgXfnfcQU05" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="btn-pay-single" style="margin-bottom: 8px;">
-                Activar Plan Mensual (9,90 € / mes) →
-            </a>
-            <a href="https://buy.stripe.com/dRm14oe6WcbN90HejbcQU06" onclick="try{localStorage.setItem('radar_tipo_compra','PRO')}catch(e){}" target="_blank" class="btn-pay-pro-alt">
-                Plan Anual (69 € / año · ahorra 42%) →
-            </a>
+            <button type="button" onclick="iniciarCheckoutAuditoriaV2('pro_mensual', this)" class="btn-pay-single" style="width:100%; border:none; cursor:pointer; margin-bottom: 8px;">
+                Activar Plan PRO Ilimitado (14,90 € / mes) →
+            </button>
+            <button type="button" onclick="iniciarCheckoutAuditoriaV2('audit_pack5', this)" class="btn-pay-pro-alt" style="width:100%; cursor:pointer;">
+                O elegir Pack 5 Auditorías (12,90 € pago único · 2,58 €/ud.) →
+            </button>
 
             <div class="modal-pay-methods" style="margin-bottom: 6px;">
                 <span>Stripe SSL 256-bit</span>
@@ -4130,7 +4130,7 @@
                             </button>
                             ` : `
                             <button class="btn-popup-unlock" onclick="abrirModalDesbloqueo('${item.id}')">
-                                🔓 Desbloquear Expediente • 1,00 €
+                                🔓 Ver semáforo y desbloquear · 3,90 €
                             </button>
                             `}
                         </div>
