@@ -605,9 +605,9 @@ def render_licitaciones_portal(items: List[Dict], fecha_hoy: str) -> str:
             const msg = document.getElementById('alMsg');
             msg.textContent = 'Activando alerta...';
             try {{
-                const r = await fetch('https://radar-alertas-bot.onrender.com/api/alerta-web', {{
+                const r = await fetch('https://radar-alertas-bot.onrender.com/api/alertas', {{
                     method:'POST', headers:{{'Content-Type':'application/json'}},
-                    body: JSON.stringify({{email, provincia:'nacional', categoria:'licitacion', presupuesto:0}})
+                    body: JSON.stringify({{destino: email, canal: 'email', provincia:'todas', tipo:'licitacion', presupuesto_max:0}})
                 }});
                 msg.textContent = r.ok ? '✓ ¡Alerta de licitaciones activada!' : '⚠️ Inténtalo en unos segundos.';
             }} catch(_) {{ msg.textContent = '⚠️ Servidor despertando, reintenta en 5s.'; }}
@@ -769,9 +769,9 @@ def render_ayudas_portal(items: List[Dict], fecha_hoy: str) -> str:
             const msg = document.getElementById('alMsg');
             msg.textContent = 'Activando alerta...';
             try {{
-                const r = await fetch('https://radar-alertas-bot.onrender.com/api/alerta-web', {{
+                const r = await fetch('https://radar-alertas-bot.onrender.com/api/alertas', {{
                     method:'POST', headers:{{'Content-Type':'application/json'}},
-                    body: JSON.stringify({{email, provincia:'nacional', categoria:'ayuda', presupuesto:0}})
+                    body: JSON.stringify({{destino: email, canal: 'email', provincia:'todas', tipo:'ayuda', presupuesto_max:0}})
                 }});
                 msg.textContent = r.ok ? '✓ ¡Alerta de subvenciones activada!' : '⚠️ Inténtalo en unos segundos.';
             }} catch(_) {{ msg.textContent = '⚠️ Servidor despertando, reintenta en 5s.'; }}

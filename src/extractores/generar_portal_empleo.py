@@ -896,10 +896,10 @@ def _render_portal_index(items: List[Dict], prov_pages: List[Tuple[str, str, int
             btn.disabled = true;
             msg.textContent = 'Activando alerta...';
             try {{
-                const res = await fetch('https://radar-alertas-bot.onrender.com/api/alerta-web', {{
+                const res = await fetch('https://radar-alertas-bot.onrender.com/api/alertas', {{
                     method: 'POST',
                     headers: {{ 'Content-Type': 'application/json' }},
-                    body: JSON.stringify({{ email, provincia: prov, categoria: 'empleo', presupuesto: 0 }})
+                    body: JSON.stringify({{ destino: email, canal: 'email', provincia: prov === 'nacional' ? 'todas' : prov, tipo: 'empleo', presupuesto_max: 0 }})
                 }});
                 if (res.ok) {{
                     msg.textContent = '✓ ¡Alerta de Empleo Público activada! Revisa tu bandeja cada mañana.';
