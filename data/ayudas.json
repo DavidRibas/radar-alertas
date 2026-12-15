@@ -26,6 +26,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948504"
   },
   {
+    "id_ayuda": "BDNS-948494",
+    "num_conv": "948494",
+    "titulo_limpio": "CONVOCATORIA AL AMPARO DE LA LEY 28/2003 DE 17 DE NOVIEMBRE DE SUBVENCIONES A LA ASOCIACION DE MUJERES DEL PUENTE DEL OBISPO",
+    "organismo": "BAEZA",
+    "ambito": "LOCAL",
+    "perfil_slug": "becas",
+    "perfil_label": "Becas, Cultura e I+D",
+    "presupuesto_num": 2000.0,
+    "presupuesto_fmt": "2.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948494"
+  },
+  {
     "id_ayuda": "BDNS-947907",
     "num_conv": "BDNS-947907",
     "titulo_limpio": "Bono Alquiler Jóven. RD 42/2022. Anualidad 2025",

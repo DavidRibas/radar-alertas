@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-15T08:50:53",
+  "generado_en": "2026-12-15T11:25:55",
   "total_cierres_registrados": 12,
   "global": {
     "vivienda": {
@@ -304,6 +304,14 @@
       "min_pct": 50.1,
       "max_pct": 50.1
     },
+    "145|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 31.7,
+      "min_pct": 31.7,
+      "max_pct": 31.7
+    },
     "182|terreno": {
       "n": 1,
       "n_con_puja": 0,
@@ -319,14 +327,6 @@
       "mediana_pct_adjudicacion": 246.4,
       "min_pct": 246.4,
       "max_pct": 246.4
-    },
-    "145|vivienda": {
-      "n": 1,
-      "n_con_puja": 1,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 31.7,
-      "min_pct": 31.7,
-      "max_pct": 31.7
     }
   },
   "ultimos_cierres": [
@@ -448,6 +448,19 @@
       "fecha_conclusion": "2026-12-14T19:35:13"
     },
     {
+      "id_subasta": "SUB-AT-2026-26R4186001504",
+      "provincia": "cordoba",
+      "codigo_postal": "14520",
+      "localidad": "Córdoba • FERNAN NUÑEZ",
+      "subtipo": "vivienda",
+      "regimen_legal": "AEAT_5PCT",
+      "valor_subasta": 128914.99,
+      "mejor_postura_final": 40891.5,
+      "pct_adjudicacion": 31.7,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-14T18:00:00"
+    },
+    {
       "id_subasta": "SUB-AT-2026-26R4186001577",
       "provincia": "granada",
       "codigo_postal": "18230",
@@ -470,19 +483,6 @@
       "valor_subasta": 15745.0,
       "mejor_postura_final": 38788.0,
       "pct_adjudicacion": 246.4,
-      "quedo_desierta": false,
-      "fecha_conclusion": "2026-12-14T18:00:00"
-    },
-    {
-      "id_subasta": "SUB-AT-2026-26R4186001504",
-      "provincia": "cordoba",
-      "codigo_postal": "14520",
-      "localidad": "Córdoba • FERNAN NUÑEZ",
-      "subtipo": "vivienda",
-      "regimen_legal": "AEAT_5PCT",
-      "valor_subasta": 128914.99,
-      "mejor_postura_final": 40891.5,
-      "pct_adjudicacion": 31.7,
       "quedo_desierta": false,
       "fecha_conclusion": "2026-12-14T18:00:00"
     }

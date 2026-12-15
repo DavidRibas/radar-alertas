@@ -1,5 +1,19 @@
 [
   {
+    "expedienteReal": "SUB-JA-2026-258858",
+    "titulo": "Inmueble en LA BAÑEZA (24750)",
+    "ubicacion": "León • LA BAÑEZA",
+    "provincia": "leon",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "40.887 €",
+    "precioBoe": "12.266 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-15T02:13:43",
+    "fechaFin": "15-12-2026 02:13:43 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-258858&ver=1"
+  },
+  {
     "expedienteReal": "SUB-JA-2026-267614",
     "titulo": "Inmueble en MONTBRIO DEL CAMP (43340)",
     "ubicacion": "Tarragona • MONTBRIO DEL CAMP",
@@ -152,19 +166,5 @@
     "cierreIso": "2026-12-14T18:00:00",
     "fechaFin": "14-12-2026 18:00:00 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R0886001436&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-AT-2026-26R4186001504",
-    "titulo": "Inmueble en FERNAN NUÑEZ (14520)",
-    "ubicacion": "Córdoba • FERNAN NUÑEZ",
-    "provincia": "cordoba",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "133.129 €",
-    "precioBoe": "12.892 €",
-    "ahorro": "-90% DESCUENTO",
-    "ahorroNum": 90,
-    "cierreIso": "2026-12-14T18:00:00",
-    "fechaFin": "14-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R4186001504&ver=1"
   }
 ]
