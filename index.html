@@ -1059,7 +1059,7 @@
                             <li><span class="check">✓</span><span>Expedientes sueltos extra por <strong>1,00 €</strong> (pago único, sin suscripción)</span></li>
                         </ul>
                     </div>
-                    <a href="#catalogo" class="plan-btn plan-btn-outline">Probar 3 desbloqueos gratis</a>
+                    <button type="button" onclick="abrirModalRegistroFree()" class="plan-btn plan-btn-outline" style="width:100%; cursor:pointer;">Registrarse gratis (3 desbloqueos) →</button>
                 </div>
 
                 <div class="plan-card plan-featured">
@@ -1333,18 +1333,9 @@
             <!-- Vista previa personalizada + Semáforo de Riesgo Gratuito -->
             <div id="modalUnlockPreview" style="margin-bottom: 12px;"></div>
 
-            <!-- Prueba Gratuita Segura: 3 desbloqueos con verificación OTP 6 dígitos -->
-            <div id="unlockTrialBox" style="background:#ECFDF5; border:1.5px solid #A7F3D0; border-radius:10px; padding:12px; margin-bottom:12px;">
-                <div style="font-size:13px; font-weight:800; color:#065F46; margin-bottom:6px;">🎁 Pruébalo gratis: 3 desbloqueos verificando tu email (sin tarjeta)</div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <input id="unlockEmailInput" type="email" placeholder="tu@email.com" oninput="comprobarCreditosModalDebounced()" style="flex:1 1 180px; padding:9px 11px; border-radius:8px; border:1px solid #6EE7B7; font-size:13px; background:#fff; color:#0F172A;" />
-                    <button type="button" id="btnTrialSolicitar" onclick="solicitarCodigoTrial3()" style="padding:9px 13px; border-radius:8px; border:none; background:#059669; color:#fff; font-weight:700; font-size:12.5px; cursor:pointer; white-space:nowrap;">Enviar código (3 gratis)</button>
-                </div>
-                <div id="unlockTrialOtpRow" style="display:none; margin-top:8px; gap:6px; flex-wrap:wrap;">
-                    <input id="unlockOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos" style="flex:1 1 140px; padding:9px 11px; border-radius:8px; border:1px solid #3B82F6; font-size:14px; font-weight:700; letter-spacing:3px; background:#fff; color:#0F172A;" />
-                    <button type="button" id="btnTrialVerificar" onclick="verificarCodigoTrial3()" style="padding:9px 13px; border-radius:8px; border:none; background:#1D4ED8; color:#fff; font-weight:700; font-size:12.5px; cursor:pointer; white-space:nowrap;">Activar 3 gratis y abrir →</button>
-                </div>
-                <div id="unlockTrialMsg" style="font-size:12px; margin-top:6px; color:#065F46; font-weight:600;"></div>
+            <!-- Acceso rápido si el usuario ya tiene cuenta gratis (3 pruebas) o PRO -->
+            <div style="margin-bottom: 10px;">
+                <input id="unlockEmailInput" type="email" placeholder="¿Ya tienes cuenta o PRO? Pon tu email para usar tus créditos" oninput="comprobarCreditosModalDebounced()" style="width:100%; box-sizing:border-box; padding:9px 11px; border-radius:8px; border:1px solid var(--border-strong,#CBD5E1); font-size:12.5px; background:var(--surface,#fff); color:var(--ink,#0F172A);" />
                 <div id="unlockCreditBanner" style="display:none; margin-top:8px;"></div>
             </div>
 
@@ -1463,6 +1454,26 @@
                 </div>
             </div>
             <div id="freeDossierContainer"></div>
+        </div>
+    </div>
+
+    <!-- Modal Registro Gratuito 0 € (3 desbloqueos de prueba con OTP email) -->
+    <div class="modal-overlay" id="modalRegistroFree" onclick="if(event.target===this)cerrarModales()">
+        <div class="modal-box" style="max-width:440px;">
+            <button class="modal-close" onclick="cerrarModales()">✕</button>
+            <div class="modal-header" style="margin-bottom:12px;">
+                <h3 class="modal-title">🎁 Registro Gratuito (0 €)</h3>
+                <p class="modal-sub" style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Verifica tu email con un código de 6 dígitos y consigue <strong>3 desbloqueos gratuitos</strong> sin tarjeta.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <input id="freeRegEmailInput" type="email" placeholder="tu@email.com" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid var(--border-strong,#CBD5E1); font-size:14px; background:var(--surface,#fff); color:var(--ink,#0F172A);" />
+                <button type="button" id="btnTrialSolicitar" onclick="solicitarCodigoTrial3()" class="btn-pay-single" style="width:100%; border:none; cursor:pointer; background:#059669;">Enviar código de 6 dígitos (3 gratis) →</button>
+                <div id="unlockTrialOtpRow" style="display:none; flex-direction:column; gap:8px; margin-top:4px;">
+                    <input id="unlockOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="Introduce el código de 6 dígitos" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1.5px solid #3B82F6; font-size:16px; font-weight:700; letter-spacing:4px; text-align:center; background:#fff; color:#0F172A;" />
+                    <button type="button" id="btnTrialVerificar" onclick="verificarCodigoTrial3()" class="btn-pay-single" style="width:100%; border:none; cursor:pointer;">Activar mis 3 desbloqueos gratis →</button>
+                </div>
+                <div id="unlockTrialMsg" style="font-size:12.5px; font-weight:600; min-height:18px;"></div>
+            </div>
         </div>
     </div>
 
@@ -4513,7 +4524,7 @@
                             </button>
                             ` : `
                             <button class="btn-popup-unlock" onclick="abrirModalDesbloqueo('${item.id}')">
-                                🔓 Probar gratis (3) o 1,00 €
+                                🔓 Desbloquear Expediente • 1,00 €
                             </button>
                             `}
                         </div>
@@ -5225,7 +5236,7 @@
                             </button>
                             ` : `
                             <button class="btn-clean-action btn-clean-action-paid" onclick="abrirModalDesbloqueo('${item.id}')">
-                                Ver semáforo · 3 gratis o 1,00 €
+                                Desbloquear dossier y PDF · 1,00 €
                             </button>
                             `}
                         </div>
@@ -5334,8 +5345,15 @@
                 }
             } catch(e) {}
         }
+        function abrirModalRegistroFree() {
+            cerrarModales();
+            const m = document.getElementById('modalRegistroFree');
+            if (m) m.classList.add('active');
+            const inp = document.getElementById('freeRegEmailInput');
+            if (inp) inp.focus();
+        }
         async function solicitarCodigoTrial3() {
-            const inp = document.getElementById('unlockEmailInput');
+            const inp = document.getElementById('freeRegEmailInput');
             const msg = document.getElementById('unlockTrialMsg');
             const btn = document.getElementById('btnTrialSolicitar');
             const otpRow = document.getElementById('unlockTrialOtpRow');
@@ -5359,16 +5377,15 @@
                     if (otpInp) otpInp.focus();
                 } else {
                     if (msg) { msg.style.color = '#B91C1C'; msg.textContent = (d && d.error) || 'No se pudo enviar el código.'; }
-                    if (d && d.ya_reclamado) comprobarCreditosModalV2(email);
                 }
             } catch (e) {
                 if (msg) { msg.style.color = '#B91C1C'; msg.textContent = 'Error de conexión. Inténtalo en unos segundos.'; }
             } finally {
-                if (btn) { btn.disabled = false; btn.textContent = 'Enviar código (3 gratis)'; }
+                if (btn) { btn.disabled = false; btn.textContent = 'Enviar código de 6 dígitos (3 gratis) →'; }
             }
         }
         async function verificarCodigoTrial3() {
-            const inp = document.getElementById('unlockEmailInput');
+            const inp = document.getElementById('freeRegEmailInput');
             const otpInp = document.getElementById('unlockOtpInput');
             const msg = document.getElementById('unlockTrialMsg');
             const btn = document.getElementById('btnTrialVerificar');
@@ -5384,15 +5401,15 @@
                 const d = await r.json();
                 if (d && d.ok) {
                     try { localStorage.setItem('radar_user_email', email); } catch(e) {}
-                    if (msg) { msg.style.color = '#065F46'; msg.textContent = '🎉 ¡3 desbloqueos gratis activados! Abriendo este expediente...'; }
-                    await canjearCreditoModalV2();
+                    if (msg) { msg.style.color = '#065F46'; msg.textContent = '🎉 ¡Activados tus ' + (d.creditos_disponibles || 3) + ' desbloqueos gratis! Ya puedes abrir cualquier expediente del catálogo.'; }
+                    setTimeout(() => { cerrarModales(); location.hash = '#catalogo'; }, 1800);
                 } else {
                     if (msg) { msg.style.color = '#B91C1C'; msg.textContent = (d && d.error) || 'Código incorrecto.'; }
                 }
             } catch (e) {
                 if (msg) { msg.style.color = '#B91C1C'; msg.textContent = 'Error de conexión. Inténtalo de nuevo.'; }
             } finally {
-                if (btn) { btn.disabled = false; btn.textContent = 'Activar 3 gratis y abrir →'; }
+                if (btn) { btn.disabled = false; btn.textContent = 'Activar mis 3 desbloqueos gratis →'; }
             }
         }
         async function canjearCreditoModalV2() {
