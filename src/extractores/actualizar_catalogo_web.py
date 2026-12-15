@@ -1060,6 +1060,14 @@ def compilar_catalogo_web():
     except Exception as e_cat:
         print(f"⚠️ Aviso enriqueciendo Catastro/Costes Ocultos: {e_cat}")
 
+    # Enriquecer con AVM propio (0 €), Índice de Riesgo Posesorio Art. 675 y Ficha Técnico-Fiscal Vehículos
+    try:
+        from src.extractores.valoracion_y_posesion import enriquecer_catalogo_avm_y_posesion
+        res_avm = enriquecer_catalogo_avm_y_posesion(oportunidades_finales)
+        print(f"📈 AVM, Posesión y Vehículos: {res_avm['inmuebles_avm_posesion']} inmuebles | {res_avm['vehiculos_fiscal']} vehículos")
+    except Exception as e_avm:
+        print(f"⚠️ Aviso enriqueciendo AVM/Posesión: {e_avm}")
+
     print(f"✅ Total de oportunidades listas para la web: {len(oportunidades_finales)} ({len(gratis_top)} muestras gratis arriba)")
     try:
         from src.extractores.geocoder_es import guardar_cache_geo

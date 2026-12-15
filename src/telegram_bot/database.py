@@ -310,6 +310,34 @@ def inicializar_bd():
         created_at TEXT
     );
     """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS radar_campo_notas (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id_subasta TEXT NOT NULL,
+        email TEXT NOT NULL,
+        estado_fachada TEXT DEFAULT '',
+        ocupacion_observada TEXT DEFAULT '',
+        comentario TEXT NOT NULL,
+        verificado INTEGER NOT NULL DEFAULT 1,
+        created_at TEXT,
+        UNIQUE (id_subasta, email)
+    );
+    """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS cesiones_remate (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id_subasta TEXT NOT NULL,
+        provincia TEXT NOT NULL,
+        titulo TEXT NOT NULL,
+        precio_cesion REAL NOT NULL DEFAULT 0,
+        valor_mercado REAL DEFAULT 0,
+        email_cedente TEXT NOT NULL,
+        telefono_cedente TEXT DEFAULT '',
+        notas TEXT DEFAULT '',
+        publicado INTEGER NOT NULL DEFAULT 1,
+        created_at TEXT
+    );
+    """)
 
     conn.commit()
     conn.close()
@@ -2070,6 +2098,110 @@ def registrar_lead_b2b(
     conn.commit()
     conn.close()
     return lead_id
+
+
+# ============================================================================
+# REPOSITORIO EFECTO RED: RADAR DE CAMPO + TABLÓN DE CESIONES DE REMATE
+# ============================================================================
+
+def registrar_nota_radar_campo(
+    id_subasta: str,
+    email: str,
+    comentario: str,
+    estado_fachada: str = "",
+    ocupacion_observada: str = "",
+) -> Dict:
+    """Guarda una nota colaborativa de visita de campo y premia con +1 crédito gratis (1 vez por expediente)."""
+    sid = str(id_subasta or "").strip().upper()
+    em = (email or "").strip().lower()
+    com = str(comentario or "").strip()
+    if not sid or not em or "@" not in em or len(com) < 12:
+        return {"ok": False, "error": "Indica email válido y un comentario de al menos 12 caracteres."}
+    ahora = datetime.now().isoformat()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        INSERT INTO radar_campo_notas (id_subasta, email, estado_fachada, ocupacion_observada, comentario, verificado, created_at)
+        VALUES (?, ?, ?, ?, ?, 1, ?)
+        ON CONFLICT (id_subasta, email) DO NOTHING
+    """, (sid[:40], em[:120], str(estado_fachada or "")[:60], str(ocupacion_observada or "")[:60], com[:400], ahora))
+    nuevo = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    credito_ganado = False
+    if nuevo:
+        abonar_creditos_auditoria(em, 1)
+        credito_ganado = True
+    return {"ok": True, "nuevo": nuevo, "credito_ganado": credito_ganado}
+
+
+def obtener_notas_radar_campo(id_subasta: str) -> List[Dict]:
+    sid = str(id_subasta or "").strip().upper()
+    if not sid:
+        return []
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT id, estado_fachada, ocupacion_observada, comentario, created_at
+        FROM radar_campo_notas
+        WHERE id_subasta = ? AND verificado = 1
+        ORDER BY id DESC
+        LIMIT 15
+    """, (sid,))
+    rows = [dict(r) for r in cursor.fetchall()]
+    conn.close()
+    return rows
+
+
+def publicar_cesion_remate(
+    id_subasta: str,
+    provincia: str,
+    titulo: str,
+    precio_cesion: float,
+    email_cedente: str,
+    valor_mercado: float = 0.0,
+    telefono_cedente: str = "",
+    notas: str = "",
+) -> int:
+    sid = str(id_subasta or "").strip().upper()
+    em = (email_cedente or "").strip().lower()
+    if not sid or not em or "@" not in em or float(precio_cesion or 0) <= 0:
+        return 0
+    ahora = datetime.now().isoformat()
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        INSERT INTO cesiones_remate (
+            id_subasta, provincia, titulo, precio_cesion, valor_mercado,
+            email_cedente, telefono_cedente, notas, publicado, created_at
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+        RETURNING id
+    """, (
+        sid[:40], str(provincia or "España")[:40], str(titulo or f"Cesión {sid}")[:140],
+        float(precio_cesion), float(valor_mercado or 0), em[:120],
+        str(telefono_cedente or "")[:30], str(notas or "")[:400], ahora,
+    ))
+    row = cursor.fetchone()
+    cid = int(row[0]) if row else int(cursor.lastrowid or 0)
+    conn.commit()
+    conn.close()
+    return cid
+
+
+def listar_cesiones_remate(limite: int = 30) -> List[Dict]:
+    conn = obtener_conexion()
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT id, id_subasta, provincia, titulo, precio_cesion, valor_mercado, notas, created_at
+        FROM cesiones_remate
+        WHERE publicado = 1
+        ORDER BY id DESC
+        LIMIT ?
+    """, (int(limite),))
+    rows = [dict(r) for r in cursor.fetchall()]
+    conn.close()
+    return rows
 
 
 if __name__ == "__main__":

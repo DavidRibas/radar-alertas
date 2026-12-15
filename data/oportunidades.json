@@ -98,6 +98,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 154000,
+        "valorCentral": 175000,
+        "valorMax": 196000,
+        "eurM2Ref": 1000,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1532,
+        "costeTotalEsperaEst": 3362,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": true,
@@ -182,6 +201,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 10 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": null,
+        "itpVehiculoEst": 5,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 311,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": true,
@@ -307,6 +335,25 @@
         "eurM2Salida": 201,
         "eurM2Tasacion": 672,
         "antiguedadAnios": 60
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 115192,
+        "valorCentral": 130900,
+        "valorMax": 146608,
+        "eurM2Ref": 1980,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (86 m² × 1.980 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 650,
+        "costeTotalEsperaEst": 2660,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -432,6 +479,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 28160,
+        "valorCentral": 32000,
+        "valorMax": 35840,
+        "eurM2Ref": 1395,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 56,
+        "costeTotalEsperaEst": 1886,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -547,6 +613,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 792000,
+        "valorCentral": 900000,
+        "valorMax": 1008000,
+        "eurM2Ref": 1200,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 18375,
+        "costeTotalEsperaEst": 20205,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -672,6 +757,25 @@
         "eurM2Salida": 304,
         "eurM2Tasacion": 1014,
         "antiguedadAnios": 45
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 85712,
+        "valorCentral": 97400,
+        "valorMax": 109088,
+        "eurM2Ref": 1400,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (77 m² × 1.400 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 683,
+        "costeTotalEsperaEst": 2513,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -787,6 +891,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 98208,
+        "valorCentral": 111600,
+        "valorMax": 124992,
+        "eurM2Ref": 1550,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 976,
+        "costeTotalEsperaEst": 2806,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -912,6 +1035,25 @@
         "eurM2Salida": 587,
         "eurM2Tasacion": 1958,
         "antiguedadAnios": 18
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 113696,
+        "valorCentral": 129200,
+        "valorMax": 144704,
+        "eurM2Ref": 1494,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (78 m² × 1.494 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1337,
+        "costeTotalEsperaEst": 3167,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -1037,6 +1179,25 @@
         "eurM2Salida": 642,
         "eurM2Tasacion": 2141,
         "antiguedadAnios": 57
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 132616,
+        "valorCentral": 150700,
+        "valorMax": 168784,
+        "eurM2Ref": 1980,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (74 m² × 1.980 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1782,
+        "costeTotalEsperaEst": 3792,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -1162,6 +1323,25 @@
         "eurM2Salida": 536,
         "eurM2Tasacion": 1787,
         "antiguedadAnios": 40
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 181192,
+        "valorCentral": 205900,
+        "valorMax": 230608,
+        "eurM2Ref": 1350,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (137 m² × 1.350 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2448,
+        "costeTotalEsperaEst": 4368,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -1287,6 +1467,25 @@
         "eurM2Salida": 774,
         "eurM2Tasacion": 2581,
         "antiguedadAnios": 86
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 221936,
+        "valorCentral": 252200,
+        "valorMax": 282464,
+        "eurM2Ref": 1232,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (148 m² × 1.232 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1500,
+        "costeCapitalEst": 4298,
+        "costeTotalEsperaEst": 6608,
+        "resumen": "Ocupada por el ejecutado: lanzamiento ordinario en el mismo procedimiento (Art. 675 LEC)."
       }
     },
     "esGratis": false,
@@ -1402,6 +1601,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 126368,
+        "valorCentral": 143600,
+        "valorMax": 160832,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1616,
+        "costeTotalEsperaEst": 3626,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -1517,6 +1735,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 110000,
+        "valorCentral": 125000,
+        "valorMax": 140000,
+        "eurM2Ref": 1750,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1250,
+        "costeTotalEsperaEst": 3170,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -1642,6 +1879,25 @@
         "eurM2Salida": 1017,
         "eurM2Tasacion": 3390,
         "antiguedadAnios": 17
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 901120,
+        "valorCentral": 1024000,
+        "valorMax": 1146880,
+        "eurM2Ref": 3966,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (272 m² × 3.966 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 10375,
+        "costeTotalEsperaEst": 12385,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -1757,6 +2013,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 204864,
+        "valorCentral": 232800,
+        "valorMax": 260736,
+        "eurM2Ref": 2150,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2619,
+        "costeTotalEsperaEst": 4629,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -1872,6 +2147,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 186384,
+        "valorCentral": 211800,
+        "valorMax": 237216,
+        "eurM2Ref": 1500,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1853,
+        "costeTotalEsperaEst": 3683,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -1997,6 +2291,25 @@
         "eurM2Salida": 618,
         "eurM2Tasacion": 2060,
         "antiguedadAnios": 36
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 111232,
+        "valorCentral": 126400,
+        "valorMax": 141568,
+        "eurM2Ref": 1450,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (76 m² × 1.450 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1370,
+        "costeTotalEsperaEst": 3200,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -2122,6 +2435,25 @@
         "eurM2Salida": 581,
         "eurM2Tasacion": 1937,
         "antiguedadAnios": 47
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 111320,
+        "valorCentral": 126500,
+        "valorMax": 141680,
+        "eurM2Ref": 1950,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (65 m² × 1.950 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1417,
+        "costeTotalEsperaEst": 3427,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -2247,6 +2579,25 @@
         "eurM2Salida": 352,
         "eurM2Tasacion": 1175,
         "antiguedadAnios": 60
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 367840,
+        "valorCentral": 418000,
+        "valorMax": 468160,
+        "eurM2Ref": 1540,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (296 m² × 1.540 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3043,
+        "costeTotalEsperaEst": 4873,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -2372,6 +2723,25 @@
         "eurM2Salida": 232,
         "eurM2Tasacion": 772,
         "antiguedadAnios": 71
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 55440,
+        "valorCentral": 63000,
+        "valorMax": 70560,
+        "eurM2Ref": 968,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (70 m² × 968 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 473,
+        "costeTotalEsperaEst": 2303,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -2487,6 +2857,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 13816,
+        "valorCentral": 15700,
+        "valorMax": 17584,
+        "eurM2Ref": 1305,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 137,
+        "costeTotalEsperaEst": 1967,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -2612,6 +3001,25 @@
         "eurM2Salida": 396,
         "eurM2Tasacion": 1319,
         "antiguedadAnios": 54
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 98824,
+        "valorCentral": 112300,
+        "valorMax": 125776,
+        "eurM2Ref": 1276,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (87 m² × 1.276 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1004,
+        "costeTotalEsperaEst": 2834,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -2737,6 +3145,25 @@
         "eurM2Salida": 132,
         "eurM2Tasacion": 1319,
         "antiguedadAnios": 52
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 115192,
+        "valorCentral": 130900,
+        "valorMax": 146608,
+        "eurM2Ref": 1056,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (114 m² × 1.056 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 438,
+        "costeTotalEsperaEst": 2268,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -2862,6 +3289,25 @@
         "eurM2Salida": 461,
         "eurM2Tasacion": 1536,
         "antiguedadAnios": 37
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 93016,
+        "valorCentral": 105700,
+        "valorMax": 118384,
+        "eurM2Ref": 1400,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (73 m² × 1.400 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 981,
+        "costeTotalEsperaEst": 2811,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -2977,6 +3423,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 152592,
+        "valorCentral": 173400,
+        "valorMax": 194208,
+        "eurM2Ref": 1950,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1951,
+        "costeTotalEsperaEst": 3961,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -3102,6 +3567,25 @@
         "eurM2Salida": 25,
         "eurM2Tasacion": 308,
         "antiguedadAnios": 20
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 303512,
+        "valorCentral": 344900,
+        "valorMax": 386288,
+        "eurM2Ref": 1442,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (330 m² × 1.442 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 237,
+        "costeTotalEsperaEst": 2067,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -3217,6 +3701,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 80696,
+        "valorCentral": 91700,
+        "valorMax": 102704,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1031,
+        "costeTotalEsperaEst": 3041,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -3342,6 +3845,25 @@
         "eurM2Salida": 259,
         "eurM2Tasacion": 863,
         "antiguedadAnios": 70
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 94336,
+        "valorCentral": 107200,
+        "valorMax": 120064,
+        "eurM2Ref": 1892,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (70 m² × 1.892 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 680,
+        "costeTotalEsperaEst": 2690,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -3457,6 +3979,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 74888,
+        "valorCentral": 85100,
+        "valorMax": 95312,
+        "eurM2Ref": 2950,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 745,
+        "costeTotalEsperaEst": 2575,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -3582,6 +4123,25 @@
         "eurM2Salida": 108,
         "eurM2Tasacion": 1804,
         "antiguedadAnios": 36
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 199408,
+        "valorCentral": 226600,
+        "valorMax": 253792,
+        "eurM2Ref": 2550,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (99 m² × 2.550 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 313,
+        "costeTotalEsperaEst": 2143,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -3707,6 +4267,25 @@
         "eurM2Salida": 777,
         "eurM2Tasacion": 2589,
         "antiguedadAnios": 59
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 149336,
+        "valorCentral": 169700,
+        "valorMax": 190064,
+        "eurM2Ref": 1540,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (89 m² × 1.540 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2304,
+        "costeTotalEsperaEst": 4224,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -3832,6 +4411,25 @@
         "eurM2Salida": 498,
         "eurM2Tasacion": 1660,
         "antiguedadAnios": 41
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 109912,
+        "valorCentral": 124900,
+        "valorMax": 139888,
+        "eurM2Ref": 1450,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (82 m² × 1.450 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1361,
+        "costeTotalEsperaEst": 3281,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -3947,6 +4545,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 77880,
+        "valorCentral": 88500,
+        "valorMax": 99120,
+        "eurM2Ref": 1575,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 774,
+        "costeTotalEsperaEst": 2604,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -4072,6 +4689,25 @@
         "eurM2Salida": 609,
         "eurM2Tasacion": 2029,
         "antiguedadAnios": 26
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 356136,
+        "valorCentral": 404700,
+        "valorMax": 453264,
+        "eurM2Ref": 3554,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (134 m² × 3.554 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3399,
+        "costeTotalEsperaEst": 5499,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -4187,6 +4823,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 84128,
+        "valorCentral": 95600,
+        "valorMax": 107072,
+        "eurM2Ref": 1200,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 836,
+        "costeTotalEsperaEst": 2666,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -4302,6 +4957,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 114752,
+        "valorCentral": 130400,
+        "valorMax": 146048,
+        "eurM2Ref": 2450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1304,
+        "costeTotalEsperaEst": 3224,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -4427,6 +5101,25 @@
         "eurM2Salida": 1044,
         "eurM2Tasacion": 3479,
         "antiguedadAnios": 51
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 216040,
+        "valorCentral": 245500,
+        "valorMax": 274960,
+        "eurM2Ref": 3850,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (66 m² × 3.850 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2870,
+        "costeTotalEsperaEst": 4970,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -4552,6 +5245,25 @@
         "eurM2Salida": 365,
         "eurM2Tasacion": 1218,
         "antiguedadAnios": 58
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 80960,
+        "valorCentral": 92000,
+        "valorMax": 103040,
+        "eurM2Ref": 1232,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (75 m² × 1.232 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1500,
+        "costeCapitalEst": 1142,
+        "costeTotalEsperaEst": 3542,
+        "resumen": "Ocupada por el ejecutado: lanzamiento ordinario en el mismo procedimiento (Art. 675 LEC)."
       }
     },
     "esGratis": false,
@@ -4667,6 +5379,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 53328,
+        "valorCentral": 60600,
+        "valorMax": 67872,
+        "eurM2Ref": 1305,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 530,
+        "costeTotalEsperaEst": 2360,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -4782,6 +5513,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 86856,
+        "valorCentral": 98700,
+        "valorMax": 110544,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1234,
+        "costeTotalEsperaEst": 3334,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -4897,6 +5647,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 113520,
+        "valorCentral": 129000,
+        "valorMax": 144480,
+        "eurM2Ref": 2950,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1290,
+        "costeTotalEsperaEst": 3210,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -5012,6 +5781,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 21560,
+        "valorCentral": 24500,
+        "valorMax": 27440,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 276,
+        "costeTotalEsperaEst": 2286,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -5137,6 +5925,25 @@
         "eurM2Salida": 431,
         "eurM2Tasacion": 1437,
         "antiguedadAnios": 22
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 114928,
+        "valorCentral": 130600,
+        "valorMax": 146272,
+        "eurM2Ref": 2318,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (65 m² × 2.318 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1050,
+        "costeTotalEsperaEst": 3060,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -5252,6 +6059,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 74800,
+        "valorCentral": 85000,
+        "valorMax": 95200,
+        "eurM2Ref": 1150,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 850,
+        "costeTotalEsperaEst": 2770,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -5367,6 +6193,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 84568,
+        "valorCentral": 96100,
+        "valorMax": 107632,
+        "eurM2Ref": 1650,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 841,
+        "costeTotalEsperaEst": 2671,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -5492,6 +6337,25 @@
         "eurM2Salida": 424,
         "eurM2Tasacion": 1414,
         "antiguedadAnios": 23
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 290312,
+        "valorCentral": 329900,
+        "valorMax": 369488,
+        "eurM2Ref": 1802,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (198 m² × 1.802 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2800,
+        "costeTotalEsperaEst": 4720,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -5607,6 +6471,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 94160,
+        "valorCentral": 107000,
+        "valorMax": 119840,
+        "eurM2Ref": 1000,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 936,
+        "costeTotalEsperaEst": 2766,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -5722,6 +6605,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 108416,
+        "valorCentral": 123200,
+        "valorMax": 137984,
+        "eurM2Ref": 2550,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1078,
+        "costeTotalEsperaEst": 2908,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -5847,6 +6749,25 @@
         "eurM2Salida": 717,
         "eurM2Tasacion": 2389,
         "antiguedadAnios": 51
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 313808,
+        "valorCentral": 356600,
+        "valorMax": 399392,
+        "eurM2Ref": 4200,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (100 m² × 4.200 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2987,
+        "costeTotalEsperaEst": 5087,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -5972,6 +6893,25 @@
         "eurM2Salida": 654,
         "eurM2Tasacion": 2181,
         "antiguedadAnios": 56
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 98736,
+        "valorCentral": 112200,
+        "valorMax": 125664,
+        "eurM2Ref": 1364,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (68 m² × 1.364 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1483,
+        "costeTotalEsperaEst": 3403,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -6087,6 +7027,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 52888,
+        "valorCentral": 60100,
+        "valorMax": 67312,
+        "eurM2Ref": 1750,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 526,
+        "costeTotalEsperaEst": 2356,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -6202,6 +7161,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 149336,
+        "valorCentral": 169700,
+        "valorMax": 190064,
+        "eurM2Ref": 1000,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1485,
+        "costeTotalEsperaEst": 3315,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -6317,6 +7295,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 188144,
+        "valorCentral": 213800,
+        "valorMax": 239456,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2405,
+        "costeTotalEsperaEst": 4415,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -6432,6 +7429,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 172920,
+        "valorCentral": 196500,
+        "valorMax": 220080,
+        "eurM2Ref": 950,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1719,
+        "costeTotalEsperaEst": 3549,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -6557,6 +7573,25 @@
         "eurM2Salida": 875,
         "eurM2Tasacion": 2916,
         "antiguedadAnios": 49
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 301488,
+        "valorCentral": 342600,
+        "valorMax": 383712,
+        "eurM2Ref": 3450,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (105 m² × 3.450 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3827,
+        "costeTotalEsperaEst": 5927,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -6672,6 +7707,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 181720,
+        "valorCentral": 206500,
+        "valorMax": 231280,
+        "eurM2Ref": 1850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1807,
+        "costeTotalEsperaEst": 3637,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -6787,6 +7841,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 790328,
+        "valorCentral": 898100,
+        "valorMax": 1005872,
+        "eurM2Ref": 3780,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 10104,
+        "costeTotalEsperaEst": 12114,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -6902,6 +7975,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 141944,
+        "valorCentral": 161300,
+        "valorMax": 180656,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 8,
+        "costeTotalEsperaEst": 2018,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -7027,6 +8119,25 @@
         "eurM2Salida": 205,
         "eurM2Tasacion": 683,
         "antiguedadAnios": 33
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 125400,
+        "valorCentral": 142500,
+        "valorMax": 159600,
+        "eurM2Ref": 1700,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (106 m² × 1.700 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 724,
+        "costeTotalEsperaEst": 2644,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -7152,6 +8263,25 @@
         "eurM2Salida": 836,
         "eurM2Tasacion": 2785,
         "antiguedadAnios": 38
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 264088,
+        "valorCentral": 300100,
+        "valorMax": 336112,
+        "eurM2Ref": 4200,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (81 m² × 4.200 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2820,
+        "costeTotalEsperaEst": 4920,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -7267,6 +8397,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 115720,
+        "valorCentral": 131500,
+        "valorMax": 147280,
+        "eurM2Ref": 1850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1151,
+        "costeTotalEsperaEst": 2981,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -7382,6 +8531,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 29128,
+        "valorCentral": 33100,
+        "valorMax": 37072,
+        "eurM2Ref": 1150,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 331,
+        "costeTotalEsperaEst": 2251,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -7497,6 +8665,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 133144,
+        "valorCentral": 151300,
+        "valorMax": 169456,
+        "eurM2Ref": 1400,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1513,
+        "costeTotalEsperaEst": 3433,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -7612,6 +8799,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 299552,
+        "valorCentral": 340400,
+        "valorMax": 381248,
+        "eurM2Ref": 2350,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 4256,
+        "costeTotalEsperaEst": 6356,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -7727,6 +8933,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 223344,
+        "valorCentral": 253800,
+        "valorMax": 284256,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2855,
+        "costeTotalEsperaEst": 4865,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -7842,6 +9067,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 344520,
+        "valorCentral": 391500,
+        "valorMax": 438480,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 4894,
+        "costeTotalEsperaEst": 6994,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -7957,6 +9201,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 277376,
+        "valorCentral": 315200,
+        "valorMax": 353024,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3545,
+        "costeTotalEsperaEst": 5555,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -8072,6 +9335,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 34496,
+        "valorCentral": 39200,
+        "valorMax": 43904,
+        "eurM2Ref": 1000,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 800,
+        "costeTotalEsperaEst": 2630,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -8187,6 +9469,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 478104,
+        "valorCentral": 543300,
+        "valorMax": 608496,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 14262,
+        "costeTotalEsperaEst": 16272,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -8312,6 +9613,25 @@
         "eurM2Salida": 561,
         "eurM2Tasacion": 1869,
         "antiguedadAnios": 70
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 84832,
+        "valorCentral": 96400,
+        "valorMax": 107968,
+        "eurM2Ref": 1276,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (65 m² × 1.276 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1215,
+        "costeTotalEsperaEst": 3135,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -8437,6 +9757,25 @@
         "eurM2Salida": 11,
         "eurM2Tasacion": 139,
         "antiguedadAnios": 58
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 283624,
+        "valorCentral": 322300,
+        "valorMax": 360976,
+        "eurM2Ref": 1540,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (307 m² × 1.540 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 100,
+        "costeTotalEsperaEst": 1930,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -8562,6 +9901,25 @@
         "eurM2Salida": 70,
         "eurM2Tasacion": 702,
         "antiguedadAnios": 63
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 66264,
+        "valorCentral": 75300,
+        "valorMax": 84336,
+        "eurM2Ref": 1232,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (72 m² × 1.232 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 147,
+        "costeTotalEsperaEst": 1977,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -8687,6 +10045,25 @@
         "eurM2Salida": 59,
         "eurM2Tasacion": 591,
         "antiguedadAnios": 23
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 129008,
+        "valorCentral": 146600,
+        "valorMax": 164192,
+        "eurM2Ref": 1751,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (109 m² × 1.751 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 188,
+        "costeTotalEsperaEst": 2018,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -8812,6 +10189,25 @@
         "eurM2Salida": 393,
         "eurM2Tasacion": 1311,
         "antiguedadAnios": 17
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 136840,
+        "valorCentral": 155500,
+        "valorMax": 174160,
+        "eurM2Ref": 1288,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (120 m² × 1.288 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1377,
+        "costeTotalEsperaEst": 3207,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -8937,6 +10333,25 @@
         "eurM2Salida": 138,
         "eurM2Tasacion": 459,
         "antiguedadAnios": 19
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 70048,
+        "valorCentral": 79600,
+        "valorMax": 89152,
+        "eurM2Ref": 978,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (100 m² × 978 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 402,
+        "costeTotalEsperaEst": 2232,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -9062,6 +10477,25 @@
         "eurM2Salida": 108,
         "eurM2Tasacion": 361,
         "antiguedadAnios": 56
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 40040,
+        "valorCentral": 45500,
+        "valorMax": 50960,
+        "eurM2Ref": 836,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (68 m² × 836 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 215,
+        "costeTotalEsperaEst": 2045,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -9187,6 +10621,25 @@
         "eurM2Salida": 81,
         "eurM2Tasacion": 269,
         "antiguedadAnios": 50
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 286176,
+        "valorCentral": 325200,
+        "valorMax": 364224,
+        "eurM2Ref": 2150,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (218 m² × 2.150 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 661,
+        "costeTotalEsperaEst": 2671,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -9312,6 +10765,25 @@
         "eurM2Salida": 51,
         "eurM2Tasacion": 170,
         "antiguedadAnios": 50
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 140800,
+        "valorCentral": 160000,
+        "valorMax": 179200,
+        "eurM2Ref": 1400,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (165 m² × 1.400 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 245,
+        "costeTotalEsperaEst": 2075,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -9437,6 +10909,25 @@
         "eurM2Salida": 135,
         "eurM2Tasacion": 450,
         "antiguedadAnios": 76
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 184712,
+        "valorCentral": 209900,
+        "valorMax": 235088,
+        "eurM2Ref": 1232,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (219 m² × 1.232 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1500,
+        "costeCapitalEst": 1232,
+        "costeTotalEsperaEst": 3632,
+        "resumen": "Ocupada por el ejecutado: lanzamiento ordinario en el mismo procedimiento (Art. 675 LEC)."
       }
     },
     "esGratis": false,
@@ -9562,6 +11053,25 @@
         "eurM2Salida": 267,
         "eurM2Tasacion": 890,
         "antiguedadAnios": 63
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 70312,
+        "valorCentral": 79900,
+        "valorMax": 89488,
+        "eurM2Ref": 1276,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (70 m² × 1.276 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 623,
+        "costeTotalEsperaEst": 2543,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -9687,6 +11197,25 @@
         "claseLabel": "Urbano",
         "coeficiente": 2.7716,
         "direccionCatastral": "CL RIO MIÑO 1 e/p/p/ 1/00/J 30565 LAS TORRES DE COTILLAS (MURCIA)"
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 103840,
+        "valorCentral": 118000,
+        "valorMax": 132160,
+        "eurM2Ref": 1400,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (100 m² × 1.400 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1500,
+        "costeCapitalEst": 965,
+        "costeTotalEsperaEst": 3365,
+        "resumen": "Ocupada por el ejecutado: lanzamiento ordinario en el mismo procedimiento (Art. 675 LEC)."
       }
     },
     "esGratis": false,
@@ -9812,6 +11341,25 @@
         "claseLabel": "Urbano",
         "coeficiente": 2.6101,
         "direccionCatastral": "CL SARAGOSSA 13 Es:1 Pl:01 Pt:02 46900 TORRENT (VALENCIA)"
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 117392,
+        "valorCentral": 133400,
+        "valorMax": 149408,
+        "eurM2Ref": 1892,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (88 m² × 1.892 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 900,
+        "costeTotalEsperaEst": 3000,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -9937,6 +11485,25 @@
         "claseLabel": "Urbano",
         "coeficiente": null,
         "direccionCatastral": "CL ARCA REAL 75(B) Es:I Pl:04 Pt:A 47013 VALLADOLID (VALLADOLID)"
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 62568,
+        "valorCentral": 71100,
+        "valorMax": 79632,
+        "eurM2Ref": 1452,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (62 m² × 1.452 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 315,
+        "costeTotalEsperaEst": 2145,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -10052,6 +11619,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 135080,
+        "valorCentral": 153500,
+        "valorMax": 171920,
+        "eurM2Ref": 3350,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1727,
+        "costeTotalEsperaEst": 3737,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -10167,6 +11753,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 49720,
+        "valorCentral": 56500,
+        "valorMax": 63280,
+        "eurM2Ref": 2150,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 706,
+        "costeTotalEsperaEst": 2806,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -10282,6 +11887,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 198000,
+        "valorCentral": 225000,
+        "valorMax": 252000,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 8,
+        "costeTotalEsperaEst": 2108,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -10397,6 +12021,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 73392,
+        "valorCentral": 83400,
+        "valorMax": 93408,
+        "eurM2Ref": 1000,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 730,
+        "costeTotalEsperaEst": 2560,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -10512,6 +12155,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 83512,
+        "valorCentral": 94900,
+        "valorMax": 106288,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1067,
+        "costeTotalEsperaEst": 3077,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -10627,6 +12289,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 59664,
+        "valorCentral": 67800,
+        "valorMax": 75936,
+        "eurM2Ref": 1000,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 678,
+        "costeTotalEsperaEst": 2598,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -10742,6 +12423,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 71368,
+        "valorCentral": 81100,
+        "valorMax": 90832,
+        "eurM2Ref": 3350,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 912,
+        "costeTotalEsperaEst": 2922,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -10857,6 +12557,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 129536,
+        "valorCentral": 147200,
+        "valorMax": 164864,
+        "eurM2Ref": 1400,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1500,
+        "costeCapitalEst": 1656,
+        "costeTotalEsperaEst": 3966,
+        "resumen": "Ocupada por el ejecutado: lanzamiento ordinario en el mismo procedimiento (Art. 675 LEC)."
       }
     },
     "esGratis": false,
@@ -10972,6 +12691,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 132264,
+        "valorCentral": 150300,
+        "valorMax": 168336,
+        "eurM2Ref": 1550,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1503,
+        "costeTotalEsperaEst": 3423,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -11087,6 +12825,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 173976,
+        "valorCentral": 197700,
+        "valorMax": 221424,
+        "eurM2Ref": 1750,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1977,
+        "costeTotalEsperaEst": 3897,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -11202,6 +12959,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 126016,
+        "valorCentral": 143200,
+        "valorMax": 160384,
+        "eurM2Ref": 2150,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1791,
+        "costeTotalEsperaEst": 3891,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -11317,6 +13093,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 73568,
+        "valorCentral": 83600,
+        "valorMax": 93632,
+        "eurM2Ref": 2350,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 940,
+        "costeTotalEsperaEst": 2950,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -11432,6 +13227,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 47608,
+        "valorCentral": 54100,
+        "valorMax": 60592,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 676,
+        "costeTotalEsperaEst": 2776,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -11547,6 +13361,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 150128,
+        "valorCentral": 170600,
+        "valorMax": 191072,
+        "eurM2Ref": 2150,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2133,
+        "costeTotalEsperaEst": 4233,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -11662,6 +13495,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 162800,
+        "valorCentral": 185000,
+        "valorMax": 207200,
+        "eurM2Ref": 1400,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1500,
+        "costeCapitalEst": 2081,
+        "costeTotalEsperaEst": 4391,
+        "resumen": "Ocupada por el ejecutado: lanzamiento ordinario en el mismo procedimiento (Art. 675 LEC)."
       }
     },
     "esGratis": false,
@@ -11777,6 +13629,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 202400,
+        "valorCentral": 230000,
+        "valorMax": 257600,
+        "eurM2Ref": 1450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2300,
+        "costeTotalEsperaEst": 4220,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -11892,6 +13763,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 145992,
+        "valorCentral": 165900,
+        "valorMax": 185808,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2074,
+        "costeTotalEsperaEst": 4174,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -12007,6 +13897,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 209528,
+        "valorCentral": 238100,
+        "valorMax": 266672,
+        "eurM2Ref": 2550,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2083,
+        "costeTotalEsperaEst": 3913,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -12122,6 +14031,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 40568,
+        "valorCentral": 46100,
+        "valorMax": 51632,
+        "eurM2Ref": 1750,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 461,
+        "costeTotalEsperaEst": 2381,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -12237,6 +14165,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 115104,
+        "valorCentral": 130800,
+        "valorMax": 146496,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1472,
+        "costeTotalEsperaEst": 3482,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -12352,6 +14299,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 103048,
+        "valorCentral": 117100,
+        "valorMax": 131152,
+        "eurM2Ref": 1850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1024,
+        "costeTotalEsperaEst": 2854,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -12467,6 +14433,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 481800,
+        "valorCentral": 547500,
+        "valorMax": 613200,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 6844,
+        "costeTotalEsperaEst": 8944,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -12582,6 +14567,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 121704,
+        "valorCentral": 138300,
+        "valorMax": 154896,
+        "eurM2Ref": 1250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1210,
+        "costeTotalEsperaEst": 3040,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -12697,6 +14701,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 101640,
+        "valorCentral": 115500,
+        "valorMax": 129360,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1444,
+        "costeTotalEsperaEst": 3544,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -12812,6 +14835,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 220352,
+        "valorCentral": 250400,
+        "valorMax": 280448,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3130,
+        "costeTotalEsperaEst": 5230,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -12927,6 +14969,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 270160,
+        "valorCentral": 307000,
+        "valorMax": 343840,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3454,
+        "costeTotalEsperaEst": 5464,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -13042,6 +15103,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 104720,
+        "valorCentral": 119000,
+        "valorMax": 133280,
+        "eurM2Ref": 1450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1041,
+        "costeTotalEsperaEst": 2871,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -13157,6 +15237,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 251856,
+        "valorCentral": 286200,
+        "valorMax": 320544,
+        "eurM2Ref": 1350,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2862,
+        "costeTotalEsperaEst": 4782,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -13272,6 +15371,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 141240,
+        "valorCentral": 160500,
+        "valorMax": 179760,
+        "eurM2Ref": 1400,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1404,
+        "costeTotalEsperaEst": 3234,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -13387,6 +15505,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 229768,
+        "valorCentral": 261100,
+        "valorMax": 292432,
+        "eurM2Ref": 1750,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2611,
+        "costeTotalEsperaEst": 4531,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -13502,6 +15639,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 124432,
+        "valorCentral": 141400,
+        "valorMax": 158368,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1767,
+        "costeTotalEsperaEst": 3867,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -13617,6 +15773,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 170192,
+        "valorCentral": 193400,
+        "valorMax": 216608,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2417,
+        "costeTotalEsperaEst": 4517,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -13732,6 +15907,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 177144,
+        "valorCentral": 201300,
+        "valorMax": 225456,
+        "eurM2Ref": 4200,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2265,
+        "costeTotalEsperaEst": 4275,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -13847,6 +16041,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 119328,
+        "valorCentral": 135600,
+        "valorMax": 151872,
+        "eurM2Ref": 1450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1187,
+        "costeTotalEsperaEst": 3017,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -13962,6 +16175,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 156464,
+        "valorCentral": 177800,
+        "valorMax": 199136,
+        "eurM2Ref": 2150,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2001,
+        "costeTotalEsperaEst": 4011,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -14077,6 +16309,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 135784,
+        "valorCentral": 154300,
+        "valorMax": 172816,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1736,
+        "costeTotalEsperaEst": 3746,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -14192,6 +16443,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 293920,
+        "valorCentral": 334000,
+        "valorMax": 374080,
+        "eurM2Ref": 1850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2923,
+        "costeTotalEsperaEst": 4753,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -14307,6 +16577,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 177848,
+        "valorCentral": 202100,
+        "valorMax": 226352,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2274,
+        "costeTotalEsperaEst": 4284,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -14422,6 +16711,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 306328,
+        "valorCentral": 348100,
+        "valorMax": 389872,
+        "eurM2Ref": 1750,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3046,
+        "costeTotalEsperaEst": 4876,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -14537,6 +16845,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 245696,
+        "valorCentral": 279200,
+        "valorMax": 312704,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3141,
+        "costeTotalEsperaEst": 5151,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -14652,6 +16979,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 211640,
+        "valorCentral": 240500,
+        "valorMax": 269360,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2706,
+        "costeTotalEsperaEst": 4716,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -14767,6 +17113,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 221144,
+        "valorCentral": 251300,
+        "valorMax": 281456,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2828,
+        "costeTotalEsperaEst": 4838,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -14882,6 +17247,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 464816,
+        "valorCentral": 528200,
+        "valorMax": 591584,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 5942,
+        "costeTotalEsperaEst": 7952,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -14997,6 +17381,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 146520,
+        "valorCentral": 166500,
+        "valorMax": 186480,
+        "eurM2Ref": 2450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1457,
+        "costeTotalEsperaEst": 3287,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -15112,6 +17515,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 156640,
+        "valorCentral": 178000,
+        "valorMax": 199360,
+        "eurM2Ref": 1900,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1558,
+        "costeTotalEsperaEst": 3388,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -15227,6 +17649,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 44352,
+        "valorCentral": 50400,
+        "valorMax": 56448,
+        "eurM2Ref": 2550,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 441,
+        "costeTotalEsperaEst": 2271,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -15342,6 +17783,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 69080,
+        "valorCentral": 78500,
+        "valorMax": 87920,
+        "eurM2Ref": 1400,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1500,
+        "costeCapitalEst": 981,
+        "costeTotalEsperaEst": 3381,
+        "resumen": "Ocupada por el ejecutado: lanzamiento ordinario en el mismo procedimiento (Art. 675 LEC)."
       }
     },
     "esGratis": false,
@@ -15457,6 +17917,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 54384,
+        "valorCentral": 61800,
+        "valorMax": 69216,
+        "eurM2Ref": 4200,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 695,
+        "costeTotalEsperaEst": 2705,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -15572,6 +18051,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 41272,
+        "valorCentral": 46900,
+        "valorMax": 52528,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 527,
+        "costeTotalEsperaEst": 2537,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -15687,6 +18185,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 82720,
+        "valorCentral": 94000,
+        "valorMax": 105280,
+        "eurM2Ref": 1350,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 823,
+        "costeTotalEsperaEst": 2653,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -15802,6 +18319,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 72424,
+        "valorCentral": 82300,
+        "valorMax": 92176,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1029,
+        "costeTotalEsperaEst": 3129,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -15917,6 +18453,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 120560,
+        "valorCentral": 137000,
+        "valorMax": 153440,
+        "eurM2Ref": 1000,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1199,
+        "costeTotalEsperaEst": 3029,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -16032,6 +18587,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 160424,
+        "valorCentral": 182300,
+        "valorMax": 204176,
+        "eurM2Ref": 2150,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2279,
+        "costeTotalEsperaEst": 4379,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -16147,6 +18721,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 157344,
+        "valorCentral": 178800,
+        "valorMax": 200256,
+        "eurM2Ref": 2350,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2012,
+        "costeTotalEsperaEst": 4022,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -16262,6 +18855,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 119856,
+        "valorCentral": 136200,
+        "valorMax": 152544,
+        "eurM2Ref": 1850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1192,
+        "costeTotalEsperaEst": 3022,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -16377,6 +18989,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 174768,
+        "valorCentral": 198600,
+        "valorMax": 222432,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2234,
+        "costeTotalEsperaEst": 4244,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -16492,6 +19123,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 101728,
+        "valorCentral": 115600,
+        "valorMax": 129472,
+        "eurM2Ref": 1550,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1011,
+        "costeTotalEsperaEst": 2841,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -16607,6 +19257,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 77264,
+        "valorCentral": 87800,
+        "valorMax": 98336,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 988,
+        "costeTotalEsperaEst": 2998,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -16722,6 +19391,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 46200,
+        "valorCentral": 52500,
+        "valorMax": 58800,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 591,
+        "costeTotalEsperaEst": 2601,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -16837,6 +19525,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 70664,
+        "valorCentral": 80300,
+        "valorMax": 89936,
+        "eurM2Ref": 1950,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 702,
+        "costeTotalEsperaEst": 2532,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -16952,6 +19659,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 117832,
+        "valorCentral": 133900,
+        "valorMax": 149968,
+        "eurM2Ref": 1400,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1171,
+        "costeTotalEsperaEst": 3001,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -17067,6 +19793,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 242176,
+        "valorCentral": 275200,
+        "valorMax": 308224,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 8,
+        "costeTotalEsperaEst": 2108,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -17182,6 +19927,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 396176,
+        "valorCentral": 450200,
+        "valorMax": 504224,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 8,
+        "costeTotalEsperaEst": 2108,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -17297,6 +20061,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 126984,
+        "valorCentral": 144300,
+        "valorMax": 161616,
+        "eurM2Ref": 1750,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1443,
+        "costeTotalEsperaEst": 3363,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -17412,6 +20195,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 290048,
+        "valorCentral": 329600,
+        "valorMax": 369152,
+        "eurM2Ref": 1650,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2884,
+        "costeTotalEsperaEst": 4714,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -17527,6 +20329,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 249216,
+        "valorCentral": 283200,
+        "valorMax": 317184,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3186,
+        "costeTotalEsperaEst": 5196,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -17642,6 +20463,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 105864,
+        "valorCentral": 120300,
+        "valorMax": 134736,
+        "eurM2Ref": 2150,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1353,
+        "costeTotalEsperaEst": 3363,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -17757,6 +20597,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 143264,
+        "valorCentral": 162800,
+        "valorMax": 182336,
+        "eurM2Ref": 1450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1424,
+        "costeTotalEsperaEst": 3254,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -17872,6 +20731,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 228976,
+        "valorCentral": 260200,
+        "valorMax": 291424,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3253,
+        "costeTotalEsperaEst": 5353,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -17987,6 +20865,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 158576,
+        "valorCentral": 180200,
+        "valorMax": 201824,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2027,
+        "costeTotalEsperaEst": 4037,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -18102,6 +20999,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 158488,
+        "valorCentral": 180100,
+        "valorMax": 201712,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2251,
+        "costeTotalEsperaEst": 4351,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -18217,6 +21133,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 107976,
+        "valorCentral": 122700,
+        "valorMax": 137424,
+        "eurM2Ref": 1950,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1073,
+        "costeTotalEsperaEst": 2903,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -18332,6 +21267,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 170896,
+        "valorCentral": 194200,
+        "valorMax": 217504,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2185,
+        "costeTotalEsperaEst": 4195,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -18447,6 +21401,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 968000,
+        "valorCentral": 1100000,
+        "valorMax": 1232000,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 13750,
+        "costeTotalEsperaEst": 15850,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -18562,6 +21535,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 244816,
+        "valorCentral": 278200,
+        "valorMax": 311584,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3130,
+        "costeTotalEsperaEst": 5140,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -18677,6 +21669,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 225368,
+        "valorCentral": 256100,
+        "valorMax": 286832,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2881,
+        "costeTotalEsperaEst": 4891,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -18792,6 +21803,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 87032,
+        "valorCentral": 98900,
+        "valorMax": 110768,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1113,
+        "costeTotalEsperaEst": 3123,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -18907,6 +21937,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 178552,
+        "valorCentral": 202900,
+        "valorMax": 227248,
+        "eurM2Ref": 1450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1775,
+        "costeTotalEsperaEst": 3605,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -19022,6 +22071,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 160160,
+        "valorCentral": 182000,
+        "valorMax": 203840,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 0,
+        "costeTotalEsperaEst": 2010,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -19137,6 +22205,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 187440,
+        "valorCentral": 213000,
+        "valorMax": 238560,
+        "eurM2Ref": 1950,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2396,
+        "costeTotalEsperaEst": 4406,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -19252,6 +22339,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 144848,
+        "valorCentral": 164600,
+        "valorMax": 184352,
+        "eurM2Ref": 1950,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2058,
+        "costeTotalEsperaEst": 4158,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -19367,6 +22473,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 100936,
+        "valorCentral": 114700,
+        "valorMax": 128464,
+        "eurM2Ref": 2350,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1291,
+        "costeTotalEsperaEst": 3301,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -19482,6 +22607,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 111672,
+        "valorCentral": 126900,
+        "valorMax": 142128,
+        "eurM2Ref": 1450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1111,
+        "costeTotalEsperaEst": 2941,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -19597,6 +22741,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 282040,
+        "valorCentral": 320500,
+        "valorMax": 358960,
+        "eurM2Ref": 4200,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 4006,
+        "costeTotalEsperaEst": 6106,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -19712,6 +22875,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 290400,
+        "valorCentral": 330000,
+        "valorMax": 369600,
+        "eurM2Ref": 1750,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3300,
+        "costeTotalEsperaEst": 5220,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -19827,6 +23009,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 310024,
+        "valorCentral": 352300,
+        "valorMax": 394576,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 4404,
+        "costeTotalEsperaEst": 6504,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -19942,6 +23143,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 63888,
+        "valorCentral": 72600,
+        "valorMax": 81312,
+        "eurM2Ref": 1750,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 726,
+        "costeTotalEsperaEst": 2646,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -20057,6 +23277,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 106832,
+        "valorCentral": 121400,
+        "valorMax": 135968,
+        "eurM2Ref": 3450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1366,
+        "costeTotalEsperaEst": 3376,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -20172,6 +23411,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 52184,
+        "valorCentral": 59300,
+        "valorMax": 66416,
+        "eurM2Ref": 1500,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 173,
+        "costeTotalEsperaEst": 2003,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -20287,6 +23545,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 34936,
+        "valorCentral": 39700,
+        "valorMax": 44464,
+        "eurM2Ref": 2250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 447,
+        "costeTotalEsperaEst": 2457,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -20402,6 +23679,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 68288,
+        "valorCentral": 77600,
+        "valorMax": 86912,
+        "eurM2Ref": 1100,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 226,
+        "costeTotalEsperaEst": 2056,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -20517,6 +23813,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 66176,
+        "valorCentral": 75200,
+        "valorMax": 84224,
+        "eurM2Ref": 1400,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 219,
+        "costeTotalEsperaEst": 2049,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -20632,6 +23947,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 27632,
+        "valorCentral": 31400,
+        "valorMax": 35168,
+        "eurM2Ref": 1100,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 275,
+        "costeTotalEsperaEst": 2105,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -20747,6 +24081,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 87560,
+        "valorCentral": 99500,
+        "valorMax": 111440,
+        "eurM2Ref": 1100,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1201,
+        "costeTotalEsperaEst": 3121,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -20862,6 +24215,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 105248,
+        "valorCentral": 119600,
+        "valorMax": 133952,
+        "eurM2Ref": 1250,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 347,
+        "costeTotalEsperaEst": 2177,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -20977,6 +24349,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 190080,
+        "valorCentral": 216000,
+        "valorMax": 241920,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 8,
+        "costeTotalEsperaEst": 2018,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -21092,6 +24483,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 922856,
+        "valorCentral": 1048700,
+        "valorMax": 1174544,
+        "eurM2Ref": 3850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3609,
+        "costeTotalEsperaEst": 5619,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -21207,6 +24617,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 101024,
+        "valorCentral": 114800,
+        "valorMax": 128576,
+        "eurM2Ref": 3650,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1004,
+        "costeTotalEsperaEst": 2834,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -21322,6 +24751,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 154440,
+        "valorCentral": 175500,
+        "valorMax": 196560,
+        "eurM2Ref": 1300,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1536,
+        "costeTotalEsperaEst": 3366,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -21437,6 +24885,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 109208,
+        "valorCentral": 124100,
+        "valorMax": 138992,
+        "eurM2Ref": 1150,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1086,
+        "costeTotalEsperaEst": 2916,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -21552,6 +25019,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 105248,
+        "valorCentral": 119600,
+        "valorMax": 133952,
+        "eurM2Ref": 1450,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1196,
+        "costeTotalEsperaEst": 3116,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -21667,6 +25153,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 257224,
+        "valorCentral": 292300,
+        "valorMax": 327376,
+        "eurM2Ref": 1650,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 13,
+        "mesesMedio": 8,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2923,
+        "costeTotalEsperaEst": 4843,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false,
@@ -21804,6 +25309,25 @@
         "eurM2Salida": 25,
         "eurM2Tasacion": 246,
         "antiguedadAnios": 53
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 112288,
+        "valorCentral": 127600,
+        "valorMax": 142912,
+        "eurM2Ref": 1892,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (97 m² × 1.892 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 89,
+        "costeTotalEsperaEst": 2099,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false
@@ -21929,6 +25453,25 @@
         "eurM2Salida": 347,
         "eurM2Tasacion": 1155,
         "antiguedadAnios": 26
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 105952,
+        "valorCentral": 120400,
+        "valorMax": 134848,
+        "eurM2Ref": 2318,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (63 m² × 2.318 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 819,
+        "costeTotalEsperaEst": 2829,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false
@@ -22044,6 +25587,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 52360,
+        "valorCentral": 59500,
+        "valorMax": 66640,
+        "eurM2Ref": 1950,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 669,
+        "costeTotalEsperaEst": 2679,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false
@@ -22159,6 +25721,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 253704,
+        "valorCentral": 288300,
+        "valorMax": 322896,
+        "eurM2Ref": 1500,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 2522,
+        "costeTotalEsperaEst": 4352,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false
@@ -22284,6 +25865,25 @@
         "eurM2Salida": 1185,
         "eurM2Tasacion": 3952,
         "antiguedadAnios": 66
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 930424,
+        "valorCentral": 1057300,
+        "valorMax": 1184176,
+        "eurM2Ref": 3036,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (315 m² × 3.036 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 12,
+        "mesesMedio": 9,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 14004,
+        "costeTotalEsperaEst": 16014,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false
@@ -22399,6 +25999,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 145904,
+        "valorCentral": 165800,
+        "valorMax": 185696,
+        "eurM2Ref": 1850,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 1450,
+        "costeTotalEsperaEst": 3280,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false
@@ -22524,6 +26143,25 @@
         "eurM2Salida": 915,
         "eurM2Tasacion": 3051,
         "antiguedadAnios": 25
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 262152,
+        "valorCentral": 297900,
+        "valorMax": 333648,
+        "eurM2Ref": 3450,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (90 m² × 3.450 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 6,
+        "mesesMax": 15,
+        "mesesMedio": 10,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 3432,
+        "costeTotalEsperaEst": 5532,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false
@@ -22639,6 +26277,25 @@
         "eurM2Salida": null,
         "eurM2Tasacion": null,
         "antiguedadAnios": null
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 89584,
+        "valorCentral": 101800,
+        "valorMax": 114016,
+        "eurM2Ref": 1950,
+        "confianza": "BAJA",
+        "fuente": "Referencia tasación BOE (sin m² catastrales)"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 890,
+        "costeTotalEsperaEst": 2720,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false
@@ -22764,6 +26421,25 @@
         "eurM2Salida": 160,
         "eurM2Tasacion": 535,
         "antiguedadAnios": 76
+      },
+      "avmEst": {
+        "disponible": true,
+        "valorMin": 156376,
+        "valorCentral": 177700,
+        "valorMax": 199024,
+        "eurM2Ref": 1100,
+        "confianza": "MEDIA-ALTA",
+        "fuente": "Catastro (197 m² × 1.100 €/m²) + Tasación BOE"
+      },
+      "riesgoPosesorioEst": {
+        "nivel": "MEDIO",
+        "mesesMin": 4,
+        "mesesMax": 10,
+        "mesesMedio": 7,
+        "costeLegalEst": 1200,
+        "costeCapitalEst": 922,
+        "costeTotalEsperaEst": 2752,
+        "resumen": "Situación posesoria no detallada en edicto: visitar fachada y consultar en el Juzgado antes de pujar."
       }
     },
     "esGratis": false
@@ -22836,6 +26512,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2010,
+        "itpVehiculoEst": 115,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 421,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -22919,6 +26604,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2017,
+        "itpVehiculoEst": 38,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 344,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23002,6 +26696,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2017,
+        "itpVehiculoEst": 112,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 418,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23085,6 +26788,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2014,
+        "itpVehiculoEst": 36,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 342,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23168,6 +26880,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2008,
+        "itpVehiculoEst": 16,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 322,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23251,6 +26972,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2010,
+        "itpVehiculoEst": 34,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 340,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23334,6 +27064,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2017,
+        "itpVehiculoEst": 34,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 340,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23417,6 +27156,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2010,
+        "itpVehiculoEst": 30,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 336,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23500,6 +27248,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2006,
+        "itpVehiculoEst": 29,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 335,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23583,6 +27340,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2002,
+        "itpVehiculoEst": 29,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 335,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23666,6 +27432,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2004,
+        "itpVehiculoEst": 13,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 319,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23750,6 +27525,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 (bienes muebles/vehículos): depósito del 10%, pujas secretas, cierre improrrogable y 10 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_vehiculo_0.167"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2008,
+        "itpVehiculoEst": 5,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 311,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23834,6 +27618,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2019,
+        "itpVehiculoEst": 44,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 350,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -23918,6 +27711,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2017,
+        "itpVehiculoEst": 25,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 331,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24002,6 +27804,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2010,
+        "itpVehiculoEst": 20,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 326,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24086,6 +27897,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2017,
+        "itpVehiculoEst": 21,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 327,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24170,6 +27990,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 10 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2017,
+        "itpVehiculoEst": 171,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 477,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24254,6 +28083,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 10 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2014,
+        "itpVehiculoEst": 125,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 431,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24338,6 +28176,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2010,
+        "itpVehiculoEst": 85,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 391,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24422,6 +28269,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2008,
+        "itpVehiculoEst": 75,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 381,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24506,6 +28362,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2019,
+        "itpVehiculoEst": 41,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 347,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24590,6 +28455,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2006,
+        "itpVehiculoEst": 40,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 346,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24674,6 +28548,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2017,
+        "itpVehiculoEst": 37,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 343,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24758,6 +28641,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2006,
+        "itpVehiculoEst": 12,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 318,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24842,6 +28734,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Subasta administrativa de la Agencia Tributaria (Reglamento General de Recaudación): depósito 5%, pujas en sobre/portal y 15 días hábiles para ingreso del remate.",
         "motivo": "prefijo_o_tipo_aeat"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2014,
+        "itpVehiculoEst": 9,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 315,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -24926,6 +28827,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 10 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": null,
+        "itpVehiculoEst": 2533,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 2839,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -25010,6 +28920,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 (bienes muebles/vehículos): depósito del 10%, pujas secretas, cierre improrrogable y 10 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_vehiculo_0.200"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2014,
+        "itpVehiculoEst": 75,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 381,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -25094,6 +29013,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LO 1/2025 (bienes muebles/vehículos): depósito del 10%, pujas secretas, cierre improrrogable y 10 días hábiles para pagar el remate.",
         "motivo": "ratio_deposito_vehiculo_0.200"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2017,
+        "itpVehiculoEst": 50,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 356,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,
@@ -25178,6 +29106,15 @@
         "confianza": "ALTA",
         "resumenReglas": "Régimen LEC anterior a LO 1/2025: depósito del 5%, puja más alta visible en directo, prórroga automática hasta 24h y 10 días hábiles para pagar el remate.",
         "motivo": "texto_o_ratio_5pct_pre_2025"
+      },
+      "fichaVehiculoFiscal": {
+        "anioEstimadoMatricula": 2000,
+        "itpVehiculoEst": 469,
+        "tasaTransferenciaDgt": 56,
+        "cancelacionPrecintosDgt": 0,
+        "itvGruaEst": 250,
+        "costeTransferenciaTotal": 775,
+        "urlInformeDgt": "https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/"
       }
     },
     "esGratis": false,

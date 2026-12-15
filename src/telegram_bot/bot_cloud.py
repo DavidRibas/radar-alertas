@@ -921,6 +921,87 @@ async def tarea_watchlist_24h():
         await asyncio.sleep(3600)
 
 
+async def handle_radar_campo_api(request):
+    """GET/POST /api/radar-campo — Notas colaborativas de campo (+1 crédito gratis al aportar)."""
+    from src.telegram_bot.database import obtener_notas_radar_campo, registrar_nota_radar_campo
+
+    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type"}
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    if request.method == "GET":
+        sid = (request.query.get("id") or "").strip().upper()
+        notas = await asyncio.to_thread(obtener_notas_radar_campo, sid)
+        return web.json_response({"ok": True, "id_subasta": sid, "notas": notas}, headers=cors)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    res = await asyncio.to_thread(
+        registrar_nota_radar_campo,
+        str(body.get("id_subasta") or ""),
+        str(body.get("email") or ""),
+        str(body.get("comentario") or ""),
+        str(body.get("estado_fachada") or ""),
+        str(body.get("ocupacion_observada") or ""),
+    )
+    return web.json_response(res, status=200 if res.get("ok") else 400, headers=cors)
+
+
+async def handle_cesiones_api(request):
+    """GET/POST /api/cesiones — Tablón de Cesiones de Remate (Art. 647.3 LEC)."""
+    global app_instance
+    from src.telegram_bot.database import listar_cesiones_remate, publicar_cesion_remate
+
+    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type"}
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    if request.method == "GET":
+        items = await asyncio.to_thread(listar_cesiones_remate, 30)
+        return web.json_response({"ok": True, "cesiones": items}, headers=cors)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    cid = await asyncio.to_thread(
+        publicar_cesion_remate,
+        str(body.get("id_subasta") or ""),
+        str(body.get("provincia") or "España"),
+        str(body.get("titulo") or ""),
+        float(body.get("precio_cesion") or 0),
+        str(body.get("email") or ""),
+        float(body.get("valor_mercado") or 0),
+        str(body.get("telefono") or ""),
+        str(body.get("notas") or ""),
+    )
+    if not cid:
+        return web.json_response({"ok": False, "error": "Revisa expediente, email y precio de cesión."}, status=400, headers=cors)
+    if ADMIN_ID and app_instance:
+        try:
+            await app_instance.bot.send_message(
+                chat_id=int(ADMIN_ID),
+                text=f"🔁 *Nueva Cesión de Remate #{cid}*\nExpediente: `{body.get('id_subasta')}`\nProvincia: {body.get('provincia')}\nPrecio: {body.get('precio_cesion')} €\nEmail: {body.get('email')}",
+                parse_mode="Markdown",
+            )
+        except Exception:
+            pass
+    return web.json_response({"ok": True, "id": cid, "mensaje": "Cesión publicada en el tablón."}, headers=cors)
+
+
+async def handle_api_v1_observatorio(request):
+    """GET /api/v1/observatorio — API JSON pública B2B Data-as-a-Service desde Neon PostgreSQL."""
+    from src.telegram_bot.database import calcular_benchmarks_cierre
+
+    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "*"}
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    bench = await asyncio.to_thread(calcular_benchmarks_cierre)
+    prov = (request.query.get("provincia") or "").strip().lower()
+    if prov:
+        filtrado = {k: v for k, v in (bench.get("por_provincia") or {}).items() if k.startswith(prov + "|")}
+        return web.json_response({"ok": True, "version": "v1", "provincia": prov, "benchmarks": filtrado, "total_observatorio": bench.get("total_cierres_registrados", 0)}, headers=cors)
+    return web.json_response({"ok": True, "version": "v1", **bench}, headers=cors)
+
+
 async def handle_creditos_api(request):
     """GET /api/creditos?email=... — Consulta créditos Pack 5 y estado PRO del usuario."""
     from src.telegram_bot.database import obtener_saldo_creditos
@@ -1840,6 +1921,14 @@ async def main():
     server.router.add_route("OPTIONS", "/api/watchlist", handle_watchlist_api)
     server.router.add_post("/api/lead-b2b", handle_lead_b2b_api)
     server.router.add_route("OPTIONS", "/api/lead-b2b", handle_lead_b2b_api)
+    server.router.add_get("/api/radar-campo", handle_radar_campo_api)
+    server.router.add_post("/api/radar-campo", handle_radar_campo_api)
+    server.router.add_route("OPTIONS", "/api/radar-campo", handle_radar_campo_api)
+    server.router.add_get("/api/cesiones", handle_cesiones_api)
+    server.router.add_post("/api/cesiones", handle_cesiones_api)
+    server.router.add_route("OPTIONS", "/api/cesiones", handle_cesiones_api)
+    server.router.add_get("/api/v1/observatorio", handle_api_v1_observatorio)
+    server.router.add_route("OPTIONS", "/api/v1/observatorio", handle_api_v1_observatorio)
     server.router.add_get("/api/creditos", handle_creditos_api)
     server.router.add_route("OPTIONS", "/api/creditos", handle_creditos_api)
     server.router.add_post("/api/auditar/canjear-credito", handle_canjear_credito_api)

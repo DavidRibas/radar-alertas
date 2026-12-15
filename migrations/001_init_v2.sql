@@ -230,3 +230,33 @@ CREATE TABLE IF NOT EXISTS leads_b2b (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_leads_b2b_estado ON leads_b2b (estado, servicio);
+
+-- 2.9 Efecto Red: Radar de Campo colaborativo (+1 crédito gratis al aportar reporte)
+CREATE TABLE IF NOT EXISTS radar_campo_notas (
+    id BIGSERIAL PRIMARY KEY,
+    id_subasta TEXT NOT NULL,
+    email TEXT NOT NULL,
+    estado_fachada TEXT DEFAULT '',
+    ocupacion_observada TEXT DEFAULT '',
+    comentario TEXT NOT NULL,
+    verificado INTEGER NOT NULL DEFAULT 1,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    UNIQUE (id_subasta, email)
+);
+CREATE INDEX IF NOT EXISTS idx_radar_campo_sub ON radar_campo_notas (id_subasta, verificado);
+
+-- 2.10 Efecto Red: Tablón de Cesiones de Remate (Art. 647.3 LEC)
+CREATE TABLE IF NOT EXISTS cesiones_remate (
+    id BIGSERIAL PRIMARY KEY,
+    id_subasta TEXT NOT NULL,
+    provincia TEXT NOT NULL,
+    titulo TEXT NOT NULL,
+    precio_cesion DOUBLE PRECISION NOT NULL DEFAULT 0,
+    valor_mercado DOUBLE PRECISION DEFAULT 0,
+    email_cedente TEXT NOT NULL,
+    telefono_cedente TEXT DEFAULT '',
+    notas TEXT DEFAULT '',
+    publicado INTEGER NOT NULL DEFAULT 1,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_cesiones_pub ON cesiones_remate (publicado, created_at DESC);

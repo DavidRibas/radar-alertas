@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablón de Cesiones de Remate (Art. 647.3 LEC) y Puja Asistida | RadarAlertas</title>
+  <meta name="description" content="Compra o publica cesiones de remate verificadas en España (Art. 647.3 LEC), solicita puja asistida llave en mano o acceso a nuestra API B2B de subastas del BOE.">
+  <link rel="canonical" href="https://radaralertas.com/cesiones">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    :root { --bg:#F8FAFC; --surface:#FFFFFF; --subtle:#F1F5F9; --ink:#0F172A; --muted:#475569; --border:#E2E8F0; --primary:#1D4ED8; --green:#047857; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1100px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { font-weight:800; font-size:1.05rem; color:var(--ink); text-decoration:none; }
+    .nav-links { display:flex; gap:16px; flex-wrap:wrap; }
+    .nav-links a { text-decoration:none; font-size:0.88rem; font-weight:600; color:var(--muted); }
+    .nav-links a.active, .nav-links a:hover { color:var(--primary); }
+    .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 64px; }
+    h1 { font-size:clamp(1.65rem, 3vw, 2.25rem); margin:0 0 10px; letter-spacing:-0.025em; }
+    .lead { color:var(--muted); max-width:760px; margin:0 0 24px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:18px; margin-bottom:24px; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:20px; }
+    .panel h2 { margin:0 0 10px; font-size:1.12rem; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:12px; }
+    input, textarea { width:100%; padding:9px 11px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.86rem; font-family:inherit; }
+    button { padding:10px 16px; border-radius:8px; border:none; background:var(--primary); color:#fff; font-weight:700; font-size:0.88rem; cursor:pointer; }
+    .ces-card { border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:10px; background:var(--subtle); }
+    .ces-top { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-weight:700; }
+    .api-code { background:#0F172A; color:#E2E8F0; padding:12px 14px; border-radius:8px; font-family:ui-monospace,monospace; font-size:0.8rem; overflow-x:auto; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:24px 16px; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="/" class="brand">🎯 RadarAlertas</a>
+      <nav class="nav-links">
+        <a href="/">Subastas</a>
+        <a href="/observatorio">Observatorio</a>
+        <a href="/cesiones" class="active">Cesiones y B2B</a>
+        <a href="/analizar">Analizar BOE</a>
+        <a href="/guia">Guía LEC</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Tablón de Cesiones de Remate, Puja Asistida y API B2B</h1>
+    <p class="lead">Espacio profesional para adjudicatarios e inversores: publica o consulta <strong>Cesiones de Remate (Art. 647.3 LEC)</strong>, solicita servicio <strong>Llave en Mano</strong> con especialistas o conecta tu aplicación a nuestra <strong>API Pública de Cierres BOE</strong>.</p>
+
+    <div class="panel">
+      <h2>🔁 Cesiones de Remate Activas en el Tablón</h2>
+      <div id="cesList" style="font-size:0.88rem; color:var(--muted);">Cargando cesiones verificadas...</div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h2>📤 Publicar una Cesión de Remate (Gratis)</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">¿Eres ejecutante o adjudicatario y buscas cesionario antes del Decreto? Publícala aquí.</p>
+        <form onsubmit="enviarCesion(event)">
+          <div class="form-grid">
+            <input id="cSid" required placeholder="Expediente BOE (ej. SUB-JA-2026-...)" />
+            <input id="cProv" required placeholder="Provincia (ej. Madrid)" />
+            <input id="cTit" required placeholder="Resumen activo (ej. Piso 90 m² Centro)" />
+            <input id="cPre" type="number" required min="1000" placeholder="Precio cesión (€)" />
+            <input id="cVal" type="number" min="0" placeholder="Valor mercado est. (€)" />
+            <input id="cEmail" type="email" required placeholder="Tu email de contacto" />
+            <input id="cTel" type="tel" placeholder="Teléfono (opcional)" />
+          </div>
+          <textarea id="cNotas" rows="2" placeholder="Condiciones, estado posesorio o plazo disponible..." style="margin-bottom:10px;"></textarea>
+          <button type="submit" id="cBtn">Publicar cesión de remate →</button>
+          <div id="cMsg" style="margin-top:8px; font-size:0.83rem; font-weight:600;"></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>🤝 Puja Asistida «Llave en Mano» y API B2B</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">Solicita acompañamiento legal integral (estudio de cargas, puja, Decreto y posesión) o acceso a nuestra API JSON B2B para fondos y servicers.</p>
+        <form onsubmit="enviarB2b(event)">
+          <div class="form-grid">
+            <input id="bEmail" type="email" required placeholder="tu@email.com" />
+            <input id="bTel" type="tel" placeholder="Teléfono / WhatsApp" />
+            <input id="bSid" placeholder="Expediente SUB-... (opcional)" />
+            <input id="bProv" placeholder="Provincia" />
+          </div>
+          <textarea id="bNotas" rows="2" placeholder="Indica si buscas Puja Asistida Llave en Mano o API Data-as-a-Service..." style="margin-bottom:10px;"></textarea>
+          <button type="submit" id="bBtn" style="background:#047857;">Solicitar contacto profesional →</button>
+          <div id="bMsg" style="margin-top:8px; font-size:0.83rem; font-weight:600;"></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>⚡ API Pública B2B v1 — Observatorio de Cierres BOE (JSON)</h2>
+      <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">Endpoint en vivo servido desde Neon PostgreSQL con medianas de adjudicación, % de desiertas y desglose LO 1/2025:</p>
+      <div class="api-code">GET https://radar-alertas-bot.onrender.com/api/v1/observatorio<br>GET https://radar-alertas-bot.onrender.com/api/v1/observatorio?provincia=madrid</div>
+    </div>
+  </main>
+
+  <footer>RadarAlertas.com · Ecosistema abierto de datos públicos e inversión en subastas en España.</footer>
+
+  <script>
+    const API = 'https://radar-alertas-bot.onrender.com';
+    async function cargarCesiones() {
+      const box = document.getElementById('cesList');
+      try {
+        const r = await fetch(API + '/api/cesiones');
+        const d = await r.json();
+        const arr = (d && d.cesiones) || [];
+        if (!arr.length) {
+          box.innerHTML = 'Aún no hay cesiones publicadas esta semana. Si eres adjudicatario o ejecutante, publica la primera abajo gratis.';
+          return;
+        }
+        box.innerHTML = arr.map(c => `
+          <div class="ces-card">
+            <div class="ces-top"><span>${c.titulo} (${c.provincia})</span><span style="color:#047857;">${Math.round(c.precio_cesion).toLocaleString('es-ES')} €</span></div>
+            <div style="font-size:0.8rem; color:#475569; margin-top:4px;">Expediente: <strong>${c.id_subasta}</strong>${c.valor_mercado ? ' · Valor est. ' + Math.round(c.valor_mercado).toLocaleString('es-ES') + ' €' : ''}</div>
+            ${c.notas ? `<div style="font-size:0.82rem; margin-top:5px;">${c.notas}</div>` : ''}
+          </div>
+        `).join('');
+      } catch (e) {
+        box.textContent = 'No se pudo cargar el tablón en este momento.';
+      }
+    }
+    async function enviarCesion(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('cBtn');
+      const msg = document.getElementById('cMsg');
+      btn.disabled = true;
+      try {
+        const r = await fetch(API + '/api/cesiones', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id_subasta: document.getElementById('cSid').value,
+            provincia: document.getElementById('cProv').value,
+            titulo: document.getElementById('cTit').value,
+            precio_cesion: Number(document.getElementById('cPre').value || 0),
+            valor_mercado: Number(document.getElementById('cVal').value || 0),
+            email: document.getElementById('cEmail').value,
+            telefono: document.getElementById('cTel').value,
+            notas: document.getElementById('cNotas').value
+          })
+        });
+        const d = await r.json();
+        msg.style.color = (d && d.ok) ? '#047857' : '#B91C1C';
+        msg.textContent = (d && d.ok) ? '✅ Cesión publicada en el tablón.' : ((d && d.error) || 'Error al publicar.');
+        if (d && d.ok) cargarCesiones();
+      } catch (e) {
+        msg.style.color = '#B91C1C'; msg.textContent = 'Error de conexión.';
+      } finally { btn.disabled = false; }
+    }
+    async function enviarB2b(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('bBtn');
+      const msg = document.getElementById('bMsg');
+      btn.disabled = true;
+      try {
+        const r = await fetch(API + '/api/lead-b2b', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('bEmail').value,
+            telefono: document.getElementById('bTel').value,
+            servicio: 'puja_asistida',
+            id_subasta: document.getElementById('bSid').value,
+            provincia: document.getElementById('bProv').value,
+            notas: document.getElementById('bNotas').value
+          })
+        });
+        const d = await r.json();
+        msg.style.color = (d && d.ok) ? '#047857' : '#B91C1C';
+        msg.textContent = (d && d.ok) ? '✅ Solicitud recibida. Te contactaremos en menos de 24h.' : ((d && d.error) || 'Error.');
+      } catch (e) {
+        msg.style.color = '#B91C1C'; msg.textContent = 'Error de conexión.';
+      } finally { btn.disabled = false; }
+    }
+    cargarCesiones();
+  </script>
+</body>
+</html>

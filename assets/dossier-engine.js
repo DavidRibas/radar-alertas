@@ -493,6 +493,16 @@
                     })()}
                     <div class="dossier-sit-badge ${derechoEsRiesgo ? 'sit-danger' : 'sit-ok'}" style="margin-bottom:8px;">${escapeHtml(derechoTxt)}</div>
                     <div class="dossier-sit-badge ${sitClass}">${escapeHtml(situacion)}</div>
+                    ${d.riesgoPosesorioEst ? `
+                    <div class="dossier-kv-grid" style="margin-bottom:8px;">
+                        <div class="dossier-kv-chip"><span>Plazo est. posesión (Art. 675):</span> <strong>${escapeHtml(d.riesgoPosesorioEst.mesesMin)}–${escapeHtml(d.riesgoPosesorioEst.mesesMax)} meses</strong></div>
+                        <div class="dossier-kv-chip"><span>Coste espera + legal est.:</span> <strong>~${fmtNumES(d.riesgoPosesorioEst.costeTotalEsperaEst)} € (Legal ~${fmtNumES(d.riesgoPosesorioEst.costeLegalEst)} €)</strong></div>
+                    </div>` : ''}
+                    ${d.avmEst && d.avmEst.disponible ? `
+                    <div class="dossier-kv-grid" style="margin-bottom:8px;">
+                        <div class="dossier-kv-chip"><span>Valoración AVM orientativa (${escapeHtml(d.avmEst.confianza || 'EST')}):</span> <strong>${fmtNumES(d.avmEst.valorMin)} € – ${fmtNumES(d.avmEst.valorMax)} € (Central: ${fmtNumES(d.avmEst.valorCentral)} €)</strong></div>
+                        <div class="dossier-kv-chip"><span>Base AVM:</span> <strong>${escapeHtml(d.avmEst.fuente || '')}</strong></div>
+                    </div>` : ''}
                     <div class="dossier-kv-grid">
                         <div class="dossier-kv-chip"><span>Vivienda habitual:</span> <strong>${escapeHtml(d.viviendaHabitual || 'No consta')}</strong></div>
                         <div class="dossier-kv-chip"><span>Visitable:</span> <strong>${escapeHtml(d.visitable || 'No consta')}</strong></div>
@@ -636,6 +646,7 @@
                         <button type="button" class="dossier-inv-tab active" data-b2b-serv="abogado">⚖️ Abogado Subastas</button>
                         <button type="button" class="dossier-inv-tab" data-b2b-serv="financiacion">🏦 Financiación / Broker</button>
                         <button type="button" class="dossier-inv-tab" data-b2b-serv="posesion">🔑 Gestión Posesión</button>
+                        <button type="button" class="dossier-inv-tab" data-b2b-serv="puja_asistida">🤝 Puja Asistida Llave en Mano</button>
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
                         <input type="email" data-b2b-email placeholder="tu@email.com" style="flex:1 1 160px; padding:8px 10px; border-radius:7px; border:1px solid var(--border-strong,#CBD5E1); font-size:0.82rem; background:var(--surface,#fff); color:var(--ink,#0F172A);" />
@@ -643,6 +654,20 @@
                         <button type="button" data-b2b-btn class="dossier-tool-btn">Solicitar presupuesto →</button>
                     </div>
                     <div data-b2b-msg style="font-size:0.78rem; margin-top:6px; font-weight:600;"></div>
+                </div>
+
+                <div class="dossier-section" data-campo-box data-sid="${escapeHtml(code)}">
+                    <div class="dossier-sec-title">
+                        <span>👁️ Radar de Campo Colaborativo (Notas de Visita)</span>
+                        <span class="dossier-sec-meta">+1 crédito gratis al aportar</span>
+                    </div>
+                    <div data-campo-list class="dossier-desc-text" style="margin-bottom:8px;">Consultando reportes de otros inversores...</div>
+                    <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:6px;">
+                        <input type="email" data-campo-email placeholder="tu@email.com (para recibir +1 crédito gratis)" style="flex:1 1 180px; padding:7px 9px; border-radius:7px; border:1px solid var(--border-strong,#CBD5E1); font-size:0.81rem; background:var(--surface,#fff); color:var(--ink,#0F172A);" />
+                        <input type="text" data-campo-txt placeholder="¿Has visto la fachada/portal? Ej: edificio reformado, buzón con nombre..." style="flex:2 1 220px; padding:7px 9px; border-radius:7px; border:1px solid var(--border-strong,#CBD5E1); font-size:0.81rem; background:var(--surface,#fff); color:var(--ink,#0F172A);" />
+                        <button type="button" data-campo-btn class="dossier-tool-btn">Aportar nota (+1 gratis)</button>
+                    </div>
+                    <div data-campo-msg style="font-size:0.78rem; font-weight:600;"></div>
                 </div>
 
                 <div class="dossier-tools-grid">
@@ -705,6 +730,7 @@
                 </div>` : ''}
 
                 <div class="dossier-tools-grid">
+                    ${d.fichaVehiculoFiscal ? `<a href="${escapeHtml(d.fichaVehiculoFiscal.urlInformeDgt)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn dossier-doc-cargas">📋 Informe Oficial DGT (8,67 €) ↗</a>` : ''}
                     ${d.urlCochesNet ? `<a href="${escapeHtml(d.urlCochesNet)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">📊 Comparar Precios en Coches.net ↗</a>` : ''}
                     ${d.urlMaps ? `<a href="${escapeHtml(d.urlMaps)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">🗺️ Ver Depósito en Google Maps ↗</a>` : ''}
                     ${d.urlCalendar ? `<a href="${escapeHtml(d.urlCalendar)}" target="_blank" rel="noopener noreferrer" class="dossier-tool-btn">⏰ Alarma de Cierre en Calendar ↗</a>` : ''}
@@ -1643,6 +1669,66 @@
                     }).catch(function () {
                         if (bMsg) { bMsg.style.color = '#B91C1C'; bMsg.textContent = 'Error de conexión.'; }
                     }).finally(function () { bBtn.disabled = false; });
+                });
+            }
+        }
+
+        // Radar de Campo Colaborativo (+1 crédito gratis al aportar reporte)
+        const campoBox = containerEl.querySelector('[data-campo-box]');
+        if (campoBox) {
+            const sidC = campoBox.getAttribute('data-sid') || '';
+            const cList = campoBox.querySelector('[data-campo-list]');
+            const cEmail = campoBox.querySelector('[data-campo-email]');
+            const cTxt = campoBox.querySelector('[data-campo-txt]');
+            const cBtn = campoBox.querySelector('[data-campo-btn]');
+            const cMsg = campoBox.querySelector('[data-campo-msg]');
+            try {
+                const em = localStorage.getItem('radar_user_email') || localStorage.getItem('radar_pro_email') || '';
+                if (cEmail && em && !cEmail.value) cEmail.value = em;
+            } catch (e) {}
+            const cargarNotas = function () {
+                fetch('https://radar-alertas-bot.onrender.com/api/radar-campo?id=' + encodeURIComponent(sidC))
+                    .then(function (r) { return r.json(); })
+                    .then(function (d) {
+                        const arr = (d && d.notas) || [];
+                        if (!arr.length) {
+                            if (cList) cList.textContent = 'Sin reportes de visita todavía. Sé el primero en aportar una nota de campo y gana +1 desbloqueo gratis.';
+                            return;
+                        }
+                        if (cList) {
+                            cList.innerHTML = arr.map(function (n) {
+                                return '<div style="padding:7px 9px;border-radius:7px;background:var(--surface-subtle,#F8FAFC);border:1px solid var(--border,#E2E8F0);margin-bottom:6px;font-size:0.81rem;">👁️ ' + escapeHtml(n.comentario) + '</div>';
+                            }).join('');
+                        }
+                    }).catch(function () {
+                        if (cList) cList.textContent = 'Aporta una nota de campo si visitas la fachada (+1 crédito gratis).';
+                    });
+            };
+            cargarNotas();
+            if (cBtn) {
+                cBtn.addEventListener('click', function () {
+                    const email = (cEmail && cEmail.value || '').trim().toLowerCase();
+                    const txt = (cTxt && cTxt.value || '').trim();
+                    if (!email || txt.length < 12) {
+                        if (cMsg) { cMsg.style.color = '#B91C1C'; cMsg.textContent = 'Indica un email válido y un comentario de al menos 12 caracteres.'; }
+                        return;
+                    }
+                    cBtn.disabled = true;
+                    fetch('https://radar-alertas-bot.onrender.com/api/radar-campo', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id_subasta: sidC, email: email, comentario: txt })
+                    }).then(function (r) { return r.json(); }).then(function (d) {
+                        if (d && d.ok) {
+                            if (cTxt) cTxt.value = '';
+                            if (cMsg) { cMsg.style.color = '#047857'; cMsg.textContent = d.credito_ganado ? '🎉 ¡Nota publicada! Te hemos abonado +1 desbloqueo gratis en tu email.' : '✅ Nota registrada.'; }
+                            cargarNotas();
+                        } else if (cMsg) {
+                            cMsg.style.color = '#B91C1C'; cMsg.textContent = (d && d.error) || 'No se pudo guardar.';
+                        }
+                    }).catch(function () {
+                        if (cMsg) { cMsg.style.color = '#B91C1C'; cMsg.textContent = 'Error de conexión.'; }
+                    }).finally(function () { cBtn.disabled = false; });
                 });
             }
         }
