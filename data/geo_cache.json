@@ -23,6 +23,10 @@
     41.85177,
     -1.92611
   ],
+  "agurain|álava": [
+    42.85025,
+    -2.39131
+  ],
   "alba de tormes|salamanca": [
     40.82635,
     -5.51248
@@ -311,6 +315,10 @@
     37.60242,
     -0.98799
   ],
+  "casar de caceres|cáceres": [
+    39.56078,
+    -6.4176
+  ],
   "casares|málaga": [
     36.40737,
     -5.24139
@@ -339,6 +347,10 @@
     39.55886,
     -1.27918
   ],
+  "caudete|albacete": [
+    38.70516,
+    -0.98766
+  ],
   "cazorla|jaén": [
     37.91361,
     -3.00091
@@ -354,6 +366,10 @@
   "ceuta|ceuta": [
     35.88837,
     -5.31156
+  ],
+  "chiclana de la frontera|cádiz": [
+    36.39812,
+    -6.13979
   ],
   "chipiona|cádiz": [
     36.73328,
@@ -759,6 +775,10 @@
     41.53951,
     2.21319
   ],
+  "mollet del vallès|barcelona": [
+    41.53951,
+    2.21319
+  ],
   "monforte del cid|alicante": [
     38.37938,
     -0.72895
@@ -810,6 +830,10 @@
   "móstoles|madrid": [
     40.33197,
     -3.86262
+  ],
+  "narón|a coruña": [
+    43.5022,
+    -8.18991
   ],
   "navas de san juan|jaén": [
     38.18283,
@@ -962,6 +986,10 @@
   "roda de ter|barcelona": [
     41.98249,
     2.30941
+  ],
+  "rodezno|la rioja": [
+    42.52586,
+    -2.84479
   ],
   "rojales|alicante": [
     38.06027,
@@ -1234,6 +1262,10 @@
   "vitoria-gasteiz|álava": [
     42.84237,
     -2.73388
+  ],
+  "viveiro|lugo": [
+    42.18392,
+    -7.95081
   ],
   "yecla|murcia": [
     38.61298,

@@ -13,6 +13,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948540"
   },
   {
+    "id_ayuda": "BDNS-948864",
+    "num_conv": "948864",
+    "titulo_limpio": "PLAN LOCAL DE AYUDAS FINANCIERAS (PLAF)",
+    "organismo": "CINTRUÉNIGO",
+    "ambito": "LOCAL",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 70000.0,
+    "presupuesto_fmt": "70.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948864"
+  },
+  {
     "id_ayuda": "BDNS-948504",
     "num_conv": "948504",
     "titulo_limpio": "CONVOCATORIA AL AMPARO DE LA LEY 38/2003 DE 17 DE NOVIEMBRE DE SUBVENCIONES A LA ASOCIACION ALBAYYASA",
@@ -24,6 +37,19 @@
     "presupuesto_fmt": "11.000 €",
     "fecha_fin": "Ver convocatoria",
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948504"
+  },
+  {
+    "id_ayuda": "BDNS-948855",
+    "num_conv": "948855",
+    "titulo_limpio": "Teatro musical Asociación Palma SuperStar",
+    "organismo": "DIPUTACIÓN PROV. DE CÓRDOBA",
+    "ambito": "LOCAL",
+    "perfil_slug": "becas",
+    "perfil_label": "Becas, Cultura e I+D",
+    "presupuesto_num": 4000.0,
+    "presupuesto_fmt": "4.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948855"
   },
   {
     "id_ayuda": "BDNS-948494",

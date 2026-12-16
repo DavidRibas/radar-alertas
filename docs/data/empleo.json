@@ -30,7 +30,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 13
+    "dias_restantes": 12
   },
   {
     "id_convocatoria": "BOE-A-2026-26192",
@@ -63,7 +63,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26213",
@@ -96,7 +96,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-25890",
@@ -129,7 +129,7 @@
     "nivel_corto": "Bachiller / FP Superior",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 8
+    "dias_restantes": 7
   },
   {
     "id_convocatoria": "BOE-A-2026-26209",
@@ -162,7 +162,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-25799",
@@ -195,7 +195,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 7
+    "dias_restantes": 6
   },
   {
     "id_convocatoria": "BOE-A-2026-25956",
@@ -228,7 +228,40 @@
     "nivel_corto": "Bachiller / FP Superior",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-26295",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 9 de diciembre de 2026, del Ayuntamiento de Manacor (Illes Balears), referente a la convocatoria para proveer varias plazas.",
+    "fecha_publicacion": "20261215",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/15/pdfs/BOE-A-2026-26295.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26295",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 8,
+    "plazas_resumen": "8 plazas fijas de Acceso Libre",
+    "perfiles_resumen": "Auxiliar Administrativo/a, pertenecientes a la escala de Administración General, subescala Auxiliar y cla",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Grupo C2 / AP",
+    "titulacion_requerida": "ESO, Graduado Escolar o FP Grado Medio",
+    "salario_card": "+1.500 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "15/01/2027",
+    "fecha_limite_iso": "2027-01-15",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+8+plazas+fijas+de+Acceso+Libre+%28ADMI&dates=20270113T090000Z/20270113T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-26295%0AFecha+l%C3%ADmite+estimada%3A+2027-01-15%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-26295",
+    "titulo_limpio": "Ayuntamiento de Manacor (Illes Balears): Auxiliar Administrativo/a, pertenecientes a la escala de Administración General, subescala…",
+    "provincia_slug": "baleares",
+    "provincia_nombre": "Illes Balears",
+    "sin_carrera": true,
+    "nivel_slug": "eso-fp",
+    "nivel_corto": "Solo ESO / FP Medio",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-25798",
@@ -261,7 +294,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": true,
     "es_local": false,
-    "dias_restantes": 7
+    "dias_restantes": 6
   },
   {
     "id_convocatoria": "BOE-A-2026-25952",
@@ -294,7 +327,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-26064",
@@ -327,7 +360,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26136",
@@ -360,7 +393,7 @@
     "nivel_corto": "Bachiller / FP Superior",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26305",
@@ -393,7 +426,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 15
+    "dias_restantes": 14
   },
   {
     "id_convocatoria": "BOE-A-2026-26134",
@@ -426,7 +459,40 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-26297",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 9 de diciembre de 2026, del Ayuntamiento de Miranda de Ebro (Burgos), referente a la convocatoria para proveer varias plazas.",
+    "fecha_publicacion": "20261215",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/15/pdfs/BOE-A-2026-26297.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26297",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 5,
+    "plazas_resumen": "5 plazas fijas de Acceso Libre",
+    "perfiles_resumen": "Oficial de policía local, pertenecientes a la escala de Administración Especial, subescala Servicios espe",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Grupo C1",
+    "titulacion_requerida": "Bachiller o Técnico / FP Superior",
+    "salario_card": "+1.850 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "15/01/2027",
+    "fecha_limite_iso": "2027-01-15",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+5+plazas+fijas+de+Acceso+Libre+%28ADMI&dates=20270113T090000Z/20270113T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-26297%0AFecha+l%C3%ADmite+estimada%3A+2027-01-15%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-26297",
+    "titulo_limpio": "Ayuntamiento de Miranda de Ebro (Burgos): Oficial de policía local, pertenecientes a la escala de Administración Especial,…",
+    "provincia_slug": "burgos",
+    "provincia_nombre": "Burgos",
+    "sin_carrera": true,
+    "nivel_slug": "bachiller",
+    "nivel_corto": "Bachiller / FP Superior",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-25794",
@@ -459,7 +525,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 7
+    "dias_restantes": 6
   },
   {
     "id_convocatoria": "BOE-A-2026-25955",
@@ -492,7 +558,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-25958",
@@ -525,7 +591,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-26139",
@@ -558,7 +624,40 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-26298",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 9 de diciembre de 2026, del Ayuntamiento de Campo de Criptana (Ciudad Real), referente a la convocatoria para proveer varias plazas.",
+    "fecha_publicacion": "20261215",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/15/pdfs/BOE-A-2026-26298.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26298",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 4,
+    "plazas_resumen": "4 plazas fijas de Acceso Libre",
+    "perfiles_resumen": "Oficial/a de Jardinero/a de la plantilla de personal laboral fijo, por el sistema de concurso-oposición",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Grupo C2 / AP",
+    "titulacion_requerida": "ESO, Graduado Escolar o FP Grado Medio",
+    "salario_card": "+1.500 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "15/01/2027",
+    "fecha_limite_iso": "2027-01-15",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+4+plazas+fijas+de+Acceso+Libre+%28ADMI&dates=20270113T090000Z/20270113T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-26298%0AFecha+l%C3%ADmite+estimada%3A+2027-01-15%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-26298",
+    "titulo_limpio": "Ayuntamiento de Campo de Criptana (Ciudad Real): Oficial/a de Jardinero/a de la plantilla de personal laboral fijo, por el sistema…",
+    "provincia_slug": "ciudad-real",
+    "provincia_nombre": "Ciudad Real",
+    "sin_carrera": true,
+    "nivel_slug": "eso-fp",
+    "nivel_corto": "Solo ESO / FP Medio",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-25803",
@@ -591,7 +690,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 7
+    "dias_restantes": 6
   },
   {
     "id_convocatoria": "BOE-A-2026-25693",
@@ -624,7 +723,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": true,
     "es_local": false,
-    "dias_restantes": 15
+    "dias_restantes": 14
   },
   {
     "id_convocatoria": "BOE-A-2026-25800",
@@ -657,7 +756,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 24
+    "dias_restantes": 23
   },
   {
     "id_convocatoria": "BOE-A-2026-25887",
@@ -690,7 +789,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-25889",
@@ -723,7 +822,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": true,
     "es_local": false,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-25953",
@@ -756,7 +855,7 @@
     "nivel_corto": "Bachiller / FP Superior",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-25954",
@@ -789,7 +888,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-26210",
@@ -822,7 +921,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26304",
@@ -855,7 +954,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 15
+    "dias_restantes": 14
   },
   {
     "id_convocatoria": "BOE-A-2026-25796",
@@ -888,7 +987,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": true,
     "es_local": false,
-    "dias_restantes": 24
+    "dias_restantes": 23
   },
   {
     "id_convocatoria": "BOE-A-2026-25888",
@@ -921,7 +1020,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-26063",
@@ -954,7 +1053,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26065",
@@ -987,7 +1086,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26066",
@@ -1020,7 +1119,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26199",
@@ -1053,7 +1152,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26140",
@@ -1086,7 +1185,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 13
+    "dias_restantes": 12
   },
   {
     "id_convocatoria": "BOE-A-2026-26071",
@@ -1119,7 +1218,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 13
+    "dias_restantes": 12
   },
   {
     "id_convocatoria": "BOE-A-2026-26072",
@@ -1152,7 +1251,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 13
+    "dias_restantes": 12
   },
   {
     "id_convocatoria": "BOE-A-2026-25965",
@@ -1185,7 +1284,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 20
+    "dias_restantes": 19
   },
   {
     "id_convocatoria": "BOE-A-2026-25957",
@@ -1218,7 +1317,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-26130",
@@ -1251,7 +1350,7 @@
     "nivel_corto": "Bachiller / FP Superior",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26131",
@@ -1284,7 +1383,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26132",
@@ -1317,7 +1416,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26133",
@@ -1350,7 +1449,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26135",
@@ -1383,7 +1482,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26137",
@@ -1416,7 +1515,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26195",
@@ -1447,6 +1546,39 @@
     "sin_carrera": false,
     "nivel_slug": "otros",
     "nivel_corto": "Ver titulación en BOE",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 29
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-26292",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 4 de diciembre de 2026, del Ayuntamiento de Ingenio (Las Palmas), referente a la convocatoria para proveer varias plazas.",
+    "fecha_publicacion": "20261215",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/15/pdfs/BOE-A-2026-26292.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26292",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 1,
+    "plazas_resumen": "1 plaza de Acceso Libre",
+    "perfiles_resumen": "Auxiliar de Hogar de la plantilla de personal laboral fijo, por el sistema de oposición, en turno libre",
+    "sistema_selectivo": "Oposición (Acceso Libre)",
+    "grupo_oficial": "Grupo C2 / AP",
+    "titulacion_requerida": "ESO, Graduado Escolar o FP Grado Medio",
+    "salario_card": "+1.500 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "15/01/2027",
+    "fecha_limite_iso": "2027-01-15",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+1+plaza+de+Acceso+Libre+%28ADMINISTRAC&dates=20270113T090000Z/20270113T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-26292%0AFecha+l%C3%ADmite+estimada%3A+2027-01-15%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-26292",
+    "titulo_limpio": "Ayuntamiento de Ingenio (Las Palmas): Auxiliar de Hogar de la plantilla de personal laboral fijo, por el sistema de oposición, en…",
+    "provincia_slug": "las-palmas",
+    "provincia_nombre": "Las Palmas",
+    "sin_carrera": true,
+    "nivel_slug": "eso-fp",
+    "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
     "dias_restantes": 30
@@ -1482,7 +1614,7 @@
     "nivel_corto": "Bachiller / FP Superior",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 7
+    "dias_restantes": 6
   },
   {
     "id_convocatoria": "BOE-A-2026-26211",
@@ -1515,7 +1647,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-26212",
@@ -1548,7 +1680,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": true,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-25801",
@@ -1581,7 +1713,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 15
+    "dias_restantes": 14
   },
   {
     "id_convocatoria": "BOE-A-2026-25802",
@@ -1614,7 +1746,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 15
+    "dias_restantes": 14
   },
   {
     "id_convocatoria": "BOE-A-2026-25795",
@@ -1647,7 +1779,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 24
+    "dias_restantes": 23
   },
   {
     "id_convocatoria": "BOE-A-2026-25797",
@@ -1680,7 +1812,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 24
+    "dias_restantes": 23
   },
   {
     "id_convocatoria": "BOE-A-2026-25694",
@@ -1713,7 +1845,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 24
+    "dias_restantes": 23
   },
   {
     "id_convocatoria": "BOE-A-2026-25695",
@@ -1746,7 +1878,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 24
+    "dias_restantes": 23
   },
   {
     "id_convocatoria": "BOE-A-2026-25951",
@@ -1779,7 +1911,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-26069",
@@ -1812,7 +1944,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26070",
@@ -1845,7 +1977,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26138",
@@ -1878,7 +2010,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26062",
@@ -1911,7 +2043,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26067",
@@ -1944,7 +2076,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26068",
@@ -1977,7 +2109,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-26214",
@@ -2010,7 +2142,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26193",
@@ -2043,7 +2175,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26194",
@@ -2076,7 +2208,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26196",
@@ -2109,7 +2241,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26197",
@@ -2142,7 +2274,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26198",
@@ -2175,7 +2307,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26200",
@@ -2208,7 +2340,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26201",
@@ -2241,7 +2373,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26202",
@@ -2274,7 +2406,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26203",
@@ -2307,7 +2439,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26204",
@@ -2340,7 +2472,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26205",
@@ -2373,7 +2505,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26206",
@@ -2406,7 +2538,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26207",
@@ -2439,139 +2571,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-26295",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 9 de diciembre de 2026, del Ayuntamiento de Manacor (Illes Balears), referente a la convocatoria para proveer varias plazas.",
-    "fecha_publicacion": "20261215",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/15/pdfs/BOE-A-2026-26295.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26295",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 8,
-    "plazas_resumen": "8 plazas fijas de Acceso Libre",
-    "perfiles_resumen": "Auxiliar Administrativo/a, pertenecientes a la escala de Administración General, subescala Auxiliar y cla",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo C2 / AP",
-    "titulacion_requerida": "ESO, Graduado Escolar o FP Grado Medio",
-    "salario_card": "+1.500 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "15/01/2027",
-    "fecha_limite_iso": "2027-01-15",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+8+plazas+fijas+de+Acceso+Libre+%28ADMI&dates=20270113T090000Z/20270113T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-26295%0AFecha+l%C3%ADmite+estimada%3A+2027-01-15%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-26295",
-    "titulo_limpio": "Ayuntamiento de Manacor (Illes Balears): Auxiliar Administrativo/a, pertenecientes a la escala de Administración General, subescala…",
-    "provincia_slug": "baleares",
-    "provincia_nombre": "Illes Balears",
-    "sin_carrera": true,
-    "nivel_slug": "eso-fp",
-    "nivel_corto": "Solo ESO / FP Medio",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 31
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-26297",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 9 de diciembre de 2026, del Ayuntamiento de Miranda de Ebro (Burgos), referente a la convocatoria para proveer varias plazas.",
-    "fecha_publicacion": "20261215",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/15/pdfs/BOE-A-2026-26297.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26297",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 5,
-    "plazas_resumen": "5 plazas fijas de Acceso Libre",
-    "perfiles_resumen": "Oficial de policía local, pertenecientes a la escala de Administración Especial, subescala Servicios espe",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo C1",
-    "titulacion_requerida": "Bachiller o Técnico / FP Superior",
-    "salario_card": "+1.850 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "15/01/2027",
-    "fecha_limite_iso": "2027-01-15",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+5+plazas+fijas+de+Acceso+Libre+%28ADMI&dates=20270113T090000Z/20270113T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-26297%0AFecha+l%C3%ADmite+estimada%3A+2027-01-15%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-26297",
-    "titulo_limpio": "Ayuntamiento de Miranda de Ebro (Burgos): Oficial de policía local, pertenecientes a la escala de Administración Especial,…",
-    "provincia_slug": "burgos",
-    "provincia_nombre": "Burgos",
-    "sin_carrera": true,
-    "nivel_slug": "bachiller",
-    "nivel_corto": "Bachiller / FP Superior",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 31
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-26298",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 9 de diciembre de 2026, del Ayuntamiento de Campo de Criptana (Ciudad Real), referente a la convocatoria para proveer varias plazas.",
-    "fecha_publicacion": "20261215",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/15/pdfs/BOE-A-2026-26298.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26298",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 4,
-    "plazas_resumen": "4 plazas fijas de Acceso Libre",
-    "perfiles_resumen": "Oficial/a de Jardinero/a de la plantilla de personal laboral fijo, por el sistema de concurso-oposición",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo C2 / AP",
-    "titulacion_requerida": "ESO, Graduado Escolar o FP Grado Medio",
-    "salario_card": "+1.500 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "15/01/2027",
-    "fecha_limite_iso": "2027-01-15",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+4+plazas+fijas+de+Acceso+Libre+%28ADMI&dates=20270113T090000Z/20270113T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-26298%0AFecha+l%C3%ADmite+estimada%3A+2027-01-15%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-26298",
-    "titulo_limpio": "Ayuntamiento de Campo de Criptana (Ciudad Real): Oficial/a de Jardinero/a de la plantilla de personal laboral fijo, por el sistema…",
-    "provincia_slug": "ciudad-real",
-    "provincia_nombre": "Ciudad Real",
-    "sin_carrera": true,
-    "nivel_slug": "eso-fp",
-    "nivel_corto": "Solo ESO / FP Medio",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 31
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-26292",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 4 de diciembre de 2026, del Ayuntamiento de Ingenio (Las Palmas), referente a la convocatoria para proveer varias plazas.",
-    "fecha_publicacion": "20261215",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/15/pdfs/BOE-A-2026-26292.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26292",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 1,
-    "plazas_resumen": "1 plaza de Acceso Libre",
-    "perfiles_resumen": "Auxiliar de Hogar de la plantilla de personal laboral fijo, por el sistema de oposición, en turno libre",
-    "sistema_selectivo": "Oposición (Acceso Libre)",
-    "grupo_oficial": "Grupo C2 / AP",
-    "titulacion_requerida": "ESO, Graduado Escolar o FP Grado Medio",
-    "salario_card": "+1.500 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "15/01/2027",
-    "fecha_limite_iso": "2027-01-15",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+1+plaza+de+Acceso+Libre+%28ADMINISTRAC&dates=20270113T090000Z/20270113T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-26292%0AFecha+l%C3%ADmite+estimada%3A+2027-01-15%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-26292",
-    "titulo_limpio": "Ayuntamiento de Ingenio (Las Palmas): Auxiliar de Hogar de la plantilla de personal laboral fijo, por el sistema de oposición, en…",
-    "provincia_slug": "las-palmas",
-    "provincia_nombre": "Las Palmas",
-    "sin_carrera": true,
-    "nivel_slug": "eso-fp",
-    "nivel_corto": "Solo ESO / FP Medio",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 31
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-26268",
@@ -2604,7 +2604,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 31
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-26306",
@@ -2637,7 +2637,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 31
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-26286",
@@ -2670,7 +2670,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 31
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-26290",
@@ -2703,7 +2703,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 31
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-26291",
@@ -2736,7 +2736,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 31
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-26293",
@@ -2769,7 +2769,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 31
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-26294",
@@ -2802,7 +2802,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 31
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-26296",
@@ -2835,7 +2835,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 31
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-26299",
@@ -2868,7 +2868,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 31
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-26300",
@@ -2901,7 +2901,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 31
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-26301",
@@ -2934,7 +2934,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 31
+    "dias_restantes": 30
   },
   {
     "id_convocatoria": "BOE-A-2026-26302",
@@ -2967,6 +2967,6 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 31
+    "dias_restantes": 30
   }
 ]

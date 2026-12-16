@@ -51,6 +51,23 @@
     "plazo_limite": "13 de enero de 2027"
   },
   {
+    "id_licitacion": "BOE-B-2026-40825",
+    "organismo": "MINISTERIO DEL INTERIOR",
+    "titulo": "Anuncio de licitación de: División Económica y Técnica (Cuerpo Nacional de Policía). Objeto: Asistencia sanitaria de los extranjeros sometidos a custodia en los Centros de Internamiento de Extranjeros (CIE) . Expediente: Z27EX001/050.",
+    "fecha_publicacion": "20261214",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40825",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/14/pdfs/BOE-B-2026-40825.pdf",
+    "titulo_limpio": "División Económica y Técnica (Cuerpo Nacional de Policía). Objeto: Asistencia sanitaria de los extranjeros sometidos a custodia en los…",
+    "sector_slug": "servicios",
+    "sector_label": "Consultoría y Servicios",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 0.0,
+    "importe_fmt": "Consultar pliego",
+    "es_pyme": true,
+    "plazo_limite": "12 de enero de 2027"
+  },
+  {
     "id_licitacion": "BOE-B-2026-40850",
     "organismo": "MINISTERIO DE CULTURA",
     "titulo": "Anuncio de licitación de: Junta de Contratación del Ministerio de Cultura . Objeto: Servicio de mantenimiento y conservacion preventiva de las colecciones del Museo Cerralbo. Expediente: J260071.",
@@ -85,21 +102,21 @@
     "plazo_limite": "11 de enero de 2027"
   },
   {
-    "id_licitacion": "BOE-B-2026-40825",
-    "organismo": "MINISTERIO DEL INTERIOR",
-    "titulo": "Anuncio de licitación de: División Económica y Técnica (Cuerpo Nacional de Policía). Objeto: Asistencia sanitaria de los extranjeros sometidos a custodia en los Centros de Internamiento de Extranjeros (CIE) . Expediente: Z27EX001/050.",
-    "fecha_publicacion": "20261214",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40825",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/14/pdfs/BOE-B-2026-40825.pdf",
-    "titulo_limpio": "División Económica y Técnica (Cuerpo Nacional de Policía). Objeto: Asistencia sanitaria de los extranjeros sometidos a custodia en los…",
-    "sector_slug": "servicios",
-    "sector_label": "Consultoría y Servicios",
+    "id_licitacion": "BOE-B-2026-40514",
+    "organismo": "MINISTERIO DE DEFENSA",
+    "titulo": "Anuncio de licitación de: Jefatura de la Sección Económico Administrativa 12 - Agrupación del Acuartelamiento Aéreo Tablada. Objeto: Acuerdo Marco: Cursos de prácticas de simulador CN-235 (T-19), para tripulaciones del GRUEMA, ALA 48, ALA 49, CECAF, 802 escuadrón y alumnos del GRUEMA. Expediente: 2026/EA12/00001824E.",
+    "fecha_publicacion": "20261211",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40514",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40514.pdf",
+    "titulo_limpio": "Jefatura de la Sección Económico Administrativa 12 - Agrupación del Acuartelamiento Aéreo Tablada. Objeto: Acuerdo Marco: Cursos de prácticas…",
+    "sector_slug": "tech",
+    "sector_label": "Informática y Tech",
     "provincia_slug": "nacional",
     "provincia_nombre": "Estatal (toda España)",
     "importe_num": 0.0,
     "importe_fmt": "Consultar pliego",
     "es_pyme": true,
-    "plazo_limite": "12 de enero de 2027"
+    "plazo_limite": "7 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-40528",
@@ -117,23 +134,6 @@
     "importe_fmt": "Consultar pliego",
     "es_pyme": true,
     "plazo_limite": "11 de enero de 2027"
-  },
-  {
-    "id_licitacion": "BOE-B-2026-40514",
-    "organismo": "MINISTERIO DE DEFENSA",
-    "titulo": "Anuncio de licitación de: Jefatura de la Sección Económico Administrativa 12 - Agrupación del Acuartelamiento Aéreo Tablada. Objeto: Acuerdo Marco: Cursos de prácticas de simulador CN-235 (T-19), para tripulaciones del GRUEMA, ALA 48, ALA 49, CECAF, 802 escuadrón y alumnos del GRUEMA. Expediente: 2026/EA12/00001824E.",
-    "fecha_publicacion": "20261211",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40514",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40514.pdf",
-    "titulo_limpio": "Jefatura de la Sección Económico Administrativa 12 - Agrupación del Acuartelamiento Aéreo Tablada. Objeto: Acuerdo Marco: Cursos de prácticas…",
-    "sector_slug": "tech",
-    "sector_label": "Informática y Tech",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 0.0,
-    "importe_fmt": "Consultar pliego",
-    "es_pyme": true,
-    "plazo_limite": "7 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-40429",
