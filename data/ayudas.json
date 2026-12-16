@@ -26,6 +26,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948540"
   },
   {
+    "id_ayuda": "BDNS-949269",
+    "num_conv": "949269",
+    "titulo_limpio": "SUBV UNIOVI INVESTIGACION EN MATERIA DE MEMORIA DEMOCRATICA",
+    "organismo": "PRINCIPADO DE ASTURIAS",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "becas",
+    "perfil_label": "Becas, Cultura e I+D",
+    "presupuesto_num": 90000.0,
+    "presupuesto_fmt": "90.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/949269"
+  },
+  {
     "id_ayuda": "BDNS-948864",
     "num_conv": "948864",
     "titulo_limpio": "PLAN LOCAL DE AYUDAS FINANCIERAS (PLAF)",
