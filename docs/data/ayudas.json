@@ -1,5 +1,18 @@
 [
   {
+    "id_ayuda": "BDNS-948944",
+    "num_conv": "948944",
+    "titulo_limpio": "Ayudas extraordinarias AESE 2026 Reglamento UE 1408/2013",
+    "organismo": "PAÍS VASCO",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "agro",
+    "perfil_label": "Agro y Medio Rural",
+    "presupuesto_num": 4948469.0,
+    "presupuesto_fmt": "4,95 M€",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948944"
+  },
+  {
     "id_ayuda": "BDNS-948540",
     "num_conv": "948540",
     "titulo_limpio": "RECURSOS ESTIMADOS AYUDAS FOMENTO R.S. Y CONCILIACIÓN LABORAL CONV 2024",
@@ -13,6 +26,32 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948540"
   },
   {
+    "id_ayuda": "BDNS-949269",
+    "num_conv": "949269",
+    "titulo_limpio": "SUBV UNIOVI INVESTIGACION EN MATERIA DE MEMORIA DEMOCRATICA",
+    "organismo": "PRINCIPADO DE ASTURIAS",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "becas",
+    "perfil_label": "Becas, Cultura e I+D",
+    "presupuesto_num": 90000.0,
+    "presupuesto_fmt": "90.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/949269"
+  },
+  {
+    "id_ayuda": "BDNS-948864",
+    "num_conv": "948864",
+    "titulo_limpio": "PLAN LOCAL DE AYUDAS FINANCIERAS (PLAF)",
+    "organismo": "CINTRUÉNIGO",
+    "ambito": "LOCAL",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 70000.0,
+    "presupuesto_fmt": "70.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948864"
+  },
+  {
     "id_ayuda": "BDNS-948504",
     "num_conv": "948504",
     "titulo_limpio": "CONVOCATORIA AL AMPARO DE LA LEY 38/2003 DE 17 DE NOVIEMBRE DE SUBVENCIONES A LA ASOCIACION ALBAYYASA",
@@ -24,6 +63,19 @@
     "presupuesto_fmt": "11.000 €",
     "fecha_fin": "Ver convocatoria",
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948504"
+  },
+  {
+    "id_ayuda": "BDNS-948855",
+    "num_conv": "948855",
+    "titulo_limpio": "Teatro musical Asociación Palma SuperStar",
+    "organismo": "DIPUTACIÓN PROV. DE CÓRDOBA",
+    "ambito": "LOCAL",
+    "perfil_slug": "becas",
+    "perfil_label": "Becas, Cultura e I+D",
+    "presupuesto_num": 4000.0,
+    "presupuesto_fmt": "4.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948855"
   },
   {
     "id_ayuda": "BDNS-948494",
