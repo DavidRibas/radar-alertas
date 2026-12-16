@@ -417,6 +417,7 @@ def render_observatorio_html(bench: Dict, fecha_hoy: str = "") -> str:
       }}
     }}
   </script>
+  <script src="/assets/radar-tracker.js" defer></script>
 </body>
 </html>
 """

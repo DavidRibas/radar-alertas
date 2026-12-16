@@ -363,6 +363,7 @@ def _render_provincia_html(
       }}
     }}
   </script>
+  <script src="/assets/radar-tracker.js" defer></script>
 </body>
 </html>"""
 
@@ -437,6 +438,7 @@ def _render_indice_52_html(resumen_provs: List[tuple], total_inm: int, fecha_hoy
       }});
     }}
   </script>
+  <script src="/assets/radar-tracker.js" defer></script>
 </body>
 </html>"""
 

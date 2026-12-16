@@ -614,6 +614,7 @@ def render_licitaciones_portal(items: List[Dict], fecha_hoy: str) -> str:
         }});
         render();
     </script>
+    <script src="/assets/radar-tracker.js" defer></script>
 </body>
 </html>
 """
@@ -778,6 +779,7 @@ def render_ayudas_portal(items: List[Dict], fecha_hoy: str) -> str:
         }});
         render();
     </script>
+    <script src="/assets/radar-tracker.js" defer></script>
 </body>
 </html>
 """

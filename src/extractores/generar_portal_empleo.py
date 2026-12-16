@@ -916,6 +916,7 @@ def _render_portal_index(items: List[Dict], prov_pages: List[Tuple[str, str, int
 
         renderJobs();
     </script>
+<script src="/assets/radar-tracker.js" defer></script>
 </body>
 </html>
 """
@@ -980,6 +981,7 @@ def _render_seo_subpage(slug: str, title: str, h1: str, lead: str, items: List[D
     <footer>
         <p>© 2026 RadarAlertas · <a href="/empleo">Empleo Público</a> · <a href="/">Subastas BOE</a> · <a href="/curso">Curso Gratis</a> · <a href="/legal">Aviso Legal</a></p>
     </footer>
+<script src="/assets/radar-tracker.js" defer></script>
 </body>
 </html>
 """
