@@ -68,23 +68,6 @@
     "plazo_limite": "4 de enero de 2027"
   },
   {
-    "id_licitacion": "BOE-B-2026-40825",
-    "organismo": "MINISTERIO DEL INTERIOR",
-    "titulo": "Anuncio de licitación de: División Económica y Técnica (Cuerpo Nacional de Policía). Objeto: Asistencia sanitaria de los extranjeros sometidos a custodia en los Centros de Internamiento de Extranjeros (CIE) . Expediente: Z27EX001/050.",
-    "fecha_publicacion": "20261214",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40825",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/14/pdfs/BOE-B-2026-40825.pdf",
-    "titulo_limpio": "División Económica y Técnica (Cuerpo Nacional de Policía). Objeto: Asistencia sanitaria de los extranjeros sometidos a custodia en los…",
-    "sector_slug": "servicios",
-    "sector_label": "Consultoría y Servicios",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 0.0,
-    "importe_fmt": "Consultar pliego",
-    "es_pyme": true,
-    "plazo_limite": "12 de enero de 2027"
-  },
-  {
     "id_licitacion": "BOE-B-2026-40817",
     "organismo": "MINISTERIO DE DEFENSA",
     "titulo": "Anuncio de licitación de: Instituto Social de las Fuerzas Armadas (ISFAS). Objeto: Concierto para el aseguramiento de la prestación de asistencia sanitaria en territorio nacional a los titulares y demás beneficiarios del ISFAS que opten por recibirla a través de entidades de seguro para 2027. Expediente: 2026/IS092/00000650E.",
@@ -100,6 +83,23 @@
     "importe_fmt": "Consultar pliego",
     "es_pyme": true,
     "plazo_limite": "13 de enero de 2027"
+  },
+  {
+    "id_licitacion": "BOE-B-2026-40825",
+    "organismo": "MINISTERIO DEL INTERIOR",
+    "titulo": "Anuncio de licitación de: División Económica y Técnica (Cuerpo Nacional de Policía). Objeto: Asistencia sanitaria de los extranjeros sometidos a custodia en los Centros de Internamiento de Extranjeros (CIE) . Expediente: Z27EX001/050.",
+    "fecha_publicacion": "20261214",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40825",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/14/pdfs/BOE-B-2026-40825.pdf",
+    "titulo_limpio": "División Económica y Técnica (Cuerpo Nacional de Policía). Objeto: Asistencia sanitaria de los extranjeros sometidos a custodia en los…",
+    "sector_slug": "servicios",
+    "sector_label": "Consultoría y Servicios",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 0.0,
+    "importe_fmt": "Consultar pliego",
+    "es_pyme": true,
+    "plazo_limite": "12 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-40850",
