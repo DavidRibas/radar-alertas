@@ -17,7 +17,7 @@
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Observatorio de Precios Reales de Adjudicación de Subastas del BOE en España", "description": "Histórico verificable de precios de cierre, porcentaje sobre valor de subasta y tasa de subastas desiertas en subastas.boe.es, segmentado por provincia y régimen LO 1/2025 vs Pre-2025.", "url": "https://radaralertas.com/observatorio", "creator": {"@type": "Organization", "name": "RadarAlertas", "url": "https://radaralertas.com"}, "temporalCoverage": "2026/..", "spatialCoverage": "ES", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿A qué porcentaje de la tasación se adjudican realmente las subastas del BOE en España?", "acceptedAnswer": {"@type": "Answer", "text": "Según los cierres reales registrados en el Observatorio de RadarAlertas, la mediana actual en vivienda se sitúa en el 76.0% del valor de subasta, con grandes diferencias entre capitales de alta competencia y subastas bajo el nuevo régimen LO 1/2025 de puja secreta y depósito del 20%."}}, {"@type": "Question", "name": "¿Cómo afecta la LO 1/2025 (puja secreta y depósito del 20%) al precio final de adjudicación?", "acceptedAnswer": {"@type": "Answer", "text": "Al exigir un depósito cuatro veces mayor (20% frente al 5% anterior) y eliminar las pujas públicas y la prórroga de 24 horas, reduce el número de postores especulativos y evita las guerras de pujas en los últimos minutos."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿A qué porcentaje de la tasación se adjudican realmente las subastas del BOE en España?", "acceptedAnswer": {"@type": "Answer", "text": "Según los cierres reales registrados en el Observatorio de RadarAlertas, la mediana actual en vivienda se sitúa en el 80.0% del valor de subasta, con grandes diferencias entre capitales de alta competencia y subastas bajo el nuevo régimen LO 1/2025 de puja secreta y depósito del 20%."}}, {"@type": "Question", "name": "¿Cómo afecta la LO 1/2025 (puja secreta y depósito del 20%) al precio final de adjudicación?", "acceptedAnswer": {"@type": "Answer", "text": "Al exigir un depósito cuatro veces mayor (20% frente al 5% anterior) y eliminar las pujas públicas y la prórroga de 24 horas, reduce el número de postores especulativos y evita las guerras de pujas en los últimos minutos."}}]}</script>
   <style>
     :root { --bg:#F8FAFC; --surface:#FFFFFF; --subtle:#F1F5F9; --ink:#0F172A; --muted:#475569; --border:#E2E8F0; --primary:#1D4ED8; --green:#047857; --green-bg:#ECFDF5; --amber:#92400E; --amber-bg:#FEF3C7; --purple:#6B21A8; --purple-bg:#F3E8FF; }
     * { box-sizing:border-box; }
@@ -102,9 +102,9 @@
     <p class="lead">¿A qué porcentaje del valor de subasta se adjudican realmente los pisos, garajes y fincas en España? Capturamos cada día el resultado oficial al cierre en <code>subastas.boe.es</code> (actualizado el <strong>17/12/2026</strong>) para que pujes con datos reales, no a ciegas.</p>
 
     <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-l">Cierres Reales Analizados</div><div class="kpi-v blue">30</div></div>
-      <div class="kpi"><div class="kpi-l">Mediana Adjudicación Vivienda</div><div class="kpi-v green">76.0%</div></div>
-      <div class="kpi"><div class="kpi-l">Viviendas Desiertas (0 pujas)</div><div class="kpi-v">11.1%</div></div>
+      <div class="kpi"><div class="kpi-l">Cierres Reales Analizados</div><div class="kpi-v blue">35</div></div>
+      <div class="kpi"><div class="kpi-l">Mediana Adjudicación Vivienda</div><div class="kpi-v green">80.0%</div></div>
+      <div class="kpi"><div class="kpi-l">Viviendas Desiertas (0 pujas)</div><div class="kpi-v">9.4%</div></div>
       <div class="kpi"><div class="kpi-l">Frecuencia de Captura</div><div class="kpi-v">2× / día</div></div>
     </div>
 
@@ -120,11 +120,11 @@
         </div>
         
         <div class="reg-card reg-blue">
-          <div class="reg-top"><strong>Régimen Pre-2025 (Puja Pública · 5%)</strong><span class="reg-n">20 cierres</span></div>
+          <div class="reg-top"><strong>Régimen Pre-2025 (Puja Pública · 5%)</strong><span class="reg-n">25 cierres</span></div>
           <div class="reg-sub">Prórroga hasta 24h · 40 días pago remate</div>
           <div class="reg-metrics">
-            <div><span class="mlbl">Mediana adjudicación</span><strong class="mval">76.0%</strong></div>
-            <div><span class="mlbl">Desiertas</span><strong class="mval">20.0%</strong></div>
+            <div><span class="mlbl">Mediana adjudicación</span><strong class="mval">80.0%</strong></div>
+            <div><span class="mlbl">Desiertas</span><strong class="mval">16.0%</strong></div>
           </div>
         </div>
         
@@ -145,7 +145,7 @@
         <div class="filters">
           <select id="obsProv" onchange="filtrarObs()">
             <option value="">Todas las provincias</option>
-            <option value="a-coruna">A Coruna</option><option value="alicante">Alicante</option><option value="baleares">Baleares</option><option value="barcelona">Barcelona</option><option value="castellon">Castellon</option><option value="huelva">Huelva</option><option value="jaen">Jaen</option><option value="madrid">Madrid</option><option value="pontevedra">Pontevedra</option><option value="segovia">Segovia</option><option value="sevilla">Sevilla</option><option value="vizcaya">Vizcaya</option>
+            <option value="alicante">Alicante</option><option value="asturias">Asturias</option><option value="baleares">Baleares</option><option value="castellon">Castellon</option><option value="huelva">Huelva</option><option value="las-palmas">Las Palmas</option><option value="madrid">Madrid</option><option value="pontevedra">Pontevedra</option><option value="segovia">Segovia</option><option value="sevilla">Sevilla</option><option value="tarragona">Tarragona</option><option value="valencia">Valencia</option><option value="vizcaya">Vizcaya</option>
           </select>
           <select id="obsReg" onchange="filtrarObs()">
             <option value="">Todos los regímenes</option>
@@ -169,6 +169,15 @@
           </thead>
           <tbody>
             
+        <tr data-prov="asturias" data-reg="PRE_2025">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JV-2026-269345&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JV-2026-269345 ↗</a><div class="td-sub">2026-12-16</div></td>
+          <td><strong>Asturias • OVIEDO</strong><div class="td-sub">Vivienda · CP 33002</div></td>
+          <td><span class="pill pill-blue">🔓 Pre-2025 · 5% Pública</span></td>
+          <td class="num">111.588 €</td>
+          <td class="num"><strong>305.428 €</strong></td>
+          <td class="num"><span class="pill pill-amber">273.7%</span></td>
+        </tr>
+        
         <tr data-prov="vizcaya" data-reg="PRE_2025">
           <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-264386&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-264386 ↗</a><div class="td-sub">2026-12-16</div></td>
           <td><strong>Vizcaya • VALLE DE TRAPAGA-TRAPAGARAN</strong><div class="td-sub">Vivienda · CP 48510</div></td>
@@ -214,6 +223,15 @@
           <td class="num"><span class="pill pill-blue">96.0%</span></td>
         </tr>
         
+        <tr data-prov="las-palmas" data-reg="PRE_2025">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269303&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-269303 ↗</a><div class="td-sub">2026-12-16</div></td>
+          <td><strong>Las Palmas • Arguineguín, Mogán</strong><div class="td-sub">Vivienda · CP 35120</div></td>
+          <td><span class="pill pill-blue">🔓 Pre-2025 · 5% Pública</span></td>
+          <td class="num">340.441 €</td>
+          <td class="num"><strong>354.058 €</strong></td>
+          <td class="num"><span class="pill pill-blue">104.0%</span></td>
+        </tr>
+        
         <tr data-prov="castellon" data-reg="PRE_2025">
           <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268138&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-268138 ↗</a><div class="td-sub">2026-12-16</div></td>
           <td><strong>Castellón • ALCORA</strong><div class="td-sub">Vivienda · CP 12110</div></td>
@@ -239,6 +257,15 @@
           <td class="num">143.600 €</td>
           <td class="num"><strong>86.160 €</strong></td>
           <td class="num"><span class="pill pill-green">60.0%</span></td>
+        </tr>
+        
+        <tr data-prov="tarragona" data-reg="PRE_2025">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268738&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-268738 ↗</a><div class="td-sub">2026-12-16</div></td>
+          <td><strong>Tarragona • Salou</strong><div class="td-sub">Vivienda · CP 43840</div></td>
+          <td><span class="pill pill-blue">🔓 Pre-2025 · 5% Pública</span></td>
+          <td class="num">131.495 €</td>
+          <td class="num"><strong>131.495 €</strong></td>
+          <td class="num"><span class="pill pill-blue">100.0%</span></td>
         </tr>
         
         <tr data-prov="alicante" data-reg="PRE_2025">
@@ -268,40 +295,13 @@
           <td class="num"><span class="pill pill-green">52.0%</span></td>
         </tr>
         
-        <tr data-prov="barcelona" data-reg="PRE_2025">
-          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269102&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-269102 ↗</a><div class="td-sub">2026-12-16</div></td>
-          <td><strong>Barcelona • Terrassa</strong><div class="td-sub">Vivienda · CP 08225</div></td>
+        <tr data-prov="valencia" data-reg="PRE_2025">
+          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268948&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-268948 ↗</a><div class="td-sub">2026-12-16</div></td>
+          <td><strong>Valencia • VALENCIA</strong><div class="td-sub">Vivienda · CP 46023</div></td>
           <td><span class="pill pill-blue">🔓 Pre-2025 · 5% Pública</span></td>
-          <td class="num">24.525 €</td>
-          <td class="num"><strong>Desierta (0 pujas)</strong></td>
-          <td class="num"><span class="pill pill-slate">0% · Desierta</span></td>
-        </tr>
-        
-        <tr data-prov="jaen" data-reg="PRE_2025">
-          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2025-246210&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2025-246210 ↗</a><div class="td-sub">2026-12-16</div></td>
-          <td><strong>Jaén • CAZORLA</strong><div class="td-sub">Vivienda · CP 23470</div></td>
-          <td><span class="pill pill-blue">🔓 Pre-2025 · 5% Pública</span></td>
-          <td class="num">175.045 €</td>
-          <td class="num"><strong>126.032 €</strong></td>
-          <td class="num"><span class="pill pill-blue">72.0%</span></td>
-        </tr>
-        
-        <tr data-prov="a-coruna" data-reg="PRE_2025">
-          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267095&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JA-2026-267095 ↗</a><div class="td-sub">2026-12-16</div></td>
-          <td><strong>A Coruña • AS PONTES DE GARCÍA RODRÍGUEZ</strong><div class="td-sub">Vivienda · CP 15320</div></td>
-          <td><span class="pill pill-blue">🔓 Pre-2025 · 5% Pública</span></td>
-          <td class="num">72.348 €</td>
-          <td class="num"><strong>62.220 €</strong></td>
-          <td class="num"><span class="pill pill-blue">86.0%</span></td>
-        </tr>
-        
-        <tr data-prov="madrid" data-reg="LO_1_2025">
-          <td><a href="https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JV-2026-269362&ver=5" target="_blank" rel="noopener noreferrer" class="exp-link">SUB-JV-2026-269362 ↗</a><div class="td-sub">2026-12-16</div></td>
-          <td><strong>Madrid • Se encuentra en el Parque Móvil del</strong><div class="td-sub">Vivienda · CP —</div></td>
-          <td><span class="pill pill-amber">🔒 LO 1/2025 · 20% Secreta</span></td>
-          <td class="num">1.989 €</td>
-          <td class="num"><strong>2.573 €</strong></td>
-          <td class="num"><span class="pill pill-amber">129.4%</span></td>
+          <td class="num">232.760 €</td>
+          <td class="num"><strong>171.000 €</strong></td>
+          <td class="num"><span class="pill pill-blue">73.5%</span></td>
         </tr>
         
           </tbody>
@@ -363,6 +363,14 @@
         </tr>
         
         <tr>
+          <td><a href="/subastas/pontevedra" class="exp-link">Pontevedra</a></td>
+          <td class="num">2</td>
+          <td class="num"><strong>66.0%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">52.0% – 80.0%</td>
+        </tr>
+        
+        <tr>
           <td><a href="/subastas/segovia" class="exp-link">Segovia</a></td>
           <td class="num">2</td>
           <td class="num"><strong>49.1%</strong></td>
@@ -379,11 +387,27 @@
         </tr>
         
         <tr>
+          <td><a href="/subastas/tarragona" class="exp-link">Tarragona</a></td>
+          <td class="num">2</td>
+          <td class="num"><strong>75.0%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">50.1% – 100.0%</td>
+        </tr>
+        
+        <tr>
           <td><a href="/subastas/a-coruna" class="exp-link">A Coruna</a></td>
           <td class="num">1</td>
           <td class="num"><strong>86.0%</strong></td>
           <td class="num">0.0%</td>
           <td class="num">86.0% – 86.0%</td>
+        </tr>
+        
+        <tr>
+          <td><a href="/subastas/asturias" class="exp-link">Asturias</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>273.7%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">273.7% – 273.7%</td>
         </tr>
         
         <tr>
@@ -451,6 +475,14 @@
         </tr>
         
         <tr>
+          <td><a href="/subastas/las-palmas" class="exp-link">Las Palmas</a></td>
+          <td class="num">1</td>
+          <td class="num"><strong>104.0%</strong></td>
+          <td class="num">0.0%</td>
+          <td class="num">104.0% – 104.0%</td>
+        </tr>
+        
+        <tr>
           <td><a href="/subastas/leon" class="exp-link">Leon</a></td>
           <td class="num">1</td>
           <td class="num"><strong>Desierta</strong></td>
@@ -467,19 +499,11 @@
         </tr>
         
         <tr>
-          <td><a href="/subastas/pontevedra" class="exp-link">Pontevedra</a></td>
+          <td><a href="/subastas/valencia" class="exp-link">Valencia</a></td>
           <td class="num">1</td>
-          <td class="num"><strong>80.0%</strong></td>
+          <td class="num"><strong>73.5%</strong></td>
           <td class="num">0.0%</td>
-          <td class="num">80.0% – 80.0%</td>
-        </tr>
-        
-        <tr>
-          <td><a href="/subastas/tarragona" class="exp-link">Tarragona</a></td>
-          <td class="num">1</td>
-          <td class="num"><strong>50.1%</strong></td>
-          <td class="num">0.0%</td>
-          <td class="num">50.1% – 50.1%</td>
+          <td class="num">73.5% – 73.5%</td>
         </tr>
         
         <tr>

@@ -52,6 +52,32 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948864"
   },
   {
+    "id_ayuda": "BDNS-949291",
+    "num_conv": "949291",
+    "titulo_limpio": "Actuaciones de conservación de la biodiversidad en la Reserva de Biosfera de Menorca ejercicio 2026",
+    "organismo": "ILLES BALEARS",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 50000.0,
+    "presupuesto_fmt": "50.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/949291"
+  },
+  {
+    "id_ayuda": "BDNS-949290",
+    "num_conv": "949290",
+    "titulo_limpio": "Ajuda illencs privats de llibertat",
+    "organismo": "ILLES BALEARS",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 20000.0,
+    "presupuesto_fmt": "20.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/949290"
+  },
+  {
     "id_ayuda": "BDNS-948504",
     "num_conv": "948504",
     "titulo_limpio": "CONVOCATORIA AL AMPARO DE LA LEY 38/2003 DE 17 DE NOVIEMBRE DE SUBVENCIONES A LA ASOCIACION ALBAYYASA",

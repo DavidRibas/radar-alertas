@@ -1,5 +1,19 @@
 [
   {
+    "expedienteReal": "SUB-JV-2026-269345",
+    "titulo": "Inmueble en OVIEDO (33002)",
+    "ubicacion": "Asturias • OVIEDO",
+    "provincia": "asturias",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "111.588 €",
+    "precioBoe": "33.476 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-16T23:35:17",
+    "fechaFin": "16-12-2026 23:35:17 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JV-2026-269345&ver=1"
+  },
+  {
     "expedienteReal": "SUB-JA-2026-268948",
     "titulo": "Inmueble en VALENCIA (46023)",
     "ubicacion": "Valencia • VALENCIA",
@@ -12,20 +26,6 @@
     "cierreIso": "2026-12-16T18:41:09",
     "fechaFin": "16-12-2026 18:41:09 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268948&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JV-2026-269345",
-    "titulo": "Inmueble en OVIEDO (33002)",
-    "ubicacion": "Asturias • OVIEDO",
-    "provincia": "asturias",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "111.588 €",
-    "precioBoe": "33.476 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-16T18:40:27",
-    "fechaFin": "16-12-2026 18:40:27 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JV-2026-269345&ver=1"
   },
   {
     "expedienteReal": "SUB-JA-2026-269303",
