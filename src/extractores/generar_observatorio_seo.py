@@ -160,6 +160,7 @@ def render_observatorio_html(bench: Dict, fecha_hoy: str = "") -> str:
         "temporalCoverage": "2026/..",
         "spatialCoverage": "ES",
         "isAccessibleForFree": True,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
     }, ensure_ascii=False)
 
     ld_faq = json.dumps({
