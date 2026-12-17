@@ -91,6 +91,10 @@
     40.07007,
     -0.2079
   ],
+  "alcorcon|madrid": [
+    40.33926,
+    -3.83274
+  ],
   "alcorcón|madrid": [
     40.33928,
     -3.83274
@@ -355,6 +359,10 @@
     39.97992,
     -0.03328
   ],
+  "castiello de jaca|huesca": [
+    42.62828,
+    -0.54035
+  ],
   "caudete de las fuentes|valencia": [
     39.55886,
     -1.27918
@@ -414,6 +422,10 @@
   "costa adeje|s.c. tenerife": [
     28.08698,
     -16.7358
+  ],
+  "covas-viveiro|lugo": [
+    43.68801,
+    -7.61891
   ],
   "cullera|valencia": [
     39.16552,
@@ -498,6 +510,10 @@
   "figueres|girona": [
     42.26671,
     2.96242
+  ],
+  "foz|lugo": [
+    43.57015,
+    -7.26105
   ],
   "fraga|huesca": [
     41.52219,
@@ -1218,6 +1234,10 @@
   "torrelodones|madrid": [
     40.57679,
     -3.92584
+  ],
+  "torremolinos|málaga": [
+    36.62147,
+    -4.5015
   ],
   "torrent|valencia": [
     39.43495,

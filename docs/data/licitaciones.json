@@ -51,23 +51,6 @@
     "plazo_limite": "25 de enero de 2027"
   },
   {
-    "id_licitacion": "BOE-B-2026-41379",
-    "organismo": "MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES",
-    "titulo": "Anuncio de licitación de: INSS-Servicios Centrales-Subdirección General de Gestion Económico - Presupuestaria y Estudios Económicos. Objeto: Servicios relativos a actividades de vigilancia de la salud de los Servicios Centrales del Instituto Nacional de la Seguridad Social. Expediente: 60/VC-222/26.",
-    "fecha_publicacion": "20261217",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41379",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/17/pdfs/BOE-B-2026-41379.pdf",
-    "titulo_limpio": "INSS-Servicios Centrales-Subdirección General de Gestion Económico - Presupuestaria y Estudios Económicos. Objeto: Servicios relativos a…",
-    "sector_slug": "mantenimiento",
-    "sector_label": "Limpieza y Mantenimiento",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 0.0,
-    "importe_fmt": "Consultar pliego",
-    "es_pyme": true,
-    "plazo_limite": "19 de enero de 2027"
-  },
-  {
     "id_licitacion": "BOE-B-2026-41382",
     "organismo": "MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA",
     "titulo": "Anuncio de licitación de: Junta de Contratación del Ministerio para la Transformación Digital y de la Función Pública. Objeto: Servicio de medicina y enfermería asistencial en la sede del Ministerio para la Transformación Digital y de la Función Pública ubicada en C/Poeta Joan Maragall,41, de Madrid. Expediente: 202600000152b.",
@@ -117,6 +100,23 @@
     "importe_fmt": "Consultar pliego",
     "es_pyme": true,
     "plazo_limite": "11 de enero de 2027"
+  },
+  {
+    "id_licitacion": "BOE-B-2026-41379",
+    "organismo": "MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES",
+    "titulo": "Anuncio de licitación de: INSS-Servicios Centrales-Subdirección General de Gestion Económico - Presupuestaria y Estudios Económicos. Objeto: Servicios relativos a actividades de vigilancia de la salud de los Servicios Centrales del Instituto Nacional de la Seguridad Social. Expediente: 60/VC-222/26.",
+    "fecha_publicacion": "20261217",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41379",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/17/pdfs/BOE-B-2026-41379.pdf",
+    "titulo_limpio": "INSS-Servicios Centrales-Subdirección General de Gestion Económico - Presupuestaria y Estudios Económicos. Objeto: Servicios relativos a…",
+    "sector_slug": "mantenimiento",
+    "sector_label": "Limpieza y Mantenimiento",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 0.0,
+    "importe_fmt": "Consultar pliego",
+    "es_pyme": true,
+    "plazo_limite": "19 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-41013",
