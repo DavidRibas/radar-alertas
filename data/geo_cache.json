@@ -239,6 +239,10 @@
     41.52234,
     1.7433
   ],
+  "basauri|vizcaya": [
+    43.23413,
+    -2.88441
+  ],
   "bellvei (baronia de mar)|tarragona": [
     41.21901,
     1.56532
@@ -250,6 +254,14 @@
   "benavente|zamora": [
     42.00234,
     -5.67678
+  ],
+  "benicarló|castellón": [
+    40.42,
+    0.42443
+  ],
+  "benidorm|alicante": [
+    38.5418,
+    -0.10737
   ],
   "benijofar|alicante": [
     38.07907,
@@ -306,6 +318,10 @@
   "calvia|islas baleares": [
     39.53412,
     2.57616
+  ],
+  "canet de mar|barcelona": [
+    41.591,
+    2.58052
   ],
   "caravaca de la cruz|murcia": [
     38.01952,
@@ -490,6 +506,10 @@
   "elda|alicante": [
     38.47523,
     -0.79505
+  ],
+  "elorrio|vizcaya": [
+    43.13025,
+    -2.54362
   ],
   "els pallaresos|tarragona": [
     41.17398,
@@ -895,6 +915,10 @@
     43.5022,
     -8.18991
   ],
+  "nava de la asuncion|segovia": [
+    41.15592,
+    -4.48783
+  ],
   "navas de san juan|jaén": [
     38.18283,
     -3.32039
@@ -1155,6 +1179,10 @@
     41.44514,
     2.21553
   ],
+  "santa eugenia|islas baleares": [
+    39.62384,
+    2.83773
+  ],
   "santa eulalia del rio|islas baleares": [
     38.92942,
     1.45716
@@ -1166,6 +1194,10 @@
   "santa margarida de montbui|barcelona": [
     41.56822,
     1.6067
+  ],
+  "santander|cantabria": [
+    43.44986,
+    -3.85381
   ],
   "santillana del mar|cantabria": [
     43.37827,
@@ -1322,6 +1354,10 @@
   "villa del rio|córdoba": [
     37.98212,
     -4.29147
+  ],
+  "villalbilla de burgos|burgos": [
+    42.34709,
+    -3.77961
   ],
   "villamantilla|madrid": [
     40.33784,

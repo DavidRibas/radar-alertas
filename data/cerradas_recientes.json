@@ -1,5 +1,19 @@
 [
   {
+    "expedienteReal": "SUB-JV-2026-269146",
+    "titulo": "Inmueble en CASTELLON (12005)",
+    "ubicacion": "Castellón • CASTELLON",
+    "provincia": "castellon",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "151.260 €",
+    "precioBoe": "45.378 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-18T13:45:57",
+    "fechaFin": "18-12-2026 13:45:57 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JV-2026-269146&ver=1"
+  },
+  {
     "expedienteReal": "SUB-JA-2026-267805",
     "titulo": "Inmueble en LOS MONTESINOS (03187)",
     "ubicacion": "Alicante • LOS MONTESINOS",
@@ -40,20 +54,6 @@
     "cierreIso": "2026-12-17T20:43:03",
     "fechaFin": "17-12-2026 20:43:03 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267943&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JV-2026-269146",
-    "titulo": "Inmueble en CASTELLON (12005)",
-    "ubicacion": "Castellón • CASTELLON",
-    "provincia": "castellon",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "151.260 €",
-    "precioBoe": "45.378 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-17T20:40:12",
-    "fechaFin": "17-12-2026 20:40:12 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JV-2026-269146&ver=1"
   },
   {
     "expedienteReal": "SUB-JA-2026-269227",
