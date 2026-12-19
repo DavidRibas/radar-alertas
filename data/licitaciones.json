@@ -68,21 +68,21 @@
     "plazo_limite": "30 de diciembre de 2026"
   },
   {
-    "id_licitacion": "BOE-B-2026-41474",
-    "organismo": "MINISTERIO DE CULTURA",
-    "titulo": "Anuncio de licitación de: Dirección del Museo Nacional Centro de Arte Reina Sofía. Objeto: Servicio de montaje, mantenimiento y desmontaje museográfico de la exposición temporal \"La Ribot\" del MNCARS. Expediente: 202600000406.",
+    "id_licitacion": "BOE-B-2026-41430",
+    "organismo": "MINISTERIO DE DEFENSA",
+    "titulo": "Anuncio de licitación de: Dirección de Asuntos Económicos del Ejército. Objeto: Acuerdo Marco Campamentos Juveniles personal del Ejército Tierra año 2027. Expediente: 2026/ETSAE0921/00002294E.",
     "fecha_publicacion": "20261218",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41474",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/18/pdfs/BOE-B-2026-41474.pdf",
-    "titulo_limpio": "Dirección del Museo Nacional Centro de Arte Reina Sofía. Objeto: Servicio de montaje, mantenimiento y desmontaje museográfico de la…",
-    "sector_slug": "mantenimiento",
-    "sector_label": "Limpieza y Mantenimiento",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41430",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/18/pdfs/BOE-B-2026-41430.pdf",
+    "titulo_limpio": "Dirección de Asuntos Económicos del Ejército. Objeto: Acuerdo Marco Campamentos Juveniles personal del Ejército Tierra año 2027. Expediente:…",
+    "sector_slug": "servicios",
+    "sector_label": "Consultoría y Servicios",
     "provincia_slug": "nacional",
     "provincia_nombre": "Estatal (toda España)",
     "importe_num": 0.0,
     "importe_fmt": "Consultar pliego",
     "es_pyme": true,
-    "plazo_limite": "5 de enero de 2027"
+    "plazo_limite": "14 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-41488",
@@ -102,30 +102,13 @@
     "plazo_limite": "19 de enero de 2027"
   },
   {
-    "id_licitacion": "BOE-B-2026-41430",
-    "organismo": "MINISTERIO DE DEFENSA",
-    "titulo": "Anuncio de licitación de: Dirección de Asuntos Económicos del Ejército. Objeto: Acuerdo Marco Campamentos Juveniles personal del Ejército Tierra año 2027. Expediente: 2026/ETSAE0921/00002294E.",
+    "id_licitacion": "BOE-B-2026-41474",
+    "organismo": "MINISTERIO DE CULTURA",
+    "titulo": "Anuncio de licitación de: Dirección del Museo Nacional Centro de Arte Reina Sofía. Objeto: Servicio de montaje, mantenimiento y desmontaje museográfico de la exposición temporal \"La Ribot\" del MNCARS. Expediente: 202600000406.",
     "fecha_publicacion": "20261218",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41430",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/18/pdfs/BOE-B-2026-41430.pdf",
-    "titulo_limpio": "Dirección de Asuntos Económicos del Ejército. Objeto: Acuerdo Marco Campamentos Juveniles personal del Ejército Tierra año 2027. Expediente:…",
-    "sector_slug": "servicios",
-    "sector_label": "Consultoría y Servicios",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 0.0,
-    "importe_fmt": "Consultar pliego",
-    "es_pyme": true,
-    "plazo_limite": "14 de enero de 2027"
-  },
-  {
-    "id_licitacion": "BOE-B-2026-41379",
-    "organismo": "MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES",
-    "titulo": "Anuncio de licitación de: INSS-Servicios Centrales-Subdirección General de Gestion Económico - Presupuestaria y Estudios Económicos. Objeto: Servicios relativos a actividades de vigilancia de la salud de los Servicios Centrales del Instituto Nacional de la Seguridad Social. Expediente: 60/VC-222/26.",
-    "fecha_publicacion": "20261217",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41379",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/17/pdfs/BOE-B-2026-41379.pdf",
-    "titulo_limpio": "INSS-Servicios Centrales-Subdirección General de Gestion Económico - Presupuestaria y Estudios Económicos. Objeto: Servicios relativos a…",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41474",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/18/pdfs/BOE-B-2026-41474.pdf",
+    "titulo_limpio": "Dirección del Museo Nacional Centro de Arte Reina Sofía. Objeto: Servicio de montaje, mantenimiento y desmontaje museográfico de la…",
     "sector_slug": "mantenimiento",
     "sector_label": "Limpieza y Mantenimiento",
     "provincia_slug": "nacional",
@@ -133,7 +116,7 @@
     "importe_num": 0.0,
     "importe_fmt": "Consultar pliego",
     "es_pyme": true,
-    "plazo_limite": "19 de enero de 2027"
+    "plazo_limite": "5 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-41382",
@@ -151,6 +134,23 @@
     "importe_fmt": "Consultar pliego",
     "es_pyme": true,
     "plazo_limite": "29 de diciembre de 2026"
+  },
+  {
+    "id_licitacion": "BOE-B-2026-41379",
+    "organismo": "MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES",
+    "titulo": "Anuncio de licitación de: INSS-Servicios Centrales-Subdirección General de Gestion Económico - Presupuestaria y Estudios Económicos. Objeto: Servicios relativos a actividades de vigilancia de la salud de los Servicios Centrales del Instituto Nacional de la Seguridad Social. Expediente: 60/VC-222/26.",
+    "fecha_publicacion": "20261217",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41379",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/17/pdfs/BOE-B-2026-41379.pdf",
+    "titulo_limpio": "INSS-Servicios Centrales-Subdirección General de Gestion Económico - Presupuestaria y Estudios Económicos. Objeto: Servicios relativos a…",
+    "sector_slug": "mantenimiento",
+    "sector_label": "Limpieza y Mantenimiento",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 0.0,
+    "importe_fmt": "Consultar pliego",
+    "es_pyme": true,
+    "plazo_limite": "19 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-41207",

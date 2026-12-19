@@ -26,6 +26,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948540"
   },
   {
+    "id_ayuda": "BDNS-950104",
+    "num_conv": "950104",
+    "titulo_limpio": "Subvención Excepcional al Consejo Superior de Investigaciones Científicas al proyecto HORIZON ANTENNA",
+    "organismo": "ANDALUCÍA",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "becas",
+    "perfil_label": "Becas, Cultura e I+D",
+    "presupuesto_num": 950110.05,
+    "presupuesto_fmt": "950.110 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/950104"
+  },
+  {
     "id_ayuda": "BDNS-950067",
     "num_conv": "950067",
     "titulo_limpio": "CONCESIÓN BECAS ÉFESO. ITIN. C001.OP055.E002. ATENCIÓN SOCIOSANITARIA INSTITUCIONES 2.",
