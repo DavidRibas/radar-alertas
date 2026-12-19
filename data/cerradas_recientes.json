@@ -1,5 +1,19 @@
 [
   {
+    "expedienteReal": "SUB-JA-2026-267346",
+    "titulo": "Inmueble en CHICLANA DE LA FRONTERA (11130)",
+    "ubicacion": "Cádiz • CHICLANA DE LA FRONTERA",
+    "provincia": "cadiz",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "57.270 €",
+    "precioBoe": "17.181 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-19T16:32:12",
+    "fechaFin": "19-12-2026 16:32:12 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267346&ver=1"
+  },
+  {
     "expedienteReal": "SUB-JV-2026-269146",
     "titulo": "Inmueble en CASTELLON (12005)",
     "ubicacion": "Castellón • CASTELLON",
@@ -152,19 +166,5 @@
     "cierreIso": "2026-12-17T18:00:00",
     "fechaFin": "17-12-2026 18:00:00 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267524&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JA-2026-269089",
-    "titulo": "Inmueble en BOCAIRENT (46880)",
-    "ubicacion": "Valencia • BOCAIRENT",
-    "provincia": "valencia",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "60.400 €",
-    "precioBoe": "18.120 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-17T18:00:00",
-    "fechaFin": "17-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-269089&ver=1"
   }
 ]
