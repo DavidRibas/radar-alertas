@@ -85,23 +85,6 @@
     "plazo_limite": "14 de enero de 2027"
   },
   {
-    "id_licitacion": "BOE-B-2026-41474",
-    "organismo": "MINISTERIO DE CULTURA",
-    "titulo": "Anuncio de licitación de: Dirección del Museo Nacional Centro de Arte Reina Sofía. Objeto: Servicio de montaje, mantenimiento y desmontaje museográfico de la exposición temporal \"La Ribot\" del MNCARS. Expediente: 202600000406.",
-    "fecha_publicacion": "20261218",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41474",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/18/pdfs/BOE-B-2026-41474.pdf",
-    "titulo_limpio": "Dirección del Museo Nacional Centro de Arte Reina Sofía. Objeto: Servicio de montaje, mantenimiento y desmontaje museográfico de la…",
-    "sector_slug": "mantenimiento",
-    "sector_label": "Limpieza y Mantenimiento",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 0.0,
-    "importe_fmt": "Consultar pliego",
-    "es_pyme": true,
-    "plazo_limite": "5 de enero de 2027"
-  },
-  {
     "id_licitacion": "BOE-B-2026-41488",
     "organismo": "MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES",
     "titulo": "Anuncio de licitación de: TGSS-Dirección provincial de Zaragoza. Objeto: Servicio de vigilancia y seguridad, así como del servicio de custodia de llaves y acudas, en las dependencias de la Dirección Provincial de la Tesorería General de la Seguridad Social de Zaragoza y centros asociados. Expediente: 2026/500052.",
@@ -117,6 +100,23 @@
     "importe_fmt": "Consultar pliego",
     "es_pyme": true,
     "plazo_limite": "19 de enero de 2027"
+  },
+  {
+    "id_licitacion": "BOE-B-2026-41474",
+    "organismo": "MINISTERIO DE CULTURA",
+    "titulo": "Anuncio de licitación de: Dirección del Museo Nacional Centro de Arte Reina Sofía. Objeto: Servicio de montaje, mantenimiento y desmontaje museográfico de la exposición temporal \"La Ribot\" del MNCARS. Expediente: 202600000406.",
+    "fecha_publicacion": "20261218",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41474",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/18/pdfs/BOE-B-2026-41474.pdf",
+    "titulo_limpio": "Dirección del Museo Nacional Centro de Arte Reina Sofía. Objeto: Servicio de montaje, mantenimiento y desmontaje museográfico de la…",
+    "sector_slug": "mantenimiento",
+    "sector_label": "Limpieza y Mantenimiento",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 0.0,
+    "importe_fmt": "Consultar pliego",
+    "es_pyme": true,
+    "plazo_limite": "5 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-41379",
