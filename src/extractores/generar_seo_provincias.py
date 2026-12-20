@@ -521,6 +521,15 @@ def generar_paginas_seo_provincias(oportunidades: List[Dict] = None) -> int:
             prio_e = "0.9" if f_emp.stem == "sin-carrera" else "0.75"
             urls.append((f"{SITE_URL}/empleo/{f_emp.stem}", "daily", prio_e))
 
+    # Incluir Calculadora Inmobiliaria (hub + 17 Comunidades Autónomas)
+    calc_dir = DOCS_DIR / "calculadora-inmobiliaria"
+    if calc_dir.exists() and (calc_dir / "index.html").exists():
+        urls.append((f"{SITE_URL}/calculadora-inmobiliaria", "monthly", "0.95"))
+        for f_calc in sorted(calc_dir.glob("*.html")):
+            if f_calc.name == "index.html":
+                continue
+            urls.append((f"{SITE_URL}/calculadora-inmobiliaria/{f_calc.stem}", "monthly", "0.85"))
+
     sm_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, freq, prio in urls:
         sm_lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod_iso}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
