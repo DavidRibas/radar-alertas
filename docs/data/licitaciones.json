@@ -51,23 +51,6 @@
     "plazo_limite": "30 de diciembre de 2026"
   },
   {
-    "id_licitacion": "BOE-B-2026-41752",
-    "organismo": "MINISTERIO DE DEFENSA",
-    "titulo": "Anuncio de licitación de: Jefatura de Intendencia de Asuntos Económicos Sur. Objeto: Acuerdo Marco para el Servicio de camareros y cocineros en la Residencia Militar de Acción Social de Descanso,Teniente General Castañón de Mena, Málaga. Expediente: 2026/ETSAE0226/00009936E.",
-    "fecha_publicacion": "20261221",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41752",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/21/pdfs/BOE-B-2026-41752.pdf",
-    "titulo_limpio": "Jefatura de Intendencia de Asuntos Económicos Sur. Objeto: Acuerdo Marco para el Servicio de camareros y cocineros en la Residencia Militar…",
-    "sector_slug": "servicios",
-    "sector_label": "Consultoría y Servicios",
-    "provincia_slug": "malaga",
-    "provincia_nombre": "Málaga",
-    "importe_num": 0.0,
-    "importe_fmt": "Consultar pliego",
-    "es_pyme": true,
-    "plazo_limite": "12 de enero de 2027"
-  },
-  {
     "id_licitacion": "BOE-B-2026-41809",
     "organismo": "MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL",
     "titulo": "Anuncio de licitación de: Junta de Contratación del Ministerio de Trabajo y Economía Social. Objeto: Servicio de tratamiento y proceso técnico retrospectivo de aprox 900 metros lineales de documentación ingresada extraordinariamente en el Archivo Central del Ministerio de Trabajo y Economía Social. Expediente: 10000653/2026.",
@@ -100,6 +83,23 @@
     "importe_fmt": "Consultar pliego",
     "es_pyme": true,
     "plazo_limite": "14 de enero de 2027"
+  },
+  {
+    "id_licitacion": "BOE-B-2026-41752",
+    "organismo": "MINISTERIO DE DEFENSA",
+    "titulo": "Anuncio de licitación de: Jefatura de Intendencia de Asuntos Económicos Sur. Objeto: Acuerdo Marco para el Servicio de camareros y cocineros en la Residencia Militar de Acción Social de Descanso,Teniente General Castañón de Mena, Málaga. Expediente: 2026/ETSAE0226/00009936E.",
+    "fecha_publicacion": "20261221",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41752",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/21/pdfs/BOE-B-2026-41752.pdf",
+    "titulo_limpio": "Jefatura de Intendencia de Asuntos Económicos Sur. Objeto: Acuerdo Marco para el Servicio de camareros y cocineros en la Residencia Militar…",
+    "sector_slug": "servicios",
+    "sector_label": "Consultoría y Servicios",
+    "provincia_slug": "malaga",
+    "provincia_nombre": "Málaga",
+    "importe_num": 0.0,
+    "importe_fmt": "Consultar pliego",
+    "es_pyme": true,
+    "plazo_limite": "12 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-41474",
@@ -136,23 +136,6 @@
     "plazo_limite": "19 de enero de 2027"
   },
   {
-    "id_licitacion": "BOE-B-2026-41382",
-    "organismo": "MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA",
-    "titulo": "Anuncio de licitación de: Junta de Contratación del Ministerio para la Transformación Digital y de la Función Pública. Objeto: Servicio de medicina y enfermería asistencial en la sede del Ministerio para la Transformación Digital y de la Función Pública ubicada en C/Poeta Joan Maragall,41, de Madrid. Expediente: 202600000152b.",
-    "fecha_publicacion": "20261217",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41382",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/17/pdfs/BOE-B-2026-41382.pdf",
-    "titulo_limpio": "Junta de Contratación del Ministerio para la Transformación Digital y de la Función Pública. Objeto: Servicio de medicina y enfermería…",
-    "sector_slug": "servicios",
-    "sector_label": "Consultoría y Servicios",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 0.0,
-    "importe_fmt": "Consultar pliego",
-    "es_pyme": true,
-    "plazo_limite": "29 de diciembre de 2026"
-  },
-  {
     "id_licitacion": "BOE-B-2026-41379",
     "organismo": "MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES",
     "titulo": "Anuncio de licitación de: INSS-Servicios Centrales-Subdirección General de Gestion Económico - Presupuestaria y Estudios Económicos. Objeto: Servicios relativos a actividades de vigilancia de la salud de los Servicios Centrales del Instituto Nacional de la Seguridad Social. Expediente: 60/VC-222/26.",
@@ -168,6 +151,23 @@
     "importe_fmt": "Consultar pliego",
     "es_pyme": true,
     "plazo_limite": "19 de enero de 2027"
+  },
+  {
+    "id_licitacion": "BOE-B-2026-41382",
+    "organismo": "MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA",
+    "titulo": "Anuncio de licitación de: Junta de Contratación del Ministerio para la Transformación Digital y de la Función Pública. Objeto: Servicio de medicina y enfermería asistencial en la sede del Ministerio para la Transformación Digital y de la Función Pública ubicada en C/Poeta Joan Maragall,41, de Madrid. Expediente: 202600000152b.",
+    "fecha_publicacion": "20261217",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41382",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/17/pdfs/BOE-B-2026-41382.pdf",
+    "titulo_limpio": "Junta de Contratación del Ministerio para la Transformación Digital y de la Función Pública. Objeto: Servicio de medicina y enfermería…",
+    "sector_slug": "servicios",
+    "sector_label": "Consultoría y Servicios",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 0.0,
+    "importe_fmt": "Consultar pliego",
+    "es_pyme": true,
+    "plazo_limite": "29 de diciembre de 2026"
   },
   {
     "id_licitacion": "BOE-B-2026-41445",
