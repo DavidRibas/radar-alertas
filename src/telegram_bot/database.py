@@ -1905,7 +1905,7 @@ def iniciar_trial_verificacion(email: str, codigo_otp: str, ip_hash: str = "") -
     if err:
         return {"ok": False, "error": err}
 
-    ahora = datetime.now()
+    ahora = datetime.utcnow()
     exp = ahora + timedelta(minutes=15)
     cod_hash = _hl.sha256(f"RADAR_OTP_2026:{canon}:{codigo_otp}".encode("utf-8")).hexdigest()
 
@@ -2003,8 +2003,11 @@ def confirmar_trial_verificacion(email: str, codigo_otp: str, creditos_gratis: i
         conn.close()
         return {"ok": False, "error": "Demasiados intentos fallidos. Solicita un nuevo código."}
 
-    exp_str = str(d.get("expires_at") or "")
-    if exp_str and exp_str[:19] < datetime.now().isoformat()[:19]:
+    exp_raw = d.get("expires_at")
+    exp_str = exp_raw.isoformat() if hasattr(exp_raw, "isoformat") else str(exp_raw or "")
+    exp_norm = exp_str.strip().replace(" ", "T")[:19]
+    ahora_utc_str = datetime.utcnow().isoformat()[:19]
+    if exp_norm and exp_norm < ahora_utc_str:
         conn.close()
         return {"ok": False, "error": "El código ha caducado (15 min). Solicita uno nuevo."}
 
