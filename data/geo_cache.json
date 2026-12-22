@@ -235,6 +235,10 @@
     41.44404,
     2.22383
   ],
+  "badia del vallès|barcelona": [
+    41.50808,
+    2.11541
+  ],
   "baena|córdoba": [
     37.62293,
     -4.3239
@@ -250,6 +254,10 @@
   "bajamar|s.c. tenerife": [
     28.55382,
     -16.34572
+  ],
+  "barberà del vallès|barcelona": [
+    41.5157,
+    2.12914
   ],
   "barcelona|barcelona": [
     41.37794,
@@ -272,6 +280,10 @@
     -5.04167
   ],
   "benalmadena|málaga": [
+    36.60073,
+    -4.53855
+  ],
+  "benalmádena|málaga": [
     36.60073,
     -4.53855
   ],
@@ -651,6 +663,10 @@
     38.08121,
     -0.65507
   ],
+  "güejar sierra|granada": [
+    37.16221,
+    -3.43637
+  ],
   "hinojosa del duque|córdoba": [
     38.49865,
     -5.14573
@@ -722,6 +738,10 @@
   "la jonquera|girona": [
     42.40689,
     2.87864
+  ],
+  "la mata, torrevieja|alicante": [
+    38.02655,
+    -0.65452
   ],
   "la nucia|alicante": [
     38.61337,
@@ -831,6 +851,10 @@
     36.72613,
     -4.45599
   ],
+  "manises|valencia": [
+    39.49024,
+    -0.47921
+  ],
   "manresa|barcelona": [
     41.7323,
     1.82741
@@ -842,6 +866,10 @@
   "marchena|sevilla": [
     37.32776,
     -5.41766
+  ],
+  "martorelles|barcelona": [
+    41.52889,
+    2.2342
   ],
   "martorell|barcelona": [
     41.47631,
@@ -946,6 +974,10 @@
   "montijo|badajoz": [
     38.90811,
     -6.61575
+  ],
+  "montornés del vallès|barcelona": [
+    41.55092,
+    2.26193
   ],
   "montroi|valencia": [
     39.34184,
@@ -1078,6 +1110,10 @@
   "peñiscola|castellón": [
     40.36858,
     0.39965
+  ],
+  "picassent|valencia": [
+    39.37817,
+    -0.48114
   ],
   "piera|barcelona": [
     41.5241,
@@ -1219,6 +1255,10 @@
     41.9728,
     2.78951
   ],
+  "san fernando|cádiz": [
+    36.46846,
+    -6.19967
+  ],
   "san fulgencio|alicante": [
     38.13153,
     -0.68066
@@ -1275,9 +1315,17 @@
     40.70596,
     0.72024
   ],
+  "sant pere de ribes|barcelona": [
+    41.25949,
+    1.77974
+  ],
   "sant quintí de mediona|barcelona": [
     41.46269,
     1.66431
+  ],
+  "sant vicenç de castellet|barcelona": [
+    41.667,
+    1.86256
   ],
   "santa coloma de gramenet|barcelona": [
     41.44514,
@@ -1306,6 +1354,10 @@
   "santillana del mar|cantabria": [
     43.37827,
     -4.06227
+  ],
+  "santiponce|sevilla": [
+    37.43767,
+    -6.04006
   ],
   "segovia|segovia": [
     40.95389,
@@ -1370,6 +1422,10 @@
   "toledo|toledo": [
     39.86109,
     -4.00596
+  ],
+  "tordera|barcelona": [
+    41.70136,
+    2.71829
   ],
   "toro|zamora": [
     41.51625,
