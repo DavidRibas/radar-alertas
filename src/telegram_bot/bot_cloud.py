@@ -842,11 +842,11 @@ async def handle_trial_verificar_api(request):
     email = str(body.get("email") or "").strip().lower()
     codigo = str(body.get("codigo") or "").strip()
     res = await asyncio.to_thread(confirmar_trial_verificacion, email, codigo, 3)
-    if res.get("ok") and res.get("promo_fundador_1_ano") and app_instance and ADMIN_CHAT_ID:
+    if res.get("ok") and res.get("promo_fundador_1_ano") and app_instance and ADMIN_ID:
         try:
             rest = res.get("plazas_restantes", 0)
             await app_instance.bot.send_message(
-                chat_id=ADMIN_CHAT_ID,
+                chat_id=int(ADMIN_ID),
                 text=(
                     f"🎉 <b>¡NUEVA PLAZA FUNDADOR (1 AÑO PRO GRATIS)!</b>\n"
                     f"📧 Email: <code>{email}</code>\n"
