@@ -36,6 +36,11 @@ SUITE_ITEMS = [
     ("calculadora-paro", "Calculadora de Paro SEPE 2026", "Cuánto cobrarás al mes (70% / 60%), topes por hijos y meses de paro.", "Empleo", "#0F766E"),
     ("calculadora-baja-temeraria", "Calculadora Baja Temeraria Licitaciones", "Umbral de oferta anormalmente baja (Art. 85 RGLCAP / LCSP).", "Concursos", "#D97706"),
     ("calculadora-irpf-ayudas", "Calculadora IRPF Subvenciones y Ayudas", "Estima cuánto tributa en tu Renta una ayuda pública o bono.", "Ayudas BDNS", "#7C3AED"),
+    ("calculadora-dias-habiles", "Calculadora de Días Hábiles España", "Plazos 20d LO 1/2025, 30d ITP y 40d BOE sin fines de semana ni festivos.", "Plazos Oficiales", "#334155"),
+    ("comprobador-etiqueta-dgt-zbe", "Comprobador Etiqueta DGT y ZBE 2026", "Descubre tu distintivo (0/ECO/C/B) y restricciones ZBE en España.", "Vehículos · DGT", "#0891B2"),
+    ("contrato-compraventa-coche", "Contrato Compraventa Coche (PDF Gratis)", "Genera y descarga tu contrato entre particulares listo para firmar.", "Documento Gratis", "#0F766E"),
+    ("contrato-arras-vivienda", "Contrato Arras Penitenciales (Art. 1454 CC)", "Genera gratis tu contrato de arras para vivienda listo para PDF.", "Documento Gratis", "#1D4ED8"),
+    ("escrito-juzgado-subasta-boe", "Escrito al Juzgado Subasta BOE", "Plantilla para devolución de depósito (Art. 652) o posesión (Art. 675).", "Subastas BOE", "#0F172A"),
 ]
 
 COMMON_CSS = """

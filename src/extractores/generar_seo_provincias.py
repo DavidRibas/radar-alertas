@@ -544,6 +544,11 @@ def generar_paginas_seo_provincias(oportunidades: List[Dict] = None) -> int:
         ("calculadora-paro", "0.9"),
         ("calculadora-baja-temeraria", "0.85"),
         ("calculadora-irpf-ayudas", "0.85"),
+        ("calculadora-dias-habiles", "0.9"),
+        ("comprobador-etiqueta-dgt-zbe", "0.9"),
+        ("contrato-compraventa-coche", "0.9"),
+        ("contrato-arras-vivienda", "0.9"),
+        ("escrito-juzgado-subasta-boe", "0.9"),
     ]:
         if (DOCS_DIR / slug_c / "index.html").exists():
             urls.append((f"{SITE_URL}/{slug_c}", "monthly", prio_c))
