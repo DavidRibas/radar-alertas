@@ -1,5 +1,19 @@
 [
   {
+    "expedienteReal": "SUB-JA-2025-245560",
+    "titulo": "Inmueble en ARENYS DE MAR (08350)",
+    "ubicacion": "Barcelona • ARENYS DE MAR",
+    "provincia": "barcelona",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "283.090 €",
+    "precioBoe": "84.927 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-22T16:58:06",
+    "fechaFin": "22-12-2026 16:58:06 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2025-245560&ver=1"
+  },
+  {
     "expedienteReal": "SUB-JA-2026-267648",
     "titulo": "Inmueble en VALENCIA (46009)",
     "ubicacion": "Valencia • VALENCIA",
@@ -152,19 +166,5 @@
     "cierreIso": "2026-12-21T18:00:00",
     "fechaFin": "21-12-2026 18:00:00 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R2886001500&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-AT-2026-26R4686001451",
-    "titulo": "Inmueble en CASTELLON DE LA PLANA (12006)",
-    "ubicacion": "Castellón • CASTELLON DE LA PLANA",
-    "provincia": "castellon",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "50.536 €",
-    "precioBoe": "5.054 €",
-    "ahorro": "-90% DESCUENTO",
-    "ahorroNum": 90,
-    "cierreIso": "2026-12-21T18:00:00",
-    "fechaFin": "21-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R4686001451&ver=1"
   }
 ]

@@ -207,6 +207,10 @@
     37.22168,
     -3.68778
   ],
+  "ateca|zaragoza": [
+    41.33032,
+    -1.79153
+  ],
   "avila|ávila": [
     40.66436,
     -4.66507
@@ -234,6 +238,10 @@
   "badalona|barcelona": [
     41.44404,
     2.22383
+  ],
+  "badarán|la rioja": [
+    42.36598,
+    -2.81449
   ],
   "badia del vallès|barcelona": [
     41.50808,
@@ -339,9 +347,17 @@
     39.42278,
     -0.79588
   ],
+  "cabezon de pisuerga|valladolid": [
+    41.73595,
+    -4.64755
+  ],
   "cabrera de mar|barcelona": [
     41.5217,
     2.40501
+  ],
+  "caceres|cáceres": [
+    39.52032,
+    -6.26275
   ],
   "calamonte|badajoz": [
     38.88839,
@@ -598,6 +614,10 @@
   "figueres|girona": [
     42.26671,
     2.96242
+  ],
+  "formentera del segura|alicante": [
+    38.08631,
+    -0.74581
   ],
   "foz|lugo": [
     43.57015,
@@ -955,6 +975,10 @@
     41.53951,
     2.21319
   ],
+  "moncofa|castellón": [
+    39.8,
+    -0.14452
+  ],
   "monforte del cid|alicante": [
     38.37938,
     -0.72895
@@ -1055,9 +1079,17 @@
     39.96565,
     -0.26075
   ],
+  "onteniente|valencia": [
+    38.82102,
+    -0.6068
+  ],
   "ontinyent|valencia": [
     38.82102,
     -0.6068
+  ],
+  "oourense|ourense": [
+    42.34171,
+    -7.86484
   ],
   "oropesa del mar|castellón": [
     40.09656,
@@ -1070,6 +1102,10 @@
   "oviedo|asturias": [
     43.3561,
     -5.86532
+  ],
+  "paderne de allariz|ourense": [
+    42.27157,
+    -7.75111
   ],
   "palafolls|barcelona": [
     41.67255,
@@ -1351,6 +1387,10 @@
     43.44986,
     -3.85381
   ],
+  "santiago de compostela|a coruña": [
+    42.88442,
+    -8.53991
+  ],
   "santillana del mar|cantabria": [
     43.37827,
     -4.06227
@@ -1543,6 +1583,10 @@
     40.33784,
     -4.13046
   ],
+  "villamuriel de cerrato|palencia": [
+    41.95494,
+    -4.51689
+  ],
   "villanueva de duero|valladolid": [
     41.51791,
     -4.86734
@@ -1550,6 +1594,10 @@
   "villanueva de la serena|badajoz": [
     38.97855,
     -5.7971
+  ],
+  "villar de cañas|cuenca": [
+    39.77709,
+    -2.56297
   ],
   "villarrobledo|albacete": [
     39.2625,
@@ -1586,6 +1634,10 @@
   "zaratan|valladolid": [
     41.66203,
     -4.77974
+  ],
+  "álora|málaga": [
+    36.85246,
+    -4.71392
   ],
   "úbeda|jaén": [
     38.01114,
