@@ -27,9 +27,13 @@ SUITE_ITEMS = [
     ("calculadora-inmobiliaria", "Calculadora ITP y Gastos Vivienda", "ITP por las 17 CCAA, IVA/AJD, notaría, registro y rentabilidad.", "Inmuebles", "#1D4ED8"),
     ("calculadora-puja-subasta", "Calculadora Puja Máxima Subasta BOE", "Depósito LO 1/2025 (20%), tramos Art. 670 LEC y margen neto.", "Subastas BOE", "#0F172A"),
     ("calculadora-hipoteca", "Calculadora Hipoteca y Sueldo Necesario", "Cuota mensual, intereses totales y ratio de esfuerzo salarial.", "Inmuebles", "#2563EB"),
+    ("calculadora-subrogacion-hipoteca", "Calculadora Cambio / Subrogación Hipoteca", "Cuánto ahorras al mes y en total cambiando tu hipoteca de banco.", "Inmuebles", "#1E40AF"),
+    ("calculadora-rentabilidad-alquiler", "Calculadora Rentabilidad Alquiler + IRPF", "ROI neto, cashflow mensual y reducción IRPF 50%-90% Ley Vivienda.", "Inversión", "#047857"),
     ("calculadora-plusvalia-municipal", "Calculadora Plusvalía Municipal 2026", "Compara método objetivo vs. ganancia real (elige el más barato).", "Inmuebles", "#0284C7"),
-    ("calculadora-transferencia-coche", "Calculadora Transferencia de Coche", "ITP de vehículos por CCAA + tasa oficial DGT (55,70 €).", "Vehículos", "#0D9488"),
+    ("calculadora-herencias", "Calculadora Herencias y Sucesiones (17 CCAA)", "Impuesto de Sucesiones por Comunidad Autónoma y bonificaciones 2026.", "Herencias", "#4338CA"),
+    ("calculadora-transferencia-coche", "Calculadora Transferencia Coche (17 CCAA)", "ITP de vehículos por Comunidad Autónoma + tasa oficial DGT (55,70 €).", "Vehículos", "#0D9488"),
     ("calculadora-sueldo-funcionario", "Calculadora Sueldo Funcionario 2026", "Grupos A1, A2, B, C1 y C2: sueldo base, trienios y neto aprox.", "Empleo Público", "#059669"),
+    ("calculadora-paro", "Calculadora de Paro SEPE 2026", "Cuánto cobrarás al mes (70% / 60%), topes por hijos y meses de paro.", "Empleo", "#0F766E"),
     ("calculadora-baja-temeraria", "Calculadora Baja Temeraria Licitaciones", "Umbral de oferta anormalmente baja (Art. 85 RGLCAP / LCSP).", "Concursos", "#D97706"),
     ("calculadora-irpf-ayudas", "Calculadora IRPF Subvenciones y Ayudas", "Estima cuánto tributa en tu Renta una ayuda pública o bono.", "Ayudas BDNS", "#7C3AED"),
 ]
@@ -631,6 +635,28 @@ def _build_transferencia_coche() -> str:
         </div>
       </section>
     </div>
+    <section class="section">
+      <h2>Transferencia de coche por Comunidad Autónoma (2026)</h2>
+      <div class="suite-grid" style="grid-template-columns:repeat(auto-fill,minmax(175px,1fr));">
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/madrid"><strong>Madrid · ITP 4%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/cataluna"><strong>Cataluña · ITP 5%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/andalucia"><strong>Andalucía · ITP 4%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/comunidad-valenciana"><strong>Valencia · ITP 6%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/galicia"><strong>Galicia · ITP 8%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/pais-vasco"><strong>País Vasco · ITP 4%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/castilla-y-leon"><strong>Castilla y León · 5%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/canarias"><strong>Canarias · 5,5%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/castilla-la-mancha"><strong>Castilla-La Mancha · 6%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/region-de-murcia"><strong>Murcia · ITP 4%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/aragon"><strong>Aragón · ITP 4%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/islas-baleares"><strong>Baleares · ITP 4%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/extremadura"><strong>Extremadura · 6%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/asturias"><strong>Asturias · ITP 4%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/navarra"><strong>Navarra · ITP 4%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/cantabria"><strong>Cantabria · ITP 8%</strong></a>
+        <a class="suite-card" style="padding:10px 12px;" href="/calculadora-transferencia-coche/la-rioja"><strong>La Rioja · ITP 4%</strong></a>
+      </div>
+    </section>
     """
     js = """
     function fmt(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}

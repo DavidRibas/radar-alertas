@@ -530,19 +530,31 @@ def generar_paginas_seo_provincias(oportunidades: List[Dict] = None) -> int:
                 continue
             urls.append((f"{SITE_URL}/calculadora-inmobiliaria/{f_calc.stem}", "monthly", "0.85"))
 
-    # Incluir Suite Completa de Calculadoras (/calculadoras + 7 calculadoras verticales)
+    # Incluir Suite Completa de Calculadoras (/calculadoras + 11 calculadoras verticales + 17 CCAA coche + 17 CCAA herencias)
     for slug_c, prio_c in [
         ("calculadoras", "0.95"),
         ("calculadora-puja-subasta", "0.9"),
         ("calculadora-hipoteca", "0.9"),
+        ("calculadora-subrogacion-hipoteca", "0.9"),
+        ("calculadora-rentabilidad-alquiler", "0.9"),
         ("calculadora-plusvalia-municipal", "0.9"),
-        ("calculadora-transferencia-coche", "0.9"),
+        ("calculadora-herencias", "0.95"),
+        ("calculadora-transferencia-coche", "0.95"),
         ("calculadora-sueldo-funcionario", "0.9"),
+        ("calculadora-paro", "0.9"),
         ("calculadora-baja-temeraria", "0.85"),
         ("calculadora-irpf-ayudas", "0.85"),
     ]:
         if (DOCS_DIR / slug_c / "index.html").exists():
             urls.append((f"{SITE_URL}/{slug_c}", "monthly", prio_c))
+
+    for parent_slug in ("calculadora-transferencia-coche", "calculadora-herencias"):
+        p_dir = DOCS_DIR / parent_slug
+        if p_dir.exists():
+            for f_sub in sorted(p_dir.glob("*.html")):
+                if f_sub.name == "index.html":
+                    continue
+                urls.append((f"{SITE_URL}/{parent_slug}/{f_sub.stem}", "monthly", "0.85"))
 
     sm_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, freq, prio in urls:
