@@ -52,6 +52,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/950067"
   },
   {
+    "id_ayuda": "BDNS-950555",
+    "num_conv": "950555",
+    "titulo_limpio": "Desarrollo del proyecto YKIDS_ALÇA’T  AIORA",
+    "organismo": "VALENCIA",
+    "ambito": "LOCAL",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 196000.0,
+    "presupuesto_fmt": "196.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/950555"
+  },
+  {
     "id_ayuda": "BDNS-949269",
     "num_conv": "949269",
     "titulo_limpio": "SUBV UNIOVI INVESTIGACION EN MATERIA DE MEMORIA DEMOCRATICA",

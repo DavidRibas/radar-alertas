@@ -1,12 +1,12 @@
 {
-  "generado_en": "2026-12-19T18:18:46",
-  "total_cierres_registrados": 59,
+  "generado_en": "2026-12-21T22:05:20",
+  "total_cierres_registrados": 65,
   "global": {
     "vivienda": {
-      "n": 55,
-      "n_con_puja": 51,
-      "pct_desiertas": 7.3,
-      "mediana_pct_adjudicacion": 72.0,
+      "n": 61,
+      "n_con_puja": 57,
+      "pct_desiertas": 6.6,
+      "mediana_pct_adjudicacion": 66.0,
       "min_pct": 15.0,
       "max_pct": 276.2
     },
@@ -36,11 +36,19 @@
     }
   },
   "por_regimen": {
+    "AEAT_5PCT": {
+      "n": 7,
+      "n_con_puja": 6,
+      "pct_desiertas": 14.3,
+      "mediana_pct_adjudicacion": 78.5,
+      "min_pct": 31.7,
+      "max_pct": 136.6
+    },
     "PRE_2025": {
-      "n": 46,
-      "n_con_puja": 41,
-      "pct_desiertas": 10.9,
-      "mediana_pct_adjudicacion": 73.5,
+      "n": 51,
+      "n_con_puja": 46,
+      "pct_desiertas": 9.8,
+      "mediana_pct_adjudicacion": 71.0,
       "min_pct": 15.0,
       "max_pct": 276.2
     },
@@ -59,17 +67,89 @@
       "mediana_pct_adjudicacion": 95.8,
       "min_pct": 95.8,
       "max_pct": 95.8
-    },
-    "AEAT_5PCT": {
-      "n": 6,
-      "n_con_puja": 5,
-      "pct_desiertas": 16.7,
-      "mediana_pct_adjudicacion": 94.9,
-      "min_pct": 31.7,
-      "max_pct": 136.6
     }
   },
   "por_provincia": {
+    "ciudad-real|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 51.4,
+      "min_pct": 51.4,
+      "max_pct": 51.4
+    },
+    "ciudad-real|all": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 51.4,
+      "min_pct": 51.4,
+      "max_pct": 51.4
+    },
+    "barcelona|vivienda": {
+      "n": 3,
+      "n_con_puja": 2,
+      "pct_desiertas": 33.3,
+      "mediana_pct_adjudicacion": 40.0,
+      "min_pct": 30.0,
+      "max_pct": 50.0
+    },
+    "barcelona|all": {
+      "n": 3,
+      "n_con_puja": 2,
+      "pct_desiertas": 33.3,
+      "mediana_pct_adjudicacion": 40.0,
+      "min_pct": 30.0,
+      "max_pct": 50.0
+    },
+    "tarragona|vivienda": {
+      "n": 4,
+      "n_con_puja": 3,
+      "pct_desiertas": 25.0,
+      "mediana_pct_adjudicacion": 50.1,
+      "min_pct": 22.0,
+      "max_pct": 100.0
+    },
+    "tarragona|all": {
+      "n": 4,
+      "n_con_puja": 3,
+      "pct_desiertas": 25.0,
+      "mediana_pct_adjudicacion": 50.1,
+      "min_pct": 22.0,
+      "max_pct": 100.0
+    },
+    "las-palmas|vivienda": {
+      "n": 2,
+      "n_con_puja": 2,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 97.0,
+      "min_pct": 90.0,
+      "max_pct": 104.0
+    },
+    "las-palmas|all": {
+      "n": 2,
+      "n_con_puja": 2,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 97.0,
+      "min_pct": 90.0,
+      "max_pct": 104.0
+    },
+    "zaragoza|vivienda": {
+      "n": 3,
+      "n_con_puja": 3,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 49.8,
+      "min_pct": 26.0,
+      "max_pct": 60.0
+    },
+    "zaragoza|all": {
+      "n": 3,
+      "n_con_puja": 3,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 49.8,
+      "min_pct": 26.0,
+      "max_pct": 60.0
+    },
     "castellon|vivienda": {
       "n": 3,
       "n_con_puja": 3,
@@ -230,6 +310,22 @@
       "min_pct": 80.0,
       "max_pct": 116.0
     },
+    "valencia|vivienda": {
+      "n": 2,
+      "n_con_puja": 2,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 80.0,
+      "min_pct": 73.5,
+      "max_pct": 86.4
+    },
+    "valencia|all": {
+      "n": 2,
+      "n_con_puja": 2,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 80.0,
+      "min_pct": 73.5,
+      "max_pct": 86.4
+    },
     "almeria|vivienda": {
       "n": 2,
       "n_con_puja": 2,
@@ -246,22 +342,6 @@
       "min_pct": 34.0,
       "max_pct": 59.1
     },
-    "zaragoza|vivienda": {
-      "n": 2,
-      "n_con_puja": 2,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 54.9,
-      "min_pct": 49.8,
-      "max_pct": 60.0
-    },
-    "zaragoza|all": {
-      "n": 2,
-      "n_con_puja": 2,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 54.9,
-      "min_pct": 49.8,
-      "max_pct": 60.0
-    },
     "huesca|terreno": {
       "n": 1,
       "n_con_puja": 0,
@@ -277,38 +357,6 @@
       "mediana_pct_adjudicacion": null,
       "min_pct": null,
       "max_pct": null
-    },
-    "tarragona|vivienda": {
-      "n": 3,
-      "n_con_puja": 2,
-      "pct_desiertas": 33.3,
-      "mediana_pct_adjudicacion": 75.0,
-      "min_pct": 50.1,
-      "max_pct": 100.0
-    },
-    "tarragona|all": {
-      "n": 3,
-      "n_con_puja": 2,
-      "pct_desiertas": 33.3,
-      "mediana_pct_adjudicacion": 75.0,
-      "min_pct": 50.1,
-      "max_pct": 100.0
-    },
-    "valencia|vivienda": {
-      "n": 2,
-      "n_con_puja": 2,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 80.0,
-      "min_pct": 73.5,
-      "max_pct": 86.4
-    },
-    "valencia|all": {
-      "n": 2,
-      "n_con_puja": 2,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 80.0,
-      "min_pct": 73.5,
-      "max_pct": 86.4
     },
     "asturias|vivienda": {
       "n": 1,
@@ -358,22 +406,6 @@
       "min_pct": 44.0,
       "max_pct": 54.3
     },
-    "las-palmas|vivienda": {
-      "n": 1,
-      "n_con_puja": 1,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 104.0,
-      "min_pct": 104.0,
-      "max_pct": 104.0
-    },
-    "las-palmas|all": {
-      "n": 1,
-      "n_con_puja": 1,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 104.0,
-      "min_pct": 104.0,
-      "max_pct": 104.0
-    },
     "baleares|nave": {
       "n": 1,
       "n_con_puja": 0,
@@ -414,21 +446,21 @@
       "min_pct": 52.0,
       "max_pct": 52.0
     },
-    "barcelona|vivienda": {
+    "a-coruna|vivienda": {
       "n": 1,
-      "n_con_puja": 0,
-      "pct_desiertas": 100.0,
-      "mediana_pct_adjudicacion": null,
-      "min_pct": null,
-      "max_pct": null
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 86.0,
+      "min_pct": 86.0,
+      "max_pct": 86.0
     },
-    "barcelona|all": {
+    "a-coruna|all": {
       "n": 1,
-      "n_con_puja": 0,
-      "pct_desiertas": 100.0,
-      "mediana_pct_adjudicacion": null,
-      "min_pct": null,
-      "max_pct": null
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 86.0,
+      "min_pct": 86.0,
+      "max_pct": 86.0
     },
     "palencia|vivienda": {
       "n": 1,
@@ -445,22 +477,6 @@
       "mediana_pct_adjudicacion": 70.0,
       "min_pct": 70.0,
       "max_pct": 70.0
-    },
-    "a-coruna|vivienda": {
-      "n": 1,
-      "n_con_puja": 1,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 86.0,
-      "min_pct": 86.0,
-      "max_pct": 86.0
-    },
-    "a-coruna|all": {
-      "n": 1,
-      "n_con_puja": 1,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 86.0,
-      "min_pct": 86.0,
-      "max_pct": 86.0
     },
     "leon|vivienda": {
       "n": 1,
@@ -576,6 +592,54 @@
     }
   },
   "por_cp3": {
+    "134|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 51.4,
+      "min_pct": 51.4,
+      "max_pct": 51.4
+    },
+    "082|vivienda": {
+      "n": 2,
+      "n_con_puja": 1,
+      "pct_desiertas": 50.0,
+      "mediana_pct_adjudicacion": 30.0,
+      "min_pct": 30.0,
+      "max_pct": 30.0
+    },
+    "432|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 22.0,
+      "min_pct": 22.0,
+      "max_pct": 22.0
+    },
+    "356|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 90.0,
+      "min_pct": 90.0,
+      "max_pct": 90.0
+    },
+    "506|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 26.0,
+      "min_pct": 26.0,
+      "max_pct": 26.0
+    },
+    "080|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 50.0,
+      "min_pct": 50.0,
+      "max_pct": 50.0
+    },
     "120|vivienda": {
       "n": 1,
       "n_con_puja": 1,
@@ -688,6 +752,14 @@
       "min_pct": 80.0,
       "max_pct": 80.0
     },
+    "468|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 86.4,
+      "min_pct": 86.4,
+      "max_pct": 86.4
+    },
     "047|vivienda": {
       "n": 1,
       "n_con_puja": 1,
@@ -703,14 +775,6 @@
       "mediana_pct_adjudicacion": 60.0,
       "min_pct": 60.0,
       "max_pct": 60.0
-    },
-    "301|vivienda": {
-      "n": 1,
-      "n_con_puja": 1,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 15.0,
-      "min_pct": 15.0,
-      "max_pct": 15.0
     },
     "224|terreno": {
       "n": 1,
@@ -728,6 +792,14 @@
       "min_pct": 49.8,
       "max_pct": 49.8
     },
+    "301|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 15.0,
+      "min_pct": 15.0,
+      "max_pct": 15.0
+    },
     "435|vivienda": {
       "n": 1,
       "n_con_puja": 0,
@@ -735,14 +807,6 @@
       "mediana_pct_adjudicacion": null,
       "min_pct": null,
       "max_pct": null
-    },
-    "468|vivienda": {
-      "n": 1,
-      "n_con_puja": 1,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 86.4,
-      "min_pct": 86.4,
-      "max_pct": 86.4
     },
     "046|vivienda": {
       "n": 1,
@@ -872,21 +936,13 @@
       "min_pct": 52.0,
       "max_pct": 52.0
     },
-    "082|vivienda": {
-      "n": 1,
-      "n_con_puja": 0,
-      "pct_desiertas": 100.0,
-      "mediana_pct_adjudicacion": null,
-      "min_pct": null,
-      "max_pct": null
-    },
-    "340|vivienda": {
+    "153|vivienda": {
       "n": 1,
       "n_con_puja": 1,
       "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 70.0,
-      "min_pct": 70.0,
-      "max_pct": 70.0
+      "mediana_pct_adjudicacion": 86.0,
+      "min_pct": 86.0,
+      "max_pct": 86.0
     },
     "234|vivienda": {
       "n": 1,
@@ -896,6 +952,14 @@
       "min_pct": 72.0,
       "max_pct": 72.0
     },
+    "340|vivienda": {
+      "n": 1,
+      "n_con_puja": 1,
+      "pct_desiertas": 0.0,
+      "mediana_pct_adjudicacion": 70.0,
+      "min_pct": 70.0,
+      "max_pct": 70.0
+    },
     "400|vivienda": {
       "n": 1,
       "n_con_puja": 1,
@@ -903,14 +967,6 @@
       "mediana_pct_adjudicacion": 54.3,
       "min_pct": 54.3,
       "max_pct": 54.3
-    },
-    "153|vivienda": {
-      "n": 1,
-      "n_con_puja": 1,
-      "pct_desiertas": 0.0,
-      "mediana_pct_adjudicacion": 86.0,
-      "min_pct": 86.0,
-      "max_pct": 86.0
     },
     "247|vivienda": {
       "n": 1,
@@ -994,6 +1050,84 @@
     }
   },
   "ultimos_cierres": [
+    {
+      "id_subasta": "SUB-AT-2026-26R4586001211",
+      "provincia": "ciudad-real",
+      "codigo_postal": "13440",
+      "localidad": "Ciudad Real • ARGAMASILLA DE CALATRAVA",
+      "subtipo": "vivienda",
+      "regimen_legal": "AEAT_5PCT",
+      "valor_subasta": 9733.95,
+      "mejor_postura_final": 5000.0,
+      "pct_adjudicacion": 51.4,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-21T20:54:31"
+    },
+    {
+      "id_subasta": "SUB-JA-2019-136283",
+      "provincia": "barcelona",
+      "codigo_postal": "08222",
+      "localidad": "Barcelona • Terrassa",
+      "subtipo": "vivienda",
+      "regimen_legal": "PRE_2025",
+      "valor_subasta": 547500.0,
+      "mejor_postura_final": 164250.0,
+      "pct_adjudicacion": 30.0,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-21T20:43:10"
+    },
+    {
+      "id_subasta": "SUB-JA-2026-268869",
+      "provincia": "tarragona",
+      "codigo_postal": "43202",
+      "localidad": "Tarragona • REUS",
+      "subtipo": "vivienda",
+      "regimen_legal": "PRE_2025",
+      "valor_subasta": 334003.7,
+      "mejor_postura_final": 73480.77,
+      "pct_adjudicacion": 22.0,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-21T20:06:43"
+    },
+    {
+      "id_subasta": "SUB-JA-2026-267849",
+      "provincia": "las-palmas",
+      "codigo_postal": "35630",
+      "localidad": "Las Palmas • ANTIGUA",
+      "subtipo": "vivienda",
+      "regimen_legal": "PRE_2025",
+      "valor_subasta": 83576.25,
+      "mejor_postura_final": 75218.4,
+      "pct_adjudicacion": 90.0,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-21T19:37:02"
+    },
+    {
+      "id_subasta": "SUB-JA-2026-268821",
+      "provincia": "zaragoza",
+      "codigo_postal": "50600",
+      "localidad": "Zaragoza • Ejea de los Caballeros",
+      "subtipo": "vivienda",
+      "regimen_legal": "PRE_2025",
+      "valor_subasta": 46110.0,
+      "mejor_postura_final": 11988.6,
+      "pct_adjudicacion": 26.0,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-21T18:22:05"
+    },
+    {
+      "id_subasta": "SUB-JA-2026-268476",
+      "provincia": "barcelona",
+      "codigo_postal": "08019",
+      "localidad": "Barcelona • BARCELONA",
+      "subtipo": "vivienda",
+      "regimen_legal": "PRE_2025",
+      "valor_subasta": 193392.0,
+      "mejor_postura_final": 96696.0,
+      "pct_adjudicacion": 50.0,
+      "quedo_desierta": false,
+      "fecha_conclusion": "2026-12-21T18:00:00"
+    },
     {
       "id_subasta": "SUB-JV-2026-269146",
       "provincia": "castellon",
@@ -1110,84 +1244,6 @@
       "pct_adjudicacion": 66.0,
       "quedo_desierta": false,
       "fecha_conclusion": "2026-12-17T19:42:58"
-    },
-    {
-      "id_subasta": "SUB-JA-2026-269103",
-      "provincia": "madrid",
-      "codigo_postal": "28941",
-      "localidad": "Madrid • FUENLABRADA",
-      "subtipo": "vivienda",
-      "regimen_legal": "PRE_2025",
-      "valor_subasta": 315153.0,
-      "mejor_postura_final": 163879.56,
-      "pct_adjudicacion": 52.0,
-      "quedo_desierta": false,
-      "fecha_conclusion": "2026-12-17T19:03:36"
-    },
-    {
-      "id_subasta": "SUB-JA-2026-269186",
-      "provincia": "baleares",
-      "codigo_postal": "07008",
-      "localidad": "Islas Baleares • PALMA",
-      "subtipo": "vivienda",
-      "regimen_legal": "PRE_2025",
-      "valor_subasta": 238941.7,
-      "mejor_postura_final": 186374.37,
-      "pct_adjudicacion": 78.0,
-      "quedo_desierta": false,
-      "fecha_conclusion": "2026-12-17T19:00:55"
-    },
-    {
-      "id_subasta": "SUB-JA-2026-264226",
-      "provincia": "murcia",
-      "codigo_postal": "30203",
-      "localidad": "Murcia • Cartagena",
-      "subtipo": "vivienda",
-      "regimen_legal": "PRE_2025",
-      "valor_subasta": 91364.0,
-      "mejor_postura_final": 40200.38,
-      "pct_adjudicacion": 44.0,
-      "quedo_desierta": false,
-      "fecha_conclusion": "2026-12-17T18:51:53"
-    },
-    {
-      "id_subasta": "SUB-JA-2026-269114",
-      "provincia": "jaen",
-      "codigo_postal": "23700",
-      "localidad": "Jaén • LINARES",
-      "subtipo": "vivienda",
-      "regimen_legal": "PRE_2025",
-      "valor_subasta": 169696.62,
-      "mejor_postura_final": 111999.69,
-      "pct_adjudicacion": 66.0,
-      "quedo_desierta": false,
-      "fecha_conclusion": "2026-12-17T18:50:38"
-    },
-    {
-      "id_subasta": "SUB-JA-2026-269099",
-      "provincia": "lleida",
-      "codigo_postal": "25001",
-      "localidad": "Lleida • LLEIDA",
-      "subtipo": "vivienda",
-      "regimen_legal": "PRE_2025",
-      "valor_subasta": 244846.0,
-      "mejor_postura_final": 85000.0,
-      "pct_adjudicacion": 34.7,
-      "quedo_desierta": false,
-      "fecha_conclusion": "2026-12-17T18:35:28"
-    },
-    {
-      "id_subasta": "SUB-JA-2025-251753",
-      "provincia": "alicante",
-      "codigo_postal": "03640",
-      "localidad": "Alicante • MONOVAR",
-      "subtipo": "vivienda",
-      "regimen_legal": "PRE_2025",
-      "valor_subasta": 98701.34,
-      "mejor_postura_final": 88830.9,
-      "pct_adjudicacion": 90.0,
-      "quedo_desierta": false,
-      "fecha_conclusion": "2026-12-17T18:15:55"
     }
   ]
 }
