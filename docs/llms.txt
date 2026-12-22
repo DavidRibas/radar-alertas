@@ -1,0 +1,46 @@
+# RadarAlertas
+
+> Plataforma española de inteligencia sobre datos públicos oficiales (BOE, AEAT, Notariado, Catastro y BDNS): subastas judiciales y administrativas de inmuebles y vehículos, Observatorio de precios reales de cierre del BOE, Calculadora Inmobiliaria 2026 por Comunidad Autónoma, empleo público, licitaciones y ayudas.
+
+RadarAlertas analiza y estructura expedientes públicos oficiales de España para que compradores, inversores y ciudadanos puedan consultar cargas, impuestos autonómicos (ITP/IVA/AJD), Valor de Referencia Catastral, estado posesorio y precios reales de adjudicación antes de pujar o comprar vivienda.
+
+## Herramientas y Secciones Principales
+
+- [Catálogo de Subastas BOE, AEAT y Notariales](https://radaralertas.com/): Buscador diario de viviendas, garajes, locales, terrenos y vehículos en subasta pública en las 52 provincias de España, con filtro por régimen legal (LO 1/2025 vs Pre-2025), mapa y alertas por provincia.
+- [Observatorio de Precios Reales de Cierre del BOE](https://radaralertas.com/observatorio): Dataset público y gratuito (licencia CC BY 4.0) con histórico verificable de precios reales de adjudicación, porcentaje sobre el valor de subasta y tasa de subastas desiertas en `subastas.boe.es`, segmentado por provincia, tipo de activo y régimen legal (LO 1/2025 con depósito del 20% y puja secreta frente al régimen anterior del 5%).
+- [Calculadora Inmobiliaria 2026 por Comunidad Autónoma](https://radaralertas.com/calculadora-inmobiliaria): Calculadora gratuita de gastos totales de compra de vivienda en España (ITP general y reducido, IVA/IGIC, AJD, notaría, registro, gestoría), cuota mensual de hipoteca y rentabilidad neta de alquiler.
+- [Auditor BOE en Vivo por Expediente](https://radaralertas.com/analizar): Consulta y análisis instantáneo introduciendo cualquier código oficial `SUB-...` del Portal de Subastas del BOE.
+- [Curso Gratuito de Subastas Judiciales BOE](https://radaralertas.com/curso): Formación gratuita paso a paso sobre depósitos, cargas preferentes, posesión/okupación, cálculo de puja máxima y vehículos embargados.
+- [Guía Práctica de la LEC y LO 1/2025](https://radaralertas.com/guia): Referencia práctica de los artículos 652, 670, 674 y 675 de la Ley de Enjuiciamiento Civil y los cambios de la Ley Orgánica 1/2025 (depósito del 20%, puja secreta, supresión de prórroga).
+
+## Calculadoras de ITP y Gastos por Comunidad Autónoma (2026)
+
+- [Calculadora ITP Comunidad de Madrid (6%)](https://radaralertas.com/calculadora-inmobiliaria/madrid)
+- [Calculadora ITP Cataluña (10%)](https://radaralertas.com/calculadora-inmobiliaria/cataluna)
+- [Calculadora ITP Andalucía (7%)](https://radaralertas.com/calculadora-inmobiliaria/andalucia)
+- [Calculadora ITP Comunidad Valenciana (10%)](https://radaralertas.com/calculadora-inmobiliaria/comunidad-valenciana)
+- [Calculadora ITP País Vasco (4%)](https://radaralertas.com/calculadora-inmobiliaria/pais-vasco)
+- [Calculadora ITP Galicia (8%)](https://radaralertas.com/calculadora-inmobiliaria/galicia)
+- [Calculadora ITP Castilla y León (8%)](https://radaralertas.com/calculadora-inmobiliaria/castilla-y-leon)
+- [Calculadora ITP y IGIC Canarias (6,5% / 7%)](https://radaralertas.com/calculadora-inmobiliaria/canarias)
+- [Calculadora ITP Castilla-La Mancha (9%)](https://radaralertas.com/calculadora-inmobiliaria/castilla-la-mancha)
+- [Calculadora ITP Región de Murcia (8%)](https://radaralertas.com/calculadora-inmobiliaria/region-de-murcia)
+- [Calculadora ITP Aragón (8%)](https://radaralertas.com/calculadora-inmobiliaria/aragon)
+- [Calculadora ITP Islas Baleares (8%)](https://radaralertas.com/calculadora-inmobiliaria/islas-baleares)
+- [Calculadora ITP Extremadura (8%)](https://radaralertas.com/calculadora-inmobiliaria/extremadura)
+- [Calculadora ITP Asturias (8%)](https://radaralertas.com/calculadora-inmobiliaria/asturias)
+- [Calculadora ITP Navarra (6%)](https://radaralertas.com/calculadora-inmobiliaria/navarra)
+- [Calculadora ITP Cantabria (9%)](https://radaralertas.com/calculadora-inmobiliaria/cantabria)
+- [Calculadora ITP La Rioja (7%)](https://radaralertas.com/calculadora-inmobiliaria/la-rioja)
+
+## Otros Portales Gratuitos de Datos Públicos
+
+- [Empleo Público y Oposiciones BOE](https://radaralertas.com/empleo): Buscador gratuito de convocatorias de empleo público en España filtrable por provincia y requisito de titulación (incluyendo plazas sin carrera universitaria).
+- [Licitaciones y Contratos Públicos](https://radaralertas.com/licitaciones): Concursos y licitaciones oficiales abiertas para empresas y autónomos.
+- [Ayudas y Subvenciones Públicas (BDNS)](https://radaralertas.com/ayudas): Convocatorias activas de subvenciones y ayudas públicas en España.
+
+## Datos Abiertos y Metadatos
+
+- [Sitemap XML completo](https://radaralertas.com/sitemap.xml)
+- [Benchmarks de cierre BOE (JSON)](https://radaralertas.com/data/benchmarks_cierre.json): Estadísticas agregadas por provincia, tipo de bien y régimen legal.
+- [Aviso Legal y Condiciones](https://radaralertas.com/legal)
