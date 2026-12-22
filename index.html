@@ -784,7 +784,7 @@
         <div id="bannerPromoFundador" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 100%); color:#FFFFFF; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; box-shadow:0 4px 14px rgba(15,23,42,.12);">
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13.5px; line-height:1.4;">
                 <span style="background:#10B981; color:#052E16; font-weight:800; font-size:11px; padding:3px 9px; border-radius:999px; letter-spacing:0.03em; text-transform:uppercase;">Promo Lanzamiento</span>
-                <span><strong>1 año de Plan PRO 100% GRATIS</strong> (sin tarjeta) al verificar tu email · Quedan <strong id="promoPlazasRestantes" style="color:#38BDF8;">45</strong> plazas en esta ronda.</span>
+                <span><strong>1 año de Plan PRO 100% GRATIS</strong> (sin tarjeta) · <strong id="promoDiasRestantes" style="color:#FDE047;">Quedan 9 días</strong> (hasta el 31 dic) o <strong id="promoPlazasRestantes" style="color:#38BDF8;">45</strong> plazas.</span>
             </div>
             <button type="button" onclick="abrirModalRegistroFree()" style="background:#38BDF8; color:#0F172A; border:none; border-radius:8px; padding:8px 14px; font-weight:800; font-size:13px; cursor:pointer; white-space:nowrap;">Reclamar plaza gratis →</button>
         </div>
@@ -5390,6 +5390,17 @@
                     return;
                 }
             } catch(e) {}
+            const finPromo = new Date('2026-12-31T23:59:59+01:00');
+            const diffMs = finPromo.getTime() - Date.now();
+            const dias = Math.ceil(diffMs / 86400000);
+            const elDias = document.getElementById('promoDiasRestantes');
+            if (diffMs <= 0) {
+                if (banner) banner.style.display = 'none';
+                return;
+            }
+            if (elDias) {
+                elDias.textContent = dias <= 1 ? '¡Último día!' : ('Quedan ' + dias + ' días');
+            }
             try {
                 const r = await fetch('https://radar-alertas-bot.onrender.com/api/promo/fundador', { cache: 'no-cache' });
                 const d = await r.json();
