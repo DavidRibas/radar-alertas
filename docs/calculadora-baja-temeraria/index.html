@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Baja Temeraria en Licitaciones (Art. 85 RGLCAP / LCSP) | RadarAlertas</title>
+  <meta name="description" content="Calcula gratis el umbral de oferta anormalmente baja o baja temeraria en licitaciones públicas de España según el artículo 85 del RGLCAP.">
+  <link rel="canonical" href="https://radaralertas.com/calculadora-baja-temeraria">
+  <meta property="og:title" content="Calculadora de Baja Temeraria en Licitaciones (Art. 85 RGLCAP / LCSP) | RadarAlertas">
+  <meta property="og:description" content="Calcula gratis el umbral de oferta anormalmente baja o baja temeraria en licitaciones públicas de España según el artículo 85 del RGLCAP.">
+  <meta property="og:url" content="https://radaralertas.com/calculadora-baja-temeraria">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de Baja Temeraria en Licitaciones (Art. 85 RGLCAP / LCSP) | RadarAlertas", "url": "https://radaralertas.com/calculadora-baja-temeraria", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "es-ES"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://radaralertas.com"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://radaralertas.com/calculadoras"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de Baja Temeraria en Licitaciones Públicas", "item": "https://radaralertas.com/calculadora-baja-temeraria"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pasa si mi oferta incurre en baja temeraria?", "acceptedAnswer": {"@type": "Answer", "text": "No quedas excluido automáticamente: la Mesa de Contratación debe darte audiencia (Art. 149 LCSP) para que justifiques con números reales la viabilidad de tu precio."}}, {"@type": "Question", "name": "¿Sirve esta fórmula para todas las licitaciones?", "acceptedAnswer": {"@type": "Answer", "text": "Aplica la regla por defecto del Art. 85 del RGLCAP cuando el precio es el único criterio. Si el pliego (PCAP) establece varios criterios, revisa siempre la fórmula específica del pliego."}}]}</script>
+  <style>
+    :root { --bg:#F8FAFC; --surface:#FFFFFF; --subtle:#F1F5F9; --ink:#0F172A; --muted:#475569; --border:#E2E8F0; --primary:#1D4ED8; --primary-bg:#EFF6FF; --green:#047857; --green-bg:#ECFDF5; --amber:#92400E; --amber-bg:#FEF3C7; --red:#B91C1C; --red-bg:#FEF2F2; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:40; }
+    .nav { max-width:1120px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { font-weight:800; font-size:1.05rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:9px; }
+    .brand-mark { width:28px; height:28px; border-radius:7px; background:#0F172A; color:#FFFFFF; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .nav-links { display:flex; gap:14px; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-weight:600; font-size:0.86rem; }
+    .nav-links a:hover, .nav-links a.active { color:var(--primary); }
+    .wrap { max-width:1120px; margin:0 auto; padding:26px 20px 64px; }
+    .crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+    .crumb a { color:var(--primary); text-decoration:none; font-weight:600; }
+    .badge { display:inline-block; background:var(--primary-bg); color:var(--primary); font-weight:700; font-size:0.75rem; padding:4px 10px; border-radius:999px; margin-bottom:10px; text-transform:uppercase; }
+    h1 { font-size:clamp(1.6rem, 3.2vw, 2.25rem); line-height:1.18; margin:0 0 10px; letter-spacing:-0.02em; }
+    .lead { color:var(--muted); font-size:1rem; max-width:820px; margin:0 0 24px; }
+    .grid-main { display:grid; grid-template-columns:1.02fr 0.98fr; gap:20px; align-items:start; }
+    @media (max-width:860px) { .grid-main { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:0 1px 3px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:1.1rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+    @media (max-width:560px) { .form-row { grid-template-columns:1fr; } }
+    label { display:block; font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:5px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-size:0.95rem; font-family:inherit; background:#fff; color:var(--ink); }
+    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
+    .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+    .kpi { background:var(--subtle); border-radius:12px; padding:14px; }
+    .kpi.highlight { background:#0F172A; color:#fff; }
+    .kpi.highlight .kpi-lbl { color:#94A3B8; }
+    .kpi.green { background:var(--green-bg); color:var(--green); }
+    .kpi.amber { background:var(--amber-bg); color:var(--amber); }
+    .kpi.red { background:var(--red-bg); color:var(--red); }
+    .kpi-lbl { font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; color:var(--muted); }
+    .kpi-val { font-size:1.38rem; font-weight:800; margin-top:4px; }
+    .breakdown { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    .breakdown td { padding:8px 0; border-bottom:1px solid var(--border); }
+    .breakdown td:last-child { text-align:right; font-weight:700; }
+    .breakdown tr.total td { border-bottom:none; font-size:1rem; padding-top:12px; }
+    .note-box { background:var(--amber-bg); color:var(--amber); border-radius:10px; padding:10px 12px; font-size:0.83rem; margin-top:10px; }
+    .cta-banner { margin-top:20px; background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 100%); color:#fff; border-radius:16px; padding:20px; }
+    .cta-banner h3 { margin:0 0 6px; font-size:1.1rem; }
+    .cta-banner p { margin:0 0 14px; color:#CBD5E1; font-size:0.9rem; }
+    .cta-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .btn-primary { display:inline-block; background:#38BDF8; color:#0F172A; font-weight:800; text-decoration:none; padding:10px 15px; border-radius:10px; font-size:0.88rem; }
+    .btn-ghost { display:inline-block; background:rgba(255,255,255,.12); color:#fff; font-weight:700; text-decoration:none; padding:10px 15px; border-radius:10px; font-size:0.88rem; }
+    .section { margin-top:34px; }
+    .section h2 { font-size:1.22rem; margin:0 0 12px; }
+    .suite-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:12px; }
+    .suite-card { display:flex; flex-direction:column; gap:6px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px; text-decoration:none; color:var(--ink); transition:border-color .15s, transform .15s; }
+    .suite-card:hover { border-color:var(--primary); transform:translateY(-2px); }
+    .suite-tag { font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; }
+    .suite-title { font-weight:800; font-size:0.98rem; }
+    .suite-desc { font-size:0.84rem; color:var(--muted); }
+    .faq-item { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+    .faq-item summary { font-weight:700; cursor:pointer; font-size:0.95rem; }
+    .faq-item p { margin:8px 0 0; color:var(--muted); font-size:0.9rem; }
+    footer { margin-top:46px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.82rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    footer a { color:var(--muted); text-decoration:none; font-weight:600; }
+</style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="/">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12L18.5 5.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
+        <span>RadarAlertas</span>
+      </a>
+      <div class="nav-links">
+        <a href="/">Subastas</a>
+        <a href="/observatorio">Observatorio</a>
+        <a href="/calculadoras" class="active">Calculadoras</a>
+        <a href="/empleo">Empleo</a>
+        <a href="/licitaciones">Concursos</a>
+        <a href="/ayudas">Ayudas</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="crumb"><a href="/">Inicio</a> › <a href="/calculadoras">Calculadoras</a> › LICITACIONES · LCSP</div>
+    <span class="badge">LICITACIONES · LCSP</span>
+    <h1>Calculadora de Baja Temeraria en Licitaciones Públicas</h1>
+    <p class="lead">Comprueba en segundos si tu oferta económica entra en presunción de anormalidad según el número de licitadores y el Art. 85 del RGLCAP.</p>
+    
+    <div class="grid-main">
+      <section class="card">
+        <h2>Ofertas presentadas en la licitación</h2>
+        <div class="form-row">
+          <div><label for="lPbl">Presupuesto Base de Licitación sin IVA (€)</label><input type="number" id="lPbl" value="100000" step="1000" oninput="calc()"></div>
+          <div><label for="lMia">Tu oferta propuesta sin IVA (€)</label><input type="number" id="lMia" value="76000" step="1000" oninput="calc()"></div>
+        </div>
+        <label for="lOtras">Ofertas de los demás licitadores (separadas por comas, en €)</label>
+        <textarea id="lOtras" rows="3" oninput="calc()">88000, 85000, 91000, 84000</textarea>
+        <div class="note-box">Aplica la regla oficial del <strong>Art. 85 del RGLCAP</strong> (criterio precio como único criterio de adjudicación en LCSP).</div>
+      </section>
+      <section class="card">
+        <h2>Análisis de oferta anormalmente baja</h2>
+        <div class="kpi-grid">
+          <div class="kpi highlight"><div class="kpi-lbl">Umbral baja temeraria</div><div class="kpi-val" id="kUmb">-</div></div>
+          <div class="kpi green" id="boxEst"><div class="kpi-lbl">Estado de tu oferta</div><div class="kpi-val" id="kEst">-</div></div>
+          <div class="kpi"><div class="kpi-lbl">Media de ofertas</div><div class="kpi-val" id="kMed">-</div></div>
+          <div class="kpi"><div class="kpi-lbl">Tu baja sobre PBL</div><div class="kpi-val" id="kBaja">-</div></div>
+        </div>
+        <table class="breakdown">
+          <tr><td>Número total de licitadores</td><td id="bN">-</td></tr>
+          <tr><td>Regla Art. 85 RGLCAP aplicada</td><td id="bRegla">-</td></tr>
+          <tr><td>Margen respecto al umbral temerario</td><td id="bMarg">-</td></tr>
+        </table>
+        <div class="cta-banner">
+          <h3>¿Buscas licitaciones y contratos públicos abiertos hoy?</h3>
+          <p>Consulta contratos públicos filtrados y alertas gratuitas para empresas y autónomos.</p>
+          <div class="cta-actions">
+            <a class="btn-primary" href="/licitaciones">Ver Licitaciones abiertas →</a>
+            <a class="btn-ghost" href="/ayudas">Ver Ayudas para empresas</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    
+    
+    <section class="section">
+      <h2>Más calculadoras gratuitas en RadarAlertas</h2>
+      <div class="suite-grid"><a class="suite-card" href="/calculadora-inmobiliaria"><span class="suite-tag" style="color:#1D4ED8;">Inmuebles</span><span class="suite-title">Calculadora ITP y Gastos Vivienda</span><span class="suite-desc">ITP por las 17 CCAA, IVA/AJD, notaría, registro y rentabilidad.</span></a>
+<a class="suite-card" href="/calculadora-puja-subasta"><span class="suite-tag" style="color:#0F172A;">Subastas BOE</span><span class="suite-title">Calculadora Puja Máxima Subasta BOE</span><span class="suite-desc">Depósito LO 1/2025 (20%), tramos Art. 670 LEC y margen neto.</span></a>
+<a class="suite-card" href="/calculadora-hipoteca"><span class="suite-tag" style="color:#2563EB;">Inmuebles</span><span class="suite-title">Calculadora Hipoteca y Sueldo Necesario</span><span class="suite-desc">Cuota mensual, intereses totales y ratio de esfuerzo salarial.</span></a>
+<a class="suite-card" href="/calculadora-plusvalia-municipal"><span class="suite-tag" style="color:#0284C7;">Inmuebles</span><span class="suite-title">Calculadora Plusvalía Municipal 2026</span><span class="suite-desc">Compara método objetivo vs. ganancia real (elige el más barato).</span></a>
+<a class="suite-card" href="/calculadora-transferencia-coche"><span class="suite-tag" style="color:#0D9488;">Vehículos</span><span class="suite-title">Calculadora Transferencia de Coche</span><span class="suite-desc">ITP de vehículos por CCAA + tasa oficial DGT (55,70 €).</span></a>
+<a class="suite-card" href="/calculadora-sueldo-funcionario"><span class="suite-tag" style="color:#059669;">Empleo Público</span><span class="suite-title">Calculadora Sueldo Funcionario 2026</span><span class="suite-desc">Grupos A1, A2, B, C1 y C2: sueldo base, trienios y neto aprox.</span></a>
+<a class="suite-card" href="/calculadora-irpf-ayudas"><span class="suite-tag" style="color:#7C3AED;">Ayudas BDNS</span><span class="suite-title">Calculadora IRPF Subvenciones y Ayudas</span><span class="suite-desc">Estima cuánto tributa en tu Renta una ayuda pública o bono.</span></a></div>
+    </section>
+    
+    <section class="section">
+      <h2>Preguntas frecuentes</h2>
+      <details class="faq-item"><summary>¿Qué pasa si mi oferta incurre en baja temeraria?</summary><p>No quedas excluido automáticamente: la Mesa de Contratación debe darte audiencia (Art. 149 LCSP) para que justifiques con números reales la viabilidad de tu precio.</p></details>
+<details class="faq-item"><summary>¿Sirve esta fórmula para todas las licitaciones?</summary><p>Aplica la regla por defecto del Art. 85 del RGLCAP cuando el precio es el único criterio. Si el pliego (PCAP) establece varios criterios, revisa siempre la fórmula específica del pliego.</p></details>
+    </section>
+    <footer>
+      <span>© 2026 RadarAlertas · Cálculos orientativos según normativa española vigente en 2026.</span>
+      <span><a href="/">Subastas BOE</a> · <a href="/observatorio">Observatorio</a> · <a href="/calculadoras">Calculadoras</a> · <a href="/legal">Aviso Legal</a></span>
+    </footer>
+  </main>
+  <script>
+    function fmt(n){return Math.round(n).toLocaleString('es-ES')+' €';}
+    function calc(){
+      const pbl=Math.max(1,+document.getElementById('lPbl').value||100000);
+      const mia=Math.max(0,+document.getElementById('lMia').value||0);
+      const raw=(document.getElementById('lOtras').value||'').split(/[,;\n]+/).map(x=>parseFloat(x.trim())).filter(x=>!isNaN(x)&&x>0);
+      const all=[mia,...raw].filter(x=>x>0);
+      const n=all.length;
+      const media=all.reduce((a,b)=>a+b,0)/Math.max(1,n);
+      let umbral=0, regla='';
+      if(n===1){ umbral=pbl*0.75; regla='1 licitador: baja > 25% PBL'; }
+      else if(n===2){ const otra=raw[0]||mia; umbral=otra*0.80; regla='2 licitadores: > 20% inferior a la otra'; }
+      else if(n===3){ umbral=Math.min(media*0.90, pbl*0.75); regla='3 licitadores: > 10% inferior a la media'; }
+      else {
+        const filtradas=all.filter(x=>x<=media*1.10);
+        const media2=(filtradas.length?filtradas:all).reduce((a,b)=>a+b,0)/Math.max(1,(filtradas.length?filtradas:all).length);
+        umbral=media2*0.90;
+        regla='4+ licitadores: > 10% inferior a media depurada';
+      }
+      const temeraria=mia<umbral;
+      const bajaPct=((pbl-mia)/pbl)*100;
+      const diff=mia-umbral;
+      document.getElementById('kUmb').textContent=fmt(umbral);
+      document.getElementById('kEst').textContent=temeraria?'⚠️ EN BAJA TEMERARIA':'✅ OFERTA ADMITIDA';
+      document.getElementById('boxEst').className='kpi '+(temeraria?'red':'green');
+      document.getElementById('kMed').textContent=fmt(media);
+      document.getElementById('kBaja').textContent=bajaPct.toFixed(1)+'%';
+      document.getElementById('bN').textContent=n+' ofertas';
+      document.getElementById('bRegla').textContent=regla;
+      document.getElementById('bMarg').textContent=(diff>=0?'+':'')+fmt(diff);
+    }
+    calc();
+    </script>
+  <script src="/assets/radar-tracker.js" defer></script>
+</body>
+</html>

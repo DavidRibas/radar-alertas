@@ -530,6 +530,20 @@ def generar_paginas_seo_provincias(oportunidades: List[Dict] = None) -> int:
                 continue
             urls.append((f"{SITE_URL}/calculadora-inmobiliaria/{f_calc.stem}", "monthly", "0.85"))
 
+    # Incluir Suite Completa de Calculadoras (/calculadoras + 7 calculadoras verticales)
+    for slug_c, prio_c in [
+        ("calculadoras", "0.95"),
+        ("calculadora-puja-subasta", "0.9"),
+        ("calculadora-hipoteca", "0.9"),
+        ("calculadora-plusvalia-municipal", "0.9"),
+        ("calculadora-transferencia-coche", "0.9"),
+        ("calculadora-sueldo-funcionario", "0.9"),
+        ("calculadora-baja-temeraria", "0.85"),
+        ("calculadora-irpf-ayudas", "0.85"),
+    ]:
+        if (DOCS_DIR / slug_c / "index.html").exists():
+            urls.append((f"{SITE_URL}/{slug_c}", "monthly", prio_c))
+
     sm_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, freq, prio in urls:
         sm_lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod_iso}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
