@@ -780,6 +780,15 @@
             <p class="hero-sub">Consulta dirección exacta, edicto PDF del Juzgado, situación de cargas e ITP antes de pujar en subastas.boe.es.</p>
         </section>
 
+        <!-- Franja Promo Lanzamiento Real (45 plazas de 1 año PRO gratis sin tarjeta) -->
+        <div id="bannerPromoFundador" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 100%); color:#FFFFFF; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; box-shadow:0 4px 14px rgba(15,23,42,.12);">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13.5px; line-height:1.4;">
+                <span style="background:#10B981; color:#052E16; font-weight:800; font-size:11px; padding:3px 9px; border-radius:999px; letter-spacing:0.03em; text-transform:uppercase;">Promo Lanzamiento</span>
+                <span><strong>1 año de Plan PRO 100% GRATIS</strong> (sin tarjeta) al verificar tu email · Quedan <strong id="promoPlazasRestantes" style="color:#38BDF8;">45</strong> plazas en esta ronda.</span>
+            </div>
+            <button type="button" onclick="abrirModalRegistroFree()" style="background:#38BDF8; color:#0F172A; border:none; border-radius:8px; padding:8px 14px; font-weight:800; font-size:13px; cursor:pointer; white-space:nowrap;">Reclamar plaza gratis →</button>
+        </div>
+
         <!-- 3. Buscador Unificado y Filtros -->
         <section class="search-panel" id="catalogo">
             <div class="search-row">
@@ -1049,16 +1058,16 @@
             <div class="pricing-grid">
                 <div class="plan-card">
                     <div>
-                        <div class="plan-head-row"><span class="plan-title">Gratuito + 3 Pruebas</span><span class="plan-tag green">3 gratis</span></div>
-                        <div class="plan-price"><span class="amount">0 €</span><span class="period">· 1,00 € por expediente extra</span></div>
+                        <div class="plan-head-row"><span class="plan-title" id="planFreeTitle">Lanzamiento · 1 Año PRO Gratis</span><span class="plan-tag green" id="planFreeTag">45 plazas</span></div>
+                        <div class="plan-price"><span class="amount">0 €</span><span class="period">· 1,00 € por expediente suelto</span></div>
                         <ul class="plan-features">
-                            <li><span class="check">✓</span><span><strong>3 desbloqueos gratis de prueba</strong> al verificar tu email (código de 6 dígitos)</span></li>
+                            <li><span class="check">✓</span><span id="planFreeLi1"><strong>1 año de acceso PRO ilimitado GRATIS</strong> para las primeras 45 plazas verificadas (sin tarjeta)</span></li>
                             <li><span class="check">✓</span><span>Catálogo vivo (BOE, AEAT y Notariales), mapa y Observatorio de Cierres</span></li>
                             <li><span class="check">✓</span><span>Semáforo de riesgo gratuito (LO 1/2025, Catastro y ocupación) + Curso y Guía LEC</span></li>
-                            <li><span class="check">✓</span><span>Expedientes sueltos extra por <strong>1,00 €</strong> (pago único, sin suscripción)</span></li>
+                            <li><span class="check">✓</span><span>Sin registro o tras la promo: expedientes sueltos por <strong>1,00 €</strong> (pago único)</span></li>
                         </ul>
                     </div>
-                    <button type="button" onclick="abrirModalRegistroFree()" class="plan-btn plan-btn-outline" style="width:100%; cursor:pointer;">Registrarse gratis (3 desbloqueos) →</button>
+                    <button type="button" id="planFreeBtn" onclick="abrirModalRegistroFree()" class="plan-btn plan-btn-outline" style="width:100%; cursor:pointer;">Reclamar 1 año PRO gratis →</button>
                 </div>
 
                 <div class="plan-card plan-featured">
@@ -1456,20 +1465,20 @@
         </div>
     </div>
 
-    <!-- Modal Registro Gratuito 0 € (3 desbloqueos de prueba con OTP email) -->
+    <!-- Modal Registro Gratuito 0 € (Promo 45 plazas 1 año PRO gratis / 3 desbloqueos con OTP email) -->
     <div class="modal-overlay" id="modalRegistroFree" onclick="if(event.target===this)cerrarModales()">
         <div class="modal-box" style="max-width:440px;">
             <button class="modal-close" onclick="cerrarModales()">✕</button>
             <div class="modal-header" style="margin-bottom:12px;">
-                <h3 class="modal-title">🎁 Registro Gratuito (0 €)</h3>
-                <p class="modal-sub" style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Verifica tu email con un código de 6 dígitos y consigue <strong>3 desbloqueos gratuitos</strong> sin tarjeta.</p>
+                <h3 class="modal-title" id="modalFreeTitle">🎁 1 Año PRO 100% Gratis (0 €)</h3>
+                <p class="modal-sub" id="modalFreeSub" style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Verifica tu email con un código de 6 dígitos y activa <strong>1 año de Plan PRO ilimitado gratis</strong> sin tarjeta (quedan <strong id="modalPromoPlazas">45</strong> plazas).</p>
             </div>
             <div style="display:flex; flex-direction:column; gap:10px;">
                 <input id="freeRegEmailInput" type="email" placeholder="tu@email.com" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid var(--border-strong,#CBD5E1); font-size:14px; background:var(--surface,#fff); color:var(--ink,#0F172A);" />
-                <button type="button" id="btnTrialSolicitar" onclick="solicitarCodigoTrial3()" class="btn-pay-single" style="width:100%; border:none; cursor:pointer; background:#059669;">Enviar código de 6 dígitos (3 gratis) →</button>
+                <button type="button" id="btnTrialSolicitar" onclick="solicitarCodigoTrial3()" class="btn-pay-single" style="width:100%; border:none; cursor:pointer; background:#059669;">Enviar código de 6 dígitos (0 €) →</button>
                 <div id="unlockTrialOtpRow" style="display:none; flex-direction:column; gap:8px; margin-top:4px;">
                     <input id="unlockOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="Introduce el código de 6 dígitos" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1.5px solid #3B82F6; font-size:16px; font-weight:700; letter-spacing:4px; text-align:center; background:#fff; color:#0F172A;" />
-                    <button type="button" id="btnTrialVerificar" onclick="verificarCodigoTrial3()" class="btn-pay-single" style="width:100%; border:none; cursor:pointer;">Activar mis 3 desbloqueos gratis →</button>
+                    <button type="button" id="btnTrialVerificar" onclick="verificarCodigoTrial3()" class="btn-pay-single" style="width:100%; border:none; cursor:pointer;">Activar mi acceso gratis →</button>
                 </div>
                 <div id="unlockTrialMsg" style="font-size:12.5px; font-weight:600; min-height:18px;"></div>
             </div>
@@ -5393,6 +5402,44 @@
                 if (btn) { btn.disabled = false; btn.textContent = 'Enviar código de 6 dígitos (3 gratis) →'; }
             }
         }
+        (async function cargarEstadoPromoFundador() {
+            const banner = document.getElementById('bannerPromoFundador');
+            try {
+                if (localStorage.getItem('radar_pro_activo') === 'true') {
+                    if (banner) banner.style.display = 'none';
+                    return;
+                }
+            } catch(e) {}
+            try {
+                const r = await fetch('https://radar-alertas-bot.onrender.com/api/promo/fundador', { cache: 'no-cache' });
+                const d = await r.json();
+                if (!d || !d.ok) return;
+                const rest = Number(d.restantes || 0);
+                if (d.activa && rest > 0) {
+                    const el1 = document.getElementById('promoPlazasRestantes');
+                    const el2 = document.getElementById('modalPromoPlazas');
+                    const tag = document.getElementById('planFreeTag');
+                    if (el1) el1.textContent = String(rest);
+                    if (el2) el2.textContent = String(rest);
+                    if (tag) tag.textContent = rest + ' plazas';
+                } else {
+                    if (banner) banner.style.display = 'none';
+                    const t = document.getElementById('planFreeTitle');
+                    const tag = document.getElementById('planFreeTag');
+                    const li1 = document.getElementById('planFreeLi1');
+                    const pbtn = document.getElementById('planFreeBtn');
+                    const mt = document.getElementById('modalFreeTitle');
+                    const ms = document.getElementById('modalFreeSub');
+                    if (t) t.textContent = 'Gratuito + 3 Pruebas';
+                    if (tag) tag.textContent = '3 gratis';
+                    if (li1) li1.innerHTML = '<strong>3 desbloqueos gratis de prueba</strong> al verificar tu email (código de 6 dígitos)';
+                    if (pbtn) pbtn.textContent = 'Registrarse gratis (3 desbloqueos) →';
+                    if (mt) mt.textContent = '🎁 Registro Gratuito (0 €)';
+                    if (ms) ms.innerHTML = 'Verifica tu email con un código de 6 dígitos y consigue <strong>3 desbloqueos gratuitos</strong> sin tarjeta.';
+                }
+            } catch(e) {}
+        })();
+
         async function verificarCodigoTrial3() {
             const inp = document.getElementById('freeRegEmailInput');
             const otpInp = document.getElementById('unlockOtpInput');
@@ -5410,15 +5457,30 @@
                 const d = await r.json();
                 if (d && d.ok) {
                     try { localStorage.setItem('radar_user_email', email); } catch(e) {}
-                    if (msg) { msg.style.color = '#065F46'; msg.textContent = '🎉 ¡Activados tus ' + (d.creditos_disponibles || 3) + ' desbloqueos gratis! Ya puedes abrir cualquier expediente del catálogo.'; }
-                    setTimeout(() => { cerrarModales(); location.hash = '#catalogo'; }, 1800);
+                    if (d.promo_fundador_1_ano) {
+                        try {
+                            localStorage.setItem('radar_pro_activo', 'true');
+                            localStorage.setItem('radar_pro_email', email);
+                            if (d.access_code) localStorage.setItem('radar_pro_code', d.access_code);
+                        } catch(e) {}
+                        const banner = document.getElementById('bannerPromoFundador');
+                        if (banner) banner.style.display = 'none';
+                        if (msg) {
+                            msg.style.color = '#065F46';
+                            msg.innerHTML = '🎉 <strong>¡Plaza Fundador activada!</strong> Tienes <strong>1 año de Plan PRO ilimitado GRATIS</strong> (código: ' + (d.access_code || '') + '). Recargando catálogo...';
+                        }
+                        setTimeout(() => { cerrarModales(); location.reload(); }, 1800);
+                    } else {
+                        if (msg) { msg.style.color = '#065F46'; msg.textContent = '🎉 ¡Activados tus ' + (d.creditos_disponibles || 3) + ' desbloqueos gratis! Ya puedes abrir cualquier expediente del catálogo.'; }
+                        setTimeout(() => { cerrarModales(); location.hash = '#catalogo'; }, 1800);
+                    }
                 } else {
                     if (msg) { msg.style.color = '#B91C1C'; msg.textContent = (d && d.error) || 'Código incorrecto.'; }
                 }
             } catch (e) {
                 if (msg) { msg.style.color = '#B91C1C'; msg.textContent = 'Error de conexión. Inténtalo de nuevo.'; }
             } finally {
-                if (btn) { btn.disabled = false; btn.textContent = 'Activar mis 3 desbloqueos gratis →'; }
+                if (btn) { btn.disabled = false; btn.textContent = 'Activar mi acceso gratis →'; }
             }
         }
         async function canjearCreditoModalV2() {

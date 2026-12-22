@@ -1946,8 +1946,35 @@ def iniciar_trial_verificacion(email: str, codigo_otp: str, ip_hash: str = "") -
     return {"ok": True, "email_canon": canon}
 
 
+PLAZAS_PROMO_FUNDADOR = int(os.getenv("PLAZAS_PROMO_FUNDADOR", "45"))
+
+
+def obtener_estado_promo_fundador() -> Dict:
+    """Devuelve el estado real en tiempo real de la ronda de 45 plazas (1 año PRO gratis)."""
+    total = max(0, int(os.getenv("PLAZAS_PROMO_FUNDADOR", str(PLAZAS_PROMO_FUNDADOR))))
+    ocupadas = 0
+    try:
+        conn = obtener_conexion()
+        cursor = conn.cursor()
+        cursor.execute("SELECT COUNT(*) FROM cuentas_pro WHERE plan LIKE ?", ("Plan Fundador%",))
+        row = cursor.fetchone()
+        ocupadas = int(row[0] or 0) if row else 0
+        conn.close()
+    except Exception:
+        ocupadas = 0
+    restantes = max(0, total - ocupadas)
+    return {
+        "ok": True,
+        "activa": restantes > 0,
+        "total": total,
+        "ocupadas": ocupadas,
+        "restantes": restantes,
+        "dias_gratis": 365,
+    }
+
+
 def confirmar_trial_verificacion(email: str, codigo_otp: str, creditos_gratis: int = 3) -> Dict:
-    """Valida el código de 6 dígitos (máx. 5 intentos, 15 min) y abona los 3 desbloqueos gratis una sola vez."""
+    """Valida el código de 6 dígitos (máx. 5 intentos, 15 min) y activa 1 año PRO gratis si quedan plazas fundador (o 3 desbloqueos gratis)."""
     import hashlib as _hl
     import hmac as _hmac
 
@@ -1998,8 +2025,24 @@ def confirmar_trial_verificacion(email: str, codigo_otp: str, creditos_gratis: i
     conn.close()
 
     if changed:
-        nuevo_saldo = abonar_creditos_auditoria(email.strip().lower(), creditos_gratis)
-        return {"ok": True, "creditos_disponibles": nuevo_saldo, "email": email.strip().lower()}
+        email_clean = email.strip().lower()
+        nuevo_saldo = abonar_creditos_auditoria(email_clean, creditos_gratis)
+        promo = obtener_estado_promo_fundador()
+        if promo.get("activa"):
+            access_code = crear_o_renovar_cuenta_pro(
+                email_clean,
+                plan="Plan Fundador 1 Año Gratis",
+                dias=365,
+            )
+            return {
+                "ok": True,
+                "promo_fundador_1_ano": True,
+                "access_code": access_code,
+                "plazas_restantes": max(0, int(promo["restantes"]) - 1),
+                "creditos_disponibles": nuevo_saldo,
+                "email": email_clean,
+            }
+        return {"ok": True, "promo_fundador_1_ano": False, "creditos_disponibles": nuevo_saldo, "email": email_clean}
 
     saldo = obtener_saldo_creditos(email)
     return {"ok": True, "ya_verificado": True, "creditos_disponibles": saldo["creditos_disponibles"]}

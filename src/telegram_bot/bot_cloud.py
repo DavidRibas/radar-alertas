@@ -765,11 +765,22 @@ async def handle_checkout_auditoria_api(request):
     return web.json_response(res, headers=cors)
 
 
+async def handle_promo_fundador_api(request):
+    """GET /api/promo/fundador — Devuelve en tiempo real cuántas plazas quedan de las 45 de 1 año PRO gratis."""
+    from src.telegram_bot.database import obtener_estado_promo_fundador
+
+    cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type"}
+    if request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    estado = await asyncio.to_thread(obtener_estado_promo_fundador)
+    return web.json_response(estado, headers=cors)
+
+
 async def handle_trial_solicitar_api(request):
-    """POST /api/trial/solicitar — Envía código OTP de 6 dígitos por email (Resend) para activar 3 desbloqueos gratis."""
+    """POST /api/trial/solicitar — Envía código OTP de 6 dígitos por email (Resend) para activar 1 año PRO gratis (ronda 45 plazas) o 3 desbloqueos."""
     import secrets as _sec
     import hashlib as _hl
-    from src.telegram_bot.database import iniciar_trial_verificacion
+    from src.telegram_bot.database import iniciar_trial_verificacion, obtener_estado_promo_fundador
 
     cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type"}
     if request.method == "OPTIONS":
@@ -790,27 +801,35 @@ async def handle_trial_solicitar_api(request):
     if not resend_configurado():
         return web.json_response({"ok": False, "error": "Servicio de verificación por correo temporalmente no disponible."}, status=503, headers=cors)
 
+    promo = await asyncio.to_thread(obtener_estado_promo_fundador)
+    es_promo = bool(promo.get("activa"))
+    texto_beneficio = (
+        "tu plaza de <strong>1 año de Plan PRO 100% GRATIS</strong> (sin tarjeta)"
+        if es_promo
+        else "tus <strong>3 desbloqueos gratuitos de prueba</strong>"
+    )
+    asunto = (
+        f"🔑 Tu código ({codigo}) para activar 1 año PRO GRATIS en RadarAlertas"
+        if es_promo
+        else f"🔑 Tu código ({codigo}) para 3 desbloqueos gratis en RadarAlertas"
+    )
     cuerpo = (
         "<div style='font-family:Inter,Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;border:1px solid #E2E8F0;border-radius:12px;'>"
         "<h2 style='margin:0 0 8px;color:#0F172A;'>Tu código de RadarAlertas</h2>"
-        "<p style='color:#475569;font-size:14px;'>Introduce este código en la web para activar tus <strong>3 desbloqueos gratuitos de prueba</strong>:</p>"
+        f"<p style='color:#475569;font-size:14px;'>Introduce este código en la web para activar {texto_beneficio}:</p>"
         f"<div style='font-size:32px;font-weight:800;letter-spacing:6px;text-align:center;padding:16px;background:#EFF6FF;color:#1D4ED8;border-radius:10px;margin:16px 0;'>{codigo}</div>"
         "<p style='font-size:12px;color:#64748B;'>Caduca en 15 minutos. Si no has solicitado este código, puedes ignorar este correo.</p>"
         "</div>"
     )
-    ok_envio = await asyncio.to_thread(
-        enviar_email_resend,
-        email,
-        f"🔑 Tu código ({codigo}) para 3 desbloqueos gratis en RadarAlertas",
-        cuerpo,
-    )
+    ok_envio = await asyncio.to_thread(enviar_email_resend, email, asunto, cuerpo)
     if not ok_envio:
         return web.json_response({"ok": False, "error": "No se pudo enviar el correo de verificación. Revisa la dirección."}, status=502, headers=cors)
     return web.json_response({"ok": True, "mensaje": "Te hemos enviado un código de 6 dígitos a tu correo."}, headers=cors)
 
 
 async def handle_trial_verificar_api(request):
-    """POST /api/trial/verificar — Valida el OTP de 6 dígitos y abona 3 desbloqueos gratis en Neon."""
+    """POST /api/trial/verificar — Valida el OTP de 6 dígitos y activa 1 año PRO gratis (si quedan plazas) o 3 desbloqueos."""
+    global app_instance
     from src.telegram_bot.database import confirmar_trial_verificacion
 
     cors = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type"}
@@ -823,6 +842,21 @@ async def handle_trial_verificar_api(request):
     email = str(body.get("email") or "").strip().lower()
     codigo = str(body.get("codigo") or "").strip()
     res = await asyncio.to_thread(confirmar_trial_verificacion, email, codigo, 3)
+    if res.get("ok") and res.get("promo_fundador_1_ano") and app_instance and ADMIN_CHAT_ID:
+        try:
+            rest = res.get("plazas_restantes", 0)
+            await app_instance.bot.send_message(
+                chat_id=ADMIN_CHAT_ID,
+                text=(
+                    f"🎉 <b>¡NUEVA PLAZA FUNDADOR (1 AÑO PRO GRATIS)!</b>\n"
+                    f"📧 Email: <code>{email}</code>\n"
+                    f"🔑 Código: <code>{res.get('access_code', '')}</code>\n"
+                    f"🎟️ Plazas restantes: <b>{rest}</b>"
+                ),
+                parse_mode="HTML",
+            )
+        except Exception:
+            pass
     return web.json_response(res, status=200 if res.get("ok") else 400, headers=cors)
 
 
@@ -1923,6 +1957,8 @@ async def main():
     server.router.add_route("OPTIONS", "/api/auditar", handle_auditar_api)
     server.router.add_post("/api/checkout/auditoria", handle_checkout_auditoria_api)
     server.router.add_route("OPTIONS", "/api/checkout/auditoria", handle_checkout_auditoria_api)
+    server.router.add_get("/api/promo/fundador", handle_promo_fundador_api)
+    server.router.add_route("OPTIONS", "/api/promo/fundador", handle_promo_fundador_api)
     server.router.add_post("/api/trial/solicitar", handle_trial_solicitar_api)
     server.router.add_route("OPTIONS", "/api/trial/solicitar", handle_trial_solicitar_api)
     server.router.add_post("/api/trial/verificar", handle_trial_verificar_api)
