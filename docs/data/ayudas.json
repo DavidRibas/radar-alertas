@@ -104,6 +104,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/949291"
   },
   {
+    "id_ayuda": "BDNS-951087",
+    "num_conv": "951087",
+    "titulo_limpio": "SUBVENCION ENTIDADES SIN ANIMO DE LUCRO, ACTUACIONES EN MATERIA MEMORIA DEMOCRATICA",
+    "organismo": "PRINCIPADO DE ASTURIAS",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 30000.0,
+    "presupuesto_fmt": "30.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/951087"
+  },
+  {
     "id_ayuda": "BDNS-949290",
     "num_conv": "949290",
     "titulo_limpio": "Ajuda illencs privats de llibertat",
