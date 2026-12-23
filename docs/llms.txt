@@ -26,6 +26,8 @@ RadarAlertas analiza y estructura expedientes públicos oficiales de España par
 - [Generador de Contrato de Compraventa de Coche](https://radaralertas.com/contrato-compraventa-coche): Modelo rellenable gratuito entre particulares listo para imprimir o PDF.
 - [Generador de Contrato de Arras Penitenciales](https://radaralertas.com/contrato-arras-vivienda): Modelo rellenable gratuito de compraventa de vivienda (Art. 1454 Código Civil).
 - [Generador de Escrito al Juzgado para Subastas BOE](https://radaralertas.com/escrito-juzgado-subasta-boe): Plantillas gratuitas para devolución de depósito (Art. 652 LEC) y posesión/lanzamiento (Art. 675 LEC).
+- [Calculadora de Sueldo Neto e IRPF 2026 en España](https://radaralertas.com/calculadora-sueldo-neto): Convierte salario bruto a neto (12 o 14 pagas) con Seguridad Social, IRPF y cuota máxima de hipoteca.
+- [Test de Riesgo de Subasta BOE en 30 Segundos](https://radaralertas.com/test-riesgo-subasta): Checklist interactivo de 7 comprobaciones críticas (cargas, posesión, LO 1/2025, VRC y liquidez).
 - [Auditor BOE en Vivo por Expediente](https://radaralertas.com/analizar): Consulta y análisis instantáneo introduciendo cualquier código oficial `SUB-...` del Portal de Subastas del BOE.
 - [Curso Gratuito de Subastas Judiciales BOE](https://radaralertas.com/curso): Formación gratuita paso a paso sobre depósitos, cargas preferentes, posesión/okupación, cálculo de puja máxima y vehículos embargados.
 - [Guía Práctica de la LEC y LO 1/2025](https://radaralertas.com/guia): Referencia práctica de los artículos 652, 670, 674 y 675 de la Ley de Enjuiciamiento Civil y los cambios de la Ley Orgánica 1/2025 (depósito del 20%, puja secreta, supresión de prórroga).

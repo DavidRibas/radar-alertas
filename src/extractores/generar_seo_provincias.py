@@ -549,6 +549,8 @@ def generar_paginas_seo_provincias(oportunidades: List[Dict] = None) -> int:
         ("contrato-compraventa-coche", "0.9"),
         ("contrato-arras-vivienda", "0.9"),
         ("escrito-juzgado-subasta-boe", "0.9"),
+        ("calculadora-sueldo-neto", "0.95"),
+        ("test-riesgo-subasta", "0.9"),
     ]:
         if (DOCS_DIR / slug_c / "index.html").exists():
             urls.append((f"{SITE_URL}/{slug_c}", "monthly", prio_c))

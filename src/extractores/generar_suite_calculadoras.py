@@ -33,6 +33,8 @@ SUITE_ITEMS = [
     ("calculadora-herencias", "Calculadora Herencias y Sucesiones (17 CCAA)", "Impuesto de Sucesiones por Comunidad Autónoma y bonificaciones 2026.", "Herencias", "#4338CA"),
     ("calculadora-transferencia-coche", "Calculadora Transferencia Coche (17 CCAA)", "ITP de vehículos por Comunidad Autónoma + tasa oficial DGT (55,70 €).", "Vehículos", "#0D9488"),
     ("calculadora-sueldo-funcionario", "Calculadora Sueldo Funcionario 2026", "Grupos A1, A2, B, C1 y C2: sueldo base, trienios y neto aprox.", "Empleo Público", "#059669"),
+    ("calculadora-sueldo-neto", "Calculadora Sueldo Neto e IRPF 2026", "Bruto a neto (12/14 pagas), IRPF, Seg. Social y cuota hipoteca máx.", "Nómina · IRPF", "#047857"),
+    ("test-riesgo-subasta", "Test: ¿Es segura esta subasta BOE?", "7 preguntas rápidas con semáforo de riesgo antes de consignar.", "Subastas BOE", "#DC2626"),
     ("calculadora-paro", "Calculadora de Paro SEPE 2026", "Cuánto cobrarás al mes (70% / 60%), topes por hijos y meses de paro.", "Empleo", "#0F766E"),
     ("calculadora-baja-temeraria", "Calculadora Baja Temeraria Licitaciones", "Umbral de oferta anormalmente baja (Art. 85 RGLCAP / LCSP).", "Concursos", "#D97706"),
     ("calculadora-irpf-ayudas", "Calculadora IRPF Subvenciones y Ayudas", "Estima cuánto tributa en tu Renta una ayuda pública o bono.", "Ayudas BDNS", "#7C3AED"),

@@ -507,6 +507,197 @@ def _build_dias_habiles() -> str:
     )
 
 
+def _build_sueldo_neto() -> str:
+    body = """
+    <div class="grid-main">
+      <section class="card">
+        <h2>Datos de tu nómina en España (2026)</h2>
+        <div class="form-row">
+          <div><label for="sBruto">Salario bruto anual (€)</label><input type="number" id="sBruto" value="30000" step="1000" oninput="calc()"></div>
+          <div>
+            <label for="sPagas">Número de pagas</label>
+            <select id="sPagas" onchange="calc()">
+              <option value="12" selected>12 pagas (prorrateadas)</option>
+              <option value="14">14 pagas (12 + 2 extras)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="sSit">Situación personal / hijos</label>
+            <select id="sSit" onchange="calc()">
+              <option value="0" selected>Soltero/a sin hijos</option>
+              <option value="1">Con 1 hijo a cargo</option>
+              <option value="2">Con 2 o más hijos a cargo</option>
+            </select>
+          </div>
+          <div>
+            <label for="sCont">Tipo de contrato</label>
+            <select id="sCont" onchange="calc()">
+              <option value="indef" selected>Indefinido (SS trabajador 6,48%)</option>
+              <option value="temp">Temporal (SS trabajador 6,53%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="note-box">Incluye cotización a la Seguridad Social (Contingencias Comunes + Desempleo + FP + MEI 2026) y escala general del IRPF orientativa con mínimo personal y familiar.</div>
+      </section>
+      <section class="card">
+        <h2>Tu salario neto y capacidad de hipoteca</h2>
+        <div class="kpi-grid">
+          <div class="kpi highlight"><div class="kpi-lbl">Sueldo neto mensual</div><div class="kpi-val" id="kMes">-</div></div>
+          <div class="kpi green"><div class="kpi-lbl">Sueldo neto anual</div><div class="kpi-val" id="kAnio">-</div></div>
+          <div class="kpi amber"><div class="kpi-lbl">Retención IRPF efectiva</div><div class="kpi-val" id="kIrpf">-</div></div>
+          <div class="kpi"><div class="kpi-lbl">Cuota hipoteca máx. (35%)</div><div class="kpi-val" id="kHipo">-</div></div>
+        </div>
+        <table class="breakdown">
+          <tr><td>Cotización Seguridad Social anual (tope base máx.)</td><td id="bSs">-</td></tr>
+          <tr><td>IRPF anual estimado</td><td id="bIrpf">-</td></tr>
+          <tr class="total"><td>Total retenciones anuales</td><td id="bTot">-</td></tr>
+        </table>
+        <div class="cta-banner">
+          <h3>¿Quieres saber qué vivienda puedes comprar con tu sueldo?</h3>
+          <p>Simula tu hipoteca exacta o consulta oposiciones públicas abiertas hoy si buscas mejorar salario y estabilidad.</p>
+          <div class="cta-actions">
+            <a class="btn-primary" href="/calculadora-hipoteca">Simular mi Hipoteca →</a>
+            <a class="btn-ghost" href="/empleo">Ver Empleo Público BOE</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    """
+    js = """
+    const TRAMOS=[[12450,0.19],[20200,0.24],[35200,0.30],[60000,0.37],[300000,0.45],[1e12,0.47]];
+    function cuotaIrpf(b){let p=0,t=0;for(const [l,r] of TRAMOS){if(b>p){t+=(Math.min(b,l)-p)*r;p=l;}}return t;}
+    function fmt(n){return Math.round(n).toLocaleString('es-ES')+' €';}
+    function calc(){
+      const bruto=Math.max(0,+document.getElementById('sBruto').value||0);
+      const pagas=+document.getElementById('sPagas').value||12;
+      const hijos=+document.getElementById('sSit').value||0;
+      const ssPct=document.getElementById('sCont').value==='temp'?0.0653:0.0648;
+      const baseSs=Math.min(bruto,58914);
+      const ss=baseSs*ssPct;
+      const gastosDed=2000;
+      const baseLiq=Math.max(0,bruto-ss-gastosDed);
+      const minPers=5550+(hijos===1?2400:(hijos>=2?5100:0));
+      const irpf=Math.max(0,cuotaIrpf(baseLiq)-cuotaIrpf(minPers));
+      const netoA=Math.max(0,bruto-ss-irpf);
+      const netoM=netoA/pagas;
+      const irpfPct=bruto>0?(irpf/bruto)*100:0;
+      const cuotaMax=(netoA/12)*0.35;
+      document.getElementById('kMes').textContent=fmt(netoM)+'/mes';
+      document.getElementById('kAnio').textContent=fmt(netoA);
+      document.getElementById('kIrpf').textContent=irpfPct.toFixed(1)+'%';
+      document.getElementById('kHipo').textContent=fmt(cuotaMax)+'/mes';
+      document.getElementById('bSs').textContent='-'+fmt(ss);
+      document.getElementById('bIrpf').textContent='-'+fmt(irpf);
+      document.getElementById('bTot').textContent='-'+fmt(ss+irpf);
+    }
+    calc();
+    """
+    return _wrap_page(
+        "calculadora-sueldo-neto",
+        "Calculadora de Sueldo Neto 2026 en España (IRPF y Seguridad Social) | RadarAlertas",
+        "Calcula gratis tu sueldo neto mensual y anual en España en 2026 (12 o 14 pagas), retención de IRPF, Seguridad Social y la cuota máxima de hipoteca que te aprobaría un banco.",
+        "NÓMINA E IRPF 2026",
+        "Calculadora de Sueldo Neto e IRPF en España (2026)",
+        "Introduce tu salario bruto anual y descubre al instante cuánto te llega limpio cada mes, tu IRPF real y qué hipoteca te puedes permitir.",
+        body, js,
+        [
+            ("¿Qué cotización a la Seguridad Social paga el trabajador en 2026?", "En un contrato indefinido el trabajador cotiza aproximadamente un 6,48% sobre su base (contingencias comunes 4,70%, desempleo 1,55%, formación profesional 0,10% y MEI 0,13%)."),
+            ("¿Cobra más dinero anual quien tiene 14 pagas o 12 pagas?", "El salario neto anual es exactamente el mismo: en 12 pagas las dos extras van prorrateadas cada mes, mientras que en 14 pagas cobras algo menos al mes y dos pagas dobles en verano y Navidad."),
+        ],
+    )
+
+
+def _build_test_riesgo_subasta() -> str:
+    body = """
+    <div class="grid-main">
+      <section class="card">
+        <h2>Responde estas 7 comprobaciones clave</h2>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label for="q1">1. ¿Has comprobado la Certificación de Cargas / Nota Simple actualizada?</label>
+            <select id="q1" onchange="evalTest()"><option value="0">Sí, sin cargas anteriores o ya descontadas</option><option value="25">Aún no la he revisado (solo miré el anuncio)</option><option value="30">Tiene hipoteca/embargo anterior que no sé cuánto debe</option></select>
+          </div>
+          <div>
+            <label for="q2">2. ¿Cuál es la situación posesoria del inmueble?</label>
+            <select id="q2" onchange="evalTest()"><option value="0">Libre / desocupada</option><option value="15">Ocupada por el propietario ejecutado</option><option value="25">Con inquilino con contrato anterior o sin información</option><option value="20">Ocupantes sin título (okupas)</option></select>
+          </div>
+          <div>
+            <label for="q3">3. ¿Sabes si aplica la nueva ley LO 1/2025 (depósito 20% + puja secreta)?</label>
+            <select id="q3" onchange="evalTest()"><option value="0">Sí, tengo el régimen y depósito verificados</option><option value="10">No estoy seguro de si es 5% o 20%</option></select>
+          </div>
+          <div>
+            <label for="q4">4. ¿Dispones de liquidez propia (sin depender de hipoteca rápida)?</label>
+            <select id="q4" onchange="evalTest()"><option value="0">Sí, tengo el 100% del capital disponible</option><option value="20">Necesito pedir hipoteca en 20–40 días tras ganar</option></select>
+          </div>
+          <div>
+            <label for="q5">5. ¿Has comprobado el Valor de Referencia Catastral (VRC) para el ITP?</label>
+            <select id="q5" onchange="evalTest()"><option value="0">Sí, calculé el ITP sobre el mayor entre puja y VRC</option><option value="10">No, calculé el ITP solo sobre mi puja</option></select>
+          </div>
+          <div>
+            <label for="q6">6. ¿Has incluido 4 años de IBI + 4 años de Comunidad + reforma integral?</label>
+            <select id="q6" onchange="evalTest()"><option value="0">Sí, todo metido en mi puja máxima</option><option value="10">Todavía no lo he sumado</option></select>
+          </div>
+          <div>
+            <label for="q7">7. ¿Has visitado el exterior del edificio / hablado con vecinos o administrador?</label>
+            <select id="q7" onchange="evalTest()"><option value="0">Sí, comprobado in situ</option><option value="5">No, solo visto por internet</option></select>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Diagnóstico de riesgo antes de pujar</h2>
+        <div class="kpi-grid">
+          <div class="kpi highlight" id="boxSem"><div class="kpi-lbl">Semáforo de riesgo</div><div class="kpi-val" id="kSem">-</div></div>
+          <div class="kpi"><div class="kpi-lbl">Índice de riesgo</div><div class="kpi-val" id="kPts">-</div></div>
+        </div>
+        <div class="note-box" id="kRec"></div>
+        <div class="cta-banner">
+          <h3>¿Quieres auditar tu expediente real del BOE en 10 segundos?</h3>
+          <p>Introduce tu código SUB-... en nuestro auditor en vivo o reclama 1 año de Plan PRO 100% gratis (ronda limitada de 45 plazas sin tarjeta).</p>
+          <div class="cta-actions">
+            <a class="btn-primary" href="/analizar">Auditar expediente BOE →</a>
+            <a class="btn-ghost" href="/#planes">Reclamar 1 año PRO gratis</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    """
+    js = """
+    function evalTest(){
+      let pts=0;
+      for(let i=1;i<=7;i++){pts+=(+document.getElementById('q'+i).value||0);}
+      pts=Math.min(100,pts);
+      let sem='🟢 RIESGO BAJO', cls='green', rec='Vas muy bien preparado: tienes los puntos críticos controlados (cargas, liquidez, VRC y posesión). Verifica tu puja máxima en la calculadora BOE y revisa cierres recientes de tu provincia antes de pujar.';
+      if(pts>=55){
+        sem='🔴 RIESGO ALTO (NO PUJES AÚN)'; cls='red';
+        rec='¡Para antes de consignar el depósito! Te faltan comprobaciones críticas (cargas anteriores, financiación o posesión) que pueden hacerte perder el depósito o asumir deudas ocultas. Revisa el expediente en nuestro Auditor BOE y el Curso Gratis.';
+      }else if(pts>=25){
+        sem='🟡 RIESGO MEDIO (REVISAR)'; cls='amber';
+        rec='Tienes buena base, pero aún quedan 1 o 2 flecos importantes (como VRC, IBI/comunidad o estado posesorio) que conviene cerrar antes de pulsar el botón de puja.';
+      }
+      document.getElementById('kSem').textContent=sem;
+      document.getElementById('kPts').textContent=pts+' / 100';
+      document.getElementById('boxSem').className='kpi '+cls;
+      document.getElementById('kRec').textContent=rec;
+    }
+    evalTest();
+    """
+    return _wrap_page(
+        "test-riesgo-subasta",
+        "Test de Riesgo de Subasta BOE en 30 Segundos (Checklist Gratis 2026) | RadarAlertas",
+        "Comprueba gratis en 30 segundos si es seguro pujar por un piso en subasta judicial del BOE: cargas anteriores, ocupación, LO 1/2025, VRC y liquidez.",
+        "CHECKLIST INTERACTIVO · BOE",
+        "Test en 30 segundos: ¿Es segura esta subasta del BOE?",
+        "Responde 7 preguntas clave antes de consignar el depósito del 5% o 20% y obtén tu semáforo de riesgo al instante.",
+        body, js,
+        [
+            ("¿Qué pasa si gano una subasta y luego no puedo pagar el resto?", "Se produce la quiebra de la subasta (art. 653 LEC) y pierdes íntegramente el depósito consignado (5% o 20% bajo la LO 1/2025)."),
+            ("¿Puedo ver el piso por dentro antes de pujar?", "En la gran mayoría de subastas judiciales no se puede visitar el interior; por eso es fundamental comprobar cargas, Catastro, IBI, comunidad y estado posesorio antes de pujar."),
+        ],
+    )
+
+
 def generar_herramientas_utiles() -> int:
     pages = {
         "contrato-compraventa-coche": _build_contrato_coche(),
@@ -514,6 +705,8 @@ def generar_herramientas_utiles() -> int:
         "escrito-juzgado-subasta-boe": _build_escrito_subasta(),
         "comprobador-etiqueta-dgt-zbe": _build_etiqueta_dgt(),
         "calculadora-dias-habiles": _build_dias_habiles(),
+        "calculadora-sueldo-neto": _build_sueldo_neto(),
+        "test-riesgo-subasta": _build_test_riesgo_subasta(),
     }
     for slug, content in pages.items():
         d = DOCS_DIR / slug
