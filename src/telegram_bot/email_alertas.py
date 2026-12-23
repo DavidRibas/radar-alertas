@@ -108,8 +108,19 @@ def filtrar_coincidencias_catalogo(
 
     out = []
     for it in catalogo:
-        ok_p = (prov in ("", "todas", "all")) or (str(it.get("provincia", "")).lower() == prov)
-        ok_t = (tip in ("", "all", "todo")) or (it.get("tipo") == tip)
+        it_tipo = str(it.get("tipo") or "").lower()
+        it_prov = str(it.get("provincia") or "").lower()
+        if tip in ("", "all", "todo"):
+            # Alerta genérica de portada: solo subastas (inmueble/vehiculo), no mezclar empleo/ayudas
+            ok_t = it_tipo not in ("empleo", "licitacion", "ayuda")
+        else:
+            ok_t = (it_tipo == tip)
+        if prov in ("", "todas", "all", "nacional"):
+            ok_p = True
+        elif tip == "empleo":
+            ok_p = (it_prov == prov) or (it_prov in ("nacional", "espana", "todas", ""))
+        else:
+            ok_p = (it_prov == prov)
         sal = float((it.get("dossier") or {}).get("salidaNum") or 0)
         ok_pr = (pmax <= 0) or (sal <= pmax)
         if ok_p and ok_t and ok_pr:
@@ -127,11 +138,23 @@ def render_email_alerta_html(
     items: List[Dict],
     es_confirmacion: bool = False,
 ) -> str:
-    prov_lbl = "Toda España" if provincia in ("", "todas", "all") else provincia.replace("-", " ").title()
+    tip_norm = (tipo or "all").strip().lower()
+    prov_lbl = "Toda España" if provincia in ("", "todas", "all", "nacional") else provincia.replace("-", " ").title()
     pres_lbl = f"hasta {presupuesto_max:,} €".replace(",", ".") if presupuesto_max > 0 else "sin tope"
     token = generar_token_baja(alerta_id, email)
     url_baja = f"{BASE_API}/api/alertas/baja?id={alerta_id}&token={token}"
-    url_prov = f"{BASE_WEB}/subastas/{provincia}" if provincia not in ("", "todas", "all") else f"{BASE_WEB}/"
+    if tip_norm == "empleo":
+        url_prov = f"{BASE_WEB}/empleo/{provincia}" if provincia not in ("", "todas", "all", "nacional") else f"{BASE_WEB}/empleo"
+        etiqueta_portal = "EMPLEO PÚBLICO BOE"
+    elif tip_norm == "licitacion":
+        url_prov = f"{BASE_WEB}/licitaciones"
+        etiqueta_portal = "LICITACIONES Y CONCURSOS"
+    elif tip_norm == "ayuda":
+        url_prov = f"{BASE_WEB}/ayudas"
+        etiqueta_portal = "AYUDAS Y SUBVENCIONES BDNS"
+    else:
+        url_prov = f"{BASE_WEB}/subastas/{provincia}" if provincia not in ("", "todas", "all") else f"{BASE_WEB}/"
+        etiqueta_portal = "MONITOR BOE OFICIAL"
     url_tg = f"https://t.me/RadarAletasSubastas_bot?start=alerta_{provincia or 'todas'}_{int(presupuesto_max or 0)}"
 
     titulo_cab = (
@@ -142,8 +165,26 @@ def render_email_alerta_html(
 
     filas_html = ""
     for it in items:
-        dos = it.get("dossier") or {}
+        it_tipo = str(it.get("tipo") or "").lower()
         exp = it.get("expedienteReal") or ""
+        if it_tipo in ("empleo", "licitacion", "ayuda"):
+            url_exp = it.get("urlOficial") or url_prov
+            meta_txt = it.get("metaResumen") or it.get("precioMercado") or "Convocatoria oficial abierta"
+            cta_txt = "📄 Ver convocatoria oficial →"
+            filas_html += f"""
+        <tr>
+          <td style="padding:14px 16px; border-bottom:1px solid #1e293b;">
+            <div style="font-size:12px; color:#38bdf8; font-weight:700; margin-bottom:4px;">📍 {it.get('ubicacion','España')} · {it.get('derechoBadge','Oficial')}</div>
+            <div style="font-size:15px; color:#f8fafc; font-weight:800; margin-bottom:6px;">{it.get('titulo','Convocatoria oficial')}</div>
+            <div style="font-size:13px; color:#cbd5e1; margin-bottom:10px;">{meta_txt}</div>
+            <a href="{url_exp}" style="display:inline-block;padding:8px 14px;background:#059669;color:#ffffff;text-decoration:none;border-radius:8px;font-size:12.5px;font-weight:700;">
+              {cta_txt}
+            </a>
+          </td>
+        </tr>
+        """
+            continue
+
         url_exp = f"{BASE_WEB}/analizar?id={exp}" if exp.startswith("SUB-") else url_prov
         ahorro = it.get("ahorro") or ""
         derecho = it.get("derechoBadge") or ""
@@ -168,8 +209,8 @@ def render_email_alerta_html(
         filas_html = f"""
         <tr>
           <td style="padding:18px 16px; color:#cbd5e1; font-size:14px;">
-            Hoy no ha salido ninguna subasta nueva que cumpla exactamente <strong>{prov_lbl} ({pres_lbl})</strong>.
-            En cuanto el BOE abra una que encaje, te avisaremos automáticamente a las 09:30 h.
+            Hoy no ha salido ninguna convocatoria nueva que cumpla exactamente <strong>{prov_lbl} ({pres_lbl})</strong>.
+            En cuanto el BOE publique una que encaje, te avisaremos automáticamente a las 09:30 h.
           </td>
         </tr>
         """
@@ -180,7 +221,7 @@ def render_email_alerta_html(
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#0f172a;border:1px solid #1e293b;border-radius:16px;overflow:hidden;">
     <tr>
       <td style="padding:22px 20px;background:linear-gradient(135deg,#0f172a,#1e293b);border-bottom:1px solid #1e293b;">
-        <div style="font-size:12px;color:#34d399;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;">⚡ RADARALERTAS · MONITOR BOE OFICIAL</div>
+        <div style="font-size:12px;color:#34d399;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;">⚡ RADARALERTAS · {etiqueta_portal}</div>
         <h1 style="margin:8px 0 6px;font-size:21px;color:#ffffff;line-height:1.25;">{titulo_cab}</h1>
         <div style="font-size:13px;color:#94a3b8;">Filtro guardado: <strong style="color:#e2e8f0;">{prov_lbl}</strong> · Presupuesto: <strong style="color:#e2e8f0;">{pres_lbl}</strong></div>
       </td>
@@ -208,10 +249,73 @@ def render_email_alerta_html(
 
 
 def cargar_catalogo_local() -> List[Dict]:
-    cat_path = Path(__file__).resolve().parent.parent.parent / "docs" / "data" / "oportunidades.json"
-    if not cat_path.exists():
-        return []
-    try:
-        return json.loads(cat_path.read_text(encoding="utf-8"))
-    except Exception:
-        return []
+    data_dir = Path(__file__).resolve().parent.parent.parent / "docs" / "data"
+    items: List[Dict] = []
+
+    # 1. Subastas (oportunidades.json)
+    cat_path = data_dir / "oportunidades.json"
+    if cat_path.exists():
+        try:
+            items.extend(json.loads(cat_path.read_text(encoding="utf-8")))
+        except Exception:
+            pass
+
+    # 2. Empleo Público (empleo.json)
+    emp_path = data_dir / "empleo.json"
+    if emp_path.exists():
+        try:
+            for e in json.loads(emp_path.read_text(encoding="utf-8")):
+                prov = str(e.get("provincia_slug") or e.get("provincia") or "nacional").strip().lower()
+                items.append({
+                    "tipo": "empleo",
+                    "provincia": prov,
+                    "ubicacion": e.get("organismo") or prov.title(),
+                    "derechoBadge": e.get("grupo") or "Empleo Público BOE",
+                    "titulo": str(e.get("titulo_limpio") or e.get("titulo") or "Convocatoria Empleo BOE")[:180],
+                    "metaResumen": f"Plazas: {e.get('plazas', 'Ver bases')} · Titulación: {e.get('titulacion', 'Ver convocatoria')}",
+                    "urlOficial": e.get("url_pdf") or e.get("url_html") or f"{BASE_WEB}/empleo",
+                    "ahorroNum": 0,
+                    "dossier": {"salidaNum": 0},
+                })
+        except Exception:
+            pass
+
+    # 3. Licitaciones (licitaciones.json)
+    lic_path = data_dir / "licitaciones.json"
+    if lic_path.exists():
+        try:
+            for l in json.loads(lic_path.read_text(encoding="utf-8")):
+                items.append({
+                    "tipo": "licitacion",
+                    "provincia": str(l.get("provincia_slug") or l.get("provincia") or "todas").strip().lower(),
+                    "ubicacion": l.get("organismo") or "España",
+                    "derechoBadge": "Licitación Pública",
+                    "titulo": str(l.get("titulo_limpio") or l.get("titulo") or "Licitación BOE")[:180],
+                    "metaResumen": f"Expediente: {l.get('id_licitacion', '')} · Fecha: {l.get('fecha_publicacion', '')}",
+                    "urlOficial": l.get("url_html") or l.get("url_pdf") or f"{BASE_WEB}/licitaciones",
+                    "ahorroNum": 0,
+                    "dossier": {"salidaNum": 0},
+                })
+        except Exception:
+            pass
+
+    # 4. Ayudas y Subvenciones (ayudas.json)
+    ayu_path = data_dir / "ayudas.json"
+    if ayu_path.exists():
+        try:
+            for a in json.loads(ayu_path.read_text(encoding="utf-8")):
+                items.append({
+                    "tipo": "ayuda",
+                    "provincia": str(a.get("provincia_slug") or "todas").strip().lower(),
+                    "ubicacion": a.get("organismo") or "España",
+                    "derechoBadge": a.get("perfil_label") or "Subvención BDNS",
+                    "titulo": str(a.get("titulo_limpio") or a.get("titulo") or "Ayuda Pública BDNS")[:180],
+                    "metaResumen": f"Presupuesto: {a.get('presupuesto_fmt', 'Ver convocatoria')} · Plazo: {a.get('fecha_fin', 'Abierta')}",
+                    "urlOficial": a.get("url_oficial") or f"{BASE_WEB}/ayudas",
+                    "ahorroNum": 0,
+                    "dossier": {"salidaNum": 0},
+                })
+        except Exception:
+            pass
+
+    return items
