@@ -747,7 +747,7 @@
                 <span class="brand-mark">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="2"/></svg>
                 </span>
-                RadarAlertas
+                RadarAlertas <span id="navNavidadBadge" style="display:none;font-size:13px;" title="¡Felices Fiestas!">🎄</span>
             </a>
             <nav class="nav-links">
                 <a href="#catalogo" class="nav-link active" style="color:#1D4ED8;font-weight:700;">Subastas</a>
@@ -782,12 +782,12 @@
         </section>
 
         <!-- Franja Promo Lanzamiento Real (45 plazas de 1 año PRO gratis sin tarjeta) -->
-        <div id="bannerPromoFundador" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 100%); color:#FFFFFF; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; box-shadow:0 4px 14px rgba(15,23,42,.12);">
+        <div id="bannerPromoFundador" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 65%,#7F1D1D 100%); border:1px solid rgba(250,204,21,.45); color:#FFFFFF; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; box-shadow:0 4px 14px rgba(15,23,42,.14);">
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13.5px; line-height:1.4;">
-                <span style="background:#10B981; color:#052E16; font-weight:800; font-size:11px; padding:3px 9px; border-radius:999px; letter-spacing:0.03em; text-transform:uppercase;">Promo Lanzamiento</span>
-                <span><strong>1 año de Plan PRO 100% GRATIS</strong> (sin tarjeta) · <strong id="promoDiasRestantes" style="color:#FDE047;">Quedan 9 días</strong> (hasta el 31 dic) o <strong id="promoPlazasRestantes" style="color:#38BDF8;">45</strong> plazas.</span>
+                <span style="background:#DC2626; color:#FFFFFF; font-weight:800; font-size:11px; padding:3px 10px; border-radius:999px; letter-spacing:0.03em; text-transform:uppercase; border:1px solid rgba(250,204,21,.6);">🎄 Especial Navidad</span>
+                <span><strong>¡Felices Fiestas! 1 año de Plan PRO 100% GRATIS</strong> (sin tarjeta) · <strong id="promoDiasRestantes" style="color:#FDE047;">Quedan 8 días</strong> (hasta el 31 dic) o <strong id="promoPlazasRestantes" style="color:#38BDF8;">45</strong> plazas.</span>
             </div>
-            <button type="button" onclick="abrirModalRegistroFree()" style="background:#38BDF8; color:#0F172A; border:none; border-radius:8px; padding:8px 14px; font-weight:800; font-size:13px; cursor:pointer; white-space:nowrap;">Reclamar plaza gratis →</button>
+            <button type="button" onclick="abrirModalRegistroFree()" style="background:#FACC15; color:#0F172A; border:none; border-radius:8px; padding:8px 14px; font-weight:800; font-size:13px; cursor:pointer; white-space:nowrap;">🎁 Reclamar regalo gratis →</button>
         </div>
 
         <!-- 3. Buscador Unificado y Filtros -->
@@ -5383,6 +5383,16 @@
                 if (btn) { btn.disabled = false; btn.textContent = 'Enviar código de 6 dígitos (3 gratis) →'; }
             }
         }
+        (function activarGuinoNavidad() {
+            try {
+                const finReyes = new Date('2027-01-06T23:59:59+01:00');
+                if (Date.now() <= finReyes.getTime()) {
+                    const el = document.getElementById('navNavidadBadge');
+                    if (el) el.style.display = 'inline';
+                }
+            } catch(e) {}
+        })();
+
         (async function cargarEstadoPromoFundador() {
             const banner = document.getElementById('bannerPromoFundador');
             try {
