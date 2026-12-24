@@ -1,5 +1,89 @@
 [
   {
+    "expedienteReal": "SUB-JA-2026-266932",
+    "titulo": "Inmueble en RENTERIA (20100)",
+    "ubicacion": "Guipúzcoa • RENTERIA",
+    "provincia": "guipuzcoa",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "114.772 €",
+    "precioBoe": "34.431 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-24T14:41:25",
+    "fechaFin": "24-12-2026 14:41:25 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-266932&ver=1"
+  },
+  {
+    "expedienteReal": "SUB-JA-2022-205138",
+    "titulo": "Inmueble en MADRID (28018)",
+    "ubicacion": "Madrid • MADRID",
+    "provincia": "madrid",
+    "subtipoLabel": "Inmueble Urbano",
+    "precioMercado": "52.490 €",
+    "precioBoe": "15.747 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-23T21:52:18",
+    "fechaFin": "23-12-2026 21:52:18 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2022-205138&ver=1"
+  },
+  {
+    "expedienteReal": "SUB-JA-2026-268620",
+    "titulo": "Inmueble en castellanos de moriscos (37439)",
+    "ubicacion": "Salamanca • castellanos de moriscos",
+    "provincia": "salamanca",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "96.097 €",
+    "precioBoe": "28.829 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-23T21:44:46",
+    "fechaFin": "23-12-2026 21:44:46 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268620&ver=1"
+  },
+  {
+    "expedienteReal": "SUB-JA-2026-268240",
+    "titulo": "Inmueble en MADRID (28015)",
+    "ubicacion": "Madrid • MADRID",
+    "provincia": "madrid",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "182.038 €",
+    "precioBoe": "2 €",
+    "ahorro": "-99% DESCUENTO",
+    "ahorroNum": 99,
+    "cierreIso": "2026-12-23T21:44:31",
+    "fechaFin": "23-12-2026 21:44:31 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268240&ver=1"
+  },
+  {
+    "expedienteReal": "SUB-JA-2026-268381",
+    "titulo": "Inmueble en Santa Lucia (35110)",
+    "ubicacion": "Las Palmas • Santa Lucia",
+    "provincia": "las-palmas",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "114.740 €",
+    "precioBoe": "34.422 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-23T21:10:59",
+    "fechaFin": "23-12-2026 21:10:59 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268381&ver=1"
+  },
+  {
+    "expedienteReal": "SUB-JA-2026-268779",
+    "titulo": "Inmueble en Palma (07015)",
+    "ubicacion": "Islas Baleares • Palma",
+    "provincia": "baleares",
+    "subtipoLabel": "Vivienda",
+    "precioMercado": "320.465 €",
+    "precioBoe": "96.140 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-23T20:58:35",
+    "fechaFin": "23-12-2026 20:58:35 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268779&ver=1"
+  },
+  {
     "expedienteReal": "SUB-JA-2026-264805",
     "titulo": "Inmueble en SESTAO (48910)",
     "ubicacion": "Vizcaya • SESTAO",
@@ -12,20 +96,6 @@
     "cierreIso": "2026-12-23T19:14:03",
     "fechaFin": "23-12-2026 19:14:03 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-264805&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JA-2026-268240",
-    "titulo": "Inmueble en MADRID (28015)",
-    "ubicacion": "Madrid • MADRID",
-    "provincia": "madrid",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "182.038 €",
-    "precioBoe": "2 €",
-    "ahorro": "-99% DESCUENTO",
-    "ahorroNum": 99,
-    "cierreIso": "2026-12-23T18:00:00",
-    "fechaFin": "23-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268240&ver=1"
   },
   {
     "expedienteReal": "SUB-JA-2026-269567",
@@ -56,34 +126,6 @@
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268820&ver=1"
   },
   {
-    "expedienteReal": "SUB-JA-2026-268381",
-    "titulo": "Inmueble en Santa Lucia (35110)",
-    "ubicacion": "Las Palmas • Santa Lucia",
-    "provincia": "las-palmas",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "114.740 €",
-    "precioBoe": "34.422 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-23T18:00:00",
-    "fechaFin": "23-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268381&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JA-2026-268779",
-    "titulo": "Inmueble en Palma (07015)",
-    "ubicacion": "Islas Baleares • Palma",
-    "provincia": "baleares",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "320.465 €",
-    "precioBoe": "96.140 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-23T18:00:00",
-    "fechaFin": "23-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268779&ver=1"
-  },
-  {
     "expedienteReal": "SUB-JA-2024-226025",
     "titulo": "Inmueble en ALCALA DE LOS GAZZULES (11180)",
     "ubicacion": "Cádiz • ALCALA DE LOS GAZZULES",
@@ -96,20 +138,6 @@
     "cierreIso": "2026-12-23T18:00:00",
     "fechaFin": "23-12-2026 18:00:00 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2024-226025&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JA-2026-268620",
-    "titulo": "Inmueble en castellanos de moriscos (37439)",
-    "ubicacion": "Salamanca • castellanos de moriscos",
-    "provincia": "salamanca",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "96.097 €",
-    "precioBoe": "28.829 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-23T18:00:00",
-    "fechaFin": "23-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-268620&ver=1"
   },
   {
     "expedienteReal": "SUB-JA-2026-268531",
@@ -138,33 +166,5 @@
     "cierreIso": "2026-12-23T18:00:00",
     "fechaFin": "23-12-2026 18:00:00 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267442&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JA-2026-267701",
-    "titulo": "Inmueble en Torrevieja (03181)",
-    "ubicacion": "Alicante • Torrevieja",
-    "provincia": "alicante",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "98.891 €",
-    "precioBoe": "29.667 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-23T18:00:00",
-    "fechaFin": "23-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267701&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-JA-2026-266519",
-    "titulo": "Inmueble en ARGANDA DEL REY (28500)",
-    "ubicacion": "Madrid • ARGANDA DEL REY",
-    "provincia": "madrid",
-    "subtipoLabel": "Inmueble Urbano",
-    "precioMercado": "82.339 €",
-    "precioBoe": "24.702 €",
-    "ahorro": "-70% DESCUENTO",
-    "ahorroNum": 70,
-    "cierreIso": "2026-12-23T18:00:00",
-    "fechaFin": "23-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-266519&ver=1"
   }
 ]

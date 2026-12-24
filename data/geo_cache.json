@@ -579,6 +579,10 @@
     42.12576,
     -1.13639
   ],
+  "el ejido|almería": [
+    36.77018,
+    -2.80817
+  ],
   "el gastor|cádiz": [
     36.85481,
     -5.32313
@@ -711,6 +715,14 @@
     38.49865,
     -5.14573
   ],
+  "hontoria|segovia": [
+    40.90369,
+    -4.11265
+  ],
+  "hospitalet de llobregat (l')|barcelona": [
+    41.36939,
+    2.11019
+  ],
   "huelva|huelva": [
     37.27279,
     -6.91966
@@ -766,6 +778,14 @@
   "l'hospitalet de llobregat|barcelona": [
     41.36185,
     2.10423
+  ],
+  "la algaba|sevilla": [
+    37.46227,
+    -6.01317
+  ],
+  "la almunia de doña godina|zaragoza": [
+    41.47591,
+    -1.37549
   ],
   "la bañeza|león": [
     42.29662,
@@ -1054,6 +1074,10 @@
   "mostoles|madrid": [
     40.32383,
     -3.86554
+  ],
+  "murcia|granada": [
+    37.31231,
+    -3.93897
   ],
   "murcia|murcia": [
     37.95471,
