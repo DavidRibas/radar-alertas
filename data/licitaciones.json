@@ -136,23 +136,6 @@
     "plazo_limite": "15 de enero de 2027"
   },
   {
-    "id_licitacion": "BOE-B-2026-41989",
-    "organismo": "MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES",
-    "titulo": "Anuncio de licitación de: Gerencia de Informática de la Seguridad Social. Objeto: Servicio de apoyo técnico, desarrollo y mantenimiento de sistemas de información de la Gerencia de Informática de la Seguridad Social que dan servicio al Instituto Nacional de la Seguridad Social, Dirección General de Ordenaciónde la Seguridad Social, Servicio Jurídico de la Seguridad Social, Secretaría de Estado de Seguridad Social y Pensiones, así como de la propia GISS. Expediente: 2026/7024.",
-    "fecha_publicacion": "20261222",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41989",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-B-2026-41989.pdf",
-    "titulo_limpio": "Gerencia de Informática de la Seguridad Social. Objeto: Servicio de apoyo técnico, desarrollo y mantenimiento de sistemas de información de…",
-    "sector_slug": "tech",
-    "sector_label": "Informática y Tech",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 122153297.86,
-    "importe_fmt": "122,15 M€",
-    "es_pyme": false,
-    "plazo_limite": "4 de enero de 2027"
-  },
-  {
     "id_licitacion": "BOE-B-2026-42093",
     "organismo": "MINISTERIO DE DEFENSA",
     "titulo": "Anuncio de licitación de: Junta de Contratación del Ejército de Tierra. Objeto: Adquisicion de granadas 40 x 53 mm. Expediente: 2026/ETSAE0906/00003490E.",
@@ -168,23 +151,6 @@
     "importe_fmt": "82,15 M€",
     "es_pyme": false,
     "plazo_limite": "22 de enero de 2027"
-  },
-  {
-    "id_licitacion": "BOE-B-2026-41986",
-    "organismo": "MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES",
-    "titulo": "Anuncio de licitación de: Gerencia de Informática de la Seguridad Social. Objeto: Servicio asistencia técnica Centros Desarrollo IGSS, y Oficina del Dato. Expediente: 2026/7025.",
-    "fecha_publicacion": "20261222",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41986",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-B-2026-41986.pdf",
-    "titulo_limpio": "Gerencia de Informática de la Seguridad Social. Objeto: Servicio asistencia técnica Centros Desarrollo IGSS, y Oficina del Dato. Expediente:…",
-    "sector_slug": "tech",
-    "sector_label": "Informática y Tech",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 70944492.2,
-    "importe_fmt": "70,94 M€",
-    "es_pyme": false,
-    "plazo_limite": "4 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-42140",
@@ -289,23 +255,6 @@
     "plazo_limite": "19 de enero de 2027"
   },
   {
-    "id_licitacion": "BOE-B-2026-41973",
-    "organismo": "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO",
-    "titulo": "Anuncio de licitación de: Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de mantenimiento y reparación de los equipos de calidad del Área de Explotación. Años 2027-2028 (VA/Varios). Expediente: V-11/26-02.",
-    "fecha_publicacion": "20261222",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41973",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-B-2026-41973.pdf",
-    "titulo_limpio": "Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de mantenimiento y reparación de los equipos de calidad del…",
-    "sector_slug": "mantenimiento",
-    "sector_label": "Limpieza y Mantenimiento",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 4692276.44,
-    "importe_fmt": "4,69 M€",
-    "es_pyme": false,
-    "plazo_limite": "20 de enero de 2027"
-  },
-  {
     "id_licitacion": "BOE-B-2026-42138",
     "organismo": "MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE",
     "titulo": "Anuncio de licitación de: ADIF - Presidencia. Objeto: Ejecución de las obras del proyecto de desguarnecido de vía en zonas puntuales de terraplenes con inestabilidad, PP.KK. 348, 350 y 364. Línea 400 Alcázar de San Juan - Cádiz. Expediente: 3.26/27507.0244.",
@@ -357,6 +306,23 @@
     "plazo_limite": "26 de enero de 2027"
   },
   {
+    "id_licitacion": "BOE-B-2026-42714",
+    "organismo": "MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE",
+    "titulo": "Anuncio de licitación de: ADIF - Presidencia. Objeto: Consultoría y asistencia técnica para el control y vigilancia de las obras de ejecución del proyecto de construcción de la nueva estación intermodal de Gijón. Fase 1: remodelación del entorno urbano de la calle Carlos Marx. Expediente: 3.26/06110.0268.",
+    "fecha_publicacion": "20261228",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42714",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/28/pdfs/BOE-B-2026-42714.pdf",
+    "titulo_limpio": "ADIF - Presidencia. Objeto: Consultoría y asistencia técnica para el control y vigilancia de las obras de ejecución del proyecto de…",
+    "sector_slug": "obras",
+    "sector_label": "Obras y Reformas",
+    "provincia_slug": "asturias",
+    "provincia_nombre": "Asturias",
+    "importe_num": 3159548.56,
+    "importe_fmt": "3,16 M€",
+    "es_pyme": false,
+    "plazo_limite": "8 de febrero de 2027"
+  },
+  {
     "id_licitacion": "BOE-B-2026-41969",
     "organismo": "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO",
     "titulo": "Anuncio de licitación de: Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de mantenimiento y reparación de la instrumentación de control de calidad de agua y control de programación existentes en las potabilizadoras de la Mancomunidad de los Canales del Taibilla 2027-2029 (Varios). Expediente: V-11/26-05.",
@@ -391,6 +357,23 @@
     "plazo_limite": "26 de enero de 2027"
   },
   {
+    "id_licitacion": "BOE-B-2026-42713",
+    "organismo": "MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE",
+    "titulo": "Anuncio de licitación de: ADIF Alta Velocidad - Presidencia. Objeto: Servicio de instalación y suministro de placas de asiento en líneas de alta velocidad (3 lotes). Expediente: 3.26/20810.0116.",
+    "fecha_publicacion": "20261228",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42713",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/28/pdfs/BOE-B-2026-42713.pdf",
+    "titulo_limpio": "ADIF Alta Velocidad - Presidencia. Objeto: Servicio de instalación y suministro de placas de asiento en líneas de alta velocidad (3 lotes).…",
+    "sector_slug": "suministros",
+    "sector_label": "Suministros",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 2620149.42,
+    "importe_fmt": "2,62 M€",
+    "es_pyme": false,
+    "plazo_limite": "25 de enero de 2027"
+  },
+  {
     "id_licitacion": "BOE-B-2026-41967",
     "organismo": "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO",
     "titulo": "Anuncio de licitación de: Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Obras correspondientes al Proyecto 04/24 para la adecuación, automatización y puesta en marcha de las instalaciones de elevación y suministro de agua potable a Benizar, las Lórigas, el Sabinar y Campo de San Juan (VA/Varios). Expediente: O-04/24-04.",
@@ -408,6 +391,40 @@
     "plazo_limite": "27 de enero de 2027"
   },
   {
+    "id_licitacion": "BOE-B-2026-42707",
+    "organismo": "MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE",
+    "titulo": "Anuncio de licitación de: Dirección General del Sector Ferroviario. Objeto: Contrato de servicios para la redacción de Estudios Informativos: Cercanías de Madrid. Eje Transversal Este-Suroeste, Aumento de capacidad del tramo O'Donnell-San Fernando de Henares y otras actuaciones asociadas. Expediente: 2026F2830440.",
+    "fecha_publicacion": "20261228",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42707",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/28/pdfs/BOE-B-2026-42707.pdf",
+    "titulo_limpio": "Dirección General del Sector Ferroviario. Objeto: Contrato de servicios para la redacción de Estudios Informativos: Cercanías de Madrid. Eje…",
+    "sector_slug": "servicios",
+    "sector_label": "Consultoría y Servicios",
+    "provincia_slug": "cadiz",
+    "provincia_nombre": "Cádiz",
+    "importe_num": 2275000.0,
+    "importe_fmt": "2,27 M€",
+    "es_pyme": false,
+    "plazo_limite": "1 de febrero de 2027"
+  },
+  {
+    "id_licitacion": "BOE-B-2026-42743",
+    "organismo": "COMISIÓN NACIONAL DEL MERCADO DE VALORES",
+    "titulo": "Anuncio de licitación de: Comisión Nacional del Mercado de Valores. Objeto: Servicio de diseño, implantación, evolución y mantenimiento de la plataforma web del portal público de la Comisión Nacional del Mercado de Valores. Expediente: 32/26.",
+    "fecha_publicacion": "20261228",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42743",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/28/pdfs/BOE-B-2026-42743.pdf",
+    "titulo_limpio": "Comisión Nacional del Mercado de Valores. Objeto: Servicio de diseño, implantación, evolución y mantenimiento de la plataforma web del portal…",
+    "sector_slug": "mantenimiento",
+    "sector_label": "Limpieza y Mantenimiento",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 2014637.27,
+    "importe_fmt": "2,01 M€",
+    "es_pyme": false,
+    "plazo_limite": "20 de enero de 2027"
+  },
+  {
     "id_licitacion": "BOE-B-2026-42118",
     "organismo": "MINISTERIO DE HACIENDA",
     "titulo": "Anuncio de licitación de: Junta de Contratación de los Servicios Centrales en el Ministerio de Hacienda. Objeto: Servicios de conservación y mantenimiento integral de las instalaciones de los edificios de la Intervención General de la Administración del Estado (C/ Mateo Inurria, 15 y c/ Agustín de Foxá, 25, Madrid). Expediente: 2026-24.",
@@ -423,23 +440,6 @@
     "importe_fmt": "1,92 M€",
     "es_pyme": false,
     "plazo_limite": "26 de enero de 2027"
-  },
-  {
-    "id_licitacion": "BOE-B-2026-41974",
-    "organismo": "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO",
-    "titulo": "Anuncio de licitación de: Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de mantenimiento del Parque de Tentegorra, Cartagena, Murcia, años 2027-2029. Expediente: V-10/26-08.",
-    "fecha_publicacion": "20261222",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41974",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-B-2026-41974.pdf",
-    "titulo_limpio": "Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de mantenimiento del Parque de Tentegorra, Cartagena,…",
-    "sector_slug": "mantenimiento",
-    "sector_label": "Limpieza y Mantenimiento",
-    "provincia_slug": "murcia",
-    "provincia_nombre": "Murcia",
-    "importe_num": 1601926.59,
-    "importe_fmt": "1,60 M€",
-    "es_pyme": false,
-    "plazo_limite": "27 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-41958",
@@ -510,6 +510,40 @@
     "plazo_limite": "22 de enero de 2027"
   },
   {
+    "id_licitacion": "BOE-B-2026-42739",
+    "organismo": "MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES",
+    "titulo": "Anuncio de licitación de: Gerencia de Informática de la Seguridad Social. Objeto: Servicio de mantenimiento de equipamiento de almacenamiento de la marca Huawei. Expediente: 2026/7027.",
+    "fecha_publicacion": "20261228",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42739",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/28/pdfs/BOE-B-2026-42739.pdf",
+    "titulo_limpio": "Gerencia de Informática de la Seguridad Social. Objeto: Servicio de mantenimiento de equipamiento de almacenamiento de la marca Huawei.…",
+    "sector_slug": "tech",
+    "sector_label": "Informática y Tech",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 1067527.83,
+    "importe_fmt": "1,07 M€",
+    "es_pyme": false,
+    "plazo_limite": "5 de enero de 2027"
+  },
+  {
+    "id_licitacion": "BOE-B-2026-42609",
+    "organismo": "MINISTERIO DE DEFENSA",
+    "titulo": "Anuncio de licitación de: Jefatura de la Sección de Asuntos Económicos de la Unidad Militar de Emergencias. Objeto: Acuerdo marco para la adquisición de embarcaciones rígidas con remolque y motores fueraborda. Expediente: 2026/SP03038000/00004106E.",
+    "fecha_publicacion": "20261228",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42609",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/28/pdfs/BOE-B-2026-42609.pdf",
+    "titulo_limpio": "Jefatura de la Sección de Asuntos Económicos de la Unidad Militar de Emergencias. Objeto: Acuerdo marco para la adquisición de embarcaciones…",
+    "sector_slug": "suministros",
+    "sector_label": "Suministros",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 1008000.0,
+    "importe_fmt": "1,01 M€",
+    "es_pyme": false,
+    "plazo_limite": "15 de enero de 2027"
+  },
+  {
     "id_licitacion": "BOE-B-2026-42057",
     "organismo": "MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN",
     "titulo": "Anuncio de licitación de: Junta de Contratación del Ministerio de Asuntos Exteriores, Unión Europea y Cooperación. Objeto: Servicio de soporte de videoconferencia del Ministerio de Asuntos Exteriores, Unión Europea y Cooperación. Expediente: 2026000207.",
@@ -525,23 +559,6 @@
     "importe_fmt": "916.315 €",
     "es_pyme": false,
     "plazo_limite": "14 de enero de 2027"
-  },
-  {
-    "id_licitacion": "BOE-B-2026-41987",
-    "organismo": "MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES",
-    "titulo": "Anuncio de licitación de: Secretaria General de la Tesorería General de la Seguridad Social. Objeto: Suministro de gasóleo de clase \"C\" destinado a los Servicios Centrales de la Tesorería General de la Seguridad Social. Expediente: 2026/60730A.",
-    "fecha_publicacion": "20261222",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41987",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-B-2026-41987.pdf",
-    "titulo_limpio": "Secretaria General de la Tesorería General de la Seguridad Social. Objeto: Suministro de gasóleo de clase \"C\" destinado a los Servicios…",
-    "sector_slug": "mantenimiento",
-    "sector_label": "Limpieza y Mantenimiento",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 890669.94,
-    "importe_fmt": "890.670 €",
-    "es_pyme": false,
-    "plazo_limite": "12 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-42141",
@@ -646,6 +663,23 @@
     "plazo_limite": "26 de enero de 2027"
   },
   {
+    "id_licitacion": "BOE-B-2026-42614",
+    "organismo": "MINISTERIO DE DEFENSA",
+    "titulo": "Anuncio de licitación de: Jefatura de la Sección de Asuntos Económicos de la Unidad Militar de Emergencias. Objeto: Mantenimiento de equipos de detección química NRBQ de dotación en la UME (4Lotes). Expediente: 2026/SP03038000/00003092E.",
+    "fecha_publicacion": "20261228",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42614",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/28/pdfs/BOE-B-2026-42614.pdf",
+    "titulo_limpio": "Jefatura de la Sección de Asuntos Económicos de la Unidad Militar de Emergencias. Objeto: Mantenimiento de equipos de detección química NRBQ…",
+    "sector_slug": "mantenimiento",
+    "sector_label": "Limpieza y Mantenimiento",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 601700.0,
+    "importe_fmt": "601.700 €",
+    "es_pyme": false,
+    "plazo_limite": "1 de enero de 2027"
+  },
+  {
     "id_licitacion": "BOE-B-2026-42161",
     "organismo": "COMISIÓN NACIONAL DEL MERCADO DE VALORES",
     "titulo": "Anuncio de licitación de: Comisión Nacional del Mercado de Valores. Objeto: Suministro en modalidad CLOUD implantación y mantenimiento avanzado de una solución ERP de gestión integral de recursos humanos y nómina para la CNMV. Expediente: 31/26.",
@@ -714,23 +748,6 @@
     "plazo_limite": "25 de enero de 2027"
   },
   {
-    "id_licitacion": "BOE-B-2026-41972",
-    "organismo": "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO",
-    "titulo": "Anuncio de licitación de: Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de mantenimiento del Sistema de Gestión de la Inocuidad de los Alimentos basado en la norma UNE-EN ISO 22.000:2018 (VA/Varios) . Expediente: V-10/26-07.",
-    "fecha_publicacion": "20261222",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41972",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-B-2026-41972.pdf",
-    "titulo_limpio": "Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de mantenimiento del Sistema de Gestión de la Inocuidad de…",
-    "sector_slug": "mantenimiento",
-    "sector_label": "Limpieza y Mantenimiento",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 471173.29,
-    "importe_fmt": "471.173 €",
-    "es_pyme": false,
-    "plazo_limite": "20 de enero de 2027"
-  },
-  {
     "id_licitacion": "BOE-B-2026-42259",
     "organismo": "MINISTERIO DE HACIENDA",
     "titulo": "Anuncio de licitación de: Dirección del Servicio de Gestión Económica de la Agencia Estatal de la Administración Tributaria. Objeto: Servicio de Mantenimiento de la Infraestructura de Almacenamiento en Disco de la Plataforma de Sistemas Abiertos (Open10) con Destino a la AEAT. Expediente: 26840102000.",
@@ -746,6 +763,23 @@
     "importe_fmt": "411.445 €",
     "es_pyme": false,
     "plazo_limite": "26 de enero de 2027"
+  },
+  {
+    "id_licitacion": "BOE-B-2026-42712",
+    "organismo": "MINISTERIO DE TRANSPORTES Y MOVILIDAD SOSTENIBLE",
+    "titulo": "Anuncio de licitación de: ADIF - Presidencia. Objeto: Obras de ejecución del proyecto de reposición y ejecución de cerramientos- L710 Altsasu - Castejón de Ebro. Punto kilométrico 178 + 277 - 178 + 608. Término municipal Pamplona y Orkoien (Navarra). Expediente: 3.26/27507.0144.",
+    "fecha_publicacion": "20261228",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42712",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/28/pdfs/BOE-B-2026-42712.pdf",
+    "titulo_limpio": "ADIF - Presidencia. Objeto: Obras de ejecución del proyecto de reposición y ejecución de cerramientos- L710 Altsasu - Castejón de Ebro. Punto…",
+    "sector_slug": "obras",
+    "sector_label": "Obras y Reformas",
+    "provincia_slug": "navarra",
+    "provincia_nombre": "Navarra",
+    "importe_num": 393779.21,
+    "importe_fmt": "393.779 €",
+    "es_pyme": false,
+    "plazo_limite": "5 de febrero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-41970",
@@ -850,23 +884,6 @@
     "plazo_limite": "8 de enero de 2027"
   },
   {
-    "id_licitacion": "BOE-B-2026-41975",
-    "organismo": "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO",
-    "titulo": "Anuncio de licitación de: Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de redacción del Proyecto de renovación del Ramal de Mazarrón Puerto (MU/Mazarrón). Expediente: V-11/26-16.",
-    "fecha_publicacion": "20261222",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41975",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-B-2026-41975.pdf",
-    "titulo_limpio": "Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de redacción del Proyecto de renovación del Ramal de…",
-    "sector_slug": "servicios",
-    "sector_label": "Consultoría y Servicios",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 273244.76,
-    "importe_fmt": "273.245 €",
-    "es_pyme": false,
-    "plazo_limite": "27 de enero de 2027"
-  },
-  {
     "id_licitacion": "BOE-B-2026-42288",
     "organismo": "MINISTERIO DE SANIDAD",
     "titulo": "Anuncio de licitación de: Junta de Contratación del Ministerio de Sanidad. Objeto: Suministro de vacunas frente a la encefalitis japonesa para determinados centros integrados en la red de Centros de Vacunación Internacional . Expediente: 202607PAO012.",
@@ -952,6 +969,23 @@
     "plazo_limite": "19 de enero de 2027"
   },
   {
+    "id_licitacion": "BOE-B-2026-42608",
+    "organismo": "MINISTERIO DE DEFENSA",
+    "titulo": "Anuncio de licitación de: Jefatura de la Sección de Asuntos Económicos de la Unidad Militar de Emergencias. Objeto: Mantenimiento de las instalaciones vehiculares y fijas del sistema de telecomunicaciones Tetrapol de la UME. Expediente: 2026/SP03038000/00003788E.",
+    "fecha_publicacion": "20261228",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42608",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/28/pdfs/BOE-B-2026-42608.pdf",
+    "titulo_limpio": "Jefatura de la Sección de Asuntos Económicos de la Unidad Militar de Emergencias. Objeto: Mantenimiento de las instalaciones vehiculares y…",
+    "sector_slug": "tech",
+    "sector_label": "Informática y Tech",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "importe_num": 214876.04,
+    "importe_fmt": "214.876 €",
+    "es_pyme": false,
+    "plazo_limite": "4 de enero de 2027"
+  },
+  {
     "id_licitacion": "BOE-B-2026-42144",
     "organismo": "MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN",
     "titulo": "Anuncio de licitación de: Junta de Contratación del Ministerio de Agricultura, Pesca y Alimentación. Objeto: Servicio de asistencia técnica para el mantenimiento del sistema de calidad del Laboratorio Agroalimentario de Santander. Expediente: 2026000321AA.",
@@ -984,39 +1018,5 @@
     "importe_fmt": "198.347 €",
     "es_pyme": false,
     "plazo_limite": "20 de enero de 2027"
-  },
-  {
-    "id_licitacion": "BOE-B-2026-41982",
-    "organismo": "MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA",
-    "titulo": "Anuncio de licitación de: Instituto Nacional de Estadística INE. Objeto: Servicio de polifuncionales en las dependencias de la Delegación Provincial de León del Instituto Nacional de Estadística. Expediente: 2026N1071015.",
-    "fecha_publicacion": "20261222",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41982",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-B-2026-41982.pdf",
-    "titulo_limpio": "Instituto Nacional de Estadística INE. Objeto: Servicio de polifuncionales en las dependencias de la Delegación Provincial de León del…",
-    "sector_slug": "tech",
-    "sector_label": "Informática y Tech",
-    "provincia_slug": "leon",
-    "provincia_nombre": "León",
-    "importe_num": 177024.8,
-    "importe_fmt": "177.025 €",
-    "es_pyme": false,
-    "plazo_limite": "15 de enero de 2027"
-  },
-  {
-    "id_licitacion": "BOE-B-2026-41976",
-    "organismo": "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO",
-    "titulo": "Anuncio de licitación de: Dirección General de Calidad y Evaluación Ambiental. Objeto: Asistencia técnica para análisis de datos de redes de medida del ruido existentes en España y estudio de potencialidad de desarrollo de una red de monitorización del ruido ambiental armonizada a nivel del estado. Expediente: 26PCSV005.",
-    "fecha_publicacion": "20261222",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41976",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-B-2026-41976.pdf",
-    "titulo_limpio": "Dirección General de Calidad y Evaluación Ambiental. Objeto: Asistencia técnica para análisis de datos de redes de medida del ruido…",
-    "sector_slug": "tech",
-    "sector_label": "Informática y Tech",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "importe_num": 162849.44,
-    "importe_fmt": "162.849 €",
-    "es_pyme": false,
-    "plazo_limite": "1 de febrero de 2027"
   }
 ]
