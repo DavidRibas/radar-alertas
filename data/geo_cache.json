@@ -139,6 +139,14 @@
     38.34364,
     -0.48817
   ],
+  "alió|tarragona": [
+    41.30025,
+    1.30474
+  ],
+  "almaden|ciudad real": [
+    38.77602,
+    -4.83146
+  ],
   "almansa|albacete": [
     38.8694,
     -1.09848
@@ -154,6 +162,10 @@
   "alp|girona": [
     42.37768,
     1.88153
+  ],
+  "altea|alicante": [
+    38.6021,
+    -0.0487
   ],
   "alzira|valencia": [
     39.1504,
@@ -311,9 +323,17 @@
     36.60073,
     -4.53855
   ],
+  "benalup casas viejas|cádiz": [
+    36.34565,
+    -5.80978
+  ],
   "benavente|zamora": [
     42.00234,
     -5.67678
+  ],
+  "benetusser|valencia": [
+    39.42289,
+    -0.39748
   ],
   "benicarlo|castellón": [
     40.42,
@@ -330,6 +350,10 @@
   "benijofar|alicante": [
     38.07907,
     -0.74024
+  ],
+  "bigastro|alicante": [
+    38.06301,
+    -0.89731
   ],
   "bilbao|vizcaya": [
     43.25586,
@@ -563,6 +587,10 @@
     39.16552,
     -0.25076
   ],
+  "cáceres|cáceres": [
+    39.46744,
+    -6.373
+  ],
   "córdoba|córdoba": [
     37.89429,
     -4.76819
@@ -598,6 +626,10 @@
   "ejea de los caballeros|zaragoza": [
     42.12576,
     -1.13639
+  ],
+  "el cuervo|sevilla": [
+    36.85378,
+    -6.03908
   ],
   "el ejido|almería": [
     36.77018,
@@ -706,6 +738,10 @@
   "girona|girona": [
     41.97342,
     2.81131
+  ],
+  "godella|valencia": [
+    39.52417,
+    -0.41793
   ],
   "golmes|lleida": [
     41.63164,
@@ -887,6 +923,10 @@
     42.6119,
     -5.57959
   ],
+  "librilla|murcia": [
+    37.88796,
+    -1.34873
+  ],
   "linares|jaén": [
     38.09362,
     -3.63748
@@ -983,6 +1023,10 @@
     41.54135,
     -0.9963
   ],
+  "masquefa|barcelona": [
+    41.50264,
+    1.81107
+  ],
   "massalcoreig|lleida": [
     41.45865,
     0.3597
@@ -1070,6 +1114,10 @@
   "monserrat|valencia": [
     39.35422,
     -0.59846
+  ],
+  "montblanc|tarragona": [
+    41.37596,
+    1.16508
   ],
   "montbrio del camp|tarragona": [
     41.12251,
@@ -1263,6 +1311,10 @@
     42.19687,
     -1.33711
   ],
+  "pobla de lillet|barcelona": [
+    42.24049,
+    1.96556
+  ],
   "pobladura de pelayo garcia|león": [
     42.306,
     -5.6852
@@ -1322,6 +1374,10 @@
   "rielves|toledo": [
     39.96104,
     -4.20466
+  ],
+  "ripollet|barcelona": [
+    41.49756,
+    2.15763
   ],
   "ripoll|girona": [
     42.20315,

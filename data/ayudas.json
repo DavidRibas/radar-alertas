@@ -39,6 +39,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/950104"
   },
   {
+    "id_ayuda": "BDNS-952246",
+    "num_conv": "952246",
+    "titulo_limpio": "Resolución de 22 de diciembre de 2026, del conseller de Agricultura, Agua, Ganadería y Pesca, por la que publica la línea presupuestaria y el…",
+    "organismo": "COMUNITAT VALENCIANA",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "agro",
+    "perfil_label": "Agro y Medio Rural",
+    "presupuesto_num": 420000.0,
+    "presupuesto_fmt": "420.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/952246"
+  },
+  {
     "id_ayuda": "BDNS-950067",
     "num_conv": "950067",
     "titulo_limpio": "CONCESIÓN BECAS ÉFESO. ITIN. C001.OP055.E002. ATENCIÓN SOCIOSANITARIA INSTITUCIONES 2.",
@@ -117,6 +130,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/951087"
   },
   {
+    "id_ayuda": "BDNS-952287",
+    "num_conv": "952287",
+    "titulo_limpio": "Subvención para la actividad Espacios Zainsare a Home Care Lab, S. Coop",
+    "organismo": "AMURRIO",
+    "ambito": "LOCAL",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 26000.0,
+    "presupuesto_fmt": "26.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/952287"
+  },
+  {
     "id_ayuda": "BDNS-949290",
     "num_conv": "949290",
     "titulo_limpio": "Ajuda illencs privats de llibertat",
@@ -128,6 +154,19 @@
     "presupuesto_fmt": "20.000 €",
     "fecha_fin": "Ver convocatoria",
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/949290"
+  },
+  {
+    "id_ayuda": "BDNS-952274",
+    "num_conv": "952274",
+    "titulo_limpio": "Subvención de actividad deportiva Orbea  Gravel Aiaraldea de 2026 a Orbea S Coop.",
+    "organismo": "AMURRIO",
+    "ambito": "LOCAL",
+    "perfil_slug": "becas",
+    "perfil_label": "Becas, Cultura e I+D",
+    "presupuesto_num": 15000.0,
+    "presupuesto_fmt": "15.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/952274"
   },
   {
     "id_ayuda": "BDNS-948504",
@@ -169,6 +208,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/950082"
   },
   {
+    "id_ayuda": "BDNS-952271",
+    "num_conv": "952271",
+    "titulo_limpio": "Subvención Mayordomos de Jesús y la Virgen",
+    "organismo": "SAN LORENZO DE LA PARRILLA",
+    "ambito": "LOCAL",
+    "perfil_slug": "becas",
+    "perfil_label": "Becas, Cultura e I+D",
+    "presupuesto_num": 3000.0,
+    "presupuesto_fmt": "3.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/952271"
+  },
+  {
     "id_ayuda": "BDNS-950079",
     "num_conv": "950079",
     "titulo_limpio": "SUBVENCION PARA LA APORTACIÓN OBJETIVA MINIMA PARA EL CURSO ESCOLAR 2026-2027 - COLEGIO SAN BARTOLOME",
@@ -206,6 +258,19 @@
     "presupuesto_fmt": "2.000 €",
     "fecha_fin": "Ver convocatoria",
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948494"
+  },
+  {
+    "id_ayuda": "BDNS-952285",
+    "num_conv": "952285",
+    "titulo_limpio": "SUBVENCIÓN AMPA",
+    "organismo": "SAN LORENZO DE LA PARRILLA",
+    "ambito": "LOCAL",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 2000.0,
+    "presupuesto_fmt": "2.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/952285"
   },
   {
     "id_ayuda": "BDNS-950073",
