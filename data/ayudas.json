@@ -182,6 +182,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948504"
   },
   {
+    "id_ayuda": "BDNS-952753",
+    "num_conv": "952753",
+    "titulo_limpio": "SUBVENCIÓN PARA REPARACIÓN DE URGENCIA PARA ABASTECIMIENTO",
+    "organismo": "DIPUTACIÓN PROV. DE PALENCIA",
+    "ambito": "LOCAL",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 6300.0,
+    "presupuesto_fmt": "6.300 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/952753"
+  },
+  {
     "id_ayuda": "BDNS-948855",
     "num_conv": "948855",
     "titulo_limpio": "Teatro musical Asociación Palma SuperStar",

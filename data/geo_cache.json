@@ -1,4 +1,8 @@
 {
+  "43810|tarragona": [
+    41.99821,
+    -1.68104
+  ],
   "a coruña|a coruña": [
     43.37097,
     -8.39594
@@ -82,6 +86,10 @@
   "alcarràs|lleida": [
     41.57535,
     0.52216
+  ],
+  "alcasser|valencia": [
+    39.37267,
+    -0.43876
   ],
   "alcazar de san juan|ciudad real": [
     39.38747,
@@ -351,6 +359,10 @@
     38.07907,
     -0.74024
   ],
+  "benissanet|tarragona": [
+    41.05724,
+    0.6343
+  ],
   "bigastro|alicante": [
     38.06301,
     -0.89731
@@ -406,6 +418,10 @@
   "caceres|cáceres": [
     39.52032,
     -6.26275
+  ],
+  "cadiz|cádiz": [
+    36.51904,
+    -6.28348
   ],
   "calamonte|badajoz": [
     38.88839,
@@ -466,6 +482,10 @@
   "carmona|sevilla": [
     37.46967,
     -5.64989
+  ],
+  "carral|a coruña": [
+    43.22474,
+    -8.35545
   ],
   "cartagena|murcia": [
     37.60242,
@@ -774,6 +794,10 @@
   "grao de castellon|castellón": [
     40.61608,
     0.05257
+  ],
+  "guadamur|toledo": [
+    39.80975,
+    -4.14701
   ],
   "guardamar del segura|alicante": [
     38.08121,
@@ -1171,6 +1195,10 @@
     37.95471,
     -1.18065
   ],
+  "muros del nalon|asturias": [
+    43.36864,
+    -5.88004
+  ],
   "málaga|málaga": [
     36.73224,
     -4.41592
@@ -1323,6 +1351,10 @@
     42.19687,
     -1.33711
   ],
+  "pliego|murcia": [
+    37.99081,
+    -1.50602
+  ],
   "pobla de lillet|barcelona": [
     42.24049,
     1.96556
@@ -1330,6 +1362,10 @@
   "pobladura de pelayo garcia|león": [
     42.306,
     -5.6852
+  ],
+  "ponferrada|león": [
+    42.54864,
+    -6.58536
   ],
   "pontevedra|pontevedra": [
     42.42952,
@@ -1635,6 +1671,10 @@
     39.07262,
     -0.26713
   ],
+  "tegueste|s.c. tenerife": [
+    28.51024,
+    -16.36428
+  ],
   "telde|las palmas": [
     28.02894,
     -15.41254
@@ -1798,6 +1838,10 @@
   "villarrobledo|albacete": [
     39.2625,
     -2.60737
+  ],
+  "villena|alicante": [
+    38.63179,
+    -0.8748
   ],
   "vitoria-gasteiz|álava": [
     42.84237,
