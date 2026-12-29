@@ -391,6 +391,10 @@
     39.42278,
     -0.79588
   ],
+  "bétera|valencia": [
+    39.58819,
+    -0.46335
+  ],
   "cabezon de pisuerga|valladolid": [
     41.73595,
     -4.64755
@@ -430,6 +434,10 @@
   "canet de mar|barcelona": [
     41.591,
     2.58052
+  ],
+  "canovelles|barcelona": [
+    41.62086,
+    2.28024
   ],
   "canyelles|barcelona": [
     41.27642,
@@ -694,6 +702,10 @@
   "formentera del segura|alicante": [
     38.08631,
     -0.74581
+  ],
+  "formentera|islas baleares": [
+    38.70155,
+    1.42427
   ],
   "foz|lugo": [
     43.57015,
@@ -1447,6 +1459,10 @@
     41.42806,
     2.2199
   ],
+  "san bartolomé de tirajana|las palmas": [
+    27.76574,
+    -15.56315
+  ],
   "san fernando|cádiz": [
     36.46846,
     -6.19967
@@ -1655,6 +1671,10 @@
     40.44652,
     -3.47542
   ],
+  "torrejón de ardoz|madrid": [
+    40.44652,
+    -3.47542
+  ],
   "torrelles de llobregat|barcelona": [
     41.3574,
     1.98092
@@ -1698,6 +1718,10 @@
   "valdemoro|madrid": [
     40.19217,
     -3.68699
+  ],
+  "valderas|león": [
+    42.07737,
+    -5.44438
   ],
   "valencia|valencia": [
     39.46349,
