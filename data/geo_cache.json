@@ -887,6 +887,10 @@
     42.29662,
     -5.89952
   ],
+  "la carlota|córdoba": [
+    37.67333,
+    -4.931
+  ],
   "la carolina|jaén": [
     38.27732,
     -3.61229
@@ -1067,6 +1071,10 @@
     41.45865,
     0.3597
   ],
+  "mataró|barcelona": [
+    41.54046,
+    2.42608
+  ],
   "mazarron|murcia": [
     37.59844,
     -1.31515
@@ -1150,6 +1158,10 @@
   "monserrat|valencia": [
     39.35422,
     -0.59846
+  ],
+  "mont-roig del camp|tarragona": [
+    41.04312,
+    0.94992
   ],
   "montblanc|tarragona": [
     41.37596,
@@ -1487,6 +1499,10 @@
     41.07076,
     1.14648
   ],
+  "salteras|sevilla": [
+    37.41835,
+    -6.11143
+  ],
   "salt|girona": [
     41.9728,
     2.78951
@@ -1682,6 +1698,10 @@
   "terrassa|barcelona": [
     41.53707,
     2.0394
+  ],
+  "teulada|alicante": [
+    38.6891,
+    0.12989
   ],
   "tocina|sevilla": [
     37.608,
