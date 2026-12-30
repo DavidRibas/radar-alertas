@@ -13,6 +13,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948944"
   },
   {
+    "id_ayuda": "BDNS-953247",
+    "num_conv": "953247",
+    "titulo_limpio": "FINANC. ESTATAL - TA 2027: LINEA 5 CONTRATACION PERSONAS DISCAPACIDAD",
+    "organismo": "COMUNIDAD DE MADRID",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 4500000.0,
+    "presupuesto_fmt": "4,50 M€",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/953247"
+  },
+  {
     "id_ayuda": "BDNS-948540",
     "num_conv": "948540",
     "titulo_limpio": "RECURSOS ESTIMADOS AYUDAS FOMENTO R.S. Y CONCILIACIÓN LABORAL CONV 2024",
@@ -26,6 +39,32 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/948540"
   },
   {
+    "id_ayuda": "BDNS-953250",
+    "num_conv": "953250",
+    "titulo_limpio": "FINANCIACION FSE+ y CM – TA 2027: L3_IMPULSO CONT.FORM. PRACT. PROF.JOVENES",
+    "organismo": "COMUNIDAD DE MADRID",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "vivienda",
+    "perfil_label": "Vivienda y Jóvenes",
+    "presupuesto_num": 2000000.0,
+    "presupuesto_fmt": "2,00 M€",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/953250"
+  },
+  {
+    "id_ayuda": "BDNS-953251",
+    "num_conv": "953251",
+    "titulo_limpio": "FINANCIACION FSE+ y CM – TA 2027: L4_IMPULSO CONT.FORM. ALTERNANCIA JOVENES",
+    "organismo": "COMUNIDAD DE MADRID",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "vivienda",
+    "perfil_label": "Vivienda y Jóvenes",
+    "presupuesto_num": 1200000.0,
+    "presupuesto_fmt": "1,20 M€",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/953251"
+  },
+  {
     "id_ayuda": "BDNS-950104",
     "num_conv": "950104",
     "titulo_limpio": "Subvención Excepcional al Consejo Superior de Investigaciones Científicas al proyecto HORIZON ANTENNA",
@@ -37,6 +76,19 @@
     "presupuesto_fmt": "950.110 €",
     "fecha_fin": "Ver convocatoria",
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/950104"
+  },
+  {
+    "id_ayuda": "BDNS-953248",
+    "num_conv": "953248",
+    "titulo_limpio": "FINANC. ESTATAL - TA 2027: LINEA 5 CONTRATACION COLECT. VULNERABLES",
+    "organismo": "COMUNIDAD DE MADRID",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 800000.0,
+    "presupuesto_fmt": "800.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/953248"
   },
   {
     "id_ayuda": "BDNS-952246",
@@ -117,6 +169,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/949291"
   },
   {
+    "id_ayuda": "BDNS-953240",
+    "num_conv": "953240",
+    "titulo_limpio": "Formación a la Carta con compromiso de contratación 2º 2026 Gonvarri Asturias, S.A.",
+    "organismo": "PRINCIPADO DE ASTURIAS",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "autonomos",
+    "perfil_label": "Autónomos y Pymes",
+    "presupuesto_num": 30492.0,
+    "presupuesto_fmt": "30.492 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/953240"
+  },
+  {
     "id_ayuda": "BDNS-951087",
     "num_conv": "951087",
     "titulo_limpio": "SUBVENCION ENTIDADES SIN ANIMO DE LUCRO, ACTUACIONES EN MATERIA MEMORIA DEMOCRATICA",
@@ -143,6 +208,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/952287"
   },
   {
+    "id_ayuda": "BDNS-953242",
+    "num_conv": "953242",
+    "titulo_limpio": "Formación a la Carta con compromiso de contratación 2º 2026 El Viejo Pescador, S.L.",
+    "organismo": "PRINCIPADO DE ASTURIAS",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "autonomos",
+    "perfil_label": "Autónomos y Pymes",
+    "presupuesto_num": 24030.0,
+    "presupuesto_fmt": "24.030 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/953242"
+  },
+  {
     "id_ayuda": "BDNS-949290",
     "num_conv": "949290",
     "titulo_limpio": "Ajuda illencs privats de llibertat",
@@ -154,6 +232,19 @@
     "presupuesto_fmt": "20.000 €",
     "fecha_fin": "Ver convocatoria",
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/949290"
+  },
+  {
+    "id_ayuda": "BDNS-953241",
+    "num_conv": "953241",
+    "titulo_limpio": "Formación a la Carta con compromiso de contratación 2º 2026 Fundación DKV Integralia",
+    "organismo": "PRINCIPADO DE ASTURIAS",
+    "ambito": "AUTONOMICA",
+    "perfil_slug": "autonomos",
+    "perfil_label": "Autónomos y Pymes",
+    "presupuesto_num": 15010.56,
+    "presupuesto_fmt": "15.011 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/953241"
   },
   {
     "id_ayuda": "BDNS-952274",

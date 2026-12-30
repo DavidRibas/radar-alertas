@@ -14,8 +14,8 @@
   <url><loc>https://radaralertas.com/guia</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/legal</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://radaralertas.com/subastas/barcelona</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://radaralertas.com/subastas/valencia</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/alicante</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://radaralertas.com/subastas/valencia</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/madrid</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/sevilla</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/tarragona</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -31,6 +31,7 @@
   <url><loc>https://radaralertas.com/subastas/girona</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/huelva</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/ciudad-real</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://radaralertas.com/subastas/cordoba</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/granada</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/jaen</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/la-rioja</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -39,7 +40,6 @@
   <url><loc>https://radaralertas.com/subastas/albacete</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/badajoz</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/caceres</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://radaralertas.com/subastas/cordoba</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/lleida</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/segovia</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://radaralertas.com/subastas/cantabria</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>

@@ -1,5 +1,19 @@
 [
   {
+    "expedienteReal": "SUB-JA-2026-267872",
+    "titulo": "Inmueble en CAMBRILS (43850)",
+    "ubicacion": "Tarragona • CAMBRILS",
+    "provincia": "tarragona",
+    "subtipoLabel": "Inmueble Urbano",
+    "precioMercado": "291.040 €",
+    "precioBoe": "87.312 €",
+    "ahorro": "-70% DESCUENTO",
+    "ahorroNum": 70,
+    "cierreIso": "2026-12-30T18:22:34",
+    "fechaFin": "30-12-2026 18:22:34 CET",
+    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-JA-2026-267872&ver=1"
+  },
+  {
     "expedienteReal": "SUB-JA-2026-263949",
     "titulo": "Inmueble en VIVEIRO (27850)",
     "ubicacion": "Lugo • VIVEIRO",
@@ -152,19 +166,5 @@
     "cierreIso": "2026-12-28T18:00:00",
     "fechaFin": "28-12-2026 18:00:00 CET",
     "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R2886001678&ver=1"
-  },
-  {
-    "expedienteReal": "SUB-AT-2026-26R2886001727",
-    "titulo": "Inmueble en BOADILLA DEL MONTE (28660)",
-    "ubicacion": "Madrid • BOADILLA DEL MONTE",
-    "provincia": "madrid",
-    "subtipoLabel": "Vivienda",
-    "precioMercado": "1.048.728 €",
-    "precioBoe": "96.253 €",
-    "ahorro": "-90% DESCUENTO",
-    "ahorroNum": 90,
-    "cierreIso": "2026-12-28T18:00:00",
-    "fechaFin": "28-12-2026 18:00:00 CET",
-    "enlaceBoeReal": "https://subastas.boe.es/detalleSubasta.php?idSub=SUB-AT-2026-26R2886001727&ver=1"
   }
 ]
