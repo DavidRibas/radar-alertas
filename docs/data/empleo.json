@@ -30,7 +30,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 16
+    "dias_restantes": 15
   },
   {
     "id_convocatoria": "BOE-A-2026-27555",
@@ -63,7 +63,40 @@
     "nivel_corto": "Bachiller / FP Superior",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 16
+    "dias_restantes": 15
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27637",
+    "organismo": "MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL",
+    "titulo": "Resolución de 28 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo de Subinspectores Laborales, Escala de Seguridad y Salud Laboral.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27637.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27637",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 103,
+    "plazas_resumen": "103 plazas fijas de Acceso Libre",
+    "perfiles_resumen": "acceso libre, en el Cuerpo Subinspectores Laborales, Escala de Seguridad y Salud Laboral, código 1504",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Grupo A2",
+    "titulacion_requerida": "Grado Universitario, Diplomatura o Ing. Técnica",
+    "salario_card": "+2.200 €/mes",
+    "salario_detalle": "2.200 – 2.650 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 23.33,
+    "tasa_general_fmt": "23,33 €",
+    "tasa_reducida_fmt": "11,66 €",
+    "plazo_dias_habiles": 10,
+    "fecha_limite_exacta": "18/01/2027",
+    "fecha_limite_iso": "2027-01-18",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+103+plazas+fijas+de+Acceso+Libre+%28MI&dates=20270116T090000Z/20270116T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28MINISTERIO+DE+TRABAJO+Y+ECONOM%C3%8DA+SOCIAL%29.%0AExpediente%3A+BOE-A-2026-27637%0AFecha+l%C3%ADmite+estimada%3A+2027-01-18%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27637",
+    "titulo_limpio": "Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo de…",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "sin_carrera": false,
+    "nivel_slug": "universitario",
+    "nivel_corto": "Grado Universitario",
+    "es_bolsa": false,
+    "es_local": false,
+    "dias_restantes": 18
   },
   {
     "id_convocatoria": "BOE-A-2026-27389",
@@ -96,7 +129,7 @@
     "nivel_corto": "Bachiller / FP Superior",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27367",
@@ -129,7 +162,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-27349",
@@ -162,40 +195,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 28
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27262",
-    "organismo": "UNIVERSIDADES",
-    "titulo": "Resolución de 15 de diciembre de 2026, de la Universidad de Oviedo, por la que se convocan pruebas selectivas de acceso, por el sistema general de acceso libre, a la Escala de Administrativos.",
-    "fecha_publicacion": "20261226",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/26/pdfs/BOE-A-2026-27262.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27262",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 43,
-    "plazas_resumen": "43 plazas fijas de Acceso Libre",
-    "perfiles_resumen": "la Escala de Administrativos de la Universidad de Oviedo, grupo C –subgrupo C1–, por el sistema general d",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo C1 / M1",
-    "titulacion_requerida": "Bachiller o Técnico Superior de FP",
-    "salario_card": "+1.850 €/mes",
-    "salario_detalle": "1.850 – 2.150 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 10,
-    "fecha_limite_exacta": "12/01/2027",
-    "fecha_limite_iso": "2027-01-12",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+43+plazas+fijas+de+Acceso+Libre+%28UNI&dates=20270110T090000Z/20270110T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28UNIVERSIDADES%29.%0AExpediente%3A+BOE-A-2026-27262%0AFecha+l%C3%ADmite+estimada%3A+2027-01-12%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27262",
-    "titulo_limpio": "Universidad de Oviedo, por la que se convocan pruebas selectivas de acceso, por el sistema general de acceso libre, a la Escala de…",
-    "provincia_slug": "asturias",
-    "provincia_nombre": "Asturias",
-    "sin_carrera": true,
-    "nivel_slug": "bachiller",
-    "nivel_corto": "Bachiller / FP Superior",
-    "es_bolsa": false,
-    "es_local": false,
-    "dias_restantes": 13
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27380",
@@ -228,7 +228,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-27572",
@@ -261,7 +261,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-27440",
@@ -294,7 +294,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 15
+    "dias_restantes": 14
   },
   {
     "id_convocatoria": "BOE-A-2026-27348",
@@ -327,7 +327,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-27384",
@@ -360,7 +360,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-27442",
@@ -393,7 +393,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 15
+    "dias_restantes": 14
   },
   {
     "id_convocatoria": "BOE-A-2026-27356",
@@ -426,7 +426,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-27390",
@@ -459,7 +459,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27550",
@@ -492,7 +492,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 16
+    "dias_restantes": 15
   },
   {
     "id_convocatoria": "BOE-A-2026-27359",
@@ -525,7 +525,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-27365",
@@ -558,7 +558,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-27388",
@@ -591,7 +591,7 @@
     "nivel_corto": "Bachiller / FP Superior",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27246",
@@ -624,40 +624,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27181",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 21 de diciembre de 2026, del Cabildo Insular de Tenerife (Santa Cruz de Tenerife), referente a la convocatoria para proveer varias plazas.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27181.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27181",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 8,
-    "plazas_resumen": "8 plazas fijas de Acceso Libre",
-    "perfiles_resumen": "Ingeniero/a Técnico/a de Obras Públicas, pertenecientes a la escala de Administración Especial, subescala",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo A1 / A2",
-    "titulacion_requerida": "Grado Universitario / Doctorado",
-    "salario_card": "+2.400 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+8+plazas+fijas+de+Acceso+Libre+%28ADMI&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27181%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27181",
-    "titulo_limpio": "Cabildo Insular de Tenerife (Santa Cruz de Tenerife): Ingeniero/a Técnico/a de Obras Públicas, pertenecientes a la escala de…",
-    "provincia_slug": "santa-cruz-de-tenerife",
-    "provincia_nombre": "Santa Cruz de Tenerife",
-    "sin_carrera": false,
-    "nivel_slug": "universitario",
-    "nivel_corto": "Grado Universitario",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27581",
@@ -690,7 +657,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-27253",
@@ -723,40 +690,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27177",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 21 de diciembre de 2026, del Ayuntamiento de San Juan de Aznalfarache (Sevilla), referente a la convocatoria para proveer varias plazas.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27177.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27177",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 6,
-    "plazas_resumen": "6 plazas fijas de Acceso Libre",
-    "perfiles_resumen": "Administrativo/a, pertenecientes a la escala de Administración General, subescala Administrativa, por el",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Personal Público (Estatal)",
-    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
-    "salario_card": "+1.900 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+6+plazas+fijas+de+Acceso+Libre+%28ADMI&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27177%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27177",
-    "titulo_limpio": "Ayuntamiento de San Juan de Aznalfarache (Sevilla): Administrativo/a, pertenecientes a la escala de Administración General,…",
-    "provincia_slug": "sevilla",
-    "provincia_nombre": "Sevilla",
-    "sin_carrera": false,
-    "nivel_slug": "otros",
-    "nivel_corto": "Ver titulación en BOE",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27452",
@@ -789,7 +723,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-27576",
@@ -822,40 +756,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27089",
-    "organismo": "UNIVERSIDADES",
-    "titulo": "Resolución de 14 de diciembre de 2026, conjunta de la Universidad de Oviedo y el Servicio de Salud del Principado de Asturias, por la que se convoca concurso de acceso a plazas vinculadas de cuerpos docentes universitarios.",
-    "fecha_publicacion": "20261224",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/24/pdfs/BOE-A-2026-27089.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27089",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 5,
-    "plazas_resumen": "5 plazas fijas de Acceso Libre",
-    "perfiles_resumen": "igual categoría y de la misma área de conocimiento y departamento de la Universidad de Oviedo",
-    "sistema_selectivo": "Oposición (Acceso Libre)",
-    "grupo_oficial": "Grupo A1 / A2",
-    "titulacion_requerida": "Grado Universitario / Doctorado",
-    "salario_card": "+2.400 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+5+plazas+fijas+de+Acceso+Libre+%28UNIV&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28UNIVERSIDADES%29.%0AExpediente%3A+BOE-A-2026-27089%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27089",
-    "titulo_limpio": "Conjunta de la Universidad de Oviedo y el Servicio de Salud del Principado de Asturias, por la que se convoca concurso de acceso a…",
-    "provincia_slug": "asturias",
-    "provincia_nombre": "Asturias",
-    "sin_carrera": false,
-    "nivel_slug": "universitario",
-    "nivel_corto": "Grado Universitario",
-    "es_bolsa": false,
-    "es_local": false,
-    "dias_restantes": 27
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-27168",
@@ -888,40 +789,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27170",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 18 de diciembre de 2026, del Ayuntamiento de Torrox (Málaga), referente a la convocatoria para proveer varias plazas.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27170.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27170",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 5,
-    "plazas_resumen": "5 plazas fijas de Acceso Libre",
-    "perfiles_resumen": "Conserje, pertenecientes a la escala de Administración General, subescala Subalterna, por el sistema de c",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo C2 / AP",
-    "titulacion_requerida": "ESO, Graduado Escolar o FP Grado Medio",
-    "salario_card": "+1.500 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+5+plazas+fijas+de+Acceso+Libre+%28ADMI&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27170%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27170",
-    "titulo_limpio": "Ayuntamiento de Torrox (Málaga): Conserje, pertenecientes a la escala de Administración General, subescala Subalterna, por el…",
-    "provincia_slug": "malaga",
-    "provincia_nombre": "Málaga",
-    "sin_carrera": true,
-    "nivel_slug": "eso-fp",
-    "nivel_corto": "Solo ESO / FP Medio",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27558",
@@ -954,7 +822,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 16
+    "dias_restantes": 15
   },
   {
     "id_convocatoria": "BOE-A-2026-27571",
@@ -987,7 +855,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-27577",
@@ -1020,7 +888,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-27580",
@@ -1053,7 +921,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-27381",
@@ -1086,7 +954,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-27161",
@@ -1119,7 +987,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27578",
@@ -1152,40 +1020,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27259",
-    "organismo": "UNIVERSIDADES",
-    "titulo": "Resolución de 15 de diciembre de 2026, de la Universidad de Oviedo, por la que se convocan pruebas selectivas de acceso, por el sistema general de acceso libre, a la Escala de Gestión.",
-    "fecha_publicacion": "20261226",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/26/pdfs/BOE-A-2026-27259.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27259",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 2,
-    "plazas_resumen": "2 plazas fijas de Acceso Libre",
-    "perfiles_resumen": "la Escala de Gestión de la Universidad de Oviedo, Grupo A –S ubgrupo A2–, por el sistema general de acces",
-    "sistema_selectivo": "Oposición (Acceso Libre)",
-    "grupo_oficial": "Grupo A2 / M2",
-    "titulacion_requerida": "Grado Universitario, Diplomatura o Ing. Técnica",
-    "salario_card": "+2.200 €/mes",
-    "salario_detalle": "2.200 – 2.650 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 10,
-    "fecha_limite_exacta": "12/01/2027",
-    "fecha_limite_iso": "2027-01-12",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+2+plazas+fijas+de+Acceso+Libre+%28UNIV&dates=20270110T090000Z/20270110T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28UNIVERSIDADES%29.%0AExpediente%3A+BOE-A-2026-27259%0AFecha+l%C3%ADmite+estimada%3A+2027-01-12%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27259",
-    "titulo_limpio": "Universidad de Oviedo, por la que se convocan pruebas selectivas de acceso, por el sistema general de acceso libre, a la Escala de…",
-    "provincia_slug": "asturias",
-    "provincia_nombre": "Asturias",
-    "sin_carrera": false,
-    "nivel_slug": "universitario",
-    "nivel_corto": "Grado Universitario",
-    "es_bolsa": false,
-    "es_local": false,
-    "dias_restantes": 13
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-27247",
@@ -1218,7 +1053,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27160",
@@ -1251,7 +1086,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27165",
@@ -1284,40 +1119,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27178",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 21 de diciembre de 2026, del Ayuntamiento de Cornellà de Llobregat (Barcelona), referente a la convocatoria para proveer varias plazas.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27178.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27178",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 2,
-    "plazas_resumen": "2 plazas fijas de Acceso Libre",
-    "perfiles_resumen": "Técnico/a Superior de Ingeniero/a Industrial, pertenecientes a la escala de Administración Especial, sube",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo A1 / A2",
-    "titulacion_requerida": "Grado Universitario / Doctorado",
-    "salario_card": "+2.400 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+2+plazas+fijas+de+Acceso+Libre+%28ADMI&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27178%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27178",
-    "titulo_limpio": "Ayuntamiento de Cornellà de Llobregat (Barcelona): Técnico/a Superior de Ingeniero/a Industrial, pertenecientes a la escala de…",
-    "provincia_slug": "barcelona",
-    "provincia_nombre": "Barcelona",
-    "sin_carrera": false,
-    "nivel_slug": "universitario",
-    "nivel_corto": "Grado Universitario",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27372",
@@ -1350,7 +1152,7 @@
     "nivel_corto": "Bachiller / FP Superior",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27373",
@@ -1383,7 +1185,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27448",
@@ -1416,7 +1218,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-27243",
@@ -1449,7 +1251,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 13
+    "dias_restantes": 12
   },
   {
     "id_convocatoria": "BOE-A-2026-27352",
@@ -1482,7 +1284,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-27256",
@@ -1515,7 +1317,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27162",
@@ -1548,40 +1350,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27175",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 21 de diciembre de 2026, del Ayuntamiento de Almería, referente a la convocatoria para proveer varias plazas.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27175.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27175",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 1,
-    "plazas_resumen": "1 plaza de Acceso Libre",
-    "perfiles_resumen": "Inspector/a de Policia Local, perteneciente a la escala de Administración Especial, subescala Servicios e",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo C1",
-    "titulacion_requerida": "Bachiller o Técnico / FP Superior",
-    "salario_card": "+1.850 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+1+plaza+de+Acceso+Libre+%28ADMINISTRAC&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27175%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27175",
-    "titulo_limpio": "Ayuntamiento de Almería: Inspector/a de Policia Local, perteneciente a la escala de Administración Especial, subescala Servicios e",
-    "provincia_slug": "almeria",
-    "provincia_nombre": "Almería",
-    "sin_carrera": true,
-    "nivel_slug": "bachiller",
-    "nivel_corto": "Bachiller / FP Superior",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27377",
@@ -1614,73 +1383,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27185",
-    "organismo": "UNIVERSIDADES",
-    "titulo": "Resolución de 14 de diciembre de 2026, de la Universidad de Oviedo, por la que se convoca proceso selectivo para la provisión, por el sistema general de acceso libre, de plaza de personal laboral de la categoría de Técnico Especialista en Delineación.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27185.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27185",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 0,
-    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
-    "perfiles_resumen": "Técnico Especialista en Delineación, Grupo III, con destino en el Servicio de Administración del Campus d",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo C1 / M1",
-    "titulacion_requerida": "Bachiller o Técnico Superior de FP",
-    "salario_card": "+1.850 €/mes",
-    "salario_detalle": "1.850 – 2.150 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 10,
-    "fecha_limite_exacta": "12/01/2027",
-    "fecha_limite_iso": "2027-01-12",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270110T090000Z/20270110T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28UNIVERSIDADES%29.%0AExpediente%3A+BOE-A-2026-27185%0AFecha+l%C3%ADmite+estimada%3A+2027-01-12%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27185",
-    "titulo_limpio": "Universidad de Oviedo, por la que se convoca proceso selectivo para la provisión, por el sistema general de acceso libre, de plaza…",
-    "provincia_slug": "asturias",
-    "provincia_nombre": "Asturias",
-    "sin_carrera": true,
-    "nivel_slug": "bachiller",
-    "nivel_corto": "Bachiller / FP Superior",
-    "es_bolsa": false,
-    "es_local": false,
-    "dias_restantes": 13
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27090",
-    "organismo": "UNIVERSIDADES",
-    "titulo": "Resolución de 14 de diciembre de 2026, de la Universidad de Oviedo, por la que se convoca proceso selectivo para la provisión, por el sistema general de acceso libre, de plaza de personal laboral de la categoría de Técnico Especialista en Laboratorio.",
-    "fecha_publicacion": "20261224",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/24/pdfs/BOE-A-2026-27090.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27090",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 0,
-    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
-    "perfiles_resumen": "Técnico Especialista en Laboratorio, Grupo III, con destino en el Departamento de Ciencia de los Material",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo C1 / M1",
-    "titulacion_requerida": "Bachiller o Técnico Superior de FP",
-    "salario_card": "+1.850 €/mes",
-    "salario_detalle": "1.850 – 2.150 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 10,
-    "fecha_limite_exacta": "12/01/2027",
-    "fecha_limite_iso": "2027-01-12",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270110T090000Z/20270110T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28UNIVERSIDADES%29.%0AExpediente%3A+BOE-A-2026-27090%0AFecha+l%C3%ADmite+estimada%3A+2027-01-12%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27090",
-    "titulo_limpio": "Universidad de Oviedo, por la que se convoca proceso selectivo para la provisión, por el sistema general de acceso libre, de plaza…",
-    "provincia_slug": "asturias",
-    "provincia_nombre": "Asturias",
-    "sin_carrera": true,
-    "nivel_slug": "bachiller",
-    "nivel_corto": "Bachiller / FP Superior",
-    "es_bolsa": false,
-    "es_local": false,
-    "dias_restantes": 13
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27385",
@@ -1713,7 +1416,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-27386",
@@ -1746,7 +1449,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 14
+    "dias_restantes": 13
   },
   {
     "id_convocatoria": "BOE-A-2026-27453",
@@ -1779,7 +1482,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 15
+    "dias_restantes": 14
   },
   {
     "id_convocatoria": "BOE-A-2026-27454",
@@ -1812,7 +1515,40 @@
     "nivel_corto": "Bachiller / FP Superior",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 15
+    "dias_restantes": 14
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27652",
+    "organismo": "UNIVERSIDADES",
+    "titulo": "Resolución de 3 de diciembre de 2026, de la Universitat Politècnica de València, por la que se convocan pruebas selectivas de acceso, por el sistema general de acceso libre, de la Escala de Arquitecto.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27652.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27652",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "",
+    "sistema_selectivo": "Oposición (Acceso Libre)",
+    "grupo_oficial": "Grupo A1 / M3",
+    "titulacion_requerida": "Grado Universitario, Licenciatura o Máster",
+    "salario_card": "+2.800 €/mes",
+    "salario_detalle": "2.800 – 3.400 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 10,
+    "fecha_limite_exacta": "18/01/2027",
+    "fecha_limite_iso": "2027-01-18",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270116T090000Z/20270116T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28UNIVERSIDADES%29.%0AExpediente%3A+BOE-A-2026-27652%0AFecha+l%C3%ADmite+estimada%3A+2027-01-18%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27652",
+    "titulo_limpio": "Universitat Politècnica de València, por la que se convocan pruebas selectivas de acceso, por el sistema general de acceso libre,…",
+    "provincia_slug": "valencia",
+    "provincia_nombre": "Valencia",
+    "sin_carrera": false,
+    "nivel_slug": "universitario",
+    "nivel_corto": "Grado Universitario",
+    "es_bolsa": false,
+    "es_local": false,
+    "dias_restantes": 18
   },
   {
     "id_convocatoria": "BOE-A-2026-27258",
@@ -1845,73 +1581,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27157",
-    "organismo": "MINISTERIO DE DEFENSA",
-    "titulo": "Resolución 452/38495/2026, de 11 de diciembre, de la Subsecretaría, por la que se modifica la Resolución 452/38402/2026, de 25 de septiembre, de la Subsecretaría, por la que se convoca proceso de selección para el ingreso en los centros docentes militares de formación para la adquisición de la condición de reservista voluntario de las Fuerzas Armadas.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27157.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27157",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 0,
-    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
-    "perfiles_resumen": "",
-    "sistema_selectivo": "Oposición / Concurso-Oposición",
-    "grupo_oficial": "Personal Público (Estatal)",
-    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
-    "salario_card": "+1.900 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28MINISTERIO+DE+DEFENSA%29.%0AExpediente%3A+BOE-A-2026-27157%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27157",
-    "titulo_limpio": "Resolución 452/38495/2026, de 11 de diciembre, de la Subsecretaría, por la que se modifica la Resolución 452/38402/2026, de 25 de…",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "sin_carrera": false,
-    "nivel_slug": "otros",
-    "nivel_corto": "Ver titulación en BOE",
-    "es_bolsa": false,
-    "es_local": false,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27054",
-    "organismo": "MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES",
-    "titulo": "Resolución de 22 de diciembre de 2026, de la Subsecretaría, por la que se corrigen errores en la de 18 de diciembre de 2026, por la que se convoca proceso selectivo para acceso al Cuerpo de Catedráticos de Enseñanza Secundaria para plazas del ámbito de gestión territorial del Ministerio de Educación, Formación Profesional y Deportes.",
-    "fecha_publicacion": "20261224",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/24/pdfs/BOE-A-2026-27054.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27054",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 0,
-    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
-    "perfiles_resumen": "la especialidad 005 - Geografía e Historia en la citada Dirección Provincial",
-    "sistema_selectivo": "Oposición / Concurso-Oposición",
-    "grupo_oficial": "Personal Público (Estatal)",
-    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
-    "salario_card": "+1.900 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28MINISTERIO+DE+EDUCACI%C3%93N%2C+FORMACI%C3%93N+PROFESIONAL+Y+DEPORTES%29.%0AExpediente%3A+BOE-A-2026-27054%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27054",
-    "titulo_limpio": "Subsecretaría, por la que se corrigen errores en la de 18 de diciembre de 2026, por la que se convoca proceso selectivo para acceso…",
-    "provincia_slug": "nacional",
-    "provincia_nombre": "Estatal (toda España)",
-    "sin_carrera": false,
-    "nivel_slug": "otros",
-    "nivel_corto": "Ver titulación en BOE",
-    "es_bolsa": false,
-    "es_local": false,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27244",
@@ -1944,7 +1614,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27245",
@@ -1977,7 +1647,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27248",
@@ -2010,7 +1680,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27249",
@@ -2043,7 +1713,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27250",
@@ -2076,7 +1746,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27251",
@@ -2109,7 +1779,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27252",
@@ -2142,7 +1812,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27254",
@@ -2175,7 +1845,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27255",
@@ -2208,7 +1878,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27163",
@@ -2241,7 +1911,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27164",
@@ -2274,7 +1944,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27166",
@@ -2307,7 +1977,7 @@
     "nivel_corto": "Solo ESO / FP Medio",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27167",
@@ -2340,7 +2010,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27169",
@@ -2373,172 +2043,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27171",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 18 de diciembre de 2026, del Ayuntamiento de Pravia (Asturias), referente a la convocatoria para proveer varias plazas.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27171.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27171",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 0,
-    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
-    "perfiles_resumen": "",
-    "sistema_selectivo": "Oposición / Concurso-Oposición",
-    "grupo_oficial": "Personal Público (Estatal)",
-    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
-    "salario_card": "+1.900 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27171%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27171",
-    "titulo_limpio": "Ayuntamiento de Pravia (Asturias), referente a la convocatoria para proveer varias plazas.",
-    "provincia_slug": "asturias",
-    "provincia_nombre": "Asturias",
-    "sin_carrera": false,
-    "nivel_slug": "otros",
-    "nivel_corto": "Ver titulación en BOE",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27174",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 20 de diciembre de 2026, del Ayuntamiento de Canet de Mar (Barcelona), referente a la convocatoria para proveer una plaza.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27174.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27174",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 0,
-    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
-    "perfiles_resumen": "Conserje de la plantilla de personal laboral fijo, por el sistema de concurso-oposición, en turno libre",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo C2 / AP",
-    "titulacion_requerida": "ESO, Graduado Escolar o FP Grado Medio",
-    "salario_card": "+1.500 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27174%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27174",
-    "titulo_limpio": "Ayuntamiento de Canet de Mar (Barcelona): Conserje de la plantilla de personal laboral fijo, por el sistema de concurso-oposición,…",
-    "provincia_slug": "barcelona",
-    "provincia_nombre": "Barcelona",
-    "sin_carrera": true,
-    "nivel_slug": "eso-fp",
-    "nivel_corto": "Solo ESO / FP Medio",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27176",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 21 de diciembre de 2026, del Ayuntamiento de Vila-seca (Tarragona), referente a la convocatoria para proveer una plaza.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27176.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27176",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 0,
-    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
-    "perfiles_resumen": "Técnico/a Superior en Arquitectura, perteneciente a la escala de Administración Especial, subescala Técni",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Personal Público (Estatal)",
-    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
-    "salario_card": "+1.900 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27176%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27176",
-    "titulo_limpio": "Ayuntamiento de Vila-seca (Tarragona): Técnico/a Superior en Arquitectura, perteneciente a la escala de Administración Especial,…",
-    "provincia_slug": "tarragona",
-    "provincia_nombre": "Tarragona",
-    "sin_carrera": false,
-    "nivel_slug": "otros",
-    "nivel_corto": "Ver titulación en BOE",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27179",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 21 de diciembre de 2026, del Ayuntamiento de Teguise (Las Palmas), referente a la convocatoria para proveer una plaza.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27179.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27179",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 0,
-    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
-    "perfiles_resumen": "Veterinario/a, perteneciente a la escala de Administración Especial, subescala Técnica y clase Superior",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Personal Público (Estatal)",
-    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
-    "salario_card": "+1.900 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27179%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27179",
-    "titulo_limpio": "Ayuntamiento de Teguise (Las Palmas): Veterinario/a, perteneciente a la escala de Administración Especial, subescala Técnica y…",
-    "provincia_slug": "las-palmas",
-    "provincia_nombre": "Las Palmas",
-    "sin_carrera": false,
-    "nivel_slug": "otros",
-    "nivel_corto": "Ver titulación en BOE",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 27
-  },
-  {
-    "id_convocatoria": "BOE-A-2026-27180",
-    "organismo": "ADMINISTRACIÓN LOCAL",
-    "titulo": "Resolución de 21 de diciembre de 2026, del Ayuntamiento de Moralzarzal (Madrid), referente a la convocatoria para proveer una plaza.",
-    "fecha_publicacion": "20261225",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/25/pdfs/BOE-A-2026-27180.pdf",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27180",
-    "es_convocatoria_abierta": true,
-    "num_plazas": 0,
-    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
-    "perfiles_resumen": "Ingeniero/a Técnico/a Industrial, perteneciente a la escala de Administración Especial, subescala Técnica",
-    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
-    "grupo_oficial": "Grupo A1 / A2",
-    "titulacion_requerida": "Grado Universitario / Doctorado",
-    "salario_card": "+2.400 €/mes",
-    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
-    "tasa_general_num": 0.0,
-    "tasa_general_fmt": "Según bases",
-    "tasa_reducida_fmt": "50% Fam. Numerosa",
-    "plazo_dias_habiles": 20,
-    "fecha_limite_exacta": "26/01/2027",
-    "fecha_limite_iso": "2027-01-26",
-    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270124T090000Z/20270124T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27180%0AFecha+l%C3%ADmite+estimada%3A+2027-01-26%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27180",
-    "titulo_limpio": "Ayuntamiento de Moralzarzal (Madrid): Ingeniero/a Técnico/a Industrial, perteneciente a la escala de Administración Especial,…",
-    "provincia_slug": "madrid",
-    "provincia_nombre": "Madrid",
-    "sin_carrera": false,
-    "nivel_slug": "universitario",
-    "nivel_corto": "Grado Universitario",
-    "es_bolsa": false,
-    "es_local": true,
-    "dias_restantes": 27
+    "dias_restantes": 26
   },
   {
     "id_convocatoria": "BOE-A-2026-27391",
@@ -2571,7 +2076,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": false,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27370",
@@ -2604,7 +2109,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27371",
@@ -2637,7 +2142,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27374",
@@ -2670,7 +2175,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27375",
@@ -2703,7 +2208,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27376",
@@ -2736,7 +2241,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27378",
@@ -2769,7 +2274,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27379",
@@ -2802,7 +2307,7 @@
     "nivel_corto": "Grado Universitario",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 28
+    "dias_restantes": 27
   },
   {
     "id_convocatoria": "BOE-A-2026-27449",
@@ -2835,7 +2340,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-27450",
@@ -2868,7 +2373,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-27451",
@@ -2901,7 +2406,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 29
+    "dias_restantes": 28
   },
   {
     "id_convocatoria": "BOE-A-2026-27579",
@@ -2934,7 +2439,7 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
   },
   {
     "id_convocatoria": "BOE-A-2026-27582",
@@ -2967,6 +2472,501 @@
     "nivel_corto": "Ver titulación en BOE",
     "es_bolsa": false,
     "es_local": true,
-    "dias_restantes": 30
+    "dias_restantes": 29
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27640",
+    "organismo": "COMISIÓN NACIONAL DE LOS MERCADOS Y LA COMPETENCIA",
+    "titulo": "Resolución de 22 de diciembre de 2026, de la Comisión Nacional de los Mercados y la Competencia, por la que se convoca proceso selectivo para la provisión de plazas de personal laboral.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27640.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27640",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 26,
+    "plazas_resumen": "26 plazas fijas de Acceso Libre",
+    "perfiles_resumen": "personal laboral fijo: 22 puestos con cargo al Real Decreto 387/2026, de 6 de mayo (OEP 2026), así como d",
+    "sistema_selectivo": "Oposición / Concurso-Oposición",
+    "grupo_oficial": "Personal Público (Estatal)",
+    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
+    "salario_card": "+1.900 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+26+plazas+fijas+de+Acceso+Libre+%28COM&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28COMISI%C3%93N+NACIONAL+DE+LOS+MERCADOS+Y+LA+COMPETENCIA%29.%0AExpediente%3A+BOE-A-2026-27640%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27640",
+    "titulo_limpio": "Comisión Nacional de los Mercados y la Competencia, por la que se convoca proceso selectivo para la provisión de plazas de personal…",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "sin_carrera": false,
+    "nivel_slug": "otros",
+    "nivel_corto": "Ver titulación en BOE",
+    "es_bolsa": false,
+    "es_local": false,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27631",
+    "organismo": "MINISTERIO DE HACIENDA",
+    "titulo": "Resolución de 21 de diciembre de 2026, de la Delegación Especial del Estado en el Consorcio de la Zona Franca de Gran Canaria, por la que se convoca proceso selectivo para la provisión de plaza de personal laboral fijo.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27631.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27631",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "Técnico/a Superior Nivel 1, como personal laboral fijo sujeto a convenio colectivo propio, mediante siste",
+    "sistema_selectivo": "Oposición / Concurso-Oposición",
+    "grupo_oficial": "Personal Público (Estatal)",
+    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
+    "salario_card": "+1.900 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28MINISTERIO+DE+HACIENDA%29.%0AExpediente%3A+BOE-A-2026-27631%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27631",
+    "titulo_limpio": "Delegación Especial del Estado en el Consorcio de la Zona Franca de Gran Canaria, por la que se convoca proceso selectivo para la…",
+    "provincia_slug": "las-palmas",
+    "provincia_nombre": "Las Palmas",
+    "sin_carrera": false,
+    "nivel_slug": "otros",
+    "nivel_corto": "Ver titulación en BOE",
+    "es_bolsa": false,
+    "es_local": false,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27632",
+    "organismo": "MINISTERIO DE HACIENDA",
+    "titulo": "Resolución de 28 de diciembre de 2026, del Consorcio de la Zona Especial Canaria, por la que se convoca proceso selectivo para la provisión, por el sistema general de acceso libre, de plaza de Técnico Superior, nivel 2.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27632.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27632",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "personal laboral para su cobertura por turno libre",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Personal Público (Estatal)",
+    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
+    "salario_card": "+1.900 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28MINISTERIO+DE+HACIENDA%29.%0AExpediente%3A+BOE-A-2026-27632%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27632",
+    "titulo_limpio": "Consorcio de la Zona Especial Canaria, por la que se convoca proceso selectivo para la provisión, por el sistema general de acceso…",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "sin_carrera": false,
+    "nivel_slug": "otros",
+    "nivel_corto": "Ver titulación en BOE",
+    "es_bolsa": false,
+    "es_local": false,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27634",
+    "organismo": "MINISTERIO DE HACIENDA",
+    "titulo": "Resolución de 29 de diciembre de 2026, de la Delegación Especial del Estado en el Consorcio Zona Franca de Sevilla, por la que se convoca proceso selectivo para la provisión de plaza de personal laboral fijo.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27634.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27634",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "personal laboral con contrato de duración indefinida, en la categoría de Auxiliar Administrativo/a, en el",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Grupo E / Agrup. Prof.",
+    "titulacion_requerida": "Certificado Escolaridad / ESO (sin carrera)",
+    "salario_card": "+1.450 €/mes",
+    "salario_detalle": "1.450 – 1.700 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 7.34,
+    "tasa_general_fmt": "7,34 €",
+    "tasa_reducida_fmt": "3,67 €",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28MINISTERIO+DE+HACIENDA%29.%0AExpediente%3A+BOE-A-2026-27634%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27634",
+    "titulo_limpio": "Delegación Especial del Estado en el Consorcio Zona Franca de Sevilla, por la que se convoca proceso selectivo para la provisión de…",
+    "provincia_slug": "sevilla",
+    "provincia_nombre": "Sevilla",
+    "sin_carrera": true,
+    "nivel_slug": "eso-fp",
+    "nivel_corto": "Solo ESO / FP Medio",
+    "es_bolsa": false,
+    "es_local": false,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27639",
+    "organismo": "COMISIÓN NACIONAL DE LOS MERCADOS Y LA COMPETENCIA",
+    "titulo": "Resolución de 22 de diciembre de 2026, de la Comisión Nacional de los Mercados y la Competencia, por la que se convoca proceso selectivo para la provisión de plazas de personal laboral.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27639.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27639",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "personal laboral fijo reservadas a personas con discapacidad con cargo al Real Decreto 656/2024, de 2 de",
+    "sistema_selectivo": "Oposición / Concurso-Oposición",
+    "grupo_oficial": "Personal Público (Estatal)",
+    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
+    "salario_card": "+1.900 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28COMISI%C3%93N+NACIONAL+DE+LOS+MERCADOS+Y+LA+COMPETENCIA%29.%0AExpediente%3A+BOE-A-2026-27639%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27639",
+    "titulo_limpio": "Comisión Nacional de los Mercados y la Competencia, por la que se convoca proceso selectivo para la provisión de plazas de personal…",
+    "provincia_slug": "nacional",
+    "provincia_nombre": "Estatal (toda España)",
+    "sin_carrera": false,
+    "nivel_slug": "otros",
+    "nivel_corto": "Ver titulación en BOE",
+    "es_bolsa": false,
+    "es_local": false,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27642",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 18 de diciembre de 2026, del Ayuntamiento de Navajas (Castellón/Castelló), referente a la convocatoria para proveer una plaza.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27642.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27642",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "Administrativo/a, perteneciente a la escala de Administración General, subescala Administrativa, por el s",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Personal Público (Estatal)",
+    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
+    "salario_card": "+1.900 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27642%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27642",
+    "titulo_limpio": "Ayuntamiento de Navajas (Castellón/Castelló): Administrativo/a, perteneciente a la escala de Administración General, subescala…",
+    "provincia_slug": "castellon",
+    "provincia_nombre": "Castellón",
+    "sin_carrera": false,
+    "nivel_slug": "otros",
+    "nivel_corto": "Ver titulación en BOE",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27643",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 21 de diciembre de 2026, del Ayuntamiento de Ponferrada (León), referente a la convocatoria para proveer varias plazas.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27643.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27643",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "Oficial de Oficios, perteneciente a la escala de Administración Especial, subescala Servicios especiales",
+    "sistema_selectivo": "Oposición (Acceso Libre)",
+    "grupo_oficial": "Grupo C2 / AP",
+    "titulacion_requerida": "ESO, Graduado Escolar o FP Grado Medio",
+    "salario_card": "+1.500 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27643%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27643",
+    "titulo_limpio": "Ayuntamiento de Ponferrada (León): Oficial de Oficios, perteneciente a la escala de Administración Especial, subescala Servicios…",
+    "provincia_slug": "leon",
+    "provincia_nombre": "León",
+    "sin_carrera": true,
+    "nivel_slug": "eso-fp",
+    "nivel_corto": "Solo ESO / FP Medio",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27644",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 21 de diciembre de 2026, del Ayuntamiento de Ponferrada (León), referente a la convocatoria para proveer varias plazas.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27644.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27644",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "Administrativo/a, pertenecientes a la escala de Administración General, subescala Administrativa, por el",
+    "sistema_selectivo": "Oposición (Acceso Libre)",
+    "grupo_oficial": "Personal Público (Estatal)",
+    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
+    "salario_card": "+1.900 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27644%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27644",
+    "titulo_limpio": "Ayuntamiento de Ponferrada (León): Administrativo/a, pertenecientes a la escala de Administración General, subescala…",
+    "provincia_slug": "leon",
+    "provincia_nombre": "León",
+    "sin_carrera": false,
+    "nivel_slug": "otros",
+    "nivel_corto": "Ver titulación en BOE",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27645",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 23 de diciembre de 2026, del Ayuntamiento de Cabra (Córdoba), referente a la convocatoria para proveer una plaza.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27645.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27645",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "Técnico/a Auxiliar de Informática, perteneciente a la escala de Administración Especial, subescala Servic",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Grupo C2 / AP",
+    "titulacion_requerida": "ESO, Graduado Escolar o FP Grado Medio",
+    "salario_card": "+1.500 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27645%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27645",
+    "titulo_limpio": "Ayuntamiento de Cabra (Córdoba): Técnico/a Auxiliar de Informática, perteneciente a la escala de Administración Especial, subescala…",
+    "provincia_slug": "cordoba",
+    "provincia_nombre": "Córdoba",
+    "sin_carrera": true,
+    "nivel_slug": "eso-fp",
+    "nivel_corto": "Solo ESO / FP Medio",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27646",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 23 de diciembre de 2026, del Ayuntamiento de Tarragona, Instituto Municipal de Servicios Sociales, referente a la convocatoria para proveer varias plazas.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27646.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27646",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "trabajador/a social, pertenecientes a la escala de Administración Especial, subescala Técnica y clase Med",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Personal Público (Estatal)",
+    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
+    "salario_card": "+1.900 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27646%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27646",
+    "titulo_limpio": "Ayuntamiento de Tarragona: Trabajador/a social, pertenecientes a la escala de Administración Especial, subescala Técnica y clase Med",
+    "provincia_slug": "tarragona",
+    "provincia_nombre": "Tarragona",
+    "sin_carrera": false,
+    "nivel_slug": "otros",
+    "nivel_corto": "Ver titulación en BOE",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27647",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 23 de diciembre de 2026, del Ayuntamiento de Cardeña (Córdoba), referente a la convocatoria para proveer varias plazas.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27647.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27647",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "Auxilar Administrativo/a, pertenecientes a la escala de Administración General, subescala Auxiliar y clas",
+    "sistema_selectivo": "Oposición (Acceso Libre)",
+    "grupo_oficial": "Grupo C2 / AP",
+    "titulacion_requerida": "ESO, Graduado Escolar o FP Grado Medio",
+    "salario_card": "+1.500 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27647%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27647",
+    "titulo_limpio": "Ayuntamiento de Cardeña (Córdoba): Auxilar Administrativo/a, pertenecientes a la escala de Administración General, subescala…",
+    "provincia_slug": "cordoba",
+    "provincia_nombre": "Córdoba",
+    "sin_carrera": true,
+    "nivel_slug": "eso-fp",
+    "nivel_corto": "Solo ESO / FP Medio",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27648",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 23 de diciembre de 2026, del Ayuntamiento de El Vendrell (Tarragona), referente a la convocatoria para proveer una plaza.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27648.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27648",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "Tecnico/a Servicios Económicos, perteneciente a la escala de Administración Especial, subescala Técnica y",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Personal Público (Estatal)",
+    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
+    "salario_card": "+1.900 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27648%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27648",
+    "titulo_limpio": "Ayuntamiento de El Vendrell (Tarragona): Tecnico/a Servicios Económicos, perteneciente a la escala de Administración Especial,…",
+    "provincia_slug": "tarragona",
+    "provincia_nombre": "Tarragona",
+    "sin_carrera": false,
+    "nivel_slug": "otros",
+    "nivel_corto": "Ver titulación en BOE",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27649",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 23 de diciembre de 2026, del Ayuntamiento de Granadilla de Abona (Santa Cruz de Tenerife), referente a la convocatoria para proveer varias plazas.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27649.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27649",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "Policía Local, pertenecientes a la escala de Administración Especial, subescala Servicios especiales y cl",
+    "sistema_selectivo": "Oposición (Acceso Libre)",
+    "grupo_oficial": "Grupo C1",
+    "titulacion_requerida": "Bachiller o Técnico / FP Superior",
+    "salario_card": "+1.850 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27649%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27649",
+    "titulo_limpio": "Ayuntamiento de Granadilla de Abona (Santa Cruz de Tenerife): Policía Local, pertenecientes a la escala de Administración Especial,…",
+    "provincia_slug": "santa-cruz-de-tenerife",
+    "provincia_nombre": "Santa Cruz de Tenerife",
+    "sin_carrera": true,
+    "nivel_slug": "bachiller",
+    "nivel_corto": "Bachiller / FP Superior",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27650",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 24 de diciembre de 2026, del Ayuntamiento de La Nou de Gaià (Tarragona), referente a la convocatoria para proveer una plaza.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27650.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27650",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "Arquitecto, perteneciente a la escala de Administración Especial, subescala Técnica y clase Superior, por",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Grupo A1 / A2",
+    "titulacion_requerida": "Grado Universitario / Doctorado",
+    "salario_card": "+2.400 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27650%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27650",
+    "titulo_limpio": "Ayuntamiento de La Nou de Gaià (Tarragona): Arquitecto, perteneciente a la escala de Administración Especial, subescala Técnica y…",
+    "provincia_slug": "tarragona",
+    "provincia_nombre": "Tarragona",
+    "sin_carrera": false,
+    "nivel_slug": "universitario",
+    "nivel_corto": "Grado Universitario",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 32
+  },
+  {
+    "id_convocatoria": "BOE-A-2026-27651",
+    "organismo": "ADMINISTRACIÓN LOCAL",
+    "titulo": "Resolución de 29 de diciembre de 2026, del Ayuntamiento de Dolores (Alicante/Alacant), referente a la convocatoria para proveer varias plazas.",
+    "fecha_publicacion": "20261231",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-A-2026-27651.pdf",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27651",
+    "es_convocatoria_abierta": true,
+    "num_plazas": 0,
+    "plazas_resumen": "Plazas de Acceso Libre (ver bases)",
+    "perfiles_resumen": "Técnico/a de Gestión, perteneciente a la escala de Administración General, subescala Gestión y clase Medi",
+    "sistema_selectivo": "Concurso-Oposición (Examen + Méritos)",
+    "grupo_oficial": "Personal Público (Estatal)",
+    "titulacion_requerida": "Consultar titulación exacta en Base 2 del BOE",
+    "salario_card": "+1.900 €/mes",
+    "salario_detalle": "1.700 – 2.300 €/mes brutos orientativos (14 pagas)",
+    "tasa_general_num": 0.0,
+    "tasa_general_fmt": "Según bases",
+    "tasa_reducida_fmt": "50% Fam. Numerosa",
+    "plazo_dias_habiles": 20,
+    "fecha_limite_exacta": "01/02/2027",
+    "fecha_limite_iso": "2027-02-01",
+    "url_calendar": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%8F%B0+%C3%9Altimos+2+d%C3%ADas+solicitud+BOE%3A+Plazas+de+Acceso+Libre+%28ver+bases%29+%28&dates=20270130T090000Z/20270130T100000Z&details=Convocatoria+de+Empleo+P%C3%BAblico+%28ADMINISTRACI%C3%93N+LOCAL%29.%0AExpediente%3A+BOE-A-2026-27651%0AFecha+l%C3%ADmite+estimada%3A+2027-02-01%0APortal+Inscripci%C3%B3n+IPS%3A+https%3A%2F%2Fips.redsara.es%2FIPSC%2Fsecure%2FbuscarConvocatorias%0ATexto+oficial+BOE%3A+https%3A%2F%2Fwww.boe.es%2Fdiario_boe%2Ftxt.php%3Fid%3DBOE-A-2026-27651",
+    "titulo_limpio": "Ayuntamiento de Dolores (Alicante/Alacant): Técnico/a de Gestión, perteneciente a la escala de Administración General, subescala…",
+    "provincia_slug": "alicante",
+    "provincia_nombre": "Alicante",
+    "sin_carrera": false,
+    "nivel_slug": "otros",
+    "nivel_corto": "Ver titulación en BOE",
+    "es_bolsa": false,
+    "es_local": true,
+    "dias_restantes": 32
   }
 ]

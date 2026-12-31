@@ -208,6 +208,19 @@
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/952287"
   },
   {
+    "id_ayuda": "BDNS-953303",
+    "num_conv": "953303",
+    "titulo_limpio": "CONVOCATORIA DE TRAMITACIÓN ANTICIPADA DE LAS SUBVENCIONES PARA LA REALIZACIÓN DE PROYECTOS Y ACTIVIDADES EN EL ÁMBITO DE LOS SERVICIOS A LAS…",
+    "organismo": "CASTELLDEFELS",
+    "ambito": "LOCAL",
+    "perfil_slug": "autonomos",
+    "perfil_label": "Autónomos y Pymes",
+    "presupuesto_num": 25000.0,
+    "presupuesto_fmt": "25.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/953303"
+  },
+  {
     "id_ayuda": "BDNS-953242",
     "num_conv": "953242",
     "titulo_limpio": "Formación a la Carta con compromiso de contratación 2º 2026 El Viejo Pescador, S.L.",
@@ -284,6 +297,19 @@
     "presupuesto_fmt": "6.300 €",
     "fecha_fin": "Ver convocatoria",
     "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/952753"
+  },
+  {
+    "id_ayuda": "BDNS-953347",
+    "num_conv": "953347",
+    "titulo_limpio": "Bases reguladoras de las subvenciones para facilitar la Conciliación Laboral y Familiar 2027",
+    "organismo": "VALLE DE EGÜÉS/EGUESIBAR",
+    "ambito": "LOCAL",
+    "perfil_slug": "familias",
+    "perfil_label": "Familias y Ciudadanos",
+    "presupuesto_num": 5000.0,
+    "presupuesto_fmt": "5.000 €",
+    "fecha_fin": "Ver convocatoria",
+    "url_oficial": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/953347"
   },
   {
     "id_ayuda": "BDNS-948855",
