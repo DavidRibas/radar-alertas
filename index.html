@@ -784,10 +784,10 @@
         <!-- Franja Promo Lanzamiento Real (45 plazas de 1 año PRO gratis sin tarjeta) -->
         <div id="bannerPromoFundador" style="margin:0 0 16px; padding:12px 16px; border-radius:12px; background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 65%,#7F1D1D 100%); border:1px solid rgba(250,204,21,.45); color:#FFFFFF; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; box-shadow:0 4px 14px rgba(15,23,42,.14);">
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13.5px; line-height:1.4;">
-                <span style="background:#DC2626; color:#FFFFFF; font-weight:800; font-size:11px; padding:3px 10px; border-radius:999px; letter-spacing:0.03em; text-transform:uppercase; border:1px solid rgba(250,204,21,.6);">🚀 Especial Año Nuevo</span>
-                <span><strong>¡Empieza 2027 con ventaja! 1 año de Plan PRO 100% GRATIS</strong> (sin tarjeta) · <strong id="promoDiasRestantes" style="color:#FDE047;">Quedan 30 días</strong> (hasta el 31 ene) o <strong id="promoPlazasRestantes" style="color:#38BDF8;">45</strong> plazas.</span>
+                <span style="background:#DC2626; color:#FFFFFF; font-weight:800; font-size:11px; padding:3px 10px; border-radius:999px; letter-spacing:0.03em; text-transform:uppercase; border:1px solid rgba(250,204,21,.6);">👑 Especial Reyes</span>
+                <span><strong>¡Regalo de Reyes! 1 año de Plan PRO 100% GRATIS</strong> (sin tarjeta) · <strong id="promoDiasRestantes" style="color:#FDE047;">Quedan 5 días</strong> (hasta el 6 ene) o <strong id="promoPlazasRestantes" style="color:#38BDF8;">45</strong> plazas.</span>
             </div>
-            <button type="button" onclick="abrirModalRegistroFree()" style="background:#FACC15; color:#0F172A; border:none; border-radius:8px; padding:8px 14px; font-weight:800; font-size:13px; cursor:pointer; white-space:nowrap;">🎁 Reclamar regalo gratis →</button>
+            <button type="button" onclick="abrirModalRegistroFree()" style="background:#FACC15; color:#0F172A; border:none; border-radius:8px; padding:8px 14px; font-weight:800; font-size:13px; cursor:pointer; white-space:nowrap;">🎁 Abrir regalo de Reyes →</button>
         </div>
 
         <!-- 3. Buscador Unificado y Filtros -->
@@ -5390,7 +5390,7 @@
                     return;
                 }
             } catch(e) {}
-            const finPromo = new Date('2027-01-31T23:59:59+01:00');
+            const finPromo = new Date('2027-01-06T23:59:59+01:00');
             const diffMs = finPromo.getTime() - Date.now();
             const dias = Math.ceil(diffMs / 86400000);
             const elDias = document.getElementById('promoDiasRestantes');
