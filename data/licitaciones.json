@@ -34,23 +34,6 @@
     "plazo_limite": "28 de enero de 2027"
   },
   {
-    "id_licitacion": "BOE-B-2026-42967",
-    "organismo": "MINISTERIO DE DEFENSA",
-    "titulo": "Anuncio de licitación de: Intendente de las Palmas. Objeto: Explotación de los servicios de hostelería y restauración de las residencias de la Armada en Las Palmas. Expediente: 2026/AR45U/00002655E.",
-    "fecha_publicacion": "20261231",
-    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42967",
-    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-B-2026-42967.pdf",
-    "titulo_limpio": "Intendente de las Palmas. Objeto: Explotación de los servicios de hostelería y restauración de las residencias de la Armada en Las Palmas.…",
-    "sector_slug": "servicios",
-    "sector_label": "Consultoría y Servicios",
-    "provincia_slug": "las-palmas",
-    "provincia_nombre": "Las Palmas",
-    "importe_num": 0.0,
-    "importe_fmt": "Consultar pliego",
-    "es_pyme": true,
-    "plazo_limite": "7 de enero de 2027"
-  },
-  {
     "id_licitacion": "BOE-B-2026-43006",
     "organismo": "MINISTERIO DE INCLUSIÓN, SEGURIDAD SOCIAL Y MIGRACIONES",
     "titulo": "Anuncio de licitación de: Dirección del Centro Nacional de Formación Marítima de Bamio (D.O. D.P. Vilagarcía de Arousa). Objeto: Servicio de vigilancia y seguridad a prestar en el Centro Nacional de Formación de Bamio (CNFB) del Instituto Social de la Marina, periodo de 1 de abril de 2027 a 31 de marzo de 2028. Expediente: 982026PA1009-1461.",
@@ -83,6 +66,23 @@
     "importe_fmt": "Consultar pliego",
     "es_pyme": true,
     "plazo_limite": "25 de enero de 2027"
+  },
+  {
+    "id_licitacion": "BOE-B-2026-42967",
+    "organismo": "MINISTERIO DE DEFENSA",
+    "titulo": "Anuncio de licitación de: Intendente de las Palmas. Objeto: Explotación de los servicios de hostelería y restauración de las residencias de la Armada en Las Palmas. Expediente: 2026/AR45U/00002655E.",
+    "fecha_publicacion": "20261231",
+    "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42967",
+    "url_pdf": "https://www.boe.es/boe/dias/2026/12/31/pdfs/BOE-B-2026-42967.pdf",
+    "titulo_limpio": "Intendente de las Palmas. Objeto: Explotación de los servicios de hostelería y restauración de las residencias de la Armada en Las Palmas.…",
+    "sector_slug": "servicios",
+    "sector_label": "Consultoría y Servicios",
+    "provincia_slug": "las-palmas",
+    "provincia_nombre": "Las Palmas",
+    "importe_num": 0.0,
+    "importe_fmt": "Consultar pliego",
+    "es_pyme": true,
+    "plazo_limite": "7 de enero de 2027"
   },
   {
     "id_licitacion": "BOE-B-2026-42860",
