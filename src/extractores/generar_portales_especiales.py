@@ -785,13 +785,36 @@ def render_ayudas_portal(items: List[Dict], fecha_hoy: str) -> str:
 """
 
 
+def _cargar_json_previo(rutas) -> List[Dict]:
+    for p in rutas:
+        if p.exists():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                if isinstance(data, list) and len(data) > 0:
+                    return data
+            except Exception:
+                pass
+    return []
+
+
 def generar_portales_licitaciones_y_ayudas():
     LICIT_DIR.mkdir(parents=True, exist_ok=True)
     AYUDAS_DIR.mkdir(parents=True, exist_ok=True)
     fecha_hoy = datetime.date.today().strftime("%d/%m/%Y")
 
     licits = extraer_licitaciones_portal(dias_atras=12, max_items=60)
+    if not licits:
+        prev_l = _cargar_json_previo((DOCS_DIR / "data" / "licitaciones.json", BASE_DIR / "data" / "licitaciones.json"))
+        if prev_l:
+            print(f"⚠️ Licitaciones devolvió 0 resultados hoy (festivo/incidencia); conservando {len(prev_l)} vigentes.")
+            licits = prev_l
+
     ayudas = extraer_ayudas_portal(max_items=55)
+    if not ayudas:
+        prev_a = _cargar_json_previo((DOCS_DIR / "data" / "ayudas.json", BASE_DIR / "data" / "ayudas.json"))
+        if prev_a:
+            print(f"⚠️ Ayudas devolvió 0 resultados hoy (festivo/incidencia); conservando {len(prev_a)} vigentes.")
+            ayudas = prev_a
 
     for d_out in (DOCS_DIR / "data", BASE_DIR / "data"):
         d_out.mkdir(parents=True, exist_ok=True)

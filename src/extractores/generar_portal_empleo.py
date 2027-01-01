@@ -987,10 +987,27 @@ def _render_seo_subpage(slug: str, title: str, h1: str, lead: str, items: List[D
 """
 
 
+def _cargar_json_previo(rutas) -> List[Dict]:
+    for p in rutas:
+        if p.exists():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                if isinstance(data, list) and len(data) > 0:
+                    return data
+            except Exception:
+                pass
+    return []
+
+
 def generar_portal_empleo_completo(dias_atras: int = 20, max_items: int = 90) -> List[str]:
     """Ejecuta extracción + genera JSON + portal /empleo + /empleo/sin-carrera + páginas provinciales. Devuelve URLs SEO."""
     EMPLEO_DIR.mkdir(parents=True, exist_ok=True)
     items = extraer_catalogo_empleo_ampliado(dias_atras=dias_atras, max_items=max_items)
+    if not items:
+        previos = _cargar_json_previo((DOCS_DIR / "data" / "empleo.json", BASE_DIR / "data" / "empleo.json"))
+        if previos:
+            print(f"⚠️ Empleo BOE devolvió 0 convocatorias hoy (festivo/incidencia); conservando {len(previos)} vigentes del catálogo anterior.")
+            items = previos
     fecha_hoy = datetime.date.today().strftime("%d/%m/%Y")
 
     for d_out in (DOCS_DIR / "data", BASE_DIR / "data"):
