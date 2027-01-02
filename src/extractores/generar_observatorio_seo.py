@@ -268,6 +268,7 @@ def render_observatorio_html(bench: Dict, fecha_hoy: str = "") -> str:
     .btn-sec {{ display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:8px; background:var(--surface); color:var(--ink); border:1px solid #CBD5E1; font-weight:700; font-size:0.88rem; text-decoration:none; }}
     footer {{ text-align:center; font-size:0.8rem; color:var(--muted); padding:24px 16px; border-top:1px solid var(--border); }}
   </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5477756783786110" crossorigin="anonymous"></script>
 </head>
 <body>
   <header>

@@ -674,6 +674,7 @@ def _render_portal_index(items: List[Dict], prov_pages: List[Tuple[str, str, int
     <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
     <script defer src="/_vercel/insights/script.js"></script>
     <style>{_shared_css()}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5477756783786110" crossorigin="anonymous"></script>
 </head>
 <body>
     <header>
@@ -944,6 +945,7 @@ def _render_seo_subpage(slug: str, title: str, h1: str, lead: str, items: List[D
     <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
     <script defer src="/_vercel/insights/script.js"></script>
     <style>{_shared_css()}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5477756783786110" crossorigin="anonymous"></script>
 </head>
 <body>
     <header>

@@ -472,6 +472,7 @@ def render_licitaciones_portal(items: List[Dict], fecha_hoy: str) -> str:
     <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
     <script defer src="/_vercel/insights/script.js"></script>
     <style>{_base_css('#D97706', '#FFFBEB', '#92400E')}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5477756783786110" crossorigin="anonymous"></script>
 </head>
 <body>
     <header>
@@ -641,6 +642,7 @@ def render_ayudas_portal(items: List[Dict], fecha_hoy: str) -> str:
     <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
     <script defer src="/_vercel/insights/script.js"></script>
     <style>{_base_css('#7C3AED', '#F5F3FF', '#5B21B6')}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5477756783786110" crossorigin="anonymous"></script>
 </head>
 <body>
     <header>

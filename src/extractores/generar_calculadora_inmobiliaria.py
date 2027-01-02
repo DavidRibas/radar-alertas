@@ -439,6 +439,7 @@ def _render_page(ccaa: Dict = None) -> str:
     footer {{ margin-top:46px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.82rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }}
     footer a {{ color:var(--muted); text-decoration:none; font-weight:600; }}
   </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5477756783786110" crossorigin="anonymous"></script>
 </head>
 <body>
   <header>

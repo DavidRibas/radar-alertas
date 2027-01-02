@@ -269,6 +269,7 @@ def _render_provincia_html(
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">{ld_json}</script>
   <style>{COMMON_CSS}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5477756783786110" crossorigin="anonymous"></script>
 </head>
 <body>
   <header>
@@ -398,6 +399,7 @@ def _render_indice_52_html(resumen_provs: List[tuple], total_inm: int, fecha_hoy
   <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <style>{COMMON_CSS}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5477756783786110" crossorigin="anonymous"></script>
 </head>
 <body>
   <header>

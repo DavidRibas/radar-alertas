@@ -190,6 +190,7 @@ def _wrap_page(
   <script type="application/ld+json">{ld_bc}</script>
   <script type="application/ld+json">{ld_faq}</script>
   <style>{COMMON_CSS}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5477756783786110" crossorigin="anonymous"></script>
 </head>
 <body>
   <header>
